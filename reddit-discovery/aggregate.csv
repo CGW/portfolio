@@ -1,0 +1,5 @@
+method,weaker_interest_fit,connectivity_percentile,linked_to_both_percent,distinct_communities
+Global,0.14,99.99,64,10
+Single-interest,0.50,93.0,12.9,164
+Centroid,0.65,91.9,15.0,180
+Balanced,0.69,90.6,12.1,197
