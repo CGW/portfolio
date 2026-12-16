@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christopher Ward · Three search experiments for ClassPass</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1180px,91%);font:16px/1.49 "Helvetica Neue",Arial,sans-serif;color:#131829;background:#fafafa}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}header,footer{padding:23px 0;font-size:14px;border-bottom:1px solid #dfe1e9}a{color:#054fee;text-decoration:none}a:hover{text-decoration:underline}header strong{letter-spacing:-.4px;font-size:17px}small,.tag{font-weight:bold;font-size:11px;letter-spacing:1.55px;text-transform:uppercase;color:#48556e}.hero{padding:clamp(34px,5vh,72px) 0 34px}.tag{color:#064ef7}h1{font-size:clamp(43px,5vw,81px);letter-spacing:-.066em;line-height:1.05;margin:14px 0 16px}em{color:#05f;font:italic 1.04em Georgia;letter-spacing:-.065em}.hero p{font-size:clamp(17px,1.42vw,21px);letter-spacing:-.02em;color:#484f62;max-width:775px;margin:0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{display:flex;flex-direction:column;min-width:0}article>a{color:inherit}article>a:hover{text-decoration:none;color:#05f}.visual{height:clamp(142px,14vw,200px);border-radius:16px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate}.visual svg{position:absolute;height:100%;width:100%;bottom:0;right:0;z-index:-1}.night{background:radial-gradient(ellipse at 75% 99%,#fe9868,transparent 55%),linear-gradient(145deg,#10184c,#6046a7)}.night svg{width:205%}.sea{background:linear-gradient(80deg,#081531bc,#18356933),url(vibes/atmosphere.png) left top/203% 304%;font:italic clamp(24px,2.4vw,36px)/1.07 Georgia;letter-spacing:-1px;color:white;text-align:center}.wheel{background:#e2ebff}.line{margin:17px 0 5px}h2{font-size:27px;letter-spacing:-1px;margin:0}.go{background:#05f;color:white;font-size:13px;border-radius:22px;padding:8px 14px;font-weight:bold}.line:hover .go{background:#153db7}article p{margin:6px 0 15px;color:#434c60}.test{border-top:1px solid #dadfe6;padding-top:16px;align-self:start}.test h3{margin:0 0 9px;font-size:16px;letter-spacing:-.25px}.test p{font-size:15px;line-height:1.55;margin:0 0 12px}.method{background:#eef1f7;border-radius:14px;padding:20px 24px;margin:26px 0 15px;line-height:1.55}.method p{margin:4px 0}.method strong{letter-spacing:-.3px}footer{color:#575f74;font-size:13px;border:none;padding-bottom:38px}#hero{display:contents}@media(max-width:790px){section{grid-template-columns:1fr;gap:26px}.visual{height:195px}header,footer{flex-wrap:wrap;font-size:12px}.hero{padding-top:30px}.sea{font-size:30px}.line{margin-top:12px}.method{margin-top:15px}header strong{font-size:15px}}
+@media(min-width:791px){section{row-gap:0}article{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-items:start}article>p{margin:7px 0 20px}}@media(max-width:790px){.test h3{margin-bottom:6px}.test{padding-top:12px}.visual.sea{background-size:max(203%,890px) 304%}} 
+</style>
+<header><strong>Christopher Ward</strong><a href="mailto:hellocward@gmail.com">hellocward@gmail.com →</a></header>
+<div class="hero"><div class="tag">ClassPass &nbsp; / &nbsp; Independent product study</div><h1>“I’m free tonight. <em>What should I do?”</em></h1><p>A member can know when they’re free, how far they’ll walk and how many credits they have, yet have no idea what to search for. I built three ways to help them decide.</p></div>
+<section>
+<article><a href="./tonight/"><div class="visual night" id="sky"></div><div class="line"><h2>Tonight</h2><span class="go">Try it →</span></div></a>
+<p>Members with credits about to expire may attend more same-day classes if they can bid on nearby spots likely to go unfilled.</p>
+<div class="test"><h3>How I’d test it</h3><p>Start with members whose unused credits exceed their rollover limit. Compare regular search, fixed-price last-minute offers and bidding. Compare similar time slots at the same studios and keep partner payouts above their agreed minimums.</p><p><b>Measure</b> same-day classes attended per eligible member. Check whether bids displace full-price bookings or reduce partner earnings or margin. If fixed offers work just as well, skip bidding.</p></div></article>
+<article><a href="./vibes/"><div class="visual sea">“I need my brain<br>to go quiet.”</div><div class="line"><h2>Vibes</h2><span class="go">Try it →</span></div></a>
+<p>Choosing between two familiar feelings may help undecided members find a class faster and follow through on attending.</p>
+<div class="test"><h3>How I’d test it</h3><p>Randomly assign undecided members to choose between pairs of quotes or browse activity categories. Hold available classes and travel limits constant.</p><p><b>Measure</b> the share who book within five minutes and attend. Track skips and abandonment. Ask whether the recommendation reflected what they meant.</p></div></article>
+<article><a href="./wheel/"><div class="visual wheel"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" id="rings"></svg></div><div class="line"><h2>Wheel</h2><span class="go">Try it →</span></div></a>
+<p>Members may feel more confident booking if they can choose the pace, atmosphere and social setting separately.</p>
+<div class="test"><h3>How I’d test it</h3><p>Give two groups the same booking scenario and class options. One uses the wheel, the other uses standard filters. Ask each member how confident they feel about their choice.</p><p><b>Measure</b> confidence on a five-point scale alongside booking completion. Check whether people keep adjusting without finding a match.</p></div></article>
+</section>
+<div class="method"><strong>First, check what’s actually available.</strong><p>Count distinct classes that fit the member’s time, travel and credit limits. If only one fits, show it immediately. With none, ask which constraint they’d relax. I’d analyze searches with several viable choices separately.</p></div>
+<footer><span>Independent concepts using simulated NYC inventory, credits and bookings. These hypotheses haven’t been tested.</span><a href="mailto:hellocward@gmail.com">Contact Christopher →</a></footer>
+<script>
+let seed=23
+const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+function sky(){
+let s='<svg aria-hidden="true" viewBox="0 0 640 160" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/></linearGradient><mask id="f"><rect width="640" height="160" fill="url(#fade)"/></mask></defs><g mask="url(#f)">'
+for(let n=0;n<125;n++)s+='<circle cx="'+rnd()*640+'" cy="'+rnd()*117+'" r="'+(.4+rnd())+'" fill="white" opacity="'+(.25+rnd()*.7)+'"/>'
+s+='<path d="M398 22a21 21 0 1 0 25 29 24 24 0 0 1-25-29" class="moon" fill="#ffefbf"/>'
+for(let j=0;j<3;j++){
+ let color=['#614399','#28235f','#0d102c'][j]
+ s+='<g fill="'+color+'" opacity="'+[.45,.8,1][j]+'">'
+ for(let x=0;x<650;){
+ let w=12+Math.floor(rnd()*30),h=10+Math.floor(rnd()*(80-19*j)),y=160-h
+ s+='<path d="M'+x+' 160v-'+h+'h'+w+'v'+h+'Z"/>'
+ if(j)for(let k=x+4;k<x+w-3;k+=5)for(let l=y+5;l<160;l+=6)if(rnd()<.34)s+='<rect x="'+k+'" y="'+l+'" width="2" height="3" fill="'+(rnd()<.6?'#ffcd94':'#a8b7ff')+'" opacity=".8"/>'
+ x+=w+1}
+ if(j===1){s+='<path d="M478 160V93h6V63h5V51h5V41h4V17h2v24h4v10h5v12h5v30h6v67ZM570 160V84h5V63l10-25 10 25v21h5v76Z"/>'
+ for(let x=490;x<510;x+=5)for(let y=68;y<130;y+=7)s+='<rect x="'+x+'" y="'+y+'" width="2" height="4" fill="#ffc795"/>'}
+ s+='</g>'}
+ return s+'</g></svg>'
+}
+
+document.querySelector('#sky').innerHTML=sky()
+let svg=''
+for(let i=0;i<4;i++){
+ let r=254-i*42
+ for(let j=-4;j<=4;j++){
+ let a=j*27,b=13.5
+ svg+='<g transform="translate(200 276) rotate('+a+')"><path d="M'+(-r*.233)+' '+(-r*.972)+' A'+r+' '+r+' 0 0 1 '+r*.233+' '+(-r*.972)+' L'+(r-42)*.233+' '+(-(r-42)*.972)+' A'+(r-42)+' '+(r-42)+' 0 0 0 '+(-(r-42)*.233)+' '+(-(r-42)*.972)+'Z" fill="'+(j?'#eff4ff':'#1457f5')+'" stroke="#8ba8ed" stroke-width=".85"/><text text-anchor="middle" y="'+(26-r)+'" font-size="12" font-weight="500" fill="'+(j?'#23375b':'white')+'">'+[['Lift','Move','Unwind','Let loose','Focus'],['Fast','Steady','Slow flow','Playful','Still'],['Loft','Quiet','Sunlit','Beats','Open'],['Solo','Friends','Solo','Group','Pair']][i][(j+7)%5]+'</text></g>'
+ }}
+document.querySelector('#rings').innerHTML=svg
+</script></html>

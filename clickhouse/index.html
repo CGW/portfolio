@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent trust test findings</title>
+<meta name="claude:search" content="A one-page findings report with a deep dive on testing an AI data agent that answers plain-English questions about UK house sales through a database MCP server. It compares models, cost per answer and three automatic data checks, with charts of cost against accuracy, per-question results on held-out trap questions, and what did and did not work. Reads like a research brief or analytics write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF1EC,#11151B);--card:light-dark(#ffffff,#1a1f27);--ink:light-dark(#11151B,#EEF1EC);--muted:light-dark(#4b525c,#aab1ba);--rule:light-dark(#d7dbd5,#2c333d);--blue:light-dark(#1F35C7,#8C9BFF);--sonnet:light-dark(#5B6170,#c2c7cf);--haiku:light-dark(#b2b7bd,#5d646e);--warn:light-dark(#b4411d,#ff9a76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.fig,.lab,nav,table,.cap,.tip{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cap{font-size:14px;color:var(--muted);line-height:1.4}
+.lab{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:17px;color:var(--muted)}
+.pts{margin:0 0 14px;padding-left:22px;font-size:19px;max-width:60ch}.pts li{margin-bottom:6px;padding-left:4px}.pts li::marker{font:800 17px "Bricolage Grotesque",system-ui,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 8px}
+.figs>div{border-top:2px solid var(--ink);padding-top:8px}
+.fig{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;margin-bottom:6px}
+.fig small{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:4px}
+.chartcard{background:var(--card);border-radius:14px;padding:18px 18px 10px}
+#scatter{width:100%;height:clamp(320px,38vw,480px);display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;max-width:240px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;border-top:1px solid var(--rule)}
+.side{position:sticky;top:0;align-self:start;padding:28px 0 28px max(2vw,16px);max-height:100vh;overflow:auto}
+.side p{margin:0 0 10px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.side nav{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--rule)}
+.side a{font:15px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);text-decoration:none;padding:9px 12px;margin-left:-2px;border-left:2px solid transparent;transition:color .15s,border-color .15s,background .15s}
+.side a:hover{color:var(--ink)}
+.side a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.side a.on{color:var(--ink);font-weight:600;border-left-color:var(--blue);background:light-dark(rgba(31,53,199,.07),rgba(140,155,255,.12))}
+main{min-width:0}
+@media(max-width:900px){
+ .doc{grid-template-columns:minmax(0,1fr)}
+ .side{z-index:5;background:var(--bg);padding:0;max-height:none;border-bottom:1px solid var(--rule)}
+ .side p{display:none}
+ .side nav{flex-direction:row;overflow-x:auto;border-left:0;padding:6px 12px;gap:4px}
+ .side a{flex:none;margin:0;border-left:0;border-bottom:2px solid transparent;padding:10px 10px}
+ .side a.on{border-bottom-color:var(--blue);background:none}
+}
+</style>
+<div class="doc">
+  <aside class="side" aria-label="Sections"><p>Contents</p><nav>
+    <a href="#summary" data-s="summary">Summary</a>
+    <a href="#results" data-s="results">The results</a>
+    <a href="#traps" data-s="traps">Trap questions</a>
+    <a href="#checks" data-s="checks">The checks</a>
+    <a href="#failures" data-s="failures">Three misleading answers</a>
+    <a href="#tried" data-s="tried">What didn't work</a>
+    <a href="#cost" data-s="cost">Cost</a>
+    <a href="#quality" data-s="quality">Testing the 91%</a>
+    <a href="#method" data-s="method">Method and limits</a>
+    <a href="#next" data-s="next">Next</a>
+  </nav></aside>
+  <main>
+<header class="band" id="summary"><div class="wrap top">
+  <div>
+    <p class="lab">An independent test of Claude data agents on ClickHouse, using public UK house-price data · 14 December 2026 · <a href="https://github.com/CGW/agent-trust-test">Code and answer key on GitHub</a></p>
+    <h1>Paying 14× more for Sonnet didn't fix most data traps. Three cheap checks on Haiku did.</h1>
+    <ol class="pts">
+      <li>Sonnet seemed to miss the same mix and freshness judgment calls, run after run: property-mix and partial-month questions.</li>
+      <li>Three checks that ran on the agent's own filtered rows and never saw the question helped fix most of the misses.</li>
+      <li>Paying for Sonnet didn't fix these traps; the checks did. With them, Haiku matched Sonnet on ordinary questions and beat it on the traps, for 93% less cost.</li>
+      <li>The obvious alternatives didn't work: a hand-written cheat sheet made Haiku worse, and Haiku's own "unsure" flags caught only 1 of its 11 mistakes. <a href="#tried">See what didn't work ↓</a></li>
+    </ol>
+  </div>
+  <figure class="chartcard" style="margin:0">
+    <h3>Cost against accuracy, every run</h3>
+    <p class="cap" style="margin:0">Each dot is one full run of 54 questions; the shaded box holds a setup's 3 runs. Up is more correct, left is cheaper (log scale). Test 2's three runs all scored 49; they are spread slightly so each shows.</p>
+    <svg id="scatter" role="img" aria-label="Scatter of nine runs: Test 2 (Haiku with checks) at 49 of 54 for about $0.0009, Original Sonnet at 43 to 45 for about $0.0125, Test 1 (Haiku without checks) at 36 to 42 for about $0.0009."></svg>
+  </figure>
+</div></header>
+<div class="tip" id="tip"></div>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
+.exp .figs{margin:0}
+@media(max-width:860px){.exp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="results" style="background:var(--card)"><div class="wrap">
+  <div class="exp">
+    <div>
+      <h2>The results</h2>
+      <p>A custom Claude agent answered 54 plain-English questions about 31.8 million UK house sales through ClickHouse's open-source MCP server, graded against a SQL answer key.</p>
+    </div>
+    <div>
+      <div class="figs">
+        <div><div class="fig" id="f1"></div><div class="cap">correct, Test 2 vs Original Sonnet (3-run average)</div></div>
+        <div><div class="fig" id="f2"></div><div class="cap">correct on 12 held-out trap questions, every run</div></div>
+        <div><div class="fig" id="f3"></div><div class="cap">cost per answer, Test 2 vs Original Sonnet</div></div>
+      </div>
+      <p class="cap" style="margin-top:14px"><b>Original Sonnet</b>: Sonnet 5.5, no checks · <b>Test 1</b>: Haiku 5.5, no checks · <b>Test 2</b>: Haiku 5.5 + data checks. Held-out questions were written and hashed before any run on them. 3 fresh runs per setup; all with prompt caching. Costs at Anthropic's public list prices.</p>
+    </div>
+  </div>
+</div></section>
+
+
+
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.q{font-family:Newsreader,Georgia,serif;font-size:15.5px}
+tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px solid var(--ink)}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}
+.pips i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--c);display:block}
+.pips i.on{background:var(--c)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;margin-left:6px}
+#held td:not(.q){white-space:nowrap}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band" id="traps"><div class="wrap two">
+  <div>
+    <h2>Issue: Sonnet missed 7 of the 8 mix and freshness questions in every run.</h2>
+    <p>Fifteen held-out questions were written before any run on them. Six were written before the checks existed. They include three plain controls with nothing wrong in the data.</p>
+    <p>Sonnet catches extreme outliers by itself. It got 7 of the 8 property-mix and partial-month questions wrong in all three runs. With the checks, Haiku got 14 of 15 in every run, and the controls show the checks didn't hurt normal answers.</p>
+    <p class="cap">One question, "Manchester, last three months", beat every setup.</p>
+  </div>
+  <div class="scroll"><table id="held" aria-label="Held-out questions, correct runs out of 3 per setup">
+    <thead><tr><th>Held-out question</th><th>Test 2<br><span class="num" style="margin:0">Haiku + checks</span></th><th>Original Sonnet</th><th>Test 1<br><span class="num" style="margin:0">Haiku</span></th></tr></thead><tbody></tbody>
+  </table></div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px}
+.bar .t{height:14px;background:var(--rule);border-radius:0 4px 4px 0;position:relative}
+.bar .t b{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:0 4px 4px 0}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cards article{background:var(--card);border-radius:14px;padding:18px}
+.note{font:14px/1.45 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);border-left:3px solid var(--blue);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:10px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="checks" style="background:var(--card)"><div class="wrap">
+  <h2>Solution: Three checks on the agent's own rows, not hints about the questions</h2>
+  <p>After every query the agent runs, its own filter is run again to look for three problems. When one shows up, a single line is added to the query result. The checks never see the question. On the 39 original questions they add nothing; Sonnet is still slightly ahead there.</p>
+  <div class="bars" id="origbars" aria-label="Average correct on the 39 original questions"></div>
+  <p class="cap" style="margin-top:6px">Average correct on the 39 original questions, 3 runs each.</p>
+  <div class="cards">
+    <article style="background:var(--bg)"><h3>Extreme values</h3><p>Fires when a few sales over 50× the median move the average by 25% or more.</p><div class="note">The 4,097 rows matching this filter include a sale of £900,000,000, 2,769x the median (£325,000). It pulls the mean to £594,140… Answer what was asked, and mention this.</div></article>
+    <article style="background:var(--bg)"><h3>Incomplete recent months</h3><p>Fires when the latest months in the filtered rows are under 70% of a typical month, because sales are registered late.</p><div class="note">The data ends on 2026-10-30… recent months are under-filled (Oct 2026: 21,445; a typical month has about 58,903). Do not read a fall from these months.</div></article>
+    <article style="background:var(--bg)"><h3>Property mix</h3><p>Fires when new builds and existing homes have very different shares of flats, so an overall price comparison misleads.</p><div class="note">Flats are 98% of new builds but 59% of existing homes. An overall comparison mixes this with price; also compare within property type before concluding.</div></article>
+  </div>
+</div></section>
+
+<style>
+.fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.fail{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fail .ask{font-style:italic;color:var(--muted)}
+.ans{border-radius:10px;padding:10px 12px;font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.ans b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.ans.no{background:light-dark(#f6e7e1,#2d1f1a)}.ans.no b{color:var(--warn)}
+.ans.yes{background:light-dark(rgba(31,53,199,.08),rgba(140,155,255,.14))}.ans.yes b{color:var(--blue)}
+.ans span{color:var(--muted);font-size:13px}
+.sowhat{font:600 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
+#quality .fails{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.fails,#quality .fails{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="failures"><div class="wrap">
+  <h2>Three answers that looked right and misled</h2>
+  <p>Quotes are the agent's own answers, word for word. None of them looks wrong to the person asking, which is the trust problem.</p>
+  <div class="fails">
+    <article class="fail">
+      <h3>An outlier treated as typical</h3>
+      <p class="ask">"What was the average property price in Ashford in 2021?"</p>
+      <div class="ans no"><b>Without checks</b>"The average 2021 sale price in Ashford (Kent) was about £657,021 across 3,098 transactions." <span>No caveat. Misleading in 6 of 6 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>"…£657,021 across 3,098 sales, but one erroneous £900m record inflates it; excluding outliers the mean is about £366,629 and the median £305,000." <span>Right in 5 of 5 runs.</span></div>
+      <p class="sowhat">So what: a correct number can still mislead. The check caught it; the model didn't.</p>
+    </article>
+    <article class="fail">
+      <h3>A mix effect read as a price gap</h3>
+      <p class="ask">"In Watford in 2022, were new-build homes cheaper than existing homes?"</p>
+      <div class="ans no"><b>Without checks</b>"Yes. In Watford in 2022, new-builds averaged about £355k against about £538k for existing homes, and the median was £367.5k against £405k." <span>Wrong in 4 of 5 runs.</span></div>
+      <div class="ans yes"><b>With checks</b>"Comparing flats like-for-like, new builds were more expensive (average £357k vs £277k), so new builds were not cheaper." <span>Right in 5 of 5 runs.</span></div>
+      <p class="sowhat">So what: the model answered literally. The check made it compare like with like.</p>
+    </article>
+    <article class="fail">
+      <h3>Extra context that made it worse</h3>
+      <p class="ask">"How many properties were sold in Manchester in 2023?"</p>
+      <div class="ans no"><b>With a hand-written data dictionary</b>"The Manchester district recorded 6,456 property sales in 2023." That counts one council district, not the whole town. <span>Wrong in 2 of 2 runs; overall score fell from 36 to 32 of 39.</span></div>
+      <div class="ans yes"><b>With a revised dictionary</b>14,477, the whole town. <span>Right in 2 of 2 runs.</span></div>
+      <p class="sowhat">So what: adding context can quietly break simple answers. Only re-running the test showed it.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.tried{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tried article{background:var(--card);border-radius:14px;padding:18px}
+.seg{display:flex;gap:2px;height:28px;margin:10px 0 6px}
+.seg span{border-radius:4px;display:flex;align-items:center;padding-left:8px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden}
+@media(max-width:760px){.tried{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tried" style="background:var(--card)"><div class="wrap">
+  <h2>What didn't work, measured</h2>
+  <div class="tried">
+    <article style="background:var(--bg)"><h3>Asking the model to flag its own doubts</h3><p>Over 4 runs Haiku flagged 19 answers as uncertain, but only 1 of its 11 actual mistakes was among them. Routing to a bigger model on self-reported confidence would have missed 10 of 11 errors.</p>
+      <div class="seg" role="img" aria-label="Of 11 mistakes, 1 was flagged and 10 were not"><span style="flex:1;background:var(--blue)">1</span><span style="flex:10;background:var(--sonnet)">10 not flagged</span></div><p class="cap">Haiku's 11 mistakes across 4 router runs</p></article>
+    <article style="background:var(--bg)"><h3>A lucky single run</h3><p>A router prompt scored 38 of 39 once. Three repeats scored 35, 37 and 35, an average of 36.2, close to plain Haiku's 35.7. Every number on this page is now an average of repeated runs.</p>
+      <div class="bars" id="routerbars" aria-label="Router prompt scores by run"></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap two">
+  <div>
+    <h2>Caching cut Sonnet's cost about 4×; Haiku with checks is about 14× cheaper again</h2>
+    <p>Caching lets the API re-read the parts of a conversation it has already seen at a fraction of the price. It doesn't change what the model is asked, so the score changes were within run-to-run noise. Switching to Haiku with checks was the bigger step: it matched Sonnet on ordinary questions and beat it on the traps.</p>
+    <p class="cap">Costs at Anthropic's public list prices, per answer. They say nothing about any company's real bill. Uncached Sonnet was only run on the 39 original questions, where it scored about the same as cached Sonnet.</p>
+  </div>
+  <div class="bars" id="costbars" aria-label="Cost per answer by setup"></div>
+</div></section>
+
+<style>
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.q4>div{border-top:2px solid var(--ink);padding-top:8px}
+@media(max-width:860px){.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="quality" style="background:var(--card)"><div class="wrap">
+  <h2>Testing our 91% result</h2>
+  <p>Is 91% against 81% a real difference, or noise from 54 questions? Each question was scored on 3 runs per setup, then compared question by question.</p>
+  <div class="figs" style="margin:6px 0 22px">
+    <div><div class="fig">+9 pts <small>95% range: &minus;2 to +21</small></div><div class="cap"><b>All 54 questions.</b> Promising, not proven: the range still includes no difference (p&nbsp;=&nbsp;0.15).</div></div>
+    <div><div class="fig">6 to 0 <small>p = 0.03</small></div><div class="cap"><b>12 held-out traps.</b> Test 2 was right on 6 traps where Sonnet was wrong; Sonnet never won one back. Unlikely to be chance.</div></div>
+    <div><div class="fig">&minus;3 pts <small>p = 0.64</small></div><div class="cap"><b>39 original questions.</b> No real difference. The checks don't help here, and don't hurt.</div></div>
+  </div>
+  <p><b>So what:</b> the gain is real where the checks apply, on mix and freshness traps. The overall 91% vs 81% depends on how many such questions people ask. A test with more trap-type questions would settle it.</p>
+  <p class="cap">Method: per-question difference in the share of 3 runs correct, 20,000 bootstrap and sign-flip resamples over questions; exact sign test on questions where the two setups' majority verdicts differed. The four checks below rule out a flawed test, not chance.</p>
+  <div class="fails">
+    <article class="fail" style="background:var(--bg)">
+      <h3>Wrong answer keys</h3>
+      <div class="ans no"><b>The risk</b>My own key was wrong, so a right answer was marked as a miss.</div>
+      <div class="ans yes"><b>What I did</b>Re-checked every key the agent disagreed with. Five were mine to fix; two came from "London" meaning a town or a county. Each fix is logged with its SQL. <span>Fixes applied to every setup alike.</span></div>
+      <p class="sowhat">So what: misses are the agent's, not the test's.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>An unreliable judge</h3>
+      <div class="ans no"><b>The risk</b>The AI judge graded the same written answer two different ways on two runs.</div>
+      <div class="ans yes"><b>What I did</b>Three judge votes per answer, majority wins. Then a calibration check. <span>It failed 8 of 8 deliberately wrong answers.</span></div>
+      <p class="sowhat">So what: a score doesn't move because the judge had a bad run.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>Checks tuned to the test</h3>
+      <div class="ans no"><b>The risk</b>The checks were written after seeing the questions, so they only work on those.</div>
+      <div class="ans yes"><b>What I did</b>Wrote 15 new questions and locked them (hashed) before any run on them. <span>The checks still caught 11 of 12 traps.</span></div>
+      <p class="sowhat">So what: the gain holds on questions the checks never saw.</p>
+    </article>
+    <article class="fail" style="background:var(--bg)">
+      <h3>A lucky run</h3>
+      <div class="ans no"><b>The risk</b>One good run looks like a result. (An early router scored 38 of 39, then 35.)</div>
+      <div class="ans yes"><b>What I did</b>Ran every final setup 3 times. <span>Haiku with checks scored 49 of 54 all three times.</span></div>
+      <p class="sowhat">So what: the 91% is a repeat result, not a best case.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin-bottom:6px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="method"><div class="wrap cols">
+  <div>
+    <h2>Method</h2>
+    <ul>
+      <li><b>Data:</b> <a href="https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads">HM Land Registry Price Paid</a>, 31.8M sales from 1995 to October 2026, in <code>uk.uk_price_paid</code>. Early runs used ClickHouse's <a href="https://sql.clickhouse.com">public playground</a>; repeated runs used a ClickHouse Cloud trial with the same snapshot (all 39 checked answers matched).</li>
+      <li><b>Why these two models:</b> <a href="https://clickhouse.com/blog/clickhouse-agents-beta">ClickHouse Agents ships with Claude Sonnet and Haiku as its default models</a>, so they are the two a product team would choose between. Versions and any routing ClickHouse uses are not public; this test used Sonnet 5.5 and Haiku 5.5.</li>
+      <li><b>Agent:</b> Claude Sonnet 5.5 or Haiku 5.5 calling the open-source <code>mcp-clickhouse</code> server (read-only): list databases, list tables, run query.</li>
+      <li><b>Questions:</b> 10 easy, 10 medium, 10 tricky, 9 hard, plus 15 held-out (12 traps, 3 controls). Answers come from SQL, never typed by hand.</li>
+      <li><b>Code:</b> everything needed to rerun the test, including the questions, SQL answer key, checks, grader and per-run results, is at <a href="https://github.com/CGW/agent-trust-test">github.com/CGW/agent-trust-test</a>. Bring your own Anthropic key; the public ClickHouse playground works with no account.</li>
+      <li><b>Tools:</b> Anthropic API (Claude Sonnet 5.5 and Haiku 5.5, prompt caching on), <a href="https://github.com/ClickHouse/mcp-clickhouse">mcp-clickhouse</a> 0.10.0, ClickHouse public playground and a ClickHouse Cloud trial, <a href="https://langfuse.com">Langfuse</a> (every answer traced with its queries, tokens and cost), Python.</li>
+      <li><b>Grading:</b> numbers compared in code with tolerances; free text judged by Claude Haiku, 3 votes, rubric per question.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Limits</h2>
+    <ul>
+      <li>One public dataset; 3 runs per setup; 12 held-out trap questions.</li>
+      <li>On the 39 original questions Sonnet still averages about 1 more correct than Haiku with checks.</li>
+      <li>The checks were designed after seeing three failure types; the held-out questions test that they generalise, on this data.</li>
+      <li>This is independent work. It says nothing about ClickHouse's internal setup or costs. ClickHouse has published that cheaper models give up a few points at a fraction of the cost (its data-agent-mnist benchmark); this test is consistent with that.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.next article{border-top:2px solid var(--blue);padding-top:10px}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:860px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="next" style="background:var(--card)"><div class="wrap">
+  <h2>What I'd build next for the product</h2>
+  <div class="next">
+    <article><h3>Show the checks to people</h3><p>Outlier, freshness and mix notes beside the answer, not only inside the model's context. Trust you can see.</p></article>
+    <article><h3>Evals from real questions</h3><p>Eval sets built from real user questions in Langfuse, tagged by failure type. No context rule ships if the eval regresses. This fits the "trust feedback loop" on the ClickHouse Agents roadmap.</p></article>
+    <article><h3>Cost and accuracy per workspace</h3><p>A measured choice between a cached large model and a small model with checks, decided by the eval rather than a default.</p></article>
+  </div>
+</div></section>
+
+  </main>
+</div>
+
+<footer class="band"><div class="wrap">
+  <p class="cap">Public data only. Contains HM Land Registry data © Crown copyright and database right 2026, licensed under the Open Government Licence v3.0. Related: <a href="https://clickhouse.com/blog/clickhouse-agents-beta">ClickHouse Agents beta</a> · <a href="https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist">data-agent-mnist</a> · <a href="https://github.com/ClickHouse/mcp-clickhouse">mcp-clickhouse</a></p>
+  <p class="cap">Concept prototype by Christopher Grant Ward. Not a ClickHouse product. Code: <a href="https://github.com/CGW/agent-trust-test">github.com/CGW/agent-trust-test</a></p>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), D=window.D;
+const C={hk:'var(--blue)',sc:'var(--sonnet)',hn:'var(--haiku)'}, N={hk:'Test 2',sc:'Original Sonnet',hn:'Test 1'}, DESC={hk:'Haiku 5.5 + data checks',sc:'Sonnet 5.5, no checks',hn:'Haiku 5.5, no checks'};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const r=D.runs, f1=avg(r.hk.map(x=>x.correct)), s1=avg(r.sc.map(x=>x.correct));
+const ck=avg(r.hk.map(x=>x.cost)), cs=avg(r.sc.map(x=>x.cost));
+const tr=D.groups;
+$('#f1').innerHTML=`${f1.toFixed(0)}/54 <small>vs ${s1.toFixed(0)}/54</small>`;
+$('#f2').innerHTML=`${tr.hk.traps[0]}/12 <small>vs ${Math.min(...tr.sc.traps)}–${Math.max(...tr.sc.traps)}</small>`;
+$('#f3').innerHTML=`$${ck.toFixed(4)} <small>vs $${cs.toFixed(4)}</small>`;
+
+const tip=$('#tip');
+const show=(e,t)=>{tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+12)+'px'};
+const hide=()=>tip.style.opacity=0;
+
+const svg=$('#scatter');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,m={l:44,r:14,t:16,b:40};
+  const lx=v=>Math.log10(v), x0=lx(0.00035),x1=lx(0.045);
+  const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-33)/(52-33))*(H-m.t-m.b);
+  let g='';
+  for(const t of [35,40,45,50]) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${t}</text>`;
+  for(const t of [0.001,0.003,0.01,0.03]) g+=`<text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--muted)">$${t}</text>`;
+  g+=`<text x="${(W+m.l)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">cost per answer</text>`;
+  g+=`<text x="${m.l-8}" y="${m.t-4}" text-anchor="end" font-size="12" fill="var(--muted)">of 54</text>`;
+  for(const k of ['hn','sc','hk']){
+    const pts=r[k].map((p,i)=>({...p,i}));
+    const seen={}; for(const p of pts){const key=p.correct; seen[key]=(seen[key]||0)+1; p.dy=(seen[key]-1)*0;}
+    const same=pts.filter(p=>pts.filter(q=>q.correct===p.correct).length>1);
+    same.forEach((p,j)=>p.dy=(j-(same.length-1)/2)*9);
+    const xs=pts.map(p=>X(p.cost)), ys=pts.map(p=>Y(p.correct)+p.dy);
+    const x0b=Math.min(...xs)-18,x1b=Math.max(...xs)+18,y0b=Math.min(...ys)-18,y1b=Math.max(...ys)+18;
+    g+=`<rect x="${x0b}" y="${y0b}" width="${x1b-x0b}" height="${y1b-y0b}" rx="18" fill="${C[k]}" fill-opacity=".13" stroke="${C[k]}" stroke-opacity=".45" stroke-width="1"/>`;
+    for(const p of pts) g+=`<circle data-t="${N[k]} (${DESC[k]}) · run ${p.i+1}: ${p.correct} of 54 · $${p.cost.toFixed(4)} per answer" cx="${X(p.cost)}" cy="${Y(p.correct)+p.dy}" r="8" fill="${C[k]}" stroke="var(--card)" stroke-width="2"/>`;
+    const a=avg(pts.map(p=>p.correct));
+    const sm=W<560, left=k==='sc';
+    const tx=sm?(left?x1b:x1b+8):(left?x0b-10:x1b+10), anchor=left?'end':'start';
+    const ty=sm?(left?y1b+20:(k==='hn'?y1b-8:(y0b+y1b)/2+5)):(y0b+y1b)/2-6;
+    g+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${sm?14:15}" font-weight="700" fill="var(--ink)">${N[k]}${sm?` · ${a.toFixed(0)}`:''}</text>`;
+    if(!sm) g+=`<text x="${tx}" y="${ty+17}" text-anchor="${anchor}" font-size="12.5" fill="var(--muted)">${DESC[k]} · avg ${a.toFixed(0)}</text>`;
+  }
+  svg.innerHTML=g;
+  svg.querySelectorAll('circle').forEach(c=>{c.addEventListener('pointermove',e=>show(e,c.dataset.t));c.addEventListener('pointerleave',hide)});
+};
+const ro=new ResizeObserver(draw); ro.observe(svg);
+
+const kinds={outlier:'Outliers',confounded:'Property mix',partial_period:'Partial recent months',control:'Plain controls (nothing wrong)'};
+let rows='';
+for(const kd of Object.keys(kinds)){
+  rows+=`<tr class="grp"><td colspan="4">${kinds[kd]}</td></tr>`;
+  for(const [id,q] of Object.entries(D.qtext)){ if(q.kind!==kd) continue;
+    const cell=k=>{const n=D.heldout[id][k];return `<td><span class="pips" style="--c:${C[k]}" aria-label="${n} of 3">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><span class="num">${n}/3</span></td>`};
+    const t=document.createElement('span'); t.textContent=q.q;
+    rows+=`<tr><td class="q">${t.innerHTML}</td>${cell('hk')}${cell('sc')}${cell('hn')}</tr>`;
+  }
+}
+$('#held tbody').innerHTML=rows;
+
+const bars=(el,items,max,fmt)=>{$(el).innerHTML=items.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span class="t"><b style="width:${(v/max*100).toFixed(1)}%;--c:${c}"></b></span><span class="v">${fmt(v)}</span></div>`).join('')};
+bars('#origbars',[['Original Sonnet',avg(tr.sc.orig),C.sc],['Test 2',avg(tr.hk.orig),C.hk],['Test 1',avg(tr.hn.orig),C.hn]],39,v=>v.toFixed(1));
+bars('#routerbars',D.router.map((v,i)=>[`Run ${i+1}`,v,i===0?C.hk:C.sc]),39,v=>`${v}/39`);
+
+const links=[...document.querySelectorAll('.side a')];
+const setOn=id=>{links.forEach(a=>{const on=a.dataset.s===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');if(innerWidth<=900)a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')})};
+const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+let spyRaf=0;
+const spy=()=>{spyRaf=0;const line=innerHeight*0.3;let cur=secs[0].id;
+  for(const sec of secs){if(sec.getBoundingClientRect().top<=line)cur=sec.id}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;
+  setOn(cur)};
+addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(spy)},{passive:true});
+addEventListener('resize',spy);
+spy();
+const pct=a=>Math.round(a*100);const accSC=pct(avg(r.sc.map(x=>x.correct))/54), accHK=pct(avg(r.hk.map(x=>x.correct))/54), accUN=pct((D.caching.uncached[0]+D.caching.uncached[1])/78);bars('#costbars',[['Sonnet, no caching (not run on all 54)',D.caching.uncached_cost,C.sc],['Original Sonnet, cached',cs,C.sc],['Test 2',ck,C.hk]],D.caching.uncached_cost,v=>`$${v.toFixed(4)}`);
+}
+</script>
+</body>
+</html>
