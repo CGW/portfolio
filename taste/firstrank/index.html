@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstRank</title>
+<meta name="description" content="A Labs idea by Christopher Grant Ward: how to tell whether a song nobody has heard is any good.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working note from a product person, plain and exact.
+   IDEA: a song's evidence ledger. Each line of evidence narrows what we can say about it.
+   PICTURE: one unheard song, its estimate drawn as a band that narrows row by row.
+   COLOUR and TYPE: his pitch-page look: paper, ink, one ballpoint blue. Bricolage + Newsreader.
+   LAYOUT: liner notes: number rail beside a wide column; the ledger is the cover. */
+:root{
+  --paper:#EEF1EC;--ink:#11151B;--ink-2:#48525F;--rule:#C5CCC6;
+  --blue:#1F35C7;--blue-tint:#DDE2F7;--orange:#E2600F;--orange-tint:#FBDCC6;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:.18em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:71rem;margin-inline:auto;padding-inline:clamp(18px,5vw,56px)}
+.label{font-family:var(--display);font-weight:600;font-stretch:88%;font-size:.82rem;color:var(--ink-2)}
+.views{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-family:var(--display);font-weight:700;font-stretch:85%;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.views a{color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.views a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
+.cover{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+h1{margin:clamp(24px,4vw,48px) 0 0;font-family:var(--display);font-weight:800;font-stretch:76%;font-size:clamp(3rem,10vw,7.4rem);line-height:.9;letter-spacing:-.025em}
+.lead{margin-top:18px;font-size:clamp(1.2rem,1vw + 1rem,1.5rem);line-height:1.38;max-width:38ch}
+
+/* Ledger */
+.ledger{margin-top:clamp(28px,4vw,44px);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:clamp(16px,2.6vw,28px)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.songs{display:flex;gap:8px;flex-wrap:wrap}
+.songs button{min-height:44px;padding:8px 16px;border:1.5px solid var(--rule);border-radius:999px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:650;font-stretch:86%}
+.songs button{text-align:left;line-height:1.25}
+.songs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.est{font-family:var(--display);font-stretch:78%;font-weight:800;font-size:clamp(2.6rem,6vw,4rem);line-height:.9;color:var(--blue);font-variant-numeric:tabular-nums}
+.est small{display:block;font-size:.82rem;font-weight:600;font-stretch:88%;color:var(--ink-2);margin-top:6px}
+.scale{margin-top:18px}
+.fig{position:relative}
+.polar{width:100%;max-width:620px;aspect-ratio:1/1;margin:8px auto 0}
+.polar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.polar text{font-family:var(--display);font-stretch:88%}
+.k.r{background:repeating-linear-gradient(90deg,rgba(226,96,15,.25) 0 4px,rgba(31,53,199,.12) 4px 8px)}
+.axis{grid-column:2;display:flex;justify-content:space-between;font-family:var(--display);font-size:.8rem;color:var(--ink-2);border-bottom:1px solid var(--rule);padding-bottom:4px}
+#rows,.row{display:contents}
+.row .name{padding:12px 0 10px;border-top:1px solid var(--rule);font-family:var(--display);font-weight:700;font-stretch:86%;line-height:1.2}
+.row .name span{display:block;font-weight:500;color:var(--ink-2);font-size:.85rem;margin-top:2px}
+.row .track{position:relative;border-top:1px solid var(--rule);min-height:52px}
+.band{position:absolute;border-radius:999px;transition:left .45s ease,width .45s ease}
+.band.b{top:14px;height:24px;background:var(--blue-tint);border:1.5px solid var(--blue)}
+.band.o{top:20px;height:12px;background:var(--orange);opacity:.85}
+.dot{position:absolute;width:4px;margin-left:-2px;border-radius:2px;transition:left .45s ease}
+.dot.b{top:10px;height:32px;background:var(--blue)}
+.dot.o{top:8px;height:36px;background:#A8420A;box-shadow:0 0 0 2px #fff}
+.ests{display:flex;gap:28px;align-items:flex-end}
+.est.or{color:var(--orange)}
+.est.small{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);font-size:.85rem;font-weight:600;font-stretch:88%;color:var(--ink-2)}
+.k{display:inline-block;width:26px;height:12px;border-radius:999px}
+.k.b{background:var(--blue-tint);border:1.5px solid var(--blue)}
+.k.o{background:var(--orange)}
+.ki{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-right:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:6px}
+.cols .label{margin-bottom:4px}
+.row.off .name{color:var(--rule)}.row.off .name span{color:var(--rule)}
+.row.off .band,.row.off .dot{opacity:0}
+.row.past .track{opacity:.45}
+.evid{margin-top:18px;padding-top:16px;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+.evid h3{margin:0 0 6px;font-family:var(--display);font-weight:720;font-stretch:84%;font-size:1.2rem}
+.evid ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.evid li{padding-left:1.4em;position:relative;line-height:1.4}
+.evid li::before{position:absolute;left:0;font-family:var(--display);font-weight:800}
+.evid li.up::before{content:"+";color:var(--blue)}
+.evid li.dn::before{content:"\2212";color:var(--ink)}
+.evid li.eq::before{content:"\00b7";color:var(--ink-2)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.steps button,.vote button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-family:var(--display);font-weight:650;font-stretch:86%}
+.steps button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps button:disabled{opacity:.35;cursor:default}
+.vote{margin-top:14px;padding:14px;border-radius:10px;background:var(--blue-tint);display:none}
+.vote.on{display:block}
+.vote p{font-family:var(--display);font-weight:700;font-stretch:86%;font-size:1.1rem;margin-bottom:10px}
+.vote div{display:flex;gap:8px;flex-wrap:wrap}
+.fine{margin-top:12px;font-size:.85rem;color:var(--ink-2)}
+
+/* Notes */
+.sec{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:clamp(14px,4vw,56px);padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--ink)}
+.num{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(2.2rem,5vw,3.6rem);line-height:.9;color:var(--blue)}
+h2{margin:0 0 clamp(16px,2.4vw,26px);font-family:var(--display);font-weight:760;font-stretch:80%;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance;max-width:20ch}
+.notes{display:flex;flex-direction:column;gap:1em;max-width:64ch}
+.so{color:var(--blue)}
+.so::before{content:"\2192\00a0";font-family:var(--display);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--rule);line-height:1.4;font-size:1rem}
+thead th{border-top:0;font-family:var(--display);font-weight:600;font-stretch:88%;font-size:.82rem;color:var(--ink-2)}
+tbody th{font-family:var(--display);font-weight:720;font-stretch:84%;font-size:1.08rem}
+.ask{margin-top:6px;padding:18px 20px;border-left:4px solid var(--blue);background:#fff;font-size:clamp(1.15rem,1vw + .9rem,1.4rem);line-height:1.4}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.two h3{margin:0 0 4px;font-family:var(--display);font-weight:720;font-stretch:84%;font-size:1.1rem}
+footer{border-top:1px solid var(--ink);padding-block:28px 48px;font-size:.88rem;color:var(--ink-2)}
+footer ul{margin:8px 0 0;padding-left:1.1em}
+@media (max-width:760px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .scale{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .ests{gap:18px}
+  .row .name{padding-bottom:0}
+  .row .track{border-top:0}
+  .evid{grid-template-columns:minmax(0,1fr)}
+  .steps{justify-content:flex-start}
+  .two{grid-template-columns:minmax(0,1fr)}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tbody tr{padding:10px 0;border-top:1px solid var(--rule)}
+  th,td{border:0;padding:3px 0}
+  td::before{content:attr(data-l);display:block;font-family:var(--display);font-size:.8rem;font-weight:600;color:var(--ink-2)}
+}
+.river{margin-top:clamp(24px,3.6vw,40px)}
+.songs button i,.rcard i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.rsum{margin-top:14px;font-family:var(--display);font-weight:760;font-stretch:84%;font-size:clamp(1.2rem,2vw,1.5rem)}
+.rscroll{margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rscroll svg{display:block;width:100%;min-width:980px;height:auto}
+#river text{font-family:var(--display);font-stretch:88%}
+#river .ch{font-size:13px;font-weight:600;fill:#48525F}
+#river .nl{font-size:16px;font-weight:720;fill:#11151B}
+#river .nl.on{text-decoration:underline;text-decoration-color:#1F35C7;text-decoration-thickness:2px}
+#river .ns{font-size:12.5px;font-weight:500;fill:#48525F}
+#river .ml{font-size:13px;font-weight:700;fill:#11151B;paint-order:stroke;stroke:#EEF1EC;stroke-width:4px}
+#river .rk{font-size:12px;font-weight:800;fill:#fff;pointer-events:none}
+#river .ch2{font-size:14px;font-weight:760;fill:#11151B}
+#river .pn{font-size:12px;font-weight:650;fill:#fff;pointer-events:none}
+#river [data-s],#river [data-u]{cursor:pointer}
+.rcard{margin-top:14px;padding-top:16px;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.rcard h3{margin:0 0 8px;font-family:var(--display);font-weight:760;font-stretch:84%;font-size:1.35rem}
+.rcard h3 span{display:block;font-weight:500;font-size:.95rem;color:var(--ink-2)}
+.rcard ol{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;line-height:1.4}
+.rcard ol.see{list-style:none;padding:0;gap:10px}
+.rcard .w{font-family:var(--display);font-size:.85rem;font-weight:600;color:var(--ink-2);margin-left:6px}
+.rcard .why{font-size:.95rem;color:var(--ink-2);padding-left:20px}
+.rcard .gen{margin-top:10px;font-size:.98rem;color:var(--ink-2)}
+@media (max-width:760px){.rcard{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.band,.dot{transition:none}}
+
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,56px)}
+.hero .lead{margin:0;padding-bottom:.4em;max-width:44ch;font-size:clamp(1.05rem,.6vw + .9rem,1.25rem)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}.hero .lead{padding-bottom:0}}
+/* Shared app menu: identical on every page */
+.appnav{position:sticky;top:0;z-index:50;height:48px;background:#EEF1EC;border-bottom:1px solid #C5CCC6}
+.appnav-in{box-sizing:border-box;height:48px;max-width:none;margin:0;padding:0 20px;display:flex;align-items:stretch;gap:22px;overflow-x:auto;scrollbar-width:none}
+.appnav-in::-webkit-scrollbar{display:none}
+.appnav a{flex:none;display:flex;align-items:center;font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:700;font-stretch:85%;font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#48525F;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.appnav a[aria-current=page]{color:#1F35C7;border-bottom-color:#1F35C7}
+.appnav a.home{color:#11151B;padding-right:18px;margin-right:-4px;border-right:1px solid #C5CCC6;border-bottom-color:transparent}
+.appnav a:focus-visible{outline:3px solid #1F35C7;outline-offset:-3px}
+</style>
+
+</head>
+<body>
+<a href="../" style="display:inline-block;margin:14px 0 0 16px;font:600 13px 'Bricolage Grotesque',Arial,sans-serif;color:#48525F;text-decoration:none">← The Boundaries of Taste</a>
+<header class="cover wrap">
+  <div class="hero">
+  <h1>FirstRank</h1>
+  <p class="lead">How do we rank music that nobody has heard yet? A mix of each listener's past choices and a few general markers gives a forced ranking of what may matter to them. Follow the river to see why each listener gets a different first song.</p>
+  </div>
+
+  <section class="river" aria-label="River diagram: three new songs flowing through markers to eight listeners">
+    <p class="rsum" id="rsum"></p>
+    <div class="scroll rscroll"><svg id="river" role="img" aria-label="Flows from three songs through six markers to eight listeners, and the order each listener sees"></svg></div>
+    <p class="fine">Songs, listeners and every number here are invented to show the method. Width of a stream = how much that marker lifts that song for that listener. Omar usually plays dance-pop; his search moves Theme to the top for this session. Ruth has no history, so only the two general markers count for her.</p>
+  </section>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="problem">
+    <div class="num">01</div>
+    <div>
+      <h2>Almost every song starts with no history</h2>
+      <div class="notes">
+        <p>By one pitch-deck figure, people make about seven million songs a day on Suno, and its CEO has said nine in ten daily users come to make something. Most of those songs will never be played by anyone but the person who made them. So the normal case is a song with no plays, no likes and no listening history to learn from.</p>
+        <p>Popularity can't help there, and it is easy to game once it starts to matter. A recommendation system built from the ground up needs a way to judge the song itself, then to collect reactions on purpose.</p>
+        <p class="so">Judging an unheard song is the cold-start problem for recommendations, and it decides which new songs ever get a fair hearing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="evidence">
+    <div class="num">02</div>
+    <div>
+      <h2>Four kinds of evidence, cheapest first</h2>
+      <table>
+        <thead><tr><th>Evidence</th><th>What it can tell you</th><th>What it can't</th></tr></thead>
+        <tbody>
+          <tr><th>The song itself</th><td data-l="What it can tell you">Is the mix clear or muffled? Are the vocals buried? Does it clip? Does it sound like what was asked for? How long before the voice comes in? Is it nearly the same as hundreds of songs made today?</td><td data-l="What it can't">Whether it moves anyone. A clean song can be empty; a rough one can have something.</td></tr>
+          <tr><th>The words it was born with</th><td data-l="What it can tell you">The prompt, the styles and the lyrics. A specific prompt and lyrics the maker wrote are different from a three-word default.</td><td data-l="What it can't">Effort is not quality. It's a weak lift, never a verdict.</td></tr>
+          <tr><th>The maker, its first listener</th><td data-l="What it can tell you">Every generation returns two takes, so the one kept is a free side-by-side choice. Then: played past the first chorus, replayed, extended or remixed, published, spent one of the month's capped downloads. Re-rolling the same prompt straight away is a quiet no.</td><td data-l="What it can't">Makers love their own songs. Compare a song against that maker's other songs, not against everyone's.</td></tr>
+          <tr><th>First ears</th><td data-l="What it can tell you">Twenty strangers whose taste fits, each hearing it cold and answering one question.</td><td data-l="What it can't">It's the costly one. Listener time is the scarce resource, so it has to be earned.</td></tr>
+        </tbody>
+      </table>
+      <div class="notes" style="margin-top:20px">
+        <p class="so">The first three rows cost almost nothing and run on every song. Their job is to decide which songs earn the fourth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lab">
+    <div class="num">03</div>
+    <div>
+      <h2>The Lab: listen to songs nobody has heard</h2>
+      <div class="notes">
+        <p>FirstRank's listening Lab is opt-in. You hear twenty seconds of a song that no one outside its maker has heard, then answer one question: <em>does it have something?</em> One tap more if you'd play it again. Songs are routed to people whose taste profile fits, so a lo-fi ballad isn't judged by someone who only plays drill.</p>
+        <p>It builds on what's already there. Listen and Rank already pays people in credits to compare and rate songs; FirstRank points some of that attention at songs with no history. It needs the same guards as any paid rating: attention checks, more weight for raters who agree with the crowd over time, and a daily cap.</p>
+        <p>Songs get in when the cheap evidence says they're promising. A small random share gets in anyway, so the gate itself can be checked: if randomly admitted songs do as well as gated ones, the gate is wrong.</p>
+        <p class="so">The question is vague on purpose. People can't define "has something", but they agree on it more than you'd expect, and their answers can be learned.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="two">
+    <div class="num">04</div>
+    <div>
+      <h2>What matters: is it right for this listener?</h2>
+      <table>
+        <thead><tr><th></th><th>Overall</th><th>For one listener or searcher</th></tr></thead>
+        <tbody>
+          <tr><th>The question</th><td data-l="Overall">Does this song deserve listeners at all?</td><td data-l="For one listener or searcher">Is it right for this person, now?</td></tr>
+          <tr><th>What it decides</th><td data-l="Overall">Which songs earn first ears, and which can go on shared shelves: new songs, picks, the default order when we know nothing about you.</td><td data-l="For one listener or searcher">The order one person sees: their home rows, the next song in a radio, the groups and songs in their search results.</td></tr>
+          <tr><th>Its evidence</th><td data-l="Overall">The four rows above: the song, its words, its maker, first ears.</td><td data-l="For one listener or searcher">Starts from the overall score, then adds: does it sound like what this person keeps; do their search words match the prompt and lyrics; what did first ears with similar taste say; and finally what they did when they heard it.</td></tr>
+          <tr><th>A search</th><td data-l="Overall">Ignores who is asking.</td><td data-l="For one listener or searcher">The words someone types are a taste profile for the next few minutes. “rain” from a lo-fi listener and “rain” from a dance-pop listener should not get the same first page.</td></tr>
+          <tr><th>How it's checked</th><td data-l="Overall">Does the score predict saves and replays across everyone a week later?</td><td data-l="For one listener or searcher">Does this person keep what was put first? For search: fewer searches that end in another search, more songs kept from the first page.</td></tr>
+        </tbody>
+      </table>
+      <div class="notes" style="margin-top:20px">
+        <p>The river at the top draws this. General markers (sound quality, first ears) carry the same weight for everyone. Personal markers (mood, tempo, voice, theme) are force-ranked from each listener's history, so the first one counts most. “Late Bloom” has the cleanest mix but the weakest first ears; it still comes first for Dev and Aiko because it matches what they rank highest. Omar usually plays dance-pop, but he just searched “rain”, so theme jumps to first place and “Kettle Rain” wins for this session. Ruth is new, so only the general markers count and she sees the order every new listener sees.</p>
+        <p class="so">Overall decides whether a song gets heard. Personal decides who hears it first. Without the second, good niche songs are buried by average taste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="makers">
+    <div class="num">05</div>
+    <div>
+      <h2>Makers get something back</h2>
+      <div class="notes">
+        <p>Most people on Suno are making, so the evidence should come back to them as a next step, not a score. For example: <em>“14 of 20 stayed past the first chorus. Several said the vocal sat low. Try it with the vocal brought forward, or start a new song from this one's style.”</em></p>
+        <p>That's how Skoolgrades works, the product I build: it reads each community's data and tells the owner what to do next, and daily checks with the owners keep its calls honest. Here the evidence is about a song, and the next step is the maker's next song.</p>
+        <p class="so">For creation, a good recommendation is the next song someone finishes and keeps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="measure">
+    <div class="num">06</div>
+    <div>
+      <h2>How we'd know it works</h2>
+      <div class="two">
+        <div><h3>Measures</h3><p><strong>Overall:</strong> does the guess after the cheap evidence predict what first ears say, and does the guess after first ears predict saves and replays a week later? Listens spent per song admitted; the share of new makers whose songs get a fair hearing. <strong>Personal:</strong> songs kept from what was put first, with the overall order as the control; searches that end in another search. <strong>Makers:</strong> do those who get feedback finish and keep another song?</p></div>
+        <div><h3>It's wrong if</h3><p>The ledger predicts no better than the maker's past songs alone. The personal order keeps no more songs than the overall order. Randomly admitted songs do as well as gated ones. First-ear answers drift toward whatever earns credits fastest. Makers ignore the feedback.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="costs">
+    <div class="num">07</div>
+    <div>
+      <h2>Costs and risks to name first</h2>
+      <div class="notes">
+        <p><strong>Listening doesn't scale to every song.</strong> Twenty ears on seven million songs is 140 million listens a day. The gate isn't optional, so most songs are judged on the first three rows alone.</p>
+        <p><strong>Compute.</strong> Sound checks and sameness checks run on every new song, at the volume above. They need to be cheap models, batched, with the expensive ones kept for songs that pass the gate.</p>
+        <p><strong>Gaming.</strong> A maker can replay their own song. Weighing evidence within each maker's own history limits that, and a capped download is expensive to fake.</p>
+        <p><strong>Fairness.</strong> A first-time maker has no history. Hold back a share of first ears for new makers so the system doesn't only listen to people it already trusts.</p>
+        <p><strong>Model quality.</strong> When v6 launched in September, users complained that it sounded muffled, with vocals buried. Those are exactly the things row one measures. The same check that judges a song can show, week by week and model by model, whether output is getting clearer, before the complaints start.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="question">
+    <div class="num">08</div>
+    <div>
+      <h2>The question I'd ask the team</h2>
+      <p class="ask">What do you trust today as a sign that a song nobody has heard is good?</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>FirstRank is my concept sketch. It is not a Suno product or feature, uses no Suno design and plays no audio. Songs, listeners, markers and numbers in the river are invented. Listen and Rank, taste profiles and capped downloads are described from Suno's public pages.</p>
+  <ul>
+    <li>Seven million songs a day: <a href="https://www.billboard.com/pro/suno-ai-music-startup-cover-story/">Billboard</a>, from a pitch deck it obtained.</li>
+    <li>Nine in ten daily users make something: <a href="https://sequoiacap.com/podcast/sunos-mikey-shulman-everyone-can-make-music-now">Sequoia, Training Data podcast</a>.</li>
+    <li>"From the ground up" and recommendations for creation: <a href="https://suno.com/careers/06316e85-61ab-4562-83e2-fb27fad43734">the role's posting</a>.</li>
+    <li>Two takes per generation: <a href="https://flexprice.io/pricing-index/suno">Flexprice pricing index</a>. Monthly download caps: <a href="https://suno.com/pricing">Suno pricing</a>.</li>
+    <li>v6 audio complaints: <a href="https://www.digitalmusicnews.com/2026/09/18/suno-subscribers-have-a-big-problem-with-v6/">Digital Music News</a>, <a href="https://www.musicradar.com/music-tech/im-cancelling-my-subscription-suno-users-slam-its-v6-update-as-muffled-generic-soulless-garbage">MusicRadar</a>.</li>
+  </ul>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MARKERS=[
+  {id:'mood',n:'Mood',g:0},{id:'tempo',n:'Tempo',g:0},{id:'voice',n:'Voice',g:0},{id:'theme',n:'Theme',g:0},
+  {id:'sound',n:'Sound quality',g:1},{id:'ears',n:'First ears',g:1}
+];
+const SONGS=[
+  {n:'Kettle Rain',c:'#1F35C7',mood:.1,tempo:.15,voice:.2,theme:'rain',sound:.45,ears:.7,d:'Slow, warm, soft vocal. Lyrics about rain. Dull top end, but 14 of 20 first ears said it has something.'},
+  {n:'Late Bloom',c:'#E2600F',mood:.9,tempo:.85,voice:.9,theme:'summer',sound:.9,ears:.2,d:'Bright, fast, big vocal. Summer lyrics. A clean mix, but only 4 of 20 first ears said it has something.'},
+  {n:'Night Bus',c:'#0F7B6C',mood:.4,tempo:.5,voice:.35,theme:'night',sound:.75,ears:.5,d:'Mid-tempo, moody, low vocal. Lyrics about a city at night. Clean enough; first ears split.'}
+];
+const USERS=[
+  {n:'Maya',note:'Keeps late-night lo-fi',rank:[['mood',.1],['theme','rain'],['tempo',.2],['voice',.3]]},
+  {n:'Dev',note:'Gym playlists, dance-pop',rank:[['tempo',.9],['mood',.9],['voice',.85],['theme','summer']]},
+  {n:'Lena',note:'Lyrics first',rank:[['theme','night'],['voice',.25],['mood',.35],['tempo',.4]]},
+  {n:'Tomás',note:'Listens on the night bus',rank:[['tempo',.55],['theme','night'],['mood',.45],['voice',.4]]},
+  {n:'Aiko',note:'Big voices, K-pop',rank:[['voice',.9],['tempo',.8],['mood',.85],['theme','summer']]},
+  {n:'Sam',note:'Study beats',rank:[['tempo',.2],['mood',.15],['voice',.1],['theme','rain']]},
+  {n:'Omar',note:'Just searched \u201crain\u201d',rank:[['theme','rain'],['tempo',.85],['mood',.85],['voice',.8]]},
+  {n:'Ruth',note:'New: no history yet',rank:[]}
+];
+const RW=[.34,.24,.14,.08],GW=.10;
+const NEAR={rain:{night:.4},night:{rain:.4}};
+const word={mood:v=>v<.35?'calm':v>.65?'bright':'in between',tempo:v=>v<.35?'slow':v>.65?'fast':'mid-tempo',voice:v=>v<.35?'soft':v>.65?'big':'medium',theme:v=>v};
+function match(song,m,pref){
+  if(m==='theme')return song.theme===pref?1:((NEAR[pref]||{})[song.theme]||0);
+  return Math.max(0,1-Math.abs(song[m]-pref));
+}
+function weights(u){
+  const w={};
+  if(!u.rank.length){w.sound=.5;w.ears=.5;return w;}
+  u.rank.forEach(([m],i)=>w[m]=RW[i]);w.sound=GW;w.ears=GW;return w;
+}
+function contrib(u,s){
+  const w=weights(u),out={};
+  MARKERS.forEach(mk=>{
+    const wt=w[mk.id]||0;if(!wt){out[mk.id]=0;return;}
+    if(mk.g)out[mk.id]=wt*s[mk.id];
+    else{const pref=u.rank.find(r=>r[0]===mk.id)[1];out[mk.id]=wt*match(s,mk.id,pref);}
+  });
+  return out;
+}
+const C=USERS.map(u=>SONGS.map(s=>contrib(u,s)));
+const SC=C.map(row=>row.map(o=>Object.values(o).reduce((a,b)=>a+b,0)));
+const ORDER=SC.map(row=>row.map((v,i)=>i).sort((a,b)=>row[b]-row[a]));
+
+
+function draw(){
+  const W=1290,H=660,top=64,bot=20;
+  const xs=[170,470,770],nw=12;
+  const RX=935,PW=100,CW=114,flows=[];
+  USERS.forEach((u,ui)=>SONGS.forEach((s,si)=>MARKERS.forEach((m,mi)=>{const v=C[ui][si][m.id];if(v>.004)flows.push({ui,si,mi,v});})));
+  const F=flows.reduce((a,f)=>a+f.v,0);
+  const pads=[44,30,22],counts=[3,6,8];
+  const k=Math.min(...counts.map((n,c)=>(H-top-bot-pads[c]*(n-1))/F));
+  const tot=(key,i)=>flows.filter(f=>f[key]===i).reduce((a,f)=>a+f.v,0);
+  const place=(n,key,c)=>{const hs=[...Array(n)].map((_,i)=>tot(key,i)*k);const sum=hs.reduce((a,b)=>a+b,0)+pads[c]*(n-1);let y=top+(H-top-bot-sum)/2;return hs.map(h=>{const r={y,h};y+=h+pads[c];return r;});};
+  const SN=place(3,'si',0),MN=place(6,'mi',1),UN=place(8,'ui',2);
+  // port offsets
+  const off=(list,keyfn,nodes,nodeKey)=>{const o=new Map();const cur=nodes.map(n=>n.y);[...list].sort(keyfn).forEach(f=>{const n=f[nodeKey];o.set(f,cur[n]);cur[n]+=f.v*k;});return o;};
+  const sOut=off(flows,(a,b)=>a.si-b.si||a.mi-b.mi||a.ui-b.ui,SN,'si');
+  const mIn=off(flows,(a,b)=>a.mi-b.mi||a.si-b.si||a.ui-b.ui,MN,'mi');
+  const mOut=off(flows,(a,b)=>a.mi-b.mi||a.ui-b.ui||a.si-b.si,MN,'mi');
+  const uIn=off(flows,(a,b)=>a.ui-b.ui||a.mi-b.mi||a.si-b.si,UN,'ui');
+  const band=(x0,y0,x1,y1,h)=>{const xm=(x0+x1)/2;return `M${x0} ${y0}C${xm} ${y0} ${xm} ${y1} ${x1} ${y1}L${x1} ${y1+h}C${xm} ${y1+h} ${xm} ${y0+h} ${x0} ${y0+h}Z`;};
+  
+  let h='';
+  h+=`<text x="${xs[0]+nw}" y="22" class="ch" text-anchor="end">3 new songs</text><text x="${xs[1]+nw/2}" y="22" class="ch" text-anchor="middle">Markers</text><text x="${xs[2]}" y="22" class="ch">Listeners</text><text x="${RX}" y="22" class="ch">What each listener sees, in order</text>${['1st','2nd','3rd'].map((t,r)=>`<text x="${RX+r*CW+PW/2}" y="46" text-anchor="middle" class="ch2">${t}</text>`).join('')}`;
+  // links (dim first, lit last)
+  flows.forEach(f=>{
+    const c=SONGS[f.si].c,op=.5,hh=f.v*k;
+    h+=`<path data-s="${f.si}" data-u="${f.ui}" d="${band(xs[0]+nw,sOut.get(f),xs[1],mIn.get(f),hh)}" fill="${c}" fill-opacity="${op}"/>`;
+    h+=`<path data-s="${f.si}" data-u="${f.ui}" d="${band(xs[1]+nw,mOut.get(f),xs[2],uIn.get(f),hh)}" fill="${c}" fill-opacity="${op}"/>`;
+  });
+  // song nodes
+  SONGS.forEach((s,i)=>{const n=SN[i];
+    h+=`<g data-s="${i}" class="sn"><rect x="${xs[0]}" y="${n.y}" width="${nw}" height="${n.h}" fill="${s.c}" rx="2"/><text x="${xs[0]-10}" y="${n.y+n.h/2}" text-anchor="end" class="nl">${esc(s.n)}</text><text x="${xs[0]-10}" y="${n.y+n.h/2+17}" text-anchor="end" class="ns">${esc(word.mood(s.mood))} · ${esc(word.tempo(s.tempo))} · ${esc(s.theme)}</text></g>`;});
+  // marker nodes
+  MARKERS.forEach((m,i)=>{const n=MN[i];
+    h+=`<rect x="${xs[1]}" y="${n.y}" width="${nw}" height="${n.h}" fill="${m.g?'#48525F':'#11151B'}" rx="2"/><text x="${xs[1]+nw/2}" y="${n.y-7}" text-anchor="middle" class="ml">${esc(m.n)}${m.g?' · everyone':''}</text>`;});
+  [0,1,2].forEach(r=>{h+=`<rect x="${RX+r*CW-3}" y="54" width="${PW+6}" height="${H-54-bot+6}" rx="16" fill="#E2E7E1"/>`;});
+  // user nodes + ranks
+  USERS.forEach((u,i)=>{const n=UN[i],cy=n.y+n.h/2;
+    h+=`<g data-u="${i}"><rect x="${xs[2]}" y="${n.y}" width="${nw}" height="${n.h}" fill="#11151B" rx="2"/><rect x="${xs[2]+nw}" y="${cy-20}" width="${W-xs[2]-nw}" height="40" fill="transparent"/><text x="${xs[2]+nw+10}" y="${cy-3}" class="nl">${esc(u.n)}</text><text x="${xs[2]+nw+10}" y="${cy+13}" class="ns">${esc(u.note.length>26?u.note.slice(0,25)+'…':u.note)}</text>`;
+    ORDER[i].forEach((si,r)=>{const nm=SONGS[si].n,pw=PW,px=RX+r*CW;
+      h+=`<g data-s="${si}" data-u="${i}"><rect x="${px}" y="${cy-13}" width="${pw}" height="26" rx="13" fill="${SONGS[si].c}"/><text x="${px+11}" y="${cy+4.5}" class="rk">${r+1}</text><text x="${px+24}" y="${cy+4.5}" class="pn">${esc(nm)}</text></g>`;
+      });
+    h+='</g>';});
+  const svg=$('river');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+draw();
+{
+  const svg=$('river');let pinned=null;
+  const pick=e=>{const t=e.target.closest('[data-s],[data-u]');if(!t)return null;return t.dataset.s!==undefined?{k:'s',i:+t.dataset.s}:{k:'u',i:+t.dataset.u};};
+  const same=(a,b)=>a&&b&&a.k===b.k&&a.i===b.i;
+  const focus=f=>{svg.querySelectorAll('[data-s],[data-u]').forEach(el=>{let o='';if(f){const v=el.dataset[f.k];if(v!==undefined&&+v!==f.i)o='.1';}el.style.opacity=o;});};
+  svg.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;focus(pick(e)||pinned);});
+  svg.addEventListener('pointerleave',()=>focus(pinned));
+  svg.addEventListener('click',e=>{const f=pick(e);pinned=same(f,pinned)?null:f;focus(pinned);});
+}
+const orders=new Set(ORDER.map(o=>o.join(''))).size;
+$('rsum').textContent=`Same three songs, ${orders} different orders across eight listeners.`;
+}
+</script>
+</body>
+</html>

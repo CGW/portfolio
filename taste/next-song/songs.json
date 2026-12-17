@@ -1,0 +1,489 @@
+{
+ "note": "Real Suno songs made for the Next Song concept. One entry per prompt; each has two takes. Facets match the seven rings.",
+ "prompts": [
+  {
+   "title": "Quiet Hours",
+   "vocals": false,
+   "styles": "lo-fi hip hop, calm, instrumental, 86 bpm andante, dusty Rhodes chords, mellow nylon guitar, soft boom bap drums, warm tape saturation, light vinyl crackle, wide stereo, late night study",
+   "facets": {
+    "genre": "Lo-fi",
+    "mood": "Calm",
+    "instrument": "Rhodes",
+    "occasion": "Late night",
+    "finish": "Tape",
+    "scale": "Minor",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "4ba4992e-bf9f-4ba1-b56d-7fc651183acb",
+    "5574ff76-11d1-4ecb-acb7-aa61b1cc4c19"
+   ],
+   "durs": [
+    173.2,
+    176.8
+   ]
+  },
+  {
+   "title": "Keep the Light On",
+   "vocals": true,
+   "styles": "deep house, joyful, 122 bpm allegro, warm female vocal, soulful and relaxed, four on the floor, rolling bassline, Rhodes stabs, open hi-hats, shaker, wide stereo pads, sunset rooftop",
+   "facets": {
+    "genre": "House",
+    "mood": "Joyful",
+    "instrument": "Rhodes",
+    "occasion": "Dinner",
+    "finish": "Studio",
+    "scale": "Major",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "d4570d3c-2f79-4115-bc2b-9b5b2d4b50e3",
+    "8568e339-1ef6-465e-98d8-cda272aaa2d7"
+   ],
+   "durs": [
+    188.8,
+    172.5
+   ]
+  },
+  {
+   "title": "Low Tide Lantern",
+   "vocals": false,
+   "styles": "ambient, calm, instrumental, 54 bpm largo, slow kora arpeggios, lydian, soft drone pads, warm tape hiss, wide stereo reverb, late night, no drums",
+   "facets": {
+    "genre": "Ambient",
+    "mood": "Calm",
+    "instrument": "Kora",
+    "occasion": "Late night",
+    "finish": "Tape",
+    "scale": "Lydian",
+    "tempo": "Largo"
+   },
+   "takes": [
+    "bd379c1f-6aee-44ab-8fe2-4aef228d587d",
+    "c6ef8171-f17a-4140-a497-81bf4795c94d"
+   ],
+   "durs": [
+    280.4,
+    290.0
+   ]
+  },
+  {
+   "title": "Paper Planets",
+   "vocals": false,
+   "styles": "ambient, dreamy, instrumental, 70 bpm adagio, gentle Rhodes chords, major key, soft brushed pulse, cassette warmth, gentle wow and flutter, study focus",
+   "facets": {
+    "genre": "Ambient",
+    "mood": "Dreamy",
+    "instrument": "Rhodes",
+    "occasion": "Study",
+    "finish": "Cassette",
+    "scale": "Major",
+    "tempo": "Adagio"
+   },
+   "takes": [
+    "a9dc62bc-bb6b-48f3-88de-17ff0fcef1a9",
+    "825d29d7-decd-438d-90f3-047aba53484d"
+   ],
+   "durs": [
+    152.0,
+    192.4
+   ]
+  },
+  {
+   "title": "After the Guests",
+   "vocals": false,
+   "styles": "ambient, wistful, instrumental, 56 bpm largo, fingerpicked acoustic guitar, dorian mode, airy strings, clean studio mix, intimate, evening dinner",
+   "facets": {
+    "genre": "Ambient",
+    "mood": "Wistful",
+    "instrument": "Guitar",
+    "occasion": "Dinner",
+    "finish": "Studio",
+    "scale": "Dorian",
+    "tempo": "Largo"
+   },
+   "takes": [
+    "d4348db8-f9af-460a-92e9-83938c374b1f",
+    "1a49f737-83c2-4e8e-b902-0ff8007aa279"
+   ],
+   "durs": [
+    194.0,
+    194.8
+   ]
+  },
+  {
+   "title": "Under the Dam",
+   "vocals": false,
+   "styles": "dark ambient, brooding, instrumental, 52 bpm largo, breathy alto flute, minor key, low cello drones, huge hall reverb, cinematic, late night",
+   "facets": {
+    "genre": "Ambient",
+    "mood": "Brooding",
+    "instrument": "Flute",
+    "occasion": "Late night",
+    "finish": "Big room",
+    "scale": "Minor",
+    "tempo": "Largo"
+   },
+   "takes": [
+    "79ffe443-320d-4ab5-8133-46044a04411d",
+    "fdf33d49-ef30-4841-bbac-fc5ee2bcde95"
+   ],
+   "durs": [
+    207.6,
+    222.8
+   ]
+  },
+  {
+   "title": "Margins",
+   "vocals": false,
+   "styles": "lo-fi hip hop, calm, instrumental, 72 bpm, dusty Rhodes, dorian, lazy boom bap drums, cassette saturation, vinyl crackle, study beats",
+   "facets": {
+    "genre": "Lo-fi",
+    "mood": "Calm",
+    "instrument": "Rhodes",
+    "occasion": "Study",
+    "finish": "Cassette",
+    "scale": "Dorian",
+    "tempo": "Adagio"
+   },
+   "takes": [
+    "ed2ad377-1ffa-4fb4-9251-d12f77012853",
+    "47feae59-5f25-44a0-b160-891ce5b0f7f7"
+   ],
+   "durs": [
+    174.0,
+    156.4
+   ]
+  },
+  {
+   "title": "Porch Light Radio",
+   "vocals": true,
+   "styles": "lo-fi indie, wistful, 90 bpm, soft hushed male vocal, nylon guitar, minor key, mellow drums, tape warmth, bedroom recording, late night",
+   "facets": {
+    "genre": "Lo-fi",
+    "mood": "Wistful",
+    "instrument": "Guitar",
+    "occasion": "Late night",
+    "finish": "Tape",
+    "scale": "Minor",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "5def7df5-86f5-4458-be0f-91d846b88126",
+    "0f9cc02c-46fe-4df2-aafc-31a3a3ce2f68"
+   ],
+   "durs": [
+    150.0,
+    159.2
+   ]
+  },
+  {
+   "title": "Green Light Market",
+   "vocals": false,
+   "styles": "lo-fi hip hop, joyful, instrumental, 94 bpm, bright balafon melody, mixolydian, bouncy drums, AM radio filter, sunny morning commute",
+   "facets": {
+    "genre": "Lo-fi",
+    "mood": "Joyful",
+    "instrument": "Balafon",
+    "occasion": "Commute",
+    "finish": "Radio",
+    "scale": "Mixolydian",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "35000600-b1d8-48e7-9254-4e03650247ac",
+    "e9baed78-0983-45cb-b818-a91df5043254"
+   ],
+   "durs": [
+    93.6,
+    130.0
+   ]
+  },
+  {
+   "title": "Slow Bloom",
+   "vocals": true,
+   "styles": "lo-fi soul, dreamy, 74 bpm, soft airy female vocal, flute melody, lydian, warm tape, gentle drums, candlelit dinner",
+   "facets": {
+    "genre": "Lo-fi",
+    "mood": "Dreamy",
+    "instrument": "Flute",
+    "occasion": "Dinner",
+    "finish": "Tape",
+    "scale": "Lydian",
+    "tempo": "Adagio"
+   },
+   "takes": [
+    "dcbb855e-aaec-454f-8244-17d0ed116a63",
+    "efe57dd2-f6bf-40ee-98af-62a4bc204fcd"
+   ],
+   "durs": [
+    152.2,
+    142.7
+   ]
+  },
+  {
+   "title": "Underpass",
+   "vocals": false,
+   "styles": "boom bap, brooding, instrumental, 90 bpm, dark minor Rhodes chords, hard dusty drums, deep bass, radio grit, city commute at dusk",
+   "facets": {
+    "genre": "Boom bap",
+    "mood": "Brooding",
+    "instrument": "Rhodes",
+    "occasion": "Commute",
+    "finish": "Radio",
+    "scale": "Minor",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "72fcb0d8-60c0-4f66-8763-72293d576a81",
+    "b15f1662-6ed1-45e4-beef-5e1eb3335153"
+   ],
+   "durs": [
+    130.8,
+    87.3
+   ]
+  },
+  {
+   "title": "Library Card",
+   "vocals": false,
+   "styles": "boom bap, wistful, instrumental, 78 bpm, chopped kora sample, dorian, soft knocking drums, cassette warmth, crackle, study",
+   "facets": {
+    "genre": "Boom bap",
+    "mood": "Wistful",
+    "instrument": "Kora",
+    "occasion": "Study",
+    "finish": "Cassette",
+    "scale": "Dorian",
+    "tempo": "Adagio"
+   },
+   "takes": [
+    "a9926f9c-cea1-4c61-a2ac-bbb55d4c9293",
+    "faa8d869-bee5-4003-b944-1d4bd6b395b4"
+   ],
+   "durs": [
+    178.8,
+    168.0
+   ]
+  },
+  {
+   "title": "Run It Back",
+   "vocals": true,
+   "styles": "boom bap hip hop, joyful, 112 bpm, confident upbeat male rap vocal, funky electric guitar riff, mixolydian, punchy drums, clean studio mix, workout energy",
+   "facets": {
+    "genre": "Boom bap",
+    "mood": "Joyful",
+    "instrument": "Guitar",
+    "occasion": "Workout",
+    "finish": "Studio",
+    "scale": "Mixolydian",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "b8a74c4a-8862-4d38-9b59-a2ddc1d387b4",
+    "686f323f-c4c1-4700-a0af-e13985c78d33"
+   ],
+   "durs": [
+    83.2,
+    75.6
+   ]
+  },
+  {
+   "title": "Night Bus Hymn",
+   "vocals": true,
+   "styles": "jazzy boom bap, calm, 88 bpm, relaxed spoken-sung male vocal, mellow flute loop, major key, soft drums, tape saturation, late night ride home",
+   "facets": {
+    "genre": "Boom bap",
+    "mood": "Calm",
+    "instrument": "Flute",
+    "occasion": "Late night",
+    "finish": "Tape",
+    "scale": "Major",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "9b16c220-5d9b-40d3-aeec-591b1d2f707f",
+    "c8d29b0d-5962-44a8-bb11-44ec1f3a7299"
+   ],
+   "durs": [
+    108.8,
+    121.2
+   ]
+  },
+  {
+   "title": "Table for Everyone",
+   "vocals": true,
+   "styles": "afrobeats, joyful, 100 bpm, warm smooth male vocal with harmonies, bright kora riff, major key, shakers and talking drum, clean studio mix, family dinner",
+   "facets": {
+    "genre": "Afrobeat",
+    "mood": "Joyful",
+    "instrument": "Kora",
+    "occasion": "Dinner",
+    "finish": "Studio",
+    "scale": "Major",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "eabe893e-b0bf-49db-9672-b1af5e082e55",
+    "200230a5-d376-4ca3-94c9-99abe61f113d"
+   ],
+   "durs": [
+    79.4,
+    93.2
+   ]
+  },
+  {
+   "title": "Hazy Overpass",
+   "vocals": false,
+   "styles": "afrobeat, dreamy, instrumental, 116 bpm, shimmering balafon, lydian, rolling percussion, soft synth pads, tape haze, morning commute",
+   "facets": {
+    "genre": "Afrobeat",
+    "mood": "Dreamy",
+    "instrument": "Balafon",
+    "occasion": "Commute",
+    "finish": "Tape",
+    "scale": "Lydian",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "0daf0163-b506-4aab-8188-bbd058e0121e",
+    "fe040323-8511-4eab-aa3b-7d323b3c8e16"
+   ],
+   "durs": [
+    201.8,
+    166.8
+   ]
+  },
+  {
+   "title": "Heat Check",
+   "vocals": false,
+   "styles": "afrobeat, brooding, instrumental, 140 bpm, driving highlife guitar, dorian, heavy horns, relentless percussion, big room sound, workout",
+   "facets": {
+    "genre": "Afrobeat",
+    "mood": "Brooding",
+    "instrument": "Guitar",
+    "occasion": "Workout",
+    "finish": "Big room",
+    "scale": "Dorian",
+    "tempo": "Presto"
+   },
+   "takes": [
+    "933f5b41-7999-46a3-abc1-7282ad7691c6",
+    "0db7c74b-062c-484a-bba9-3d8c6e8bfb49"
+   ],
+   "durs": [
+    166.0,
+    175.2
+   ]
+  },
+  {
+   "title": "Reading Room Groove",
+   "vocals": false,
+   "styles": "afro jazz, calm, instrumental, 92 bpm, gentle balafon, mixolydian, soft bass, light percussion, vintage radio tone, study",
+   "facets": {
+    "genre": "Afrobeat",
+    "mood": "Calm",
+    "instrument": "Balafon",
+    "occasion": "Study",
+    "finish": "Radio",
+    "scale": "Mixolydian",
+    "tempo": "Andante"
+   },
+   "takes": [
+    "6f6fd27f-52f0-4715-8bae-45bd40cdcec4",
+    "c3877c6e-a69d-4541-a31e-b8a030cf332f"
+   ],
+   "durs": [
+    198.2,
+    199.4
+   ]
+  },
+  {
+   "title": "Second Wind",
+   "vocals": true,
+   "styles": "house, joyful, 124 bpm, powerful soulful female vocal, Rhodes piano chords, major key, four on the floor, big room, euphoric workout",
+   "facets": {
+    "genre": "House",
+    "mood": "Joyful",
+    "instrument": "Rhodes",
+    "occasion": "Workout",
+    "finish": "Big room",
+    "scale": "Major",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "39edce74-a81c-497b-9324-c39286573065",
+    "53a245a7-6e1e-416a-972b-363746adf2d1"
+   ],
+   "durs": [
+    137.6,
+    139.1
+   ]
+  },
+  {
+   "title": "Moonroof",
+   "vocals": true,
+   "styles": "deep house, dreamy, 120 bpm, breathy whispered female vocal, airy flute hook, lydian, soft kick, lush pads, clean studio mix, late night drive",
+   "facets": {
+    "genre": "House",
+    "mood": "Dreamy",
+    "instrument": "Flute",
+    "occasion": "Late night",
+    "finish": "Studio",
+    "scale": "Lydian",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "30accd82-e845-42ec-8eae-c55f271542a2",
+    "7d12badc-6ad2-4c05-acba-03fbac9630b6"
+   ],
+   "durs": [
+    193.4,
+    192.8
+   ]
+  },
+  {
+   "title": "Signal Loss",
+   "vocals": false,
+   "styles": "tech house, brooding, instrumental, 132 bpm, hypnotic balafon loop, minor key, pulsing bass, crisp hats, radio static texture, night train commute",
+   "facets": {
+    "genre": "House",
+    "mood": "Brooding",
+    "instrument": "Balafon",
+    "occasion": "Commute",
+    "finish": "Radio",
+    "scale": "Minor",
+    "tempo": "Presto"
+   },
+   "takes": [
+    "a4dde908-b2d2-4e92-8416-57683ab609e2",
+    "3a0e40b6-c445-435d-b5d9-56e873729902"
+   ],
+   "durs": [
+    207.6,
+    207.2
+   ]
+  },
+  {
+   "title": "Last Orders",
+   "vocals": true,
+   "styles": "soulful house, wistful, 118 bpm, warm male vocal, kora riff, mixolydian, gentle four on the floor, tape warmth, end of a long dinner",
+   "facets": {
+    "genre": "House",
+    "mood": "Wistful",
+    "instrument": "Kora",
+    "occasion": "Dinner",
+    "finish": "Tape",
+    "scale": "Mixolydian",
+    "tempo": "Allegro"
+   },
+   "takes": [
+    "b604e07f-3437-4f6b-8292-a3bee6213d63",
+    "5baeec1e-300e-4d42-b4e9-0a2349724eaa"
+   ],
+   "durs": [
+    193.2,
+    198.0
+   ]
+  }
+ ]
+}
