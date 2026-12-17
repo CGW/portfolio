@@ -6,6 +6,7 @@ One static Vercel site. Each piece of work lives in its own folder:
 - `/classpass/` → ClassPass search study (Tonight, Vibes, Wheel)
 - `/ai-purchasing/` → "Does your product survive the conversation?" research (standalone page, from AI-Purchasing-Portfolio.zip)
 - `/reddit-discovery/` → Audience Potential: product concept for Reddit community discovery (synthetic data; replaces the earlier Subtxt research page, 16 Dec 2026)
+- `/taste/` → The Boundaries of Taste: research page for Sunograph Edge Facets (catalogue findings, research, planned A/B test; Next Song and FirstRank as related explorations). Source copy also in CGW/next-song (branch edge-facets, public/lab.html).
 - `/clickhouse/` → ClickHouse agent eval findings page (copy of agent-trust-test.vercel.app, from github.com/CGW/agent-trust-test site/)
 - "Products I’ve built" cards link out to the live sites (Skoolgrades, Patente Decoded, Sunograph, Chime In); no copies here.
 

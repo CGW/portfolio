@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Boundaries of Taste · Sunograph research</title>
+<meta name="description" content="An applied product investigation: can people discover unfamiliar music by keeping the characteristics they value and deliberately changing others?">
+<link rel="canonical" href="https://cgw-portfolio.vercel.app/taste/">
+<meta property="og:title" content="The Boundaries of Taste">
+<meta property="og:description" content="Keep what matters. Explore what changes. An applied product investigation on Sunograph.">
+<meta property="og:image" content="https://cgw-portfolio.vercel.app/taste/atlas-after.jpg">
+<link rel="icon" href="https://sunograph.com/icons/sunograph-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#6E7682;--rule:#DED9CC;--blue:#1F35C7;--pink:#FF1F8E;--e1:#B4540F;--e2:#16825A;--e3:#7B3FC4;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.55 var(--serif);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.w{width:min(1120px,92vw);margin:0 auto}
+.narrow{max-width:720px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.top .mk{font:italic 26px var(--serif);color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.top nav a{color:var(--ink2);text-decoration:none}.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{display:none}}
+html,body{overflow-x:clip}
+.k{font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98;margin:0 0 20px}
+h2{font-size:clamp(32px,4.2vw,50px);line-height:1.05;margin:0 0 18px}
+h3{font-size:24px;line-height:1.2;margin:0 0 8px}
+.lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-style:italic;color:var(--ink);margin:0 0 18px}
+p{margin:0 0 16px}
+.muted{color:var(--ink2)}
+.small{font-size:15px;line-height:1.45}
+.by{font:600 14px var(--sans);letter-spacing:.02em;color:var(--ink2);margin:0 0 26px}
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.num{font:800 12px var(--sans);letter-spacing:.14em;color:var(--ink3);margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ivory);font:650 15px var(--sans);text-decoration:none;border:1.5px solid var(--ink)}
+.btn:hover{background:#2a303a}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.note{font:500 13px var(--sans);color:var(--ink2);margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.plan{color:#8A5A00}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.syn{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:6px;background:#FFF0D6;color:#6B4500;font:700 12px var(--sans);letter-spacing:.03em}
+figure{margin:0}
+figcaption{font:500 14px/1.45 var(--sans);color:var(--ink2);margin-top:10px}
+svg text{font-family:var(--sans)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:clamp(40px,7vw,90px) 0 clamp(50px,7vw,90px);border:0}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.ill{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:right;margin-top:6px}
+/* pair: next song */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.pair img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--rule);box-shadow:0 18px 40px rgba(17,21,27,.08)}
+@media (max-width:860px){.pair{grid-template-columns:1fr}}
+.tag{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.rel .card{display:flex;flex-direction:column;gap:0}
+.rel img{width:100%;height:auto;display:block;border-radius:9px;border:1px solid var(--rule);margin-bottom:16px}
+.rel h3{margin:4px 0 8px}
+.rel .card>p:last-child{margin-top:auto!important;padding-top:6px}
+
+@media (max-width:860px){.rel{grid-template-columns:1fr}}
+/* two panels */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.two svg{width:100%;height:auto;display:block}
+.two .cap{font:italic 22px var(--serif);text-align:center;margin:10px 0 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+/* research cards */
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+@media (max-width:860px){.rgrid{grid-template-columns:1fr}}
+.rc h3{font-size:22px}
+.rc .cite{font:600 13px var(--sans);color:var(--ink2);margin:0 0 14px}
+.rc dl{display:grid;grid-template-columns:118px 1fr;gap:8px 14px;margin:0 0 14px;font-size:15.5px;line-height:1.42}
+.rc dt{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.rc dd{margin:0}
+.rc .ver{font:500 12px var(--sans);color:var(--ink3)}
+@media (max-width:520px){.rc dl{grid-template-columns:1fr}.rc dt{padding-top:6px}}
+/* findings */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px;align-items:start}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr}}
+.big{font:300 clamp(56px,7vw,84px)/1 var(--serif);letter-spacing:-.02em}
+.vs{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 10px}
+.vs .lab{font:600 13px var(--sans);color:var(--ink2);max-width:210px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:14px 0 8px;font:700 13px var(--sans)}
+.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px var(--sans);color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.wide{grid-column:1/-1}
+.fine{font:500 12.5px/1.45 var(--sans);color:var(--ink3);margin-top:10px}
+/* product */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+.shot{position:relative}
+.shot img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.shot .t{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.mark{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:800 13px/26px var(--sans);text-align:center;box-shadow:0 0 0 3px #fff}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none;font:500 14px var(--sans);color:var(--ink2)}
+.keys b{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px/22px var(--sans);text-align:center;margin-right:8px}
+@media (max-width:760px){.keys{grid-template-columns:1fr 1fr}}
+/* experiment flow */
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1.4fr auto 1fr;gap:10px;align-items:center;margin:30px 0 14px}
+.flow .box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;font:600 14px/1.3 var(--sans);text-align:center}
+.flow .arms{display:grid;gap:10px}
+.flow .arms .box{text-align:left}
+.flow .arms .box small{display:block;font-weight:500;color:var(--ink2);margin-top:3px}
+.flow .arr{font:400 22px var(--sans);color:var(--ink3)}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}}
+.list{margin:0;padding-left:20px}.list li{margin:0 0 6px}
+/* results */
+.await{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1.5px dashed #C9C2B1;background:transparent}
+.await .big{font-size:36px}
+.sc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 16px}
+.sc-ctl button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:650 14px var(--sans);color:var(--ink);cursor:pointer}
+.sc-ctl button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.sc-ctl .sp{flex:1}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:960px){.charts{grid-template-columns:1fr}}
+.charts .card{display:flex;flex-direction:column}
+.charts h3{font-size:21px}
+.charts .q{font-size:15.5px;line-height:1.4;color:var(--ink2);margin:0 0 10px}
+.charts svg{width:100%;height:auto;display:block;margin-top:auto}
+.scn{font:700 13px var(--sans);margin:6px 0 0}
+.req{font:500 13px/1.45 var(--sans);color:var(--ink3);margin:10px 0 0}
+/* beyond */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:960px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.bgrid{grid-template-columns:1fr}}
+.bgrid .card h3{font-size:22px}
+.bgrid .card p{font-size:16px;line-height:1.45;margin:0}
+.bgrid .card p.tag{font:700 11px var(--sans);letter-spacing:.1em;margin:0 0 6px}
+.cmp .t{font:700 11px var(--sans)!important;letter-spacing:.1em}
+.hd-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}
+@media (max-width:860px){.hd-card{grid-template-columns:1fr}}
+.hd-card ul{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.45}
+.hd-card .hyp{font-style:italic;margin:14px 0 6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+@media (max-width:520px){.cmp{grid-template-columns:1fr}}
+.cmp .c{border:1px solid var(--rule);border-radius:10px;padding:14px;background:#fff}
+.cmp .t{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.cmp .qq{font:italic 17px/1.3 var(--serif);margin:0 0 10px}
+.stars{font:700 22px var(--sans);letter-spacing:2px;color:var(--ink)}.stars s{text-decoration:none;color:#D5CEBE}
+.kc{list-style:none;margin:0;padding:0;font:500 14px var(--sans)}
+.kc li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #EEE8DA}
+.kc li:last-child{border:0}
+.kc .keep{color:var(--e2);font-weight:700}.kc .chg{color:var(--e1);font-weight:700}
+.cmp .cap{grid-column:1/-1;font:500 12.5px var(--sans);color:var(--ink3);margin:0}
+/* status */
+.stat{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--sans);margin:20px 0 30px}
+.stat th,.stat td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.stat th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.refs{font-size:15.5px;line-height:1.5;padding-left:20px}.refs li{margin:0 0 10px}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+@media (max-width:760px){.prog{grid-template-columns:1fr}}
+.prog div{border-top:3px solid var(--ink);padding-top:10px;font-size:16px}
+.prog b{display:block;font:700 15px var(--sans);margin-bottom:4px}
+footer{padding:34px 0 60px;border-top:1px solid var(--rule);font:500 14px var(--sans);color:var(--ink2)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fd .6s ease forwards}
+@keyframes fd{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.fade{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="w top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#science">Science</a><a href="#findings">Findings</a><a href="#experiment">Experiment</a><a href="#status">Status</a></nav></div>
+
+<main>
+<!-- 01 HERO -->
+<div class="w hero">
+ <div>
+  <p class="k">The Taste Project · Applied product research</p>
+  <h1>The Boundaries of Taste</h1>
+  <p class="lede">Can we help people discover unfamiliar music by preserving the characteristics they value while deliberately varying others?</p>
+  <p class="by">Christopher Ward · Head of Product Research &amp; Innovation · An independent initiative, not affiliated with Suno</p>
+  <p class="muted">Sunograph is an interactive music discovery atlas connecting <strong id="nSongs">about 4,800</strong> songs created on Suno through semantic and aesthetic relationships, independent of popularity. This applied product investigation explores how controlled novelty could make discovery more engaging.</p>
+  <p><a class="btn" href="#experience" data-cta>Experience the experiment</a></p>
+ </div>
+ <figure>
+  <svg id="heroNet" viewBox="0 0 640 470" role="img" aria-labelledby="heroT heroD">
+   <title id="heroT">Illustration: one song with three attribute-based connections</title>
+   <desc id="heroD">A starting song sits among a cloud of songs. Three coloured links reach other songs: same genre with a different mood, same instrument with a different genre, and same mood with a different instrument.</desc>
+   <g id="heroCloud"></g><g id="heroEdges"></g>
+  </svg>
+  <p class="ill">Illustrative · not actual catalogue matches</p>
+ </figure>
+</div>
+
+<!-- Related explorations: Next Song and FirstRank -->
+<section aria-labelledby="pairH" style="padding-top:clamp(40px,6vw,70px)">
+ <div class="w">
+  <p class="tag">Complementary product explorations</p>
+  <h2 id="pairH">From musical discovery to creative inspiration</h2>
+  <div class="narrow"><p>While Sunograph explores how listeners discover music, <strong>Next Song</strong> investigates how recommendations can inspire the creative process itself, suggesting unexpected stylistic directions for a song. Together, these projects explore two complementary applications of recommendation intelligence: discovering what we might enjoy and discovering what we might create.</p>
+  <p><strong>FirstRank</strong> asks the question that sits between them: how do you rank a song that nobody has heard yet?</p></div>
+  <div class="rel">
+   <article class="card">
+    <a href="https://sunograph.com/wheel" aria-label="Open Next Song"><img src="./next-song.jpg" width="1280" height="800" alt="The Next Song interface: seven rings of facets (genre, mood, instrument, occasion, finish, scale, tempo) around a song, with a player and arrows to turn each ring" loading="lazy"></a>
+    <p class="tag">Creation</p><h3>Next Song</h3>
+    <p class="small">Turn a ring (genre, mood, instrument, tempo…) and it lands on the nearest real song with that new value: recommendations as stylistic directions for what to make next.</p>
+    <p><a class="btn ghost" href="https://sunograph.com/wheel" id="nextSongLink">Explore Next Song</a></p>
+   </article>
+   <article class="card">
+    <a href="https://sunograph.com/firstrank" aria-label="Open FirstRank"><img src="./firstrank.jpg" width="1280" height="800" alt="The FirstRank page: three new songs flow through markers such as mood, tempo, voice, sound quality and first ears to eight listeners, each of whom sees the songs in a different order" loading="lazy"></a>
+    <p class="tag">Cold start</p><h3>FirstRank</h3>
+    <p class="small">Most new songs have no plays, likes or history, so popularity can’t judge them. FirstRank spends cheap evidence first (the audio, the words it was made with, what its maker kept and replayed), then earns a song a few <em>first ears</em>: an opt-in group of listeners whose taste fits, each hearing it cold and answering one question. Separately, it asks whether a song deserves listeners at all and whether it is right for this person, now.</p>
+    <p><a class="btn ghost" href="https://sunograph.com/firstrank">Explore FirstRank</a></p>
+   </article>
+  </div>
+  <p class="fine">Next Song and FirstRank are separate concept explorations. Neither is part of the Edge Facets experiment described on this page.</p>
+ </div>
+</section>
+
+<!-- 02 -->
+<section aria-labelledby="s2">
+ <div class="w">
+  <p class="num">02</p>
+  <div class="narrow"><h2 id="s2">Similarity isn’t always discovery</h2>
+  <p>A listener might love a song’s instrumentation but want a different genre, or enjoy its rhythm but want a different mood. Similarity alone does not express which characteristics matter in a particular moment. Edge Facets offer a way to explore what stays familiar and what changes.</p></div>
+  <div class="two">
+   <figure class="card"><svg id="pnLeft" viewBox="0 0 420 300" role="img" aria-label="Diagram: the songs nearest the starting song are highlighted"></svg><p class="cap">Find more like this.</p></figure>
+   <figure class="card"><svg id="pnRight" viewBox="0 0 420 300" role="img" aria-label="Diagram: three labelled links from the starting song, each keeping one attribute and changing another"></svg><p class="cap">Keep what matters. Explore what changes.</p></figure>
+  </div>
+  <p class="fine">Diagram, not data. Distance on the map is not a measure of novelty, and the links are not cluster boundaries: an Edge Facet can land near the starting song or far from it.</p>
+ </div>
+</section>
+
+<!-- 03 -->
+<section id="science" aria-labelledby="s3">
+ <div class="w">
+  <p class="num">03</p>
+  <div class="narrow"><h2 id="s3">The science behind discovery</h2>
+  <p>Research on exploratory recommendation, preference elicitation, diversity and user agency offers a foundation for designing better discovery experiences. Our contribution is translating that evidence into a product feature and a measurable commercial hypothesis, not claiming a new scientific principle.</p>
+  <p class="small muted">None of these studies tested Edge Facets. Each informs a design choice; none proves that the feature works.</p></div>
+  <div class="rgrid">
+   <article class="card rc">
+    <h3>TastePaths: Enabling Deeper Exploration and Understanding of Personal Preferences in Recommender Systems</h3>
+    <p class="cite">Petridis, Daskalova, Mennicken, Way, Lamere &amp; Thom · IUI 2022</p>
+    <dl>
+     <dt>Finding</dt><dd>12 of 16 participants preferred a genre graph grown from their own most-played artists over one grown from popular artists: it anchored their exploration. The best discoveries sat between clusters or on their edges.</dd>
+     <dt>Method</dt><dd>Within-subjects study, 16 US adults, ten minutes per version to find five new songs; questionnaires, logs and interviews.</dd>
+     <dt>Limitation</dt><dd>Small, qualitative sample of people already keen to explore; rating differences were not significant after correction; one familiar genre per task.</dd>
+     <dt>For the product</dt><dd>Start from the listener’s own song, and make the structure around it visible.</dd>
+    </dl>
+    <p class="ver"><a href="https://doi.org/10.1145/3490099.3511156">doi.org/10.1145/3490099.3511156</a> · checked against the paper, 17 Dec 2026</p>
+   </article>
+   <article class="card rc">
+    <h3>Explaining the user experience of recommender systems</h3>
+    <p class="cite">Knijnenburg, Willemsen, Gantner, Soncu &amp; Newell · User Modeling and User-Adapted Interaction 22, 2012</p>
+    <dl>
+     <dt>Finding</dt><dd>In a movie recommender, genre-based diversification lowered choice difficulty and raised perceived recommendation quality, which led to higher choice satisfaction. Diversified non-personalised lists were experienced about as well as personalised ones.</dd>
+     <dt>Method</dt><dd>One of six studies: 137 online participants, 3 algorithms × 3 levels of diversification, analysed with structural equation modelling.</dd>
+     <dt>Limitation</dt><dd>Between-subjects; one dataset; genre is a coarse measure of diversity; model fit was moderate.</dd>
+     <dt>For the product</dt><dd>Variety can be experienced as quality, but it has to be measured as people perceive it, not assumed from the data.</dd>
+    </dl>
+    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9118-4">doi.org/10.1007/s11257-011-9118-4</a> · checked against the paper, 17 Dec 2026</p>
+   </article>
+   <article class="card rc">
+    <h3>Choice-based preference elicitation for collaborative filtering recommender systems</h3>
+    <p class="cite">Loepp, Hussein &amp; Ziegler · CHI 2014</p>
+    <dl>
+     <dt>Finding</dt><dd>A few choices between contrasting sets of examples outperformed popular lists, manual search and rating-based recommendations in 15 of 24 comparisons, with less effort than manual search or rating ten movies.</dd>
+     <dt>Method</dt><dd>Within-subjects study, 35 participants, movie domain, four elicitation methods compared.</dd>
+     <dt>Limitation</dt><dd>Questionnaire data only; one domain; the competing methods may have been under-tuned.</dd>
+     <dt>For the product</dt><dd>Contrasts are cheap and informative: a system may need to learn very little to place someone in a taste space.</dd>
+    </dl>
+    <p class="ver"><a href="https://doi.org/10.1145/2556288.2557069">doi.org/10.1145/2556288.2557069</a> · checked against the paper, 17 Dec 2026</p>
+   </article>
+   <article class="card rc">
+    <h3>Designing interfaces for explicit preference elicitation</h3>
+    <p class="cite">Pommeranz, Broekens, Wiggers, Brinkman &amp; Jonker · User Modeling and User-Adapted Interaction 22, 2012</p>
+    <dl>
+     <dt>Finding</dt><dd>Across three user studies, low-effort elicitation methods were liked; for adding detail, people preferred affective feedback to a finer one-dimensional rating scale; and they valued seeing links between their interests and preferences, but not effort that seemed unnecessary.</dd>
+     <dt>Method</dt><dd>Three user studies, including a participatory design study; four design guidelines proposed.</dd>
+     <dt>Limitation</dt><dd>Design guidance rather than effect sizes; checked against the published abstract only.</dd>
+     <dt>For the product</dt><dd>Keep the question small and expressive: what would you keep, what would you change.</dd>
+    </dl>
+    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9116-6">doi.org/10.1007/s11257-011-9116-6</a> · checked against the abstract, 17 Dec 2026</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- 04 -->
+<section id="findings" aria-labelledby="s4">
+ <div class="w">
+  <p class="num">04</p>
+  <div class="narrow"><h2 id="s4">What we learned from Sunograph</h2>
+  <p>Preliminary internal catalogue analysis suggests that map proximity and facet-based retrieval offer different discovery opportunities.</p>
+  <p class="small muted">Catalogue as built on 11 Dec 2026: 4,293 songs by 160 artists. Facets come from the words in each song’s Suno style description, so a difference in metadata is not evidence that people hear the songs as different.</p></div>
+  <div class="fgrid">
+   <figure class="card">
+    <h3>Map neighbours and most-similar songs rarely coincide</h3>
+    <div class="bar" role="img" aria-label="15.5 percent overlap, 84.5 percent not shared"><span style="width:15.5%;background:var(--blue);color:#fff">15.5%</span><span style="width:84.5%;background:#E6E1D4;color:var(--ink2)">84.5% not shared</span></div>
+    <figcaption>Of each song’s eight nearest neighbours on the map, how many are also among its eight most similar songs by description text (cosine similarity on the text model the map is built from). Mean over all 4,293 songs.</figcaption>
+   </figure>
+   <figure class="card">
+    <h3>Facets reach songs the map neighbours don’t</h3>
+    <div class="vs"><div><div class="big">115</div><div class="lab">other artists’ songs keep the genre and change the mood (median)</div></div><div><div class="big" style="color:var(--ink3)">0.9</div><div class="lab">of the eight map neighbours meet the same rule (mean)</div></div></div>
+    <figcaption>Same rule for both numbers: same primary genre, known mood on both sides, no mood in common, different artist. Interquartile range 39–218, across the 1,906 songs with both a genre and a mood.</figcaption>
+   </figure>
+   <figure class="card">
+    <h3>Coverage sets the ceiling</h3>
+    <div class="bar" role="img" aria-label="44.4 percent have both genre and mood; 55.6 percent lack one or both"><span style="width:44.4%;background:var(--e2);color:#fff">44.4%</span><span style="width:55.6%;background:#E6E1D4;color:var(--ink2)">lack genre, mood or both</span></div>
+    <figcaption>Share of the catalogue with both a genre and a mood in its description (1,906 of 4,293). Genre alone: 80.9%; mood alone: 50.5%; instrument: 59.3%; vocal style: 52.9%.</figcaption>
+   </figure>
+   <figure class="card">
+    <h3>Every facet you keep narrows the field</h3>
+    <svg id="availChart" viewBox="0 0 460 250" role="img" aria-labelledby="avT"><title id="avT">Candidate songs by number of preserved facets (changed facet: mood), median with interquartile range, log scale</title></svg>
+    <figcaption>Candidates by other artists when keeping 1–4 facets (genre, + instrument, + vocal style, + feel) and changing the mood. Dot: median; bar: interquartile range; log scale. Eligible songs and share with zero candidates beneath each point.</figcaption>
+   </figure>
+  </div>
+  <p class="fine">Reproducible: <code>scripts/edge-facets/audit.js</code> in the Sunograph repository, with the catalogue file it ran on and the 17 Dec 2026 snapshot of artists who added themselves since (live catalogue: 4,811 songs by 171 artists; 46.4% with both genre and mood). Not yet reproduced independently.</p>
+ </div>
+</section>
+
+<!-- 05 -->
+<section aria-labelledby="s5">
+ <div class="w">
+  <p class="num">05</p>
+  <div class="narrow"><h2 id="s5">From science to product</h2>
+  <p class="lede" style="font-size:24px">Edge Facets: keep what matters, explore what changes.</p>
+  <p>Atlas adds explicit connections between songs that share selected descriptive attributes and differ on another known attribute. The links are calculated from catalogue attributes rather than map proximity. Existing map coordinates and playback remain unchanged.</p></div>
+  <div class="shots">
+   <figure class="shot"><p class="t">Atlas today</p><img src="./atlas-before.jpg" width="1640" height="900" alt="The Sunograph Atlas with the song Secret Hotline selected: its nearest songs on the map are linked in blue" decoding="async"></figure>
+   <figure class="shot"><p class="t">Atlas with Edge Facets</p><img src="./atlas-after.jpg" width="1640" height="900" alt="The same view with the Edge Facets panel: three directions, the first selected, drawing an orange link from Secret Hotline to Forever Fool" decoding="async">
+    <span class="mark" style="left:30.5%;top:17%" aria-hidden="true">1</span><span class="mark" style="left:10.5%;top:31%" aria-hidden="true">2</span><span class="mark" style="left:57.2%;top:42%" aria-hidden="true">3</span><span class="mark" style="left:95.6%;top:42%" aria-hidden="true">4</span></figure>
+  </div>
+  <ol class="keys"><li><b>1</b>Anchor: the song playing</li><li><b>2</b>Destination: Forever Fool, by another artist</li><li><b>3</b>Kept: genre (electronic)</li><li><b>4</b>Changed: mood, dark → anthemic</li></ol>
+  <p class="fine">Real screenshots of the build (2D view, cropped), 17 Dec 2026. Three directions in this release: same genre · different mood; same instrument · different genre; same mood · different instrument. Values are categories from the song descriptions; there are no claims of “more intense” or “darker” directions, because no validated ordered scale exists. The Wheel is unchanged.</p>
+ </div>
+</section>
+
+<!-- 06 -->
+<section id="experiment" aria-labelledby="s6">
+ <div class="w">
+  <p class="num">06</p>
+  <div class="narrow"><h2 id="s6">The live experiment</h2>
+  <p><span class="pill plan"><i></i>Planned</span></p>
+  <p><strong>Commercial hypothesis:</strong> offering Edge Facets increases average time on Atlas compared with the existing discovery experience.</p></div>
+  <div class="flow" role="img" aria-label="Visitors become randomized eligible Atlas visits, split evenly between the existing Atlas and Atlas with Edge Facets, then average active time on page is compared">
+   <div class="box">Visitors</div><div class="arr" aria-hidden="true">→</div>
+   <div class="box">Randomized eligible Atlas visits</div><div class="arr" aria-hidden="true">→</div>
+   <div class="arms"><div class="box">Existing Atlas<small>50% of visits</small></div><div class="box" style="border-color:var(--e1)">Atlas with Edge Facets<small>50% of visits</small></div></div><div class="arr" aria-hidden="true">→</div>
+   <div class="box">Compare average active time on page</div>
+  </div>
+  <div class="narrow">
+  <p class="small">Same catalogue, playback, map and other features. Edge Facets is part of the product, not a separate Lab mode. Direct demonstration links always show the feature and are excluded from the analysis.</p>
+  <ul class="list small">
+   <li><strong>Unit:</strong> one anonymous Atlas visit, assigned at random in the page’s memory. No cookies, no stored identifier, no fingerprinting, no return tracking.</li>
+   <li><strong>Primary metric:</strong> mean foreground active seconds per assigned visit: visible time with input in the last 60 seconds, or a song playing while the page is in view. Background listening never counts.</li>
+   <li><strong>Supporting measures:</strong> songs explored, plays started, feature use, errors and early abandonment.</li>
+   <li>Longer time alone does not prove satisfaction: it can also mean friction. Results will report the visits analysed and the uncertainty, and no causal claim without valid assignment and measurement.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 07 -->
+<section aria-labelledby="s7">
+ <div class="w">
+  <p class="num">07</p>
+  <h2 id="s7">What we’re measuring</h2>
+  <div class="card await" role="status"><span class="tag">Primary result · mean active time by arm</span><span class="big">Awaiting experimental data</span><span class="small muted">Control vs Edge Facets, absolute and relative difference, 95% interval and analysis date will appear here once the experiment has run and been analysed.</span></div>
+  <div class="narrow" style="margin-top:34px"><p>Three deeper questions belong to the research programme. Each needs more than passive time analytics, so none is part of the live test. The charts show possible outcomes only.</p></div>
+  <div class="sc-ctl" role="group" aria-label="Scenario">
+   <button type="button" data-s="0" aria-pressed="true">Positive</button><button type="button" data-s="1" aria-pressed="false">Neutral</button><button type="button" data-s="2" aria-pressed="false">Negative</button>
+   <span class="sp"></span><button type="button" id="scPlay" aria-pressed="false">Pause</button>
+  </div>
+  <div class="charts" aria-live="polite">
+   <figure class="card"><span class="syn">Possible outcomes — synthetic illustration, not experimental results.</span><h3>Discovery satisfaction</h3><p class="q">Does controlled discovery produce a more satisfying experience?</p><svg id="chSat" viewBox="0 0 300 210" role="img" aria-label="Synthetic bar chart of satisfaction, existing versus enhanced"></svg><p class="scn" data-scn></p><p class="req">Real test needs optional 1–5 satisfaction feedback or a recruited comparative study.</p></figure>
+   <figure class="card"><span class="syn">Possible outcomes — synthetic illustration, not experimental results.</span><h3>Novelty versus appeal</h3><p class="q">Are we helping listeners find unfamiliar music they actually enjoy?</p><svg id="chNov" viewBox="0 0 300 210" role="img" aria-label="Synthetic scatter plot of unfamiliarity against appeal"></svg><p class="scn" data-scn></p><p class="req">Real test needs each listener’s own familiarity and liking for the same track. Catalogue distance is not personal unfamiliarity.</p></figure>
+   <figure class="card"><span class="syn">Possible outcomes — synthetic illustration, not experimental results.</span><h3>Value of preference information</h3><p class="q">How little does a system need to learn about someone before it can provide meaningfully better recommendations?</p><svg id="chSig" viewBox="0 0 300 210" role="img" aria-label="Synthetic line chart of recommendation quality against preference signals"></svg><p class="scn" data-scn></p><p class="req">Real test needs controlled signal budgets and independent held-out judgments, not clicks.</p></figure>
+  </div>
+ </div>
+</section>
+
+<!-- 08 -->
+<section id="experience" aria-labelledby="s8">
+ <div class="w narrow">
+  <p class="num">08</p>
+  <h2 id="s8">Explore the boundaries of your own taste.</h2>
+  <p>Start with a song. Keep the characteristics you enjoy. Discover where changing something else can take you.</p>
+  <p><a class="btn" id="ctaAtlas" href="https://sunograph.com/atlas">Explore Sunograph</a></p>
+  <p class="note" id="ctaNote">Edge Facets isn’t live yet: this opens today’s Atlas. A demonstration link will replace it once the feature has passed review.</p>
+ </div>
+</section>
+
+<!-- 09 -->
+<section aria-labelledby="s9">
+ <div class="w">
+  <p class="num">09</p>
+  <div class="narrow"><h2 id="s9">Beyond music</h2>
+  <p>Keeping some characteristics while changing others is a general pattern for exploring any space of things with describable qualities.</p></div>
+  <div class="bgrid">
+   <div class="card"><p class="tag">Generative music</p><h3>Creative inspiration and discovery</h3><p>Suggest a stylistic direction that keeps what a creator likes about a draft.</p></div>
+   <div class="card"><p class="tag">Creator marketplaces</p><h3>Exposure for relevant, less-discovered creators</h3><p>Reach beyond the most popular work without losing relevance.</p></div>
+   <div class="card"><p class="tag">Stock imagery</p><h3>Controlled aesthetic exploration</h3><p>Same composition, different palette; same subject, different mood.</p></div>
+   <div class="card"><p class="tag">AI assistants</p><h3>Acquiring more informative preference signals</h3><p>Learn what someone values from a few keep-or-change answers.</p></div>
+   <div class="card"><p class="tag">Consumer marketplaces</p><h3>Personalization with greater user agency</h3><p>Let shoppers say which qualities to hold and which to vary.</p></div>
+   <div class="card"><p class="tag">Human data &amp; AI evaluation</p><h3>More informative human preference judgments with lower acquisition costs</h3><p>Ask which characteristics people value and which they would change, not only whether they like it.</p></div>
+   <div class="card hd-card" aria-labelledby="hdH">
+    <div>
+     <p class="tag">A closer look</p>
+     <h3 id="hdH">Human Data &amp; AI Evaluation</h3>
+     <p class="small">Conventional human evaluation often reduces complex aesthetic preferences to a single rating. Facet-aware evaluation could reveal not only whether someone likes a piece of generated media, but which characteristics they value and which they would change. This creates a potential opportunity to design more diagnostic human evaluation tasks for generative music, imagery, video and other creative media.</p>
+     <p class="hyp"><strong>Commercial hypothesis:</strong> can better-designed preference elicitation produce more actionable human evaluation data without proportionally increasing participant effort or data acquisition costs?</p>
+     <p class="small muted">A related sketch: FirstRank’s <em>first ears</em> ask a few well-matched listeners one cheap question about an unheard song, rather than asking everyone for a rating.</p>
+     <p class="small" style="margin:0">Potential commercial benefits:</p>
+     <ul>
+      <li>More actionable human feedback for AI training and evaluation.</li>
+      <li>Greater information value per human judgment.</li>
+      <li>Better differentiation between aesthetic preference, technical quality and creative intent.</li>
+      <li>More efficient human-data acquisition.</li>
+      <li>Evaluation datasets that better represent individual preferences rather than collective averages.</li>
+     </ul>
+    </div>
+    <div class="cmp">
+     <div class="c"><p class="t">Conventional evaluation</p><p class="qq">“How much do you like this song?”</p><div class="stars" role="img" aria-label="2 out of 5">★★<s>★★★</s></div><p class="small muted" style="margin:6px 0 0">2/5: an informative but ambiguous signal.</p></div>
+     <div class="c"><p class="t">Facet-aware evaluation</p><p class="qq">“What would you keep? What would you change?”</p>
+      <ul class="kc"><li>Instrumentation<span class="keep">Keep</span></li><li>Vocal style<span class="keep">Keep</span></li><li>Genre<span class="keep">Keep</span></li><li>Production<span class="chg">Change</span></li><li>Rhythm<span class="chg">Change</span></li></ul></div>
+     <p class="cap">Illustrative example, not an experimental finding.</p>
+    </div>
+   </div>
+  </div>
+  <p class="fine">These are proposed applications, not measured commercial benefits. The Atlas experiment measures engagement. It does not establish that facet-aware evaluation improves training data quality or reduces human-data acquisition costs; those are hypotheses for future validation.</p>
+ </div>
+</section>
+
+<!-- 10 -->
+<section id="status" aria-labelledby="s10">
+ <div class="w narrow">
+  <p class="num">10</p>
+  <h2 id="s10">Research status and references</h2>
+  <table class="stat">
+   <thead><tr><th scope="col">Part</th><th scope="col">Status · 17 Dec 2026</th></tr></thead>
+   <tbody>
+    <tr><td>Product hypothesis</td><td>Approved direction</td></tr>
+    <tr><td>Catalogue analysis</td><td>Preliminary; script and data versioned; not yet independently reproduced</td></tr>
+    <tr><td>Edge Facets in Atlas</td><td>Built and tested; not yet released</td></tr>
+    <tr><td>Experiment</td><td>Designed; not running. Analysis window and minimum worthwhile lift to be set before launch</td></tr>
+    <tr><td>Results</td><td>None yet. Neutral or negative results will be published as they are</td></tr>
+   </tbody>
+  </table>
+  <h3>Programme</h3>
+  <div class="prog"><div><b>Understand me</b>Efficient preference elicitation (related: FirstRank’s first ears).</div><div><b>Start with me</b>Personalised discovery anchors.</div><div><b>Take me somewhere new</b>Edge Facets and discovery paths.</div></div>
+  <p class="small muted">Connected product questions, not three approved experiments. Only Edge Facets in Atlas is in scope now.</p>
+  <h3 style="margin-top:30px">Method notes</h3>
+  <ul class="list small">
+   <li><strong>Facets</strong> are traits matched in each song’s Suno style description (7 categories, 144 traits). A song’s values include the parts of compound names (“electronic pop” counts as electronic and pop). No trait in a category means unknown, and unknown never counts as different.</li>
+   <li><strong>Kept:</strong> the candidate has the anchor’s primary value. <strong>Changed:</strong> both songs have known values and share none. The anchor’s other takes and same-title covers are excluded, other artists come first, and a direction with no qualifying song is shown as unavailable rather than relaxed.</li>
+   <li><strong>Ranking:</strong> weighted overlap of the other traits two songs share (rarer traits weigh more), then song id; no popularity input.</li>
+   <li><strong>Limitations:</strong> descriptions are written by creators and vary in detail; about a third of songs get no direction; regex trait matching can miss negations; the experiment measures engagement, not taste or satisfaction.</li>
+  </ul>
+  <h3 style="margin-top:30px">References</h3>
+  <ol class="refs">
+   <li>Petridis, S., Daskalova, N., Mennicken, S., Way, S. F., Lamere, P., &amp; Thom, J. (2022). TastePaths: Enabling deeper exploration and understanding of personal preferences in recommender systems. <em>Proc. IUI ’22</em>, 120–133. <a href="https://doi.org/10.1145/3490099.3511156">doi:10.1145/3490099.3511156</a></li>
+   <li>Knijnenburg, B. P., Willemsen, M. C., Gantner, Z., Soncu, H., &amp; Newell, C. (2012). Explaining the user experience of recommender systems. <em>User Modeling and User-Adapted Interaction, 22</em>(4–5), 441–504. <a href="https://doi.org/10.1007/s11257-011-9118-4">doi:10.1007/s11257-011-9118-4</a></li>
+   <li>Loepp, B., Hussein, T., &amp; Ziegler, J. (2014). Choice-based preference elicitation for collaborative filtering recommender systems. <em>Proc. CHI ’14</em>, 3085–3094. <a href="https://doi.org/10.1145/2556288.2557069">doi:10.1145/2556288.2557069</a></li>
+   <li>Pommeranz, A., Broekens, J., Wiggers, P., Brinkman, W.-P., &amp; Jonker, C. M. (2012). Designing interfaces for explicit preference elicitation: A user-centered investigation of preference representation and elicitation process. <em>User Modeling and User-Adapted Interaction, 22</em>(4–5), 357–397. <a href="https://doi.org/10.1007/s11257-011-9116-6">doi:10.1007/s11257-011-9116-6</a></li>
+  </ol>
+  <p class="fine">Version 0.1 · 17 December 2026 · first draft for review.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="w row"><span>The Boundaries of Taste · an independent Taste Project initiative by Christopher Ward. Sunograph is not a Suno product and is not affiliated with Suno.</span><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">linkedin.com/in/cgward</a></span></div></footer>
+
+<script>
+(()=>{'use strict';
+const NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const E=['var(--e1)','var(--e2)','var(--e3)'],EC=['#B4540F','#16825A','#7B3FC4'];
+function rnd(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+function cloud(g,w,h,n,seed,r0){const r=rnd(seed),pts=[];for(let i=0;i<n;i++){const x=10+r()*(w-20),y=10+r()*(h-20);pts.push([x,y]);el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:(r0||1.6)+r()*1.4,fill:['#A4B9B1','#C4B5D4','#D8C6A1'][i%3],opacity:.55},g);}return pts;}
+function curve(g,x0,y0,x1,y1,c,w,bow,delay){const mx=(x0+x1)/2-(y1-y0)*bow,my=(y0+y1)/2+(x1-x0)*bow,p=el('path',{d:`M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}`,stroke:c,'stroke-width':w,fill:'none','stroke-linecap':'round',pathLength:1,class:'draw'},g);p.style.animationDelay=(delay||0)+'ms';return p;}
+// ---- hero ----
+{const svg=document.getElementById('heroNet');cloud(svg.querySelector('#heroCloud'),640,470,260,7);
+ const g=svg.querySelector('#heroEdges'),A=[320,240];
+ const D=[{x:120,y:92,l1:'Same genre',l2:'different mood'},{x:548,y:120,l1:'Same instrument',l2:'different genre'},{x:500,y:396,l1:'Same mood',l2:'different instrument'}];
+ D.forEach((d,k)=>{curve(g,A[0],A[1],d.x,d.y,EC[k],3,k%2?.16:-.16,250+k*260);
+  const c=el('g',{class:'fade'},g);c.style.animationDelay=(900+k*260)+'ms';
+  el('circle',{cx:d.x,cy:d.y,r:11,fill:'#fff',stroke:EC[k],'stroke-width':3},c);el('circle',{cx:d.x,cy:d.y,r:5,fill:EC[k]},c);
+  const right=d.x>A[0],tx=d.x+(right?-16:16),ty=d.y+(d.y<A[1]?-26:30),an=right?'end':'start';
+  const bw=Math.max(d.l1.length,d.l2.length)*7.2+18,bx=right?tx-bw+6:tx-6;
+  el('rect',{x:bx,y:ty-17,width:bw,height:40,rx:7,fill:'#FFFDF7',stroke:EC[k],'stroke-width':1.2},c);
+  const t1=el('text',{x:tx,y:ty-1,'text-anchor':an,'font-size':12.5,'font-weight':600,fill:EC[k]},c);t1.textContent=d.l1;
+  const t2=el('text',{x:tx,y:ty+15,'text-anchor':an,'font-size':12.5,'font-weight':700,fill:'#11151B'},c);t2.textContent=d.l2;});
+ el('circle',{cx:A[0],cy:A[1],r:22,fill:'#FF1F8E',opacity:.16},g);el('circle',{cx:A[0],cy:A[1],r:9,fill:'#FF1F8E'},g);
+ const t=el('text',{x:A[0],y:A[1]+40,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#11151B'},g);t.textContent='Starting song';}
+// ---- section 2 panels: same anchor, same cloud ----
+function panel(id,mode){const svg=document.getElementById(id),pts=cloud(el('g',{},svg),420,300,170,21,1.3),A=[210,150];
+ if(mode==='near'){const near=pts.map(p=>[Math.hypot(p[0]-A[0],p[1]-A[1]),p]).sort((a,b)=>a[0]-b[0]).slice(0,8);
+  el('circle',{cx:A[0],cy:A[1],r:Math.max(...near.map(n=>n[0]))+8,fill:'#1F35C7',opacity:.06},svg);
+  near.forEach(([,p])=>{el('line',{x1:A[0],y1:A[1],x2:p[0],y2:p[1],stroke:'#1F35C7','stroke-width':1.2,opacity:.6},svg);el('circle',{cx:p[0],cy:p[1],r:5,fill:'#fff',stroke:'#1F35C7','stroke-width':2},svg);});}
+ else{const D=[[92,58,'Same genre · different mood'],[268,118,'Same instrument · different genre'],[330,248,'Same mood · different instrument']];
+  D.forEach(([x,y,l],k)=>{curve(svg,A[0],A[1],x,y,EC[k],2.6,k%2?.18:-.18,k*200);el('circle',{cx:x,cy:y,r:6,fill:'#fff',stroke:EC[k],'stroke-width':2.4},svg);
+   const tx=el('text',{x:x,y:y+(y<A[1]?-12:20),'text-anchor':x>300?'end':'middle','font-size':11.5,'font-weight':700,fill:EC[k]},svg);tx.textContent=l;});}
+ el('circle',{cx:A[0],cy:A[1],r:8,fill:'#FF1F8E'},svg);}
+panel('pnLeft','near');panel('pnRight','facets');
+// ---- section 4: availability (real numbers from scripts/edge-facets/report.json, built catalogue) ----
+{const R=[{k:'Genre',m:115,lo:39,hi:218,n:1906,z:0.1},{k:'+ instrument',m:24,lo:7,hi:65.5,n:1575,z:4.3},{k:'+ vocal style',m:9,lo:2,hi:23,n:1238,z:10.5},{k:'+ feel',m:1,lo:0,hi:3,n:895,z:44.9}];
+ const svg=document.getElementById('availChart'),X0=70,X1=440,Y0=20,Y1=170,ly=v=>Y1-(Math.log10(v+1)/Math.log10(301))*(Y1-Y0);
+ [0,1,3,10,30,100,300].forEach(v=>{el('line',{x1:X0,x2:X1,y1:ly(v),y2:ly(v),stroke:'#E6E1D4'},svg);const t=el('text',{x:X0-8,y:ly(v)+4,'text-anchor':'end','font-size':11,fill:'#6E7682'},svg);t.textContent=v;});
+ const t=el('text',{x:14,y:95,'font-size':11,fill:'#6E7682',transform:'rotate(-90 14 95)','text-anchor':'middle'},svg);t.textContent='candidates (log)';
+ R.forEach((r,i)=>{const x=X0+40+i*((X1-X0-80)/3);el('line',{x1:x,x2:x,y1:ly(r.lo),y2:ly(r.hi),stroke:'#16825A','stroke-width':8,'stroke-linecap':'round',opacity:.3},svg);el('circle',{cx:x,cy:ly(r.m),r:6,fill:'#16825A'},svg);
+  const v=el('text',{x:x+11,y:ly(r.m)+4,'font-size':12,'font-weight':700,fill:'#11151B'},svg);v.textContent=r.m;
+  const a=el('text',{x,y:Y1+20,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#11151B'},svg);a.textContent=r.k;
+  const b=el('text',{x,y:Y1+36,'text-anchor':'middle','font-size':10.5,fill:'#6E7682'},svg);b.textContent='n='+r.n.toLocaleString();
+  const c=el('text',{x,y:Y1+50,'text-anchor':'middle','font-size':10.5,fill:'#6E7682'},svg);c.textContent=r.z+'% zero';});}
+// ---- section 7: synthetic scenarios (positive, neutral, negative) ----
+const SC=['Positive scenario','Neutral scenario','Negative scenario'];
+const SAT=[[3.1,4.2],[3.1,3.1],[3.1,2.4]];
+function novPts(s){const r=rnd(11+s*97),out=[];for(let i=0;i<34;i++){const x=r();let y;
+ if(s===0)y=.25+.55*x+.18*(r()-.5)+(x>.5?.12:0);else if(s===1)y=.2+.6*r();else y=.82-.6*x+.16*(r()-.5);out.push([x,Math.max(.03,Math.min(.97,y))]);}return out;}
+const SIG=[[.30,.52,.63,.69,.72,.74,.75],[.48,.49,.48,.50,.49,.50,.49],[.55,.53,.49,.45,.41,.38,.35]];
+const NOV=[0,1,2].map(novPts);
+const sat=document.getElementById('chSat'),nov=document.getElementById('chNov'),sig=document.getElementById('chSig');
+// static frames
+const satY=v=>175-(v-1)/4*145;
+[1,2,3,4,5].forEach(v=>{el('line',{x1:44,x2:290,y1:satY(v),y2:satY(v),stroke:'#EEE8DA'},sat);const t=el('text',{x:36,y:satY(v)+4,'text-anchor':'end','font-size':11,fill:'#6E7682'},sat);t.textContent=v;});
+const bars=[0,1].map(i=>el('rect',{x:80+i*110,width:70,y:satY(1),height:0,rx:4,fill:i?EC[0]:'#9AA3AE'},sat));
+const bl=[0,1].map(i=>el('text',{x:115+i*110,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#11151B'},sat));
+['Existing','Enhanced'].forEach((l,i)=>{const t=el('text',{x:115+i*110,y:196,'text-anchor':'middle','font-size':12,fill:'#48525F'},sat);t.textContent=l;});
+const nx=v=>40+v*250,ny=v=>180-v*160;
+el('rect',{x:nx(.5),y:ny(1),width:nx(1)-nx(.5),height:ny(.5)-ny(1),fill:EC[1],opacity:.08},nov);
+{const t=el('text',{x:nx(.98),y:ny(.94),'text-anchor':'end','font-size':10.5,'font-weight':700,fill:EC[1]},nov);t.textContent='unfamiliar and liked';}
+el('line',{x1:40,x2:290,y1:180,y2:180,stroke:'#C9C2B1'},nov);el('line',{x1:40,x2:40,y1:20,y2:180,stroke:'#C9C2B1'},nov);
+{const a=el('text',{x:165,y:198,'text-anchor':'middle','font-size':11,fill:'#6E7682'},nov);a.textContent='unfamiliarity →';const b=el('text',{x:16,y:100,'text-anchor':'middle','font-size':11,fill:'#6E7682',transform:'rotate(-90 16 100)'},nov);b.textContent='appeal →';}
+const dots=NOV[0].map(()=>el('circle',{r:4.2,fill:EC[2],opacity:.75},nov));
+const sx=i=>44+i*40,sy=v=>180-v*160;
+el('line',{x1:40,x2:290,y1:180,y2:180,stroke:'#C9C2B1'},sig);el('line',{x1:40,x2:40,y1:20,y2:180,stroke:'#C9C2B1'},sig);
+{const a=el('text',{x:165,y:198,'text-anchor':'middle','font-size':11,fill:'#6E7682'},sig);a.textContent='preference signals acquired →';const b=el('text',{x:16,y:100,'text-anchor':'middle','font-size':11,fill:'#6E7682',transform:'rotate(-90 16 100)'},sig);b.textContent='held-out quality →';}
+const line=el('path',{fill:'none',stroke:EC[0],'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},sig);
+const lpts=SIG[0].map(()=>el('circle',{r:3.6,fill:EC[0]},sig));
+let cur=[...SAT[0],...NOV[0].flat(),...SIG[0]],raf=0;
+const target=s=>[...SAT[s],...NOV[s].flat(),...SIG[s]];
+function paint(v){const [a,b]=v;bars.forEach((r,i)=>{const val=i?b:a;r.setAttribute('y',satY(val).toFixed(1));r.setAttribute('height',(satY(1)-satY(val)).toFixed(1));bl[i].setAttribute('y',(satY(val)-7).toFixed(1));bl[i].textContent=val.toFixed(1);});
+ dots.forEach((d,i)=>{d.setAttribute('cx',nx(v[2+i*2]).toFixed(1));d.setAttribute('cy',ny(v[3+i*2]).toFixed(1));});
+ const L=v.slice(2+dots.length*2);line.setAttribute('d',L.map((y,i)=>(i?'L':'M')+sx(i)+' '+sy(y).toFixed(1)).join(' '));lpts.forEach((p,i)=>{p.setAttribute('cx',sx(i));p.setAttribute('cy',sy(L[i]).toFixed(1));});}
+function go(s){const to=target(s),from=cur.slice(),t0=performance.now(),ms=still?0:900;cancelAnimationFrame(raf);
+ document.querySelectorAll('[data-scn]').forEach(p=>p.textContent=SC[s]);
+ document.querySelectorAll('.sc-ctl [data-s]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===s)));
+ const step=t=>{const p=ms?Math.min(1,(t-t0)/ms):1,e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;cur=from.map((x,i)=>x+(to[i]-x)*e);paint(cur);if(p<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
+let S=0,playing=!still,timer=0;const pb=document.getElementById('scPlay');
+function sync(){pb.textContent=playing?'Pause':'Play';pb.setAttribute('aria-pressed',String(!playing));clearInterval(timer);if(playing)timer=setInterval(()=>{if(document.hidden)return;S=(S+1)%3;go(S);},6000);}
+pb.addEventListener('click',()=>{playing=!playing;sync();});
+document.querySelectorAll('.sc-ctl [data-s]').forEach(b=>b.addEventListener('click',()=>{S=+b.dataset.s;playing=false;sync();go(S);}));
+paint(cur);go(0);sync();
+})();
+</script>
+</body>
+</html>
