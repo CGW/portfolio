@@ -6,6 +6,7 @@ One static Vercel site. Each piece of work lives in its own folder:
 - `/classpass/` → ClassPass search study (Tonight, Vibes, Wheel)
 - `/ai-purchasing/` → "Does your product survive the conversation?" research (standalone page, from AI-Purchasing-Portfolio.zip)
 - `/reddit-discovery/` → Audience Potential: product concept for Reddit community discovery (synthetic data; replaces the earlier Subtxt research page, 16 Dec 2026)
+- `/taste-001/` → When Personalization Makes Predictions Worse: The Taste Project study 001 on PAMELA ratings (statistics only, no images; CC BY 4.0 attribution in footer), 17 Dec 2026
 - `/clickhouse/` → ClickHouse agent eval findings page (copy of agent-trust-test.vercel.app, from github.com/CGW/agent-trust-test site/)
 - "Products I’ve built" cards link out to the live sites (Skoolgrades, Patente Decoded, Sunograph, Chime In); no copies here.
 
