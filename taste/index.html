@@ -454,6 +454,14 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <h3>Programme</h3>
   <div class="prog"><div><b>Understand me</b>Efficient preference elicitation (related: FirstRank’s first ears).</div><div><b>Start with me</b>Personalised discovery anchors.</div><div><b>Take me somewhere new</b>Edge Facets and discovery paths.</div></div>
   <p class="small muted">Connected product questions, not three approved experiments. Only Edge Facets in Atlas is in scope now.</p>
+  <h3 style="margin-top:30px">How Sunograph is built: with Claude Code</h3>
+  <ul class="list small">
+   <li><strong>Prototype to public site in a day.</strong> The Atlas went from first prototype to sunograph.com on 11 Dec 2026, built in Claude Code sessions; Claude Code is one of the three tools named on Sunograph’s Product Hunt listing.</li>
+   <li><strong>Mine:</strong> the guiding question (how does a song with 12 plays find the person who will play it 50 times?), the 160 hand-picked starting artists, every product call, and the Edge Facets idea. <strong>Claude Code’s:</strong> the mapping pipeline (TF-IDF, LSA, t-SNE in <code>build_atlas.py</code>), the add and remove APIs, the catalogue analysis on this page, and browser tests.</li>
+   <li><strong>Output checked, not assumed.</strong> Early copy said songs were “placed by how they sound”; a check against the code showed positions come from each song’s style text, so the wording changed. Launch claims were audited against the code the same way.</li>
+   <li><strong>Feedback into the product.</strong> Artists mistyped their handles when adding music, so the add flow now accepts a pasted song link too (16 Dec).</li>
+   <li><strong>Risks, stated.</strong> Sunograph shows only public songs, plays them through Suno’s own player, removes any artist on request and has no privileged access; it reads song data from Suno’s public but undocumented endpoints, which is its main platform risk.</li>
+  </ul>
   <h3 style="margin-top:30px">Method notes</h3>
   <ul class="list small">
    <li><strong>Facets</strong> are traits matched in each song’s Suno style description (7 categories, 144 traits). A song’s values include the parts of compound names (“electronic pop” counts as electronic and pop). No trait in a category means unknown, and unknown never counts as different.</li>
