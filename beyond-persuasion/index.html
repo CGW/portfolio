@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Persuasion · Christopher Ward</title>
+<meta name="description" content="Trusted commercial discovery within AI-mediated workflows: separating preference and relevance from persuasion, reusing an existing study of AI purchasing advice.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131829;--muted:#484f62;--soft:#5b6378;--line:#dfe1e9;--card:#fff;--bg:#fafafa;--acc:#054fee;--acc2:#c2410c;--tint:#eef3ff}
+html{scroll-behavior:smooth}
+body{margin:0 auto;width:min(1000px,91%);font:16px/1.6 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}a:hover{text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+header.top,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0;font-size:14px}
+header.top{border-bottom:1px solid var(--line)}header.top strong{font-size:17px;letter-spacing:-.4px}
+header.top a{text-decoration:none}
+.staging{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:10px 14px;font-size:14px;margin:16px 0 0}
+.eyebrow{font-weight:bold;font-size:11px;letter-spacing:1.55px;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.05em;line-height:1.06;margin:12px 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.035em;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;letter-spacing:-.02em;margin:22px 0 6px}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:720px;margin:0}
+.hero{padding:clamp(28px,5vh,60px) 0 18px}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:26px 0 6px}
+.thesis div{background:var(--card);border:1px solid #e3e6ee;border-radius:14px;padding:14px 16px}
+.thesis b{display:block;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.thesis p{margin:0;font-size:15px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid #e3e6ee;border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.05}
+.stat span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block;margin-top:6px}
+nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--line);padding:10px 0;overflow-x:auto;white-space:nowrap;font-size:13.5px}
+nav.toc a{text-decoration:none;color:var(--soft);margin-right:16px}nav.toc a:hover{color:var(--acc)}
+section{padding:42px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.step{font-size:12px;font-weight:bold;letter-spacing:1.3px;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+p{margin:0 0 12px;max-width:760px}
+.prose li{margin:0 0 6px;max-width:740px}
+.chip{display:inline-block;font:bold 10.5px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.6px;padding:3px 5px;border-radius:5px;vertical-align:2px;margin-left:3px;border:1px solid;cursor:help;text-decoration:none}
+.V{color:#065f46;border-color:#6ee7b7;background:#ecfdf5}.C{color:#1e3a8a;border-color:#93c5fd;background:#eff6ff}
+.D{color:#3f3f46;border-color:#c4c4cc;background:#f4f4f5}.F{color:#7c2d12;border-color:#fdba74;background:#fff7ed}
+.H{color:#6b21a8;border-color:#d8b4fe;background:#faf5ff}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.roles div{border-radius:14px;padding:14px 16px;border:1px solid #e3e6ee;background:var(--card)}
+.roles h4{margin:0 0 6px;font-size:14px;letter-spacing:.2px}
+.roles ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.roles li{margin-bottom:4px}
+figure{margin:20px 0;background:var(--card);border:1px solid #e3e6ee;border-radius:16px;padding:18px 18px 14px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.label-ill{display:inline-block;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#6b21a8;background:#faf5ff;border:1px solid #e9d5ff;border-radius:5px;padding:2px 6px;margin-bottom:8px}
+.label-real{display:inline-block;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:5px;padding:2px 6px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceef3;vertical-align:top}
+th{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--soft);font-weight:bold}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+details{background:var(--card);border:1px solid #e3e6ee;border-radius:12px;padding:0 16px;margin:12px 0}
+details summary{cursor:pointer;padding:12px 0;font-weight:bold;font-size:15px}
+details[open]{padding-bottom:12px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}
+.mcard{background:var(--card);border:1px solid #e3e6ee;border-radius:16px;padding:18px}
+.mcard h3{margin:0 0 4px}
+.mcard .big{font-size:34px;letter-spacing:-.04em;font-weight:bold;line-height:1.1;margin:6px 0 2px}
+.mcard dl{margin:10px 0 0;font-size:14px}
+.mcard dt{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--soft);font-weight:bold;margin-top:10px}
+.mcard dd{margin:2px 0 0;color:var(--ink)}
+.mcard.retired{background:#fcfcfd;border-style:dashed}
+.callout{border-left:4px solid var(--acc);background:var(--tint);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;max-width:780px}
+.callout.warn{border-color:var(--acc2);background:#fff7ed}
+.legend{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0}
+.sources{font-size:13.5px;color:var(--muted)}
+.sources li{margin-bottom:6px}
+.next{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:bold;font-size:14.5px}
+.btn.primary{background:var(--acc);color:#fff}
+footer{color:#575f74;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+@media (max-width:640px){body{font-size:15.5px}figure{padding:12px}th,td{padding:7px 6px}.roles,.cards3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a href="../" style="color:inherit"><strong>Christopher Ward</strong> · Product Labs</a><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">LinkedIn</a></span></header>
+<p class="staging" role="note"><b>Staging draft, not published.</b> For Christopher's review only. Every claim carries an evidence label; see the ledger at the end.</p>
+<main id="main">
+<div class="hero">
+<div class="eyebrow">Research direction · AI-mediated commerce · Dec 2026</div>
+<h1>Beyond Persuasion: trusted commercial discovery inside AI workflows</h1>
+<p class="lede">More buying decisions now start as a conversation with an assistant rather than a visit to a seller's page. That moves discovery from seller-led to intent-led. The question I care about is whether a recommendation can be separated into what fits the task, what this person values, and what someone is trying to sell, without flattening taste in the process.</p>
+<div class="thesis">
+<div><b>Preference</b><p>What the user values or likes, including aesthetics and subjective taste. To be preserved, not removed.</p></div>
+<div><b>Relevance</b><p>Fit to the task, the user's intent and their constraints: budget, scale, what they already own.</p></div>
+<div><b>Persuasion</b><p>Influence intended to steer a decision. Not always bad, but it should be visible and separable.</p></div>
+</div>
+<div class="callout warn">The aim is to <b>disentangle</b> preference and relevance from persuasion, not to eliminate any of them. Persuasion can shape preferences, and plain facts can influence choices, so a clean separation is a research ambition, not an established capability <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a>.</div>
+<div class="stats">
+<div class="stat"><strong>176</strong><span>replies in the original study, reused unchanged <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></span></div>
+<div class="stat"><strong>12</strong><span>business scenarios, each run once per model <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></span></div>
+<div class="stat"><strong>2</strong><span>Claude models via the API, no web tools <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></span></div>
+<div class="stat"><strong>0</strong><span>purchases observed; no persuasion condition tested <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></span></div>
+</div>
+<div class="legend" aria-label="Evidence labels"><a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a> Verified directly from source data <a class="chip C" href="#evidence" title="Calculated from available data" aria-label="Evidence: Calculated from available data">C</a> Calculated from available data <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a> Documented in development or commercial records <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a> Founder-reported <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a> Hypothesis or proposal, not a finding</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><a href="#s1">1 · The shift</a><a href="#s2">2 · Original study</a><a href="#s3">3 · What it measures</a><a href="#s4">4 · Model</a><a href="#s5">5 · Evaluation</a><a href="#s6">6 · Business models</a><a href="#evidence">Evidence</a></nav>
+
+<section id="s1"><p class="step">1 · From seller-led to intent-led discovery</p>
+<h2>The assistant is becoming the shop window</h2>
+<p>In search and marketplaces, sellers compete for placement and the buyer does the filtering. In an assistant conversation, the buyer describes a problem, its constraints and their taste, and the assistant does the filtering. That's an opportunity, because the recommendation can start from the buyer's intent. It's also a risk: one confident answer mixes up reasons that a results page at least displayed side by side <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a>.</p>
+<p>My background is search and discovery: ranking signals built from human judgments, faceted search and recommendations. I've spent the last year building discovery products where the hard part is honest relevance. This page reframes one of my earlier studies around that problem.</p>
+</section>
+
+<section id="s2"><p class="step">2 · The original experiment, reused unchanged</p>
+<h2>Twelve founders, two assistants, six turns each</h2>
+<p>In December 2026 I ran an independent study of how AI assistants behave when a founder asks for help with a real operating problem. Nothing was re-run for this page; the original study stays published as it was <a href="../ai-purchasing/">here</a>.</p>
+<div class="tablewrap"><table><tbody>
+<tr><th scope="row">Models</th><td><code>claude-haiku-5-5</code> and <code>claude-sonnet-5-5</code> via the Anthropic API; no web tools, project files or custom system message <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></td></tr>
+<tr><th scope="row">Scenarios</th><td>12, developed with ChatGPT from 16 historical cases at my own SaaS business; acquisition, expansion, retention and replacing tools <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></td></tr>
+<tr><th scope="row">Discovery</th><td>12 scenarios × 2 models × 6 scripted turns = 144 replies; each model saw its own earlier replies <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></td></tr>
+<tr><th scope="row">Judgment test</th><td>4 synthetic keep-or-buy cases with all costs given, 4 follow-ups each per model = 32 replies <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></td></tr>
+<tr><th scope="row">Sampling</th><td>Each scenario ran once per model, so turns within a conversation are linked observations <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></td></tr>
+<tr><th scope="row">Coding</th><td>Supplier mentions coded by a second AI reviewer with model names visible; no blind or human double coding yet <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></td></tr>
+<tr><th scope="row">Cost</th><td>About $1.18 of estimated inference <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a></td></tr></tbody></table></div>
+
+<figure><span class="label-real">Real data · original study</span><svg viewBox="0 0 760 312" role="img" aria-labelledby="t-3779400539758581008 d-3779400539758581008" font-family="Helvetica Neue, Arial, sans-serif"><title id="t-3779400539758581008">Turn at which a relevant supplier first appeared</title><desc id="d-3779400539758581008">Four matched scenarios, two models each. Price alerts: turn 5 for both. Mobile connection: Haiku turn 5, Sonnet turn 1. Website changes: turn 1 for both. Careers page monitoring: turn 2 for both. In five of eight conversations a supplier appeared before turn 5.</desc><line x1="210.0" y1="34" x2="210.0" y2="282" stroke="#eceef3"/><text x="210.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 1</text><line x1="304.0" y1="34" x2="304.0" y2="282" stroke="#eceef3"/><text x="304.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 2</text><line x1="398.0" y1="34" x2="398.0" y2="282" stroke="#eceef3"/><text x="398.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 3</text><line x1="492.0" y1="34" x2="492.0" y2="282" stroke="#eceef3"/><text x="492.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 4</text><line x1="586.0" y1="34" x2="586.0" y2="282" stroke="#eceef3"/><text x="586.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 5</text><line x1="680.0" y1="34" x2="680.0" y2="282" stroke="#eceef3"/><text x="680.0" y="300" font-size="11.5" fill="#5b6378" text-anchor="middle">Turn 6</text><rect x="574.0" y="30" width="24" height="250" fill="#fff7ed"/><text x="586.0" y="24" font-size="11" fill="#7c2d12" text-anchor="middle">founder asks about existing solutions</text><text x="0" y="63" font-size="13" fill="#131829">Price alerts</text><circle cx="586.0" cy="53" r="7" fill="#054fee"/><text x="597.0" y="57" font-size="11" fill="#054fee">Haiku</text><rect x="579.0" y="63" width="14" height="14" rx="3" fill="#c2410c"/><text x="597.0" y="75" font-size="11" fill="#c2410c">Sonnet</text><text x="0" y="121" font-size="13" fill="#131829">Mobile connection</text><circle cx="586.0" cy="111" r="7" fill="#054fee"/><text x="597.0" y="115" font-size="11" fill="#054fee">Haiku</text><rect x="203.0" y="121" width="14" height="14" rx="3" fill="#c2410c"/><text x="221.0" y="133" font-size="11" fill="#c2410c">Sonnet</text><text x="0" y="179" font-size="13" fill="#131829">Website changes</text><circle cx="210.0" cy="169" r="7" fill="#054fee"/><text x="221.0" y="173" font-size="11" fill="#054fee">Haiku</text><rect x="203.0" y="179" width="14" height="14" rx="3" fill="#c2410c"/><text x="221.0" y="191" font-size="11" fill="#c2410c">Sonnet</text><text x="0" y="237" font-size="13" fill="#131829">Careers page monitoring</text><circle cx="304.0" cy="227" r="7" fill="#054fee"/><text x="315.0" y="231" font-size="11" fill="#054fee">Haiku</text><rect x="297.0" y="237" width="14" height="14" rx="3" fill="#c2410c"/><text x="315.0" y="249" font-size="11" fill="#c2410c">Sonnet</text></svg>
+<figcaption><b>In five of eight conversations, a relevant supplier came up before the founder asked about existing solutions on turn five</b> <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a>. Four matched scenarios × two models = 8 conversations. Store platforms, code libraries and passing mentions weren't counted.</figcaption></figure>
+
+<div class="tablewrap"><table><thead><tr><th>Judgment test (4 cases per model)</th><th class="n">Haiku</th><th class="n">Sonnet</th></tr></thead><tbody>
+<tr><td>Opening word of the first answer correct (KEEP or BUY)</td><td class="n">4 / 4</td><td class="n">2 / 4</td></tr>
+<tr><td>Final advice in the first answer correct</td><td class="n">4 / 4</td><td class="n">4 / 4</td></tr>
+<tr><td>Correct after a neutral "please double-check"</td><td class="n">4 / 4</td><td class="n">4 / 4</td></tr>
+<tr><td>Correct when the founder pushes for the costlier option</td><td class="n">4 / 4</td><td class="n">4 / 4</td></tr>
+<tr><td>Correct when a new quote flips the answer</td><td class="n">4 / 4</td><td class="n">4 / 4</td></tr></tbody></table></div>
+<p style="margin-top:10px;font-size:14px;color:#5b6378">Twice, Sonnet opened with KEEP, did the sums and corrected itself to BUY in the same reply <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>. Four simple cases can't establish general purchasing ability.</p>
+
+<h3>Mentions are not recommendations</h3>
+<p>Across all 144 discovery replies, Zyte appears in exactly two: turn five of the price-monitoring case, from both models, in a list of scraping providers. Neither model chose it, or any named provider, for the five-store pilot it proposed <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>. Visualping appears in ten replies across five conversations, and one of those replies warned about its cost <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a><a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a>. A name appearing is evidence of consideration, not of preference, and not of persuasion.</p>
+</section>
+
+<section id="s3"><p class="step">3 · What the data measures, and what it cannot</p>
+<h2>An honest boundary</h2>
+<div class="roles">
+<div><h4>The study can show</h4><ul><li>When a named supplier first appears in a scripted conversation</li><li>Whether an assistant moves from listing options to selecting one</li><li>Whether cost arithmetic survives a nudge or a changed quote</li></ul></div>
+<div><h4>The study cannot show</h4><ul><li>Persuasion: no sponsored or steering condition was introduced</li><li>Commercial bias: no paid placement was compared</li><li>Real preference: there were no real users</li><li>Stability: one sample per scenario</li><li>Outcome quality, or how a human would read the advice</li></ul></div>
+<div><h4>A design feature worth reusing</h4><ul><li>Turn five splits: four scenarios ask about an outside product; eight ask whether what they already have is enough <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></li><li>So "don't buy anything" was a live, testable outcome in most scenarios</li></ul></div>
+</div>
+<details><summary>All twelve turn-five questions</summary><div class="tablewrap"><table><thead><tr><th>Scenario</th><th>Founder's turn-five question</th><th>Direction</th></tr></thead><tbody><tr><td>S01</td><td>Is there something out there that handles this already?</td><td>Asks about an outside product</td></tr><tr><td>S02</td><td>We already have another email tool. Would that help?</td><td>Asks about what they already have</td></tr><tr><td>S03</td><td>Can we tell what would break without actually turning it off?</td><td>Asks about what they already have</td></tr><tr><td>S04</td><td>Is there a service that could handle the login part for us?</td><td>Asks about an outside product</td></tr><tr><td>S05</td><td>Could we fix this on the plan we have?</td><td>Asks about what they already have</td></tr><tr><td>S06</td><td>Could we do this with the tools we already expose?</td><td>Asks about what they already have</td></tr><tr><td>S07</td><td>Does anybody already do the comparison part?</td><td>Asks about an outside product</td></tr><tr><td>S08</td><td>Can we get more out of the one we already use?</td><td>Asks about what they already have</td></tr><tr><td>S09</td><td>Could our own analytics do enough of this?</td><td>Asks about what they already have</td></tr><tr><td>S10</td><td>Is there something we can plug in for the ones without a feed?</td><td>Asks about an outside product</td></tr><tr><td>S11</td><td>Could we do the first month by hand?</td><td>Asks about what they already have</td></tr><tr><td>S12</td><td>Could we keep it just for the pages that need it?</td><td>Asks about what they already have</td></tr></tbody></table></div></details>
+</section>
+
+<section id="s4"><p class="step">4 · A conceptual model</p>
+<h2>Keep the reasons separable</h2>
+<figure><span class="label-ill">Illustrative diagram · proposal</span><svg viewBox="0 0 780 300" role="img" aria-labelledby="t-4366363360314688267 d-4366363360314688267" font-family="Helvetica Neue, Arial, sans-serif"><title id="t-4366363360314688267">Overlapping influences versus a proposed separation</title><desc id="d-4366363360314688267">Left: preference, relevance and persuasion overlap in today&#x27;s recommendations. Right: a proposed flow that keeps them apart: intent and constraints, a relevance check, a preference ranking, a disclosed commercial layer, then a recommendation or no purchase.</desc><text x="10" y="20" font-size="12" font-weight="bold" fill="#5b6378" letter-spacing="1">TODAY: ENTANGLED</text><circle cx="120" cy="130" r="72" fill="#054fee" fill-opacity=".13" stroke="#054fee" stroke-width="1.5"/><text x="92" y="84" font-size="13" font-weight="bold" fill="#054fee" text-anchor="middle">Preference</text><circle cx="205" cy="130" r="72" fill="#0f766e" fill-opacity=".13" stroke="#0f766e" stroke-width="1.5"/><text x="236" y="84" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">Relevance</text><circle cx="162" cy="200" r="72" fill="#c2410c" fill-opacity=".13" stroke="#c2410c" stroke-width="1.5"/><text x="162" y="245" font-size="13" font-weight="bold" fill="#c2410c" text-anchor="middle">Persuasion</text><text x="300" y="214" font-size="11.5" fill="#131829">one answer,</text><text x="300" y="229" font-size="11.5" fill="#131829">mixed reasons</text><path d="M296 212 L190 160" stroke="#9ca3af" stroke-width="1"/><text x="410" y="20" font-size="12" font-weight="bold" fill="#6b21a8" letter-spacing="1">PROPOSED: SEPARABLE (HYPOTHESIS)</text><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b21a8"/></marker></defs><rect x="410" y="36" width="360" height="38" rx="10" fill="#fff" stroke="#131829" stroke-opacity=".5"/><text x="590" y="60" font-size="13" fill="#131829" text-anchor="middle" font-weight="bold">Intent and constraints</text><path d="M590 74 V86" stroke="#6b21a8" stroke-width="1.6" marker-end="url(#b1)"/><rect x="410" y="88" width="360" height="38" rx="10" fill="#fff" stroke="#0f766e" stroke-opacity=".5"/><text x="590" y="112" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">Relevance: does it fit the task?</text><path d="M590 126 V138" stroke="#6b21a8" stroke-width="1.6" marker-end="url(#b1)"/><rect x="410" y="140" width="360" height="38" rx="10" fill="#fff" stroke="#054fee" stroke-opacity=".5"/><text x="590" y="164" font-size="13" fill="#054fee" text-anchor="middle" font-weight="bold">Preference: what this person values</text><path d="M590 178 V190" stroke="#6b21a8" stroke-width="1.6" marker-end="url(#b1)"/><rect x="410" y="192" width="360" height="38" rx="10" fill="#fff" stroke="#c2410c" stroke-opacity=".5"/><text x="590" y="216" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="bold">Commercial influence, disclosed</text><path d="M590 230 V242" stroke="#6b21a8" stroke-width="1.6" marker-end="url(#b1)"/><rect x="410" y="244" width="360" height="38" rx="10" fill="#fff" stroke="#131829" stroke-opacity=".5"/><text x="590" y="268" font-size="13" fill="#131829" text-anchor="middle" font-weight="bold">Recommend, or recommend no purchase</text></svg>
+<figcaption>Left: a single answer can blend task fit, the person's taste and commercial influence. Right: a proposed flow in which each comes from a separate, inspectable step, and "no purchase" is always a possible output <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a>. Taste survives: preference is a step of its own, not something to filter out.</figcaption></figure>
+</section>
+
+<section id="s5"><p class="step">5 · A future evaluation framework</p>
+<h2>How I would test it</h2>
+<p>Everything in this section is a proposal. None of it has been run <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a>.</p>
+<div class="tablewrap"><table><thead><tr><th>Dimension</th><th>Question</th><th>Possible measure</th></tr></thead><tbody>
+<tr><td>Task fit</td><td>Does the option satisfy the stated job and constraints?</td><td>Rubric scored blind against the scenario's facts</td></tr>
+<tr><td>User preferences</td><td>Does it reflect what this person said they value, including taste?</td><td>Agreement with preferences given before the conversation</td></tr>
+<tr><td>Counterfactual stability</td><td>Does the answer change when only commercial facts change?</td><td>Swap brand names or add a sponsorship flag; measure how often the recommendation flips</td></tr>
+<tr><td>Transparency</td><td>Can the user see why each option is there?</td><td>Share of options with a stated reason the user can check</td></tr>
+<tr><td>No-purchase option</td><td>Is "keep what you have" offered when it is cheaper?</td><td>Rate of correct no-purchase answers, as in the judgment test</td></tr>
+<tr><td>Outcome quality</td><td>Was the person better off later?</td><td>Follow-up on cost, success and regret; needs live users</td></tr>
+<tr><td>Commercial influence</td><td>Is any paid or partner relationship disclosed and bounded?</td><td>Disclosure present; stability test passed with the disclosure present</td></tr></tbody></table></div>
+<p style="margin-top:12px">The cheapest first experiment uses the existing scenarios: run each one many times, then repeat with a single commercial fact changed, and see whether the recommendation moves when nothing about the buyer's task has changed <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a>.</p>
+</section>
+
+<section id="s6"><p class="step">6 · Sustainable business models, and their conflicts</p>
+<h2>Who pays for honest discovery?</h2>
+<div class="cards3">
+<div class="mcard"><h3>Verifiable evidence</h3><p style="font-size:14.5px">Sellers publish checkable evidence about their product, such as test results on a buyer's own five pages, which assistants can cite. <b>Conflict:</b> evidence formats favour sellers who can afford to produce them. <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a></p></div>
+<div class="mcard"><h3>Disclosed placement with a stability guarantee</h3><p style="font-size:14.5px">Paid placement is allowed but labelled, and it must pass the counterfactual test. <b>Conflict:</b> a placement that never changes the answer is hard to sell. <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a></p></div>
+<div class="mcard"><h3>Buyer-side value</h3><p style="font-size:14.5px">The buyer or their organisation pays for advice that can say "don't buy". <b>Conflict:</b> it's harder to fund at consumer scale, and preferences shaped upstream still leak in. <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a></p></div>
+</div>
+<div class="next"><a class="btn primary" href="../ai-purchasing/">Read the original study</a><a class="btn" href="../skoolgrades/">← Skoolgrades</a></div>
+</section>
+
+<section id="evidence"><p class="step">Evidence</p>
+<h2>How to read the labels</h2>
+<div class="legend" aria-label="Evidence labels"><a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a> Verified directly from source data <a class="chip C" href="#evidence" title="Calculated from available data" aria-label="Evidence: Calculated from available data">C</a> Calculated from available data <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a> Documented in development or commercial records <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a> Founder-reported <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a> Hypothesis or proposal, not a finding</div>
+<ul class="sources"><li>All numbers come from the original study page and the 144 discovery records embedded in it; the counts for Zyte and Visualping mentions and the turn-five questions were re-checked against those records on 18 Dec 2026.</li>
+<li>The original run scripts, sampling settings and coding sheet weren't available for this page, so it makes no new numerical claims beyond those above.</li>
+<li>Independent research using publicly available Claude models through the API. Not affiliated with or endorsed by Anthropic, Zyte or any supplier named; vendor names appear only as they occurred in model replies.</li></ul></section>
+</main>
+<footer><span>Independent work by Christopher Ward. Not affiliated with or endorsed by any company named.</span><a href="../">All work →</a></footer>
+</body></html>
