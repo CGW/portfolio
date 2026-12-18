@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shutterstock: machine learning at scale · Christopher Ward</title>
+<meta name="claude:search" content="How Christopher Ward led machine-learning search and discovery at Shutterstock: human judgment into ranking signals, visual discovery, and measured commercial impact. A long-form portfolio case study in an editorial serif design, with product screenshots, evidence labels on every claim, charts and a source ledger. Staging draft for review.">
+<meta name="description" content="How Christopher Ward led machine-learning search and discovery at Shutterstock: human judgment into ranking signals, visual discovery, and measured commercial impact.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#6E7682;--rule:#DED9CC;--blue:#1F35C7;--pink:#FF1F8E;--e1:#B4540F;--e2:#16825A;--e3:#7B3FC4;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.55 var(--serif);-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.w{width:min(1120px,92vw);margin:0 auto}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+header.top .mk{font:italic 26px var(--serif);color:var(--ink);text-decoration:none}
+header.top nav{display:flex;gap:18px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+header.top nav a{color:var(--ink2);text-decoration:none}header.top nav a:hover{color:var(--ink)}
+@media (max-width:760px){header.top nav{display:none}}
+.staging{background:#FFF0D6;border:1px solid #F1D9A8;color:#6B4500;border-radius:10px;padding:10px 14px;font:500 14px/1.45 var(--sans);margin:18px 0 0}
+.eyebrow{font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,62px);line-height:1.02;margin:0 0 20px}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0 0 18px}
+h3{font-size:24px;line-height:1.2;margin:26px 0 8px}
+.lede{font-size:clamp(19px,2vw,24px);line-height:1.38;font-style:italic;color:var(--ink);margin:0 0 18px;max-width:640px}
+p{margin:0 0 16px;max-width:740px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:clamp(36px,6vw,80px) 0 24px}
+@media (max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.herogrid .pic img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--rule);box-shadow:0 22px 50px rgba(17,21,27,.10);background:#fff}
+.ill{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:right;margin-top:8px}
+.hero{padding-bottom:10px}
+.thesis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 8px}
+.thesis div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.thesis b{display:block;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.thesis p{margin:0;font-size:16px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.stat strong{display:block;font:400 clamp(32px,3.4vw,44px)/1 var(--serif);letter-spacing:-.02em}
+.stat span{font:500 13.5px/1.4 var(--sans);color:var(--ink2);display:block;margin-top:8px}
+nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--ivory) 94%,transparent);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--rule);padding:12px 0;overflow-x:auto;white-space:nowrap;font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+nav.toc a{text-decoration:none;color:var(--ink2);margin-right:18px}nav.toc a:hover{color:var(--ink)}
+section{padding:clamp(48px,7vw,92px) 0 12px;border-top:1px solid var(--rule)}
+nav.toc+section{border-top:0}
+.step{font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.prose li{margin:0 0 8px;max-width:720px}
+.chip{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.06em;padding:3px 5px;border-radius:5px;vertical-align:3px;margin-left:3px;border:1px solid;cursor:help;text-decoration:none}
+.V{color:#0E5E3F;border-color:#8FD3B2;background:#EAF7F0}.C{color:#1F35C7;border-color:#AEB8F0;background:#EEF0FC}
+.D{color:#48525F;border-color:#CFC9BB;background:#F2EFE6}.F{color:#8A4A0C;border-color:#EBC08F;background:#FFF3E3}
+.H{color:#6A33AE;border-color:#D3BDF0;background:#F6F0FD}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.roles div{border-radius:14px;padding:18px 20px;border:1px solid var(--rule);background:var(--card)}
+.roles h4{margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.roles ul{margin:0;padding-left:18px;font-size:16px;color:var(--ink)}
+.roles li{margin-bottom:6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 20px 16px}
+figure svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--sans)}
+figcaption{font:500 14px/1.5 var(--sans);color:var(--ink2);margin-top:12px}
+figcaption b{color:var(--ink)}
+figure.shot{background:transparent;border:0;padding:0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--rule);box-shadow:0 18px 40px rgba(17,21,27,.08);background:#fff}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0}
+.gallery figure{margin:0}
+@media (max-width:760px){.gallery{grid-template-columns:minmax(0,1fr)}}
+.label-ill,.label-real{display:inline-block;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px;border:1px solid currentColor}
+.label-ill{color:var(--ink3)}.label-real{color:var(--e2)}
+table{border-collapse:collapse;width:100%;font:15px/1.45 var(--serif);margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:0 18px;margin:16px 0}
+details summary{cursor:pointer;padding:14px 0;font:650 15px var(--sans)}
+details[open]{padding-bottom:14px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0}
+.mcard{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.mcard h3{margin:2px 0 4px}
+.mcard .big{font:400 44px/1.05 var(--serif);letter-spacing:-.02em;margin:8px 0 4px}
+.mcard dl{margin:12px 0 0;font-size:16px}
+.mcard dt{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:12px}
+.mcard dd{margin:3px 0 0}
+.mcard.retired{background:transparent;border-style:dashed}
+.callout{border-left:3px solid var(--pink);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;max-width:780px}
+.callout.warn{border-color:var(--e1)}
+.legend{font:500 13px var(--sans);color:var(--ink2);display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 0}
+.sources{font:500 14px/1.5 var(--sans);color:var(--ink2)}
+.sources li{margin-bottom:6px}
+.next{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:transparent;color:var(--ink);font:650 15px var(--sans);text-decoration:none;border:1.5px solid var(--ink)}
+.btn:hover{background:var(--ink);color:var(--ivory)}
+.btn.primary{background:var(--ink);color:var(--ivory)}.btn.primary:hover{background:#2a303a}
+code{font-size:.85em}
+table.cc th[scope=row]{font:700 12px var(--sans);letter-spacing:.04em;text-transform:none;color:var(--ink);width:17%}
+table.cc td{font-size:15px}
+table.cc td:nth-child(2){background:#FFFDF7}
+@media(max-width:700px){table.cc{min-width:680px}}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--sans);color:var(--ink2);border-top:1px solid var(--rule);margin-top:36px;padding:22px 0 40px}
+@media (max-width:640px){body{font-size:17px}figure{padding:14px}th,td{padding:7px 6px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Case studies"><a href="../shutterstock/">Shutterstock</a><a href="../patente-decoded/">Patente Decoded</a><a href="../skoolgrades/">Skoolgrades</a><a href="../beyond-persuasion/">Beyond Persuasion</a><a href="../">All work</a></nav></header>
+<p class="staging" role="note"><b>Staging draft, not published.</b> For Christopher's review only. Every claim carries an evidence label; see the ledger at the end.</p>
+<main id="main">
+<div class="hero">
+<div class="herogrid"><div><div class="eyebrow">Case study · Enterprise ML product leadership · 2014–2017</div>
+<h1>Machine learning at scale: search and discovery at Shutterstock</h1>
+<p class="lede">As Head of Product for Search &amp; Discovery, I led the strategy, research and experimentation that used human judgment and machine learning to help customers find the right image in a catalogue of about 100 million creative assets.</p></div><div class="pic"><svg viewBox="-80 0 760 470" role="img" aria-labelledby="ssT ssD" font-family="Bricolage Grotesque, Arial, sans-serif"><title id="ssT">A virtuous cycle for visual discovery</title><desc id="ssD">Illustration: human judgments train machine-learning signals, which improve search and discovery, which change customer outcomes, which are measured and feed new questions for human judgment.</desc><defs><marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6E7682"/></marker></defs><circle cx="300" cy="235" r="165" fill="none" stroke="#DED9CC" stroke-width="2" stroke-dasharray="4 7"/><path d="M329 73 A165 165 0 0 1 461 201" fill="none" stroke="#6E7682" stroke-width="2.2" marker-end="url(#ca)"/><path d="M461 269 A165 165 0 0 1 334 396" fill="none" stroke="#6E7682" stroke-width="2.2" marker-end="url(#ca)"/><path d="M266 396 A165 165 0 0 1 139 269" fill="none" stroke="#6E7682" stroke-width="2.2" marker-end="url(#ca)"/><path d="M139 201 A165 165 0 0 1 266 74" fill="none" stroke="#6E7682" stroke-width="2.2" marker-end="url(#ca)"/><text x="300" y="228" font-size="12" font-weight="700" letter-spacing="1.3" fill="#6E7682" text-anchor="middle">GET CUSTOMERS OUT</text><text x="300" y="246" font-size="12" font-weight="700" letter-spacing="1.3" fill="#6E7682" text-anchor="middle">OF THE SEARCH BAR</text><rect x="179" y="44" width="242" height="52" rx="12" fill="#FFFDF7" stroke="#B4540F" stroke-width="1.6"/><text x="300" y="65" font-size="14" font-weight="700" fill="#B4540F" text-anchor="middle">Human judgment</text><text x="300" y="84" font-size="11.5" fill="#11151B" text-anchor="middle">200,000+ ratings · researcher reviews</text><rect x="414" y="209" width="213" height="52" rx="12" fill="#FFFDF7" stroke="#7B3FC4" stroke-width="1.6"/><text x="520" y="230" font-size="14" font-weight="700" fill="#7B3FC4" text-anchor="middle">Machine learning signals</text><text x="520" y="249" font-size="11.5" fill="#11151B" text-anchor="middle">authenticity · visual similarity</text><rect x="150" y="374" width="299" height="52" rx="12" fill="#FFFDF7" stroke="#1F35C7" stroke-width="1.6"/><text x="300" y="395" font-size="14" font-weight="700" fill="#1F35C7" text-anchor="middle">Search and discovery</text><text x="300" y="414" font-size="11.5" fill="#11151B" text-anchor="middle">faceted search · similar images · reverse image</text><rect x="-44" y="209" width="247" height="52" rx="12" fill="#FFFDF7" stroke="#16825A" stroke-width="1.6"/><text x="80" y="230" font-size="14" font-weight="700" fill="#16825A" text-anchor="middle">Customer outcomes</text><text x="80" y="249" font-size="11.5" fill="#11151B" text-anchor="middle">conversion · subscriptions · downloads</text></svg><div class="ill">Illustrative · the strategy as I framed it in my 2015–16 review</div></div></div>
+<div class="stats">
+<div class="stat"><strong>~100M</strong><span>creative assets across the combined catalogue <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></span></div>
+<div class="stat"><strong>1M+</strong><span>daily users of the marketplace <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></span></div>
+<div class="stat"><strong>+15%</strong><span>conversion, from the broader ML search programme <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></span></div>
+<div class="stat"><strong>+10%</strong><span>subscriptions, same programme, not one feature <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></span></div>
+<div class="stat"><strong>200,000+</strong><span>human ratings behind an authenticity signal <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></span></div>
+</div>
+<div class="thesis">
+<div><b>Problem</b><p>Customers struggle to describe images in words, don't always know what they want, and look for inspiration <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>.</p></div>
+<div><b>My strategy</b><p>"Get customers out of the search bar": guided, visual discovery instead of a ranked list of keyword matches <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>.</p></div>
+<div><b>My role</b><p>Head of Product, Search &amp; Discovery. Seven direct product reports; product direction for a technical organisation of about 70 people who didn't report to me <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a>.</p></div>
+<div><b>Team results</b><p>Faceted search and visually similar recommendations shipped; conversion and subscriptions grew across the programme <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a>.</p></div>
+</div>
+<div class="legend" aria-label="Evidence labels"><a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a> Verified directly from source data <a class="chip C" href="#evidence" title="Calculated from available data" aria-label="Evidence: Calculated from available data">C</a> Calculated from available data <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a> Documented in development or commercial records <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a> Founder-reported <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a> Hypothesis or proposal, not a finding</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><a href="#s1">1 · Strategy</a><a href="#s2">2 · Judgment to outcomes</a><a href="#s3">3 · Three examples</a><a href="#s4">4 · Measuring discovery</a><a href="#s5">5 · My role</a><a href="#evidence">Evidence</a></nav>
+
+<section id="s1"><p class="step">1 · Strategy</p>
+<h2>Get customers out of the search bar</h2>
+<p>My 2015–16 strategy started from three things we had seen in data, beta tests and customer research sessions: customers struggle to describe content in words; they don't always know what they're looking for, even when they say they do; and they want inspiration, ideas and recommendations <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>. So the product bet was guided, visual discovery rather than a better ranked list.</p>
+<p>From that I set a portfolio of hypotheses to test: paths through results instead of one ranking, real-time relevance feedback, key filters such as people and colour, reverse image search, visually similar recommendations for images and footage, results tuned to search segments, and ways to resume earlier searches <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>. Some shipped; others stayed prototypes and research.</p>
+</section>
+
+<section id="s2"><p class="step">2 · From human judgment to commercial outcomes</p>
+<h2>Turning taste into a signal a ranker can use</h2>
+<p>Relevance in a creative marketplace isn't only "does this match the keyword". It includes qualities people recognise but struggle to define, such as whether an image feels authentic. The method was to collect human judgments at scale, turn them into machine-learning signals, put those signals into search and recommendations, and judge the result by customer behaviour and revenue, not by model scores alone.</p>
+<div class="roles">
+<div><h4>Human judgment</h4><ul><li>More than 200,000 ratings for an authenticity signal <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li><li>Structured reviews by in-house image researchers <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></li></ul></div>
+<div><h4>Signals and services</h4><ul><li>Authenticity ranking signal <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li><li>Visual similarity, reverse image and visual faceting, exposed through developer-facing ML APIs <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li></ul></div>
+<div><h4>Outcomes</h4><ul><li>Similar-image views and downloads in betas <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></li><li>Conversion +15% and subscriptions +10% across the programme <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li></ul></div>
+</div>
+</section>
+
+<section id="s3"><p class="step">3 · Research translated into product</p>
+<h2>Three examples</h2>
+<div class="cards3">
+<div class="mcard"><span class="label-real">Ranking signal</span><h3>Authentic imagery</h3><div class="big">60% → 90%</div><div style="font-size:13px;color:#6E7682">share rated authentic <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></div>
+<dl><dt>Question</dt><dd>Can "authentic" be measured well enough to rank by?</dd>
+<dt>What we did</dt><dd>Gathered more than 200,000 human ratings and built them into an authenticity signal for search.</dd>
+<dt>Result</dt><dd>The share of images rated authentic rose from 60% to 90%.</dd>
+<dt>Limits</dt><dd>My reported figures; definitions and rating protocol not reproduced here.</dd></dl></div>
+<div class="mcard"><span class="label-real">Recommendations</span><h3>Visually similar images</h3><div class="big">~3k → ~10k</div><div style="font-size:13px;color:#6E7682">daily views of recommended similar images, Offset <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></div>
+<dl><dt>Question</dt><dd>Do visually similar recommendations, ranked by keyword relevance, beat the old "similar" list?</dd>
+<dt>What we did</dt><dd>Replaced the old recommendations on Offset in May 2015; ran a Shutterstock beta with 375 subscribers from June to October 2015.</dd>
+<dt>Result</dt><dd>Views roughly tripled on Offset; in the beta, downloads from the new recommendations ran above the site average.</dd>
+<dt>Limits</dt><dd>Offset analytics could not tie recommendations to revenue; the beta was opt-in.</dd></dl></div>
+<div class="mcard"><span class="label-real">Search tool</span><h3>Reverse image search</h3><div class="big">32% → 92%</div><div style="font-size:13px;color:#6E7682">exact match on page one, 25-image test <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a></div>
+<dl><dt>Question</dt><dd>Does an uploaded image find itself, and is keyword refinement worth building?</dd>
+<dt>What we did</dt><dd>Tested exact-match accuracy before and after fixes to the visual similarity service; asked five in-house image researchers to use the tool on 20 real customer reference images.</dd>
+<dt>Result</dt><dd>Exact matches on the first page rose from 32% to 92%; 76% of researcher searches were adequate without any keywords.</dd>
+<dt>Limits</dt><dd>Small test sets; internal evaluation.</dd></dl></div>
+</div>
+</section>
+
+<section id="s4"><p class="step">4 · Measuring discovery</p>
+<h2>Choosing numbers that reward finding, not searching</h2>
+<p>I argued for two targets that describe discovery rather than search volume: the share of queries that end in the customer starting a new search (abandonment, to push down), and the share of on-demand sessions that end in a download (to push up) <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>. Other findings shaped the roadmap: customers often don't pick the first results, which argued for several paths through a result set; and they search the same topics again and again, which argued for resuming earlier searches <a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a>.</p>
+</section>
+
+<section id="s5"><p class="step">5 · My role and contributions</p>
+<h2>What I did, and what the team did</h2>
+<div class="roles">
+<div><h4>My contributions</h4><ul><li>The discovery strategy and its hypotheses</li><li>Research direction: betas, researcher reviews, customer sessions</li><li>The metrics we judged by, and launch decisions on test results</li><li>Prioritisation across search, recommendations and APIs</li></ul></div>
+<div><h4>Leadership scope</h4><ul><li>Head of Product, Search &amp; Discovery, Dec 2014 – Feb 2017 <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li><li>Seven direct product reports; teams across five time zones, including three acquired companies <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li><li>Product direction for about 70 engineers, data scientists and designers who reported elsewhere <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li></ul></div>
+<div><h4>Team accomplishments</h4><ul><li>Data scientists and engineers built the models and services</li><li>Faceted search and visually similar recommendations shipped <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a>. The faceted search engine my teams shipped at Shutterstock is covered by US Patent 9720944B2 <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a>.</li><li>Programme-level growth in conversion and subscriptions, credited to the programme, not to me alone <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a></li></ul></div>
+</div>
+<p>This work came before today's generative AI tools. What carries forward into my independent work is the method: treat human taste as data, build signals from it, and judge them by what people actually do.</p>
+<div class="next"><a class="btn primary" href="../patente-decoded/">Next: Patente Decoded →</a><a class="btn" href="../">All work</a></div>
+</section>
+
+<section id="evidence"><p class="step">Evidence</p>
+<h2>How to read the labels</h2>
+<div class="legend" aria-label="Evidence labels"><a class="chip V" href="#evidence" title="Verified directly from source data" aria-label="Evidence: Verified directly from source data">V</a> Verified directly from source data <a class="chip C" href="#evidence" title="Calculated from available data" aria-label="Evidence: Calculated from available data">C</a> Calculated from available data <a class="chip D" href="#evidence" title="Documented in development or commercial records" aria-label="Evidence: Documented in development or commercial records">D</a> Documented in development or commercial records <a class="chip F" href="#evidence" title="Founder-reported" aria-label="Evidence: Founder-reported">F</a> Founder-reported <a class="chip H" href="#evidence" title="Hypothesis or proposal, not a finding" aria-label="Evidence: Hypothesis or proposal, not a finding">H</a> Hypothesis or proposal, not a finding</div>
+<ul class="sources"><li>V: my own 2015–16 work review of search and discovery (personal copy). Only summary figures are shown; no internal screens, prototypes, links or customer data.</li>
+<li>D: US Patent 9720944B2 (public record).</li>
+<li>F: figures I have confirmed from my time at Shutterstock (catalogue size, daily users, programme growth, ratings, team scope). Historical scope, not current company figures; no financial amounts.</li>
+<li>Independent portfolio; not affiliated with or endorsed by Shutterstock.</li></ul></section>
+</main>
+<footer><span>Independent work by Christopher Ward · <a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">LinkedIn</a>. Not affiliated with or endorsed by any company named.</span><a href="../">All work →</a></footer>
+</div>
+</body></html>
