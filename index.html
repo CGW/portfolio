@@ -11,6 +11,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
 header{border-bottom:1px solid var(--rule)}
 header strong{font:italic 400 26px var(--serif);letter-spacing:0}
+@media (max-width:640px){header span{display:none}}
 header span{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}header span a{color:var(--ink2)}
 .hero{padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,56px)}
 small{display:block;font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
@@ -19,8 +20,8 @@ h1{font:400 clamp(44px,7vw,88px)/.98 var(--serif);letter-spacing:-.01em;margin:1
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin:10px 0 56px}
 .card{display:block;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 30px #11151B12}
-.art{height:170px;display:grid;place-items:center;color:white;font:italic 28px/1.1 var(--serif);text-align:center;padding:0 20px;background:linear-gradient(145deg,#1F35C7,#11151B)}
-.art.shot{background:#EFEBE1;padding:0;border-bottom:1px solid var(--rule)}.art.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.art{height:170px;overflow:hidden;display:grid;place-items:center;color:white;font:italic 28px/1.1 var(--serif);text-align:center;padding:0 20px;background:linear-gradient(145deg,#1F35C7,#11151B)}
+.art.shot{position:relative;height:auto;aspect-ratio:16/9;overflow:hidden;background:#EFEBE1;padding:0;border-bottom:1px solid var(--rule)}.art.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .body{padding:18px 20px 22px}.body h2{font:400 26px/1.12 var(--serif);letter-spacing:-.01em;margin:6px 0 8px}.body p{margin:0 0 12px;color:var(--ink2);font-size:16.5px;line-height:1.5}
 .body span[style]{color:var(--blue)!important;font:650 14px var(--sans)!important}
 .meta{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
@@ -33,7 +34,7 @@ footer{color:var(--ink2);font:500 13px var(--sans);border-top:1px solid var(--ru
 <div class="grid">
 <!-- ADD NEW ITEMS HERE: copy one <a class="card">…</a> block, point href at the new folder -->
 <a class="card" href="./shutterstock/"><div class="art shot"><img src="./shots/shutterstock.jpg" alt="Diagram: human judgment, machine-learning signals, search and customer outcomes in a cycle" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Case study · Enterprise ML search · 2014–2017</div><h2>Machine Learning at Shutterstock</h2><p>Search and discovery across about 100 million creative assets: human ratings turned into ranking signals, visual similarity and reverse image search, and a programme that grew conversion 15%+ and subscriptions 10%+.</p><span style="color:#054fee;font-weight:bold">Read the case study →</span></div></a>
-<a class="card" href="./taste/"><div class="art shot"><img src="./shots/boundaries-of-taste.jpg" alt="The Boundaries of Taste research page: one song with three attribute-based connections" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Discovery research · Dec 2026</div><h2>The Boundaries of Taste</h2><p>Keep what matters, explore what changes: research-grounded Edge Facets for the Sunograph atlas, catalogue analysis, and an A/B test design for time on Atlas.</p></div></a>
+<a class="card" href="./taste/"><div class="art shot"><img src="./shots/boundaries-of-taste-card.jpg" alt="The Boundaries of Taste research page: one song with three attribute-based connections" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Discovery research · Dec 2026</div><h2>The Boundaries of Taste</h2><p>Keep what matters, explore what changes: research-grounded Edge Facets for the Sunograph atlas, catalogue analysis, and an A/B test design for time on Atlas.</p></div></a>
 <a class="card" href="./reddit-discovery/"><div class="art shot"><img src="./shots/reddit-discovery.jpg" alt="Opportunity map of invented communities: organic growth against potential audience" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Subtxt · Search &amp; discovery · Dec 2026</div><h2>Audience Potential as a way to measure discovery</h2><p>Common ways of scoring discovery can mistake a popular community for a genuinely new interest. A product concept for Reddit: find communities whose relevant audience hasn’t found them yet, and test whether showing it to them creates members who stay.</p><span style="color:#054fee;font-weight:bold">Explore the concept →</span></div></a>
 <a class="card" href="./beyond-persuasion/"><div class="art shot"><img src="./shots/beyond-persuasion.jpg" alt="Diagram: your intent splits into relevance, preference and disclosed persuasion" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Research direction · Dec 2026</div><h2>Beyond Persuasion</h2><p>Trusted commercial discovery inside AI workflows: separating preference and relevance from persuasion, built on an existing study of 176 assistant replies.</p><span style="color:#054fee;font-weight:bold">Read the research →</span></div></a>
 <a class="card" href="./patente-decoded/"><div class="art shot"><img src="./shots/patente.jpg" alt="Patente Decoded exam-readiness card" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Case study · Patente Decoded · AI learning · 2026</div><h2>Hacking the Italian Driving Test</h2><p>From 7,492 official exam statements to a profitable adaptive learning business: data model, mastery metrics, validation and go-to-market.</p><span style="color:#054fee;font-weight:bold">Read the case study →</span></div></a>
@@ -51,3 +52,4 @@ footer{color:var(--ink2);font:500 13px var(--sans);border-top:1px solid var(--ru
 </div>
 <footer><span>Studies are independent concepts, not products of the companies named.</span><a href="mailto:hellocward@gmail.com">Contact →</a></footer>
 </html>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
