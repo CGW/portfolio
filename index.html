@@ -1,24 +1,32 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christopher Ward · Product Labs</title>
 <meta name="description" content="Interactive product studies and prototypes by Christopher Ward.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;width:min(1080px,91%);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;color:#131829;background:#fafafa}
-a{color:#054fee;text-decoration:none}a:hover{text-decoration:underline}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:23px 0;font-size:14px}
-header{border-bottom:1px solid #dfe1e9}header strong{font-size:17px;letter-spacing:-.4px}
-.hero{padding:clamp(34px,6vh,72px) 0 30px}small{font-weight:bold;font-size:11px;letter-spacing:1.55px;text-transform:uppercase;color:#064ef7}
-h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.06em;line-height:1.05;margin:12px 0 14px}
-.hero p{font-size:clamp(17px,1.4vw,20px);color:#484f62;max-width:700px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin:10px 0 40px}
-.card{display:block;color:inherit;background:white;border:1px solid #e3e6ee;border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 30px #1a254014}
-.art{height:170px;display:grid;place-items:center;color:white;font:italic 28px/1.1 Georgia;letter-spacing:-1px;text-align:center;padding:0 20px;
-background:radial-gradient(ellipse at 75% 99%,#fe9868,transparent 55%),linear-gradient(145deg,#10184c,#6046a7)}
-.art.shot{background:#eef1f7;padding:0;border-bottom:1px solid #e3e6ee}.art.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.body{padding:18px 20px 20px}.body h2{margin:0 0 6px;font-size:22px;letter-spacing:-.6px}.body p{margin:0 0 12px;color:#434c60;font-size:15px}
-.meta{font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#48556e}
-.sec{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#48556e;margin:8px 0 12px}
-footer{color:#575f74;font-size:13px;border-top:1px solid #dfe1e9}
+:root{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#6E7682;--rule:#DED9CC;--blue:#1F35C7;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0 auto;width:min(1120px,92vw);background:var(--ivory);color:var(--ink);font:18px/1.55 var(--serif)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+header{border-bottom:1px solid var(--rule)}
+header strong{font:italic 400 26px var(--serif);letter-spacing:0}
+@media (max-width:640px){header span{display:none}}
+header span{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}header span a{color:var(--ink2)}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,56px)}
+small{display:block;font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1{font:400 clamp(44px,7vw,88px)/.98 var(--serif);letter-spacing:-.01em;margin:10px 0 20px}
+.hero p{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-style:italic;color:var(--ink);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin:10px 0 56px}
+.card{display:block;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 30px #11151B12}
+.art{height:170px;overflow:hidden;display:grid;place-items:center;color:white;font:italic 28px/1.1 var(--serif);text-align:center;padding:0 20px;background:linear-gradient(145deg,#1F35C7,#11151B)}
+.art.shot{position:relative;height:auto;aspect-ratio:16/9;overflow:hidden;background:#EFEBE1;padding:0;border-bottom:1px solid var(--rule)}.art.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.body{padding:18px 20px 22px}.body h2{font:400 26px/1.12 var(--serif);letter-spacing:-.01em;margin:6px 0 8px}.body p{margin:0 0 12px;color:var(--ink2);font-size:16.5px;line-height:1.5}
+.body span[style]{color:var(--blue)!important;font:650 14px var(--sans)!important}
+.meta{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.sec{font:800 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:18px 0 14px;padding-top:22px;border-top:1px solid var(--rule)}
+footer{color:var(--ink2);font:500 13px var(--sans);border-top:1px solid var(--rule)}footer a{color:var(--ink2)}
 </style>
 <header><strong>Christopher Ward</strong><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">LinkedIn</a></span></header>
 <div class="hero"><small>Portfolio</small><h1>Product Labs</h1><p>Products I’ve built and shipped, and the studies I build to think through a product problem: a working prototype, the evidence and how I’d test it.</p></div>
@@ -26,12 +34,12 @@ footer{color:#575f74;font-size:13px;border-top:1px solid #dfe1e9}
 <div class="grid">
 <!-- ADD NEW ITEMS HERE: copy one <a class="card">…</a> block, point href at the new folder -->
 <a class="card" href="./shutterstock/"><div class="art shot"><img src="./shots/shutterstock.jpg" alt="Diagram: human judgment, machine-learning signals, search and customer outcomes in a cycle" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Case study · Enterprise ML search · 2014–2017</div><h2>Machine Learning at Shutterstock</h2><p>Search and discovery across about 100 million creative assets: human ratings turned into ranking signals, visual similarity and reverse image search, and a programme that grew conversion 15%+ and subscriptions 10%+.</p><span style="color:#054fee;font-weight:bold">Read the case study →</span></div></a>
-<a class="card" href="./taste/"><div class="art shot"><img src="./shots/boundaries-of-taste.jpg" alt="The Boundaries of Taste research page: one song with three attribute-based connections" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Discovery research · Dec 2026</div><h2>The Boundaries of Taste</h2><p>Keep what matters, explore what changes: research-grounded Edge Facets for the Sunograph atlas, catalogue analysis, and an A/B test design for time on Atlas.</p></div></a>
+<a class="card" href="./taste/"><div class="art shot"><img src="./shots/boundaries-of-taste-card.jpg" alt="The Boundaries of Taste research page: one song with three attribute-based connections" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Discovery research · Dec 2026</div><h2>The Boundaries of Taste</h2><p>Keep what matters, explore what changes: research-grounded Edge Facets for the Sunograph atlas, catalogue analysis, and an A/B test design for time on Atlas.</p></div></a>
 <a class="card" href="./reddit-discovery/"><div class="art shot"><img src="./shots/reddit-discovery.jpg" alt="Opportunity map of invented communities: organic growth against potential audience" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Subtxt · Search &amp; discovery · Dec 2026</div><h2>Audience Potential as a way to measure discovery</h2><p>Common ways of scoring discovery can mistake a popular community for a genuinely new interest. A product concept for Reddit: find communities whose relevant audience hasn’t found them yet, and test whether showing it to them creates members who stay.</p><span style="color:#054fee;font-weight:bold">Explore the concept →</span></div></a>
-<a class="card" href="./beyond-persuasion/"><div class="art shot"><img src="./shots/ai-purchasing.jpg" alt="AI purchasing research page" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Research direction · Dec 2026</div><h2>Beyond Persuasion</h2><p>Trusted commercial discovery inside AI workflows: separating preference and relevance from persuasion, built on an existing study of 176 assistant replies.</p><span style="color:#054fee;font-weight:bold">Read the research →</span></div></a>
+<a class="card" href="./beyond-persuasion/"><div class="art shot"><img src="./shots/beyond-persuasion.jpg" alt="Diagram: your intent splits into relevance, preference and disclosed persuasion" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Research direction · Dec 2026</div><h2>Beyond Persuasion</h2><p>Trusted commercial discovery inside AI workflows: separating preference and relevance from persuasion, built on an existing study of 176 assistant replies.</p><span style="color:#054fee;font-weight:bold">Read the research →</span></div></a>
 <a class="card" href="./patente-decoded/"><div class="art shot"><img src="./shots/patente.jpg" alt="Patente Decoded exam-readiness card" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Case study · Patente Decoded · AI learning · 2026</div><h2>Hacking the Italian Driving Test</h2><p>From 7,492 official exam statements to a profitable adaptive learning business: data model, mastery metrics, validation and go-to-market.</p><span style="color:#054fee;font-weight:bold">Read the case study →</span></div></a>
 <a class="card" href="./skoolgrades/"><div class="art shot"><img src="./shots/skoolgrades.jpg" alt="Skoolgrades membership activity chart" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Case study · Skoolgrades · AI analytics SaaS · 2026</div><h2>Building an Analytics Platform from Scratch</h2><p>An intelligence layer for community businesses: owner-side data collection, invented metrics, the State of Skool benchmark, and a metric withdrawn when it failed validation.</p><span style="color:#054fee;font-weight:bold">Read the case study →</span></div></a>
-<a class="card" href="./ai-purchasing/"><div class="art shot"><img src="./shots/ai-purchasing.jpg" alt="When Does an AI Assistant Recommend Zyte? research page" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">AI research · Dec 2026</div><h2>When does an AI assistant recommend Zyte?</h2><p>Two Claude models helped plan a price-monitoring product. Both named Zyte once the founder asked about existing tools; neither picked it for the pilot. The finding, a proposed product experiment, and the full study of 176 replies.</p><span style="color:#054fee;font-weight:bold">Read the research →</span></div></a>
+<a class="card" href="./ai-purchasing/"><div class="art shot"><img src="./shots/zyte-turns.jpg" alt="When Does an AI Assistant Recommend Zyte? research page" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">AI research · Dec 2026</div><h2>When does an AI assistant recommend Zyte?</h2><p>Two Claude models helped plan a price-monitoring product. Both named Zyte once the founder asked about existing tools; neither picked it for the pilot. The finding, a proposed product experiment, and the full study of 176 replies.</p><span style="color:#054fee;font-weight:bold">Read the research →</span></div></a>
 <a class="card" href="./clickhouse/"><div class="art shot"><img src="./shots/clickhouse.jpg" alt="Findings page: cost against accuracy chart" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">AI agents &amp; evals · Dec 2026</div><h2>An agent eval on mcp-clickhouse</h2><p>Paying 14× more for Sonnet didn’t fix most data traps. Three cheap checks on Haiku did, for 93% less cost. A 54-question test of Claude data agents on public UK house-price data.</p><span style="color:#054fee;font-weight:bold">Read the findings →</span></div></a>
 <a class="card" href="./classpass/"><div class="art shot"><img src="./shots/classpass.jpg" alt="Tonight prototype: offers list and bid map" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Search &amp; discovery · Dec 2026</div><h2>Three search experiments for ClassPass</h2><p>Tonight, Vibes and Wheel: three prototypes for members who have credits and free time but don’t know what to search for, each with a test plan.</p><span style="color:#054fee;font-weight:bold">Open the study →</span></div></a>
 <a class="card" href="https://sunograph.com/" target="_blank" rel="noopener"><div class="art shot"><img src="./shots/sunograph.jpg" alt="Sunograph atlas of songs by genre" loading="lazy" width="1200" height="600"></div><div class="body"><div class="meta">Music discovery · Dec 2026</div><h2>Sunograph</h2><p>An independent atlas of 4,837 public Suno songs by 172 artists, built in Claude Code and played through Suno's own player. Songs are mapped from their style text, not audio. Edge Facets are live, and 11 artists have added their own music since launch on 11 Dec. About 200 real visitors a week.</p><span style="color:#054fee;font-weight:bold">Visit sunograph.com ↗</span></div></a>
@@ -44,3 +52,4 @@ footer{color:#575f74;font-size:13px;border-top:1px solid #dfe1e9}
 </div>
 <footer><span>Studies are independent concepts, not products of the companies named.</span><a href="mailto:hellocward@gmail.com">Contact →</a></footer>
 </html>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
