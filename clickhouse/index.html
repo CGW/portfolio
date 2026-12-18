@@ -25,8 +25,15 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet"><style id="cw-theme">.cw-top{width:min(1120px,92vw);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #DED9CC;position:relative;z-index:20}
+.cw-top .mk{font:italic 400 26px 'Newsreader',Georgia,serif;color:#11151B;text-decoration:none}
+.cw-top nav{display:flex;gap:18px;font:600 13px 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cw-top nav a{color:#48525F;text-decoration:none}.cw-top nav a:hover{color:#11151B}
+@media (max-width:640px){.cw-top nav{display:none}}
+:root{--bg:light-dark(#F7F4EC,#11151B);--card:light-dark(#FFFDF7,#1a1f27);--rule:light-dark(#DED9CC,#2c333d);--muted:light-dark(#48525F,#aab1ba)}
+h1,h2{font-family:'Newsreader',Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}
+h1{font-size:clamp(36px,4.2vw,56px)!important;line-height:1.02!important}</style></head>
+<body><div class="cw-top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#results">Results</a><a href="#traps">Traps</a><a href="#checks">Checks</a><a href="#cost">Cost</a></nav></div>
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
