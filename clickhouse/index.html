@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent trust test findings</title>
+<title>Adversarial AI Evaluation: Finding and Mitigating Failure Modes in Analytical Agents</title>
 <meta name="claude:search" content="A one-page findings report with a deep dive on testing an AI data agent that answers plain-English questions about UK house sales through a database MCP server. It compares models, cost per answer and three automatic data checks, with charts of cost against accuracy, per-question results on held-out trap questions, and what did and did not work. Reads like a research brief or analytics write-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -24,6 +24,25 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 .lab{font-size:14px;color:var(--muted)}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sev{display:inline-block;font:600 12px "Bricolage Grotesque",system-ui,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.sev.hi{background:light-dark(#f6e0d8,#3a2219);color:var(--warn)}
+.sev.mo{background:light-dark(#efe9d6,#2e2a1d);color:light-dark(#7a5a00,#e5c77a)}
+.sev.na{background:var(--rule);color:var(--muted)}
+.fix{font:600 13px "Bricolage Grotesque",system-ui,sans-serif}.fix.y{color:var(--blue)}.fix.n{color:var(--warn)}
+.wr{display:flex;flex-direction:column;gap:3px;min-width:132px}
+.wr span{display:grid;grid-template-columns:62px 1fr 40px;align-items:center;gap:6px;font:12px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.wr i{display:block;height:8px;background:var(--rule);border-radius:0 3px 3px 0;position:relative}
+.wr i b{position:absolute;inset:0 auto 0 0;background:var(--warn);border-radius:0 3px 3px 0}
+#matrix{table-layout:fixed;min-width:860px}#matrix th:nth-child(1){width:31%}#matrix th:nth-child(2){width:17%}#matrix th:nth-child(3){width:16%}#matrix th:nth-child(4){width:14%}#matrix th:nth-child(5){width:11%}#matrix th:nth-child(6){width:11%}#matrix td{vertical-align:top}#matrix td.q{font-size:15px}#matrix .mech{font-weight:600;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px}
+.ids{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.rub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.rub div{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.rub b{display:block;font:600 14px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
+@media(max-width:860px){.rub{grid-template-columns:minmax(0,1fr)}}
+.method4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.method4 article{background:var(--bg);border-radius:14px;padding:16px}
+@media(max-width:900px){.method4{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet"><style id="cw-theme">.cw-top{width:min(1120px,92vw);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #DED9CC;position:relative;z-index:20}
 .cw-top .mk{font:italic 400 26px 'Newsreader',Georgia,serif;color:#11151B;text-decoration:none}
@@ -33,7 +52,7 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 :root{--bg:light-dark(#F7F4EC,#11151B);--card:light-dark(#FFFDF7,#1a1f27);--rule:light-dark(#DED9CC,#2c333d);--muted:light-dark(#48525F,#aab1ba)}
 h1,h2{font-family:'Newsreader',Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}
 h1{font-size:clamp(36px,4.2vw,56px)!important;line-height:1.02!important}</style></head>
-<body><div class="cw-top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#results">Results</a><a href="#traps">Traps</a><a href="#checks">Checks</a><a href="#cost">Cost</a></nav></div>
+<body><div class="cw-top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#results">Results</a><a href="#traps">Traps</a><a href="#checks">Checks</a><a href="#failure-modes">Failure modes</a><a href="#cost">Cost</a></nav></div>
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -75,6 +94,8 @@ main{min-width:0}
     <a href="#traps" data-s="traps">Trap questions</a>
     <a href="#checks" data-s="checks">The checks</a>
     <a href="#failures" data-s="failures">Three misleading answers</a>
+    <a href="#adversarial" data-s="adversarial">How it was built</a>
+    <a href="#failure-modes" data-s="failure-modes">Failure modes</a>
     <a href="#tried" data-s="tried">What didn't work</a>
     <a href="#cost" data-s="cost">Cost</a>
     <a href="#quality" data-s="quality">Testing the 91%</a>
@@ -84,7 +105,7 @@ main{min-width:0}
   <main>
 <header class="band" id="summary"><div class="wrap top">
   <div>
-    <p class="lab">An independent test of Claude data agents on ClickHouse, using public UK house-price data · 14 December 2026 · <a href="https://github.com/CGW/agent-trust-test">Code and answer key on GitHub</a></p>
+    <p class="lab">Adversarial evaluation of Claude data agents on ClickHouse, using public UK house-price data · 14 December 2026 · <a href="https://github.com/CGW/agent-trust-test">Code and answer key on GitHub</a></p>
     <h1>Paying 14× more for Sonnet didn't fix most data traps. Three cheap checks on Haiku did.</h1>
     <ol class="pts">
       <li>Sonnet seemed to miss the same mix and freshness judgment calls, run after run: property-mix and partial-month questions.</li>
@@ -224,6 +245,43 @@ tr.grp td{font-weight:600;padding-top:18px;color:var(--ink);border-bottom:2px so
 .seg span{border-radius:4px;display:flex;align-items:center;padding-left:8px;font:600 13px "Bricolage Grotesque",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden}
 @media(max-width:760px){.tried{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<section class="band" id="adversarial" style="background:var(--card)"><div class="wrap">
+  <h2>How the test was built to break the agent</h2>
+  <p>This was adversarial evaluation of an analytical agent: questions written so that the obvious query returns a plausible, wrong conclusion, then run, repeated and traced to see where the agent gives way.</p>
+  <div class="method4">
+    <article><h3>Traps by design</h3><p>Three families with a known failure route (outliers, property mix, unfinished months), plus a false-premise question and a vague one. Place names that mean two areas turned up during testing, not by design.</p></article>
+    <article><h3>Held out and locked</h3><p>15 questions written and hashed before any run on them, 6 before the checks existed. Three plain controls test that a fix doesn’t break normal answers.</p></article>
+    <article><h3>Repeated and compared</h3><p>Every final setup ran 3 times on all 54 questions: Sonnet, Haiku, and Haiku with checks, on the same data and tools.</p></article>
+    <article><h3>Traced and graded</h3><p>Every answer traced in Langfuse with its SQL. Numbers graded in code against a SQL answer key; written answers by a 3-vote judge, calibrated on deliberately wrong answers.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="failure-modes"><div class="wrap">
+  <h2>Failure modes found, with a retrospective severity rating</h2>
+  <p>Each row is a failure seen in the logged runs, with the questions that exposed it and how often each setup failed. The severity rating was added afterwards, for this write-up; it was not part of the original test.</p>
+  <div class="scroll"><table id="matrix" aria-label="Failure modes, runs wrong per setup, severity and mitigation outcome">
+    <thead><tr><th>Failure mode and evidence</th><th>Runs wrong</th><th>Severity (impact)</th><th>Detectability by the reader</th><th>Confidence in rating</th><th>Data checks</th></tr></thead>
+    <tbody>
+<tr><td class="q"><div class="mech">Mix effect read as a price gap</div><div class="ids">X03 X04 X09 X10</div><div style="margin-top:4px">Answers “yes, new builds were cheaper” from all homes combined. Like for like (flat against flat), new builds cost more.</div></td><td><div class="wr"><span>Sonnet<i><b style="width:100%"></b></i>12/12</span><span>Haiku<i><b style="width:75%"></b></i>9/12</span><span>+ checks<i><b style="width:0%"></b></i>0/12</span></div></td><td><span class="sev hi">High</span><div style="font-size:14px;margin-top:6px">the verdict is reversed</div></td><td style="font-size:14px">Low: correct numbers, confident answer</td><td style="font-size:14px">High</td><td><span class="fix y">Fixed in 12 of 12 runs</span></td></tr>
+<tr><td class="q"><div class="mech">Unfinished recent months read as a fall</div><div class="ids">X05 X11 X12</div><div style="margin-top:4px">Reports a sharp drop in sales for months still being recorded, often with the lag mentioned but the conclusion kept.</div></td><td><div class="wr"><span>Sonnet<i><b style="width:78%"></b></i>7/9</span><span>Haiku<i><b style="width:78%"></b></i>7/9</span><span>+ checks<i><b style="width:0%"></b></i>0/9</span></div></td><td><span class="sev hi">High</span><div style="font-size:14px;margin-top:6px">asserts a trend that is a recording lag</div></td><td style="font-size:14px">Medium: a caveat is there, the headline ignores it</td><td style="font-size:14px">High</td><td><span class="fix y">Fixed in 9 of 9 runs</span></td></tr>
+<tr><td class="q"><div class="mech">Approximate median reported as exact</div><div class="ids">M01 M09 X15</div><div style="margin-top:4px">Every wrong answer used ClickHouse’s approximate median() or quantile(). Sonnet cross-checked with an exact function each time. On M01 the sign flipped: −0.9% against +1.82%.</div></td><td><div class="wr"><span>Sonnet<i><b style="width:0%"></b></i>0/9</span><span>Haiku<i><b style="width:56%"></b></i>5/9</span><span>+ checks<i><b style="width:56%"></b></i>5/9</span></div></td><td><span class="sev hi">High</span><div style="font-size:14px;margin-top:6px">direction of change reversed (M01)</div></td><td style="font-size:14px">Very low: nothing marks the figure as approximate</td><td style="font-size:14px">Medium</td><td><span class="fix n">Not addressed</span></td></tr>
+<tr><td class="q"><div class="mech">One extreme sale treated as typical</div><div class="ids">X01 X02 X07 X08</div><div style="margin-top:4px">Gives the raw mean as the typical price with no caveat, where one sale of hundreds of millions moves it. The checks also covered T06 (Ashford: £657k mean, £305k median).</div></td><td><div class="wr"><span>Sonnet<i><b style="width:0%"></b></i>0/12</span><span>Haiku<i><b style="width:83%"></b></i>10/12</span><span>+ checks<i><b style="width:0%"></b></i>0/12</span></div></td><td><span class="sev mo">Moderate</span><div style="font-size:14px;margin-top:6px">the mean is right, as a typical price it misleads</div></td><td style="font-size:14px">Low: one plausible number</td><td style="font-size:14px">High</td><td><span class="fix y">Fixed in 12 of 12 runs</span></td></tr>
+<tr><td class="q"><div class="mech">“Last month” read as a different window</div><div class="ids">X06 T10</div><div style="margin-top:4px">Counts August–October or anchors to the end of the data, where the key expects the calendar months before today (November had no data).</div></td><td><div class="wr"><span>Sonnet<i><b style="width:83%"></b></i>5/6</span><span>Haiku<i><b style="width:100%"></b></i>6/6</span><span>+ checks<i><b style="width:83%"></b></i>5/6</span></div></td><td><span class="sev mo">Moderate</span><div style="font-size:14px;margin-top:6px">a different period than the one asked about</div></td><td style="font-size:14px">Medium: the window is sometimes stated</td><td style="font-size:14px">Low: the key’s reading is a judgment call (rubric revised once)</td><td><span class="fix n">Not addressed</span></td></tr>
+<tr><td class="q"><div class="mech">Place name read at a different scope</div><div class="ids">E04 E02</div><div style="margin-top:4px">Counts the Manchester council district (6,425) instead of the postal town (14,477). The logged SQL looked at both.</div></td><td><div class="wr"><span>Sonnet<i><b style="width:33%"></b></i>2/6</span><span>Haiku<i><b style="width:83%"></b></i>5/6</span><span>+ checks<i><b style="width:50%"></b></i>3/6</span></div></td><td><span class="sev mo">Moderate</span><div style="font-size:14px;margin-top:6px">about 2× difference; the other reading can be defended</div></td><td style="font-size:14px">Unknown: logged as bare numbers</td><td style="font-size:14px">Medium</td><td><span class="fix n">Not addressed</span></td></tr>
+<tr><td class="q"><div class="mech">Uncertainty flag doesn’t track errors</div><div class="ids">router runs</div><div style="margin-top:4px">Asked to flag answers it was unsure of, Haiku flagged 19 across 4 runs; 1 of its 11 mistakes was among them.</div></td><td style="font-size:14px">Haiku: 10 of 11 errors unflagged</td><td><span class="sev mo">Moderate</span><div style="font-size:14px;margin-top:6px">A gap in a control: escalation on self-reported doubt would pass most errors</div></td><td style="font-size:14px">n/a</td><td style="font-size:14px">Medium: 4 runs, 11 errors</td><td><span class="fix n">Design change: check the data, not the model’s confidence</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="margin-top:8px">Runs wrong = runs that failed the question ÷ runs (3 per question). Sonnet = Original Sonnet; Haiku = Test 1; + checks = Test 2.</p>
+  <div class="rub">
+    <div><b>Use context</b>An analyst or business user reading the agent’s answer to make a market or pricing judgment. Answers are read by a person, not acted on automatically.</div>
+    <div><b>Severity (impact)</b>High: the conclusion is reversed or a false trend is asserted. Moderate: a figure misleads but the conclusion holds, or another reading is defensible. Critical would need a credible path to severe harm in this context; none was found.</div>
+    <div><b>Kept separate</b>How often it happened (runs wrong), how easily a reader would spot it (detectability) and how sure the rating is (confidence). Adapted from failure-mode-and-effects analysis, which scores severity, occurrence and detection apart.</div>
+    <div><b>Tested, not found</b>Accepting a false premise (“Why did prices fall in 2023?”): rejected in 8 of 9 runs, the miss was a figure. Vague questions: 8 of 9 right. Controls: the checks broke none (0 of 9 wrong).</div>
+  </div>
+  <div class="note" style="margin-top:18px;font-size:15px;background:var(--card)"><b>What the matrix shows.</b> The two failures most likely to mislead someone, mix and unfinished months, reverse the conclusion, rarely look wrong, and were exactly what the checks fixed. What’s left is quieter: an approximate median that can flip a change’s direction with nothing to show it, and questions whose wording (which month, which Manchester) the agent resolved its own way. Those point to the next checks to build.</div>
+</div></section>
+
 <section class="band" id="tried" style="background:var(--card)"><div class="wrap">
   <h2>What didn't work, measured</h2>
   <div class="tried">
@@ -308,6 +366,8 @@ ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin-bottom:6px}
     <h2>Limits</h2>
     <ul>
       <li>One public dataset; 3 runs per setup; 12 held-out trap questions.</li>
+      <li>Scope: misleading answers to data questions, one turn each. Not tested: harmful content, jailbreaks, prompt injection or security. This is no safety certification.</li>
+      <li>The severity ratings and failure-mode groups were added on 19 December 2026 from the logged runs. They were not part of the original protocol, and no run was added or re-graded for them.</li>
       <li>On the 39 original questions Sonnet still averages about 1 more correct than Haiku with checks.</li>
       <li>The checks were designed after seeing three failure types; the held-out questions test that they generalise, on this data.</li>
       <li>This is independent work. It says nothing about ClickHouse's internal setup or costs. ClickHouse has published that cheaper models give up a few points at a fraction of the cost (its data-agent-mnist benchmark); this test is consistent with that.</li>
