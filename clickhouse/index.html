@@ -62,7 +62,7 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 :root{--bg:light-dark(#F7F4EC,#11151B);--card:light-dark(#FFFDF7,#1a1f27);--rule:light-dark(#DED9CC,#2c333d);--muted:light-dark(#48525F,#aab1ba)}
 h1,h2{font-family:'Newsreader',Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}
 h1{font-size:clamp(36px,4.2vw,56px)!important;line-height:1.02!important}</style></head>
-<body><div class="cw-top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#results">Results</a><a href="#traps">Traps</a><a href="#checks">Checks</a><a href="#failure-modes">Failure modes</a><a href="#cost">Cost</a></nav></div>
+<body><div class="cw-top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page"><a href="#results">Results</a><a href="#traps">Traps</a><a href="#checks">Checks</a><a href="#failure-modes">Failure modes</a><a href="#cost">Cost</a><a href="../prompt-versions/">Follow-up</a></nav></div>
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -383,6 +383,7 @@ ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin-bottom:6px}
   <div>
     <h2>Limits</h2>
     <ul>
+      <li><b>Follow-up (20 December 2026):</b> the same logs show that six runs of one unchanged prompt scored 33 to 37, so one run per prompt version is mostly noise. <a href="../prompt-versions/">Same score, different answers →</a></li>
       <li>One public dataset; 3 runs per setup; 12 held-out trap questions.</li>
       <li>Scope: misleading answers to data questions, one turn each. Not tested: harmful content, jailbreaks, prompt injection or security. This is no safety certification.</li>
       <li>The severity ratings and failure-mode groups were added on 19 December 2026 from the logged runs. They were not part of the original protocol, and no run was added or re-graded for them.</li>
