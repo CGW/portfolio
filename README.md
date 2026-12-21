@@ -9,6 +9,7 @@ One static Vercel site. Each piece of work lives in its own folder:
 - `/taste/` → The Boundaries of Taste: research page for Sunograph Edge Facets (catalogue findings, research, planned A/B test; Next Song and FirstRank as related explorations). Source copy also in CGW/next-song (branch edge-facets, public/lab.html).
 - `/clickhouse/` → ClickHouse agent eval findings page (copy of agent-trust-test.vercel.app, from github.com/CGW/agent-trust-test site/)
 - `/patente-decoded/`, `/skoolgrades/`, `/beyond-persuasion/` → case studies (staging branch `case-studies-staging`, 18 Dec 2026; branch previews disabled in vercel.json; noindex until approved). Built by scripts outside the repo; evidence ledger in the shared Drive.
+- `/skoolgrades-sync/`, `/chime-in/` → technical case studies of the two Chrome extensions (staging branch `browser-extensions-staging`, 21 Dec 2026; branch deploys disabled in vercel.json; noindex and staging banner until approved; Chime In posting claims outlined as HELD until its store listing matches the build). Built by scripts outside the repo.
 - "Products I’ve built" cards link out to the live sites (Skoolgrades, Patente Decoded, Sunograph, Chime In); no copies here.
 
 ## Add something new
