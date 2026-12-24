@@ -1,1 +1,15 @@
-{"trailingSlash": true}
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/taste/b01",
+      "destination": "/correct-numbers/",
+      "permanent": false
+    },
+    {
+      "source": "/taste/b01/(.*)",
+      "destination": "/correct-numbers/$1",
+      "permanent": false
+    }
+  ]
+}

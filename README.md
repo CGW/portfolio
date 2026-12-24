@@ -9,7 +9,7 @@ One static Vercel site. Each piece of work lives in its own folder:
 - `/ai-purchasing/` → "Does your product survive the conversation?" research (standalone page, from AI-Purchasing-Portfolio.zip)
 - `/reddit-discovery/` → Audience Potential: product concept for Reddit community discovery (synthetic data; replaces the earlier Subtxt research page, 16 Dec 2026)
 - `/taste/` → The Boundaries of Taste: research page for Sunograph Edge Facets (catalogue findings, research, planned A/B test; Next Song and FirstRank as related explorations). Source copy also in CGW/next-song (branch edge-facets, public/lab.html).
-- `/taste/b01/` → Correct Numbers, Wrong Decisions: applied AI evaluation case study (published 24 Dec 2026, cards on `/taste/` and the home page). Charts use the synthetic data of two smoke-test scenarios only. Never add scores, reviewer judgments, model rankings, reference answers or sealed evidence; the research repository stays private. noindex, like the other `/taste/` pages.
+- `/correct-numbers/` → Correct Numbers, Wrong Decisions: applied AI evaluation case study (published 24 Dec 2026, cards on `/taste/` and the home page). Charts use the synthetic data of two smoke-test scenarios only. Never add scores, reviewer judgments, model rankings, reference answers or sealed evidence; the research repository stays private. noindex. Moved from `/taste/b01/` on 24 Dec 2026; vercel.json redirects the old address.
 - `/clickhouse/` → ClickHouse agent eval findings page (copy of agent-trust-test.vercel.app, from github.com/CGW/agent-trust-test site/)
 - `/patente-decoded/`, `/skoolgrades/`, `/beyond-persuasion/` → case studies (staging branch `case-studies-staging`, 18 Dec 2026; branch previews disabled in vercel.json; noindex until approved). Built by scripts outside the repo; evidence ledger in the shared Drive.
 - `/skoolgrades-sync/`, `/chime-in/` → technical case studies of the two Chrome extensions (published 21 Dec 2026). Built by scripts outside the repo.
@@ -29,5 +29,5 @@ Standing rule: every page keeps its tracking scripts (Vercel Web Analytics and `
 ## Changelog
 | Date | Change |
 |---|---|
-| 24 Dec 2026 | Added `/taste/b01/` (Correct Numbers, Wrong Decisions) and its cards on `/taste/` and the home page. |
+| 24 Dec 2026 | Added `/correct-numbers/` (Correct Numbers, Wrong Decisions) and its cards on `/taste/` and the home page. |
 | 21 Dec 2026 | Added `/papers/` (How People Make Meaning): four research pages and an overview, five home cards with thumbnails, AI photos for the gaze and stock-image demos, the “you” patterns section, Christopher’s Magritte adaptations on the metapictures page. Homepage renamed to “Product Research & Innovation”. README deploy notes corrected (push-to-deploy, not CLI). |
