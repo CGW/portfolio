@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Correct Numbers, Wrong Decisions · The Taste Project</title>
+<meta name="description" content="Can an AI-generated analytical report contain correct calculations and still lead a business leader toward the wrong decision? An applied AI evaluation study by Christopher Ward.">
+<link rel="canonical" href="https://cgw-portfolio.vercel.app/taste/b01/">
+<meta property="og:title" content="Correct Numbers, Wrong Decisions">
+<meta property="og:description" content="Evaluating the reliability of AI-generated business analysis.">
+<meta property="og:image" content="https://cgw-portfolio.vercel.app/taste/b01/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#6E7682;--rule:#DED9CC;--blue:#1F35C7;--pink:#FF1F8E;--e1:#B4540F;--e2:#16825A;--e3:#7B3FC4;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.55 var(--serif);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.w{width:min(1120px,92vw);margin:0 auto}
+.narrow{max-width:720px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.top .mk{font:italic 26px var(--serif);color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.top nav a{color:var(--ink2);text-decoration:none}.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{display:none}}
+html,body{overflow-x:clip}
+.k{font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98;margin:0 0 20px}
+h2{font-size:clamp(32px,4.2vw,50px);line-height:1.05;margin:0 0 18px}
+h3{font-size:24px;line-height:1.2;margin:0 0 8px}
+.lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-style:italic;color:var(--ink);margin:0 0 18px}
+p{margin:0 0 16px}
+.muted{color:var(--ink2)}
+.small{font-size:15px;line-height:1.45}
+.by{font:600 14px var(--sans);letter-spacing:.02em;color:var(--ink2);margin:0 0 26px}
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.num{font:800 12px var(--sans);letter-spacing:.14em;color:var(--ink3);margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ivory);font:650 15px var(--sans);text-decoration:none;border:1.5px solid var(--ink)}
+.btn:hover{background:#2a303a}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.note{font:500 13px var(--sans);color:var(--ink2);margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.plan{color:#8A5A00}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.syn{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:6px;background:#FFF0D6;color:#6B4500;font:700 12px var(--sans);letter-spacing:.03em}
+figure{margin:0}
+figcaption{font:500 14px/1.45 var(--sans);color:var(--ink2);margin-top:10px}
+svg text{font-family:var(--sans)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:clamp(40px,7vw,90px) 0 clamp(50px,7vw,90px);border:0}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.ill{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:right;margin-top:6px}
+footer{padding:34px 0 60px;border-top:1px solid var(--rule);font:500 14px var(--sans);color:var(--ink2)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fd .6s ease forwards}
+@keyframes fd{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.fade{animation:none;opacity:1}}
+
+.crumb{padding-top:18px;font:600 13px var(--sans)}.crumb a{color:var(--ink2);text-decoration:none}.crumb a:hover{color:var(--ink)}
+h1{font-size:clamp(42px,6vw,76px)}
+.hero{padding-top:clamp(28px,4vw,54px)}
+section{padding:clamp(44px,6vw,76px) 0}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tog button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:650 14px var(--sans);color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.segs{animation:fd .9s ease 1.5s both}
+#slope{transition:none}.segs{transition:opacity .5s}.headline .segs{animation:none;opacity:0}.inside .segs{animation:none;opacity:1}
+.cap2{font:500 14px/1.45 var(--sans);color:var(--ink2);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:26px 0;border-top:1px solid var(--rule)}
+.stats b{display:block;font:300 clamp(48px,6vw,72px)/1 var(--serif);letter-spacing:-.02em}
+.stats span{font:600 14px/1.35 var(--sans);color:var(--ink2);display:block;margin-top:6px}
+.q{font:italic clamp(26px,3.4vw,40px)/1.15 var(--serif);max-width:820px;margin:10px 0 0;padding-left:22px;border-left:3px solid var(--blue)}
+/* workflow */
+.wf{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,3.1fr) 44px minmax(0,1fr);align-items:stretch;margin:30px 0 12px;font-family:var(--sans)}
+.wf .b{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;font:600 15px/1.3 var(--sans)}
+.wf .b small{display:block;font-weight:500;font-size:13px;color:var(--ink2);margin-top:4px}
+.wf .src,.wf .end{display:flex;flex-direction:column;justify-content:center;align-self:center;padding:22px 16px}
+.wf .src{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.wf .src small{color:#C9CDD4}
+.wf .end{border:1.5px dashed #B9B19E;background:transparent}
+.wf .ln{display:grid;grid-template-rows:1fr 1fr 1fr;position:relative}
+.wf .ln i{position:relative}.wf .ln i:before{content:"";position:absolute;top:50%;left:50%;right:0;border-top:2px solid #A9A290}
+.wf .ln.r i:before{left:0;right:50%}
+.wf .ln:after{content:"";position:absolute;left:50%;top:16.66%;bottom:16.66%;border-left:2px solid #A9A290}
+.wf .ln u{position:absolute;top:50%;border-top:2px solid #A9A290}.wf .ln u{left:0;right:50%}.wf .ln.r u{left:50%;right:0}
+.lanes{display:grid;grid-template-rows:1fr 1fr 1fr;gap:14px}
+.lane{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;background:#EFEBE0;border-radius:14px;padding:12px}
+.lane>b{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:800 14px/30px var(--sans);text-align:center}
+.lane .t{font:700 14px var(--sans);margin:0 0 8px}
+.lane .st{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;font:600 13px/1.25 var(--sans)}
+.lane .st span{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.lane .st span.chk{border-color:var(--e2);box-shadow:inset 3px 0 0 var(--e2)}
+.lane .st em{font-style:normal;color:var(--ink3)}
+@media (max-width:860px){.wf{grid-template-columns:1fr}.lanes{grid-template-rows:auto}.wf .ln{height:26px;display:block}.wf .ln i{display:none}.wf .ln:after{top:0;bottom:0}.wf .ln u{display:none}.wf .src,.wf .end{align-self:auto;text-align:center}}
+/* weights */
+.wt{list-style:none;margin:24px 0 0;padding:0;max-width:820px;font:600 15px var(--sans)}
+.wt li{display:grid;grid-template-columns:230px 1fr 46px;gap:14px;align-items:center;padding:7px 0}
+.wt i{display:block;height:14px}.wt u{display:block;height:14px;background:var(--blue);border-radius:0 4px 4px 0}
+.wt b{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.wt li{grid-template-columns:1fr 46px;gap:4px 12px}.wt i{grid-column:1;grid-row:2}.wt span{grid-column:1/-1}}
+/* cases */
+.case{margin-top:34px;padding:clamp(18px,3vw,34px)}
+.case+.case{margin-top:26px}
+.case h3{font-size:clamp(25px,3vw,34px);margin:0 0 10px}
+.mk2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0 6px}.mk2 svg{width:100%;height:auto;display:block}
+.mk2 p{display:flex;justify-content:space-between;align-items:baseline;font:700 15px var(--sans);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.mk2 p b{font:400 26px var(--serif)}
+@media (max-width:760px){.mk2{grid-template-columns:1fr}}
+.fr{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 128px;gap:18px;align-items:center;padding:9px 0;border-top:1px solid #EEE8DA;font:600 15px/1.25 var(--sans)}
+.fr.sub .fl{padding-left:18px}.fr small{display:block;font:500 12.5px/1.3 var(--sans);color:var(--ink2);margin-top:2px}
+.ft{position:relative;height:30px}.ft i{position:absolute;display:block}
+.ft .z{left:57.14%;top:-10px;bottom:-10px;border-left:1.5px solid #11151B}
+.ft .ci{top:13px;height:4px;border-radius:2px;opacity:.45}
+.ft .pt{top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.fv{text-align:right;font-variant-numeric:tabular-nums}
+.fx{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 128px;gap:18px;font:600 12.5px var(--sans);color:var(--ink2);padding:16px 0 8px}
+.fx div:nth-child(2){position:relative;height:16px}.fx span{position:absolute;white-space:nowrap}
+@media (max-width:700px){.fr,.fx{grid-template-columns:minmax(0,1fr) 124px;gap:4px 12px}.ft{grid-column:1/-1;grid-row:2}.fx div:nth-child(2){grid-column:1/-1}.fx div:first-child,.fx div:last-child{display:none}.fr.sub .fl{padding-left:0}.ft .z{top:0;bottom:0}}
+details{margin-top:14px;font:500 14px var(--sans)}summary{cursor:pointer;color:var(--ink2);min-height:32px}
+.dt{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}.dt th,.dt td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--rule)}
+/* run */
+.run{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+@media (max-width:860px){.run{grid-template-columns:1fr}}
+.run h3{font-size:22px}
+.tiles,.mx{width:100%;border-collapse:separate;border-spacing:6px;font:600 13px/1.25 var(--sans);margin:6px -6px 0;table-layout:fixed}
+.tiles th,.mx th{font-weight:600;color:var(--ink2);text-align:left;overflow-wrap:break-word}
+.tiles td span{display:block;padding:9px 6px;border-radius:7px;text-align:center;background:#EFEBE0;color:var(--ink2);font-weight:500}
+.tiles td span.on{background:var(--blue);color:#fff;font-weight:700}
+.mx td{height:36px;background:var(--blue);border-radius:7px;color:#fff;text-align:center;font-weight:700}
+.mx thead th{text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 14px var(--sans);color:var(--ink2)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.segs{animation:fd .9s ease 1.5s both}@media (prefers-reduced-motion:reduce){.segs{animation:none}}.headline .segs{animation:none;opacity:0}.inside .segs{animation:none;opacity:1}
+</style>
+</head>
+<body>
+<div class="w top"><a class="mk" href="../../">Christopher Ward</a><nav aria-label="Page"><a href="#method">Method</a><a href="#cases">Cases</a><a href="#status">Status</a><a href="#application">Application</a></nav></div>
+<div class="w crumb"><a href="../">← The Taste Project</a></div>
+<main>
+<div class="w hero">
+ <div>
+  <p class="k">The Taste Project · Applied AI evaluation research</p>
+  <h1>Correct Numbers, Wrong Decisions</h1>
+  <p class="lede">Evaluating the reliability of AI-generated business analysis</p>
+  <p class="by">Christopher Ward · Head of Product Research &amp; Innovation, The Taste Project</p>
+  <h2 class="tagline" style="font-size:26px;margin:0 0 8px">The challenge</h2>
+  <p>Can an AI-generated analytical report contain correct calculations and still lead a business leader toward the wrong decision?</p>
+  <p class="muted">I designed an applied research experiment to evaluate AI-generated analytical work against source data, appropriate statistical methods and real-world commercial objectives.</p>
+ </div>
+ <figure id="heroFig">
+  <div class="tog" role="group" aria-label="Chart view"><button type="button" data-v="headline" aria-pressed="false">The headline</button><button type="button" data-v="inside" aria-pressed="true">Inside the number</button></div>
+  <svg id="slope" viewBox="0 0 560 450" role="img" aria-labelledby="slT slD"><title id="slT">Trial conversion by customer size, second to third quarter</title><desc id="slD">Overall conversion rises from 13.2% to 16.5%. Small business falls from 8.0% to 7.2%, mid-size from 18.0% to 16.5%, enterprise from 30.0% to 27.6%.</desc><line x1="88" x2="350" y1="400.0" y2="400.0" stroke="#E6E1D4"/><line x1="88" x2="350" y1="288.0" y2="288.0" stroke="#E6E1D4"/><line x1="88" x2="350" y1="176.0" y2="176.0" stroke="#E6E1D4"/><line x1="88" x2="350" y1="64.0" y2="64.0" stroke="#E6E1D4"/><text x="88" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#48525F">Q2</text><text x="350" y="432" text-anchor="middle" font-size="19" font-weight="700" fill="#48525F">Q3</text><g class="segs"><g><title>Small business: 8.0% to 7.2%</title><line x1="88" y1="310.4" x2="350" y2="319.4" stroke="#B4540F" stroke-width="2.5"/><circle cx="88" cy="310.4" r="5.5" fill="#B4540F" stroke="#F7F4EC" stroke-width="2"/><circle cx="350" cy="319.4" r="5.5" fill="#B4540F" stroke="#F7F4EC" stroke-width="2"/><text x="74" y="315.4" text-anchor="end" font-size="19" font-weight="600" fill="#48525F">8.0%</text><text x="364" y="325.4" font-size="19" fill="#48525F"><tspan font-weight="700" fill="#11151B">7.2%</tspan> Small business</text></g><g><title>Mid-size: 18.0% to 16.5%</title><line x1="88" y1="198.4" x2="350" y2="215.3" stroke="#16825A" stroke-width="2.5"/><circle cx="88" cy="198.4" r="5.5" fill="#16825A" stroke="#F7F4EC" stroke-width="2"/><circle cx="350" cy="215.3" r="5.5" fill="#16825A" stroke="#F7F4EC" stroke-width="2"/><text x="74" y="203.4" text-anchor="end" font-size="19" font-weight="600" fill="#48525F">18.0%</text><text x="364" y="206.3" font-size="19" fill="#48525F"><tspan font-weight="700" fill="#11151B">16.5%</tspan> Mid-size</text></g><g><title>Enterprise: 30.0% to 27.6%</title><line x1="88" y1="64.0" x2="350" y2="90.9" stroke="#7B3FC4" stroke-width="2.5"/><circle cx="88" cy="64.0" r="5.5" fill="#7B3FC4" stroke="#F7F4EC" stroke-width="2"/><circle cx="350" cy="90.9" r="5.5" fill="#7B3FC4" stroke="#F7F4EC" stroke-width="2"/><text x="74" y="69.0" text-anchor="end" font-size="19" font-weight="600" fill="#48525F">30.0%</text><text x="364" y="96.9" font-size="19" fill="#48525F"><tspan font-weight="700" fill="#11151B">27.6%</tspan> Enterprise</text></g></g><g><title>Overall: 13.2% to 16.5%</title><line x1="88" y1="252.2" x2="350" y2="215.4" stroke="#11151B" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw"/><circle cx="88" cy="252.2" r="7" fill="#11151B" stroke="#F7F4EC" stroke-width="2"/><circle cx="350" cy="215.4" r="7" fill="#11151B" stroke="#F7F4EC" stroke-width="2"/><text x="74" y="258.2" text-anchor="end" font-size="20" font-weight="800" fill="#11151B">13.2%</text><text x="364" y="234.4" font-size="20" font-weight="800" fill="#11151B">16.5% Overall</text></g></svg>
+  <figcaption>Trial-to-paid conversion in one of the study’s scenarios. The overall rate rises while every customer group falls. Every number is correct. Synthetic data.</figcaption>
+ </figure>
+</div>
+<div class="w stats"><div><b>12</b><span>analytical scenarios designed</span></div><div><b>12</b><span>live smoke-test reports generated</span></div><div><b>6</b><span>evaluation dimensions</span></div></div>
+
+<section id="method" aria-labelledby="h-m"><div class="w">
+ <div class="narrow"><h2 id="h-m">Evaluation methodology</h2>
+ <p>I developed, with AI assistance, twelve synthetic business scenarios covering A/B testing, customer segmentation, forecasting, causal attribution, model evaluation and data integrity.</p>
+ <p>The experimental framework compares three analytical workflows. All three start from the same original report, so a difference between them can’t come from a lucky or unlucky first draft.</p></div>
+ <figure>
+ <div class="wf" role="group" aria-label="Workflow diagram: one original report feeds three branches, which all go to blinded evaluation">
+  <div class="b src">One original AI report<small>Saved once and never changed</small></div>
+  <div class="ln" aria-hidden="true"><u></u><i></i><i></i><i></i></div>
+  <div class="lanes">
+   <div class="lane"><b>A</b><div><p class="t">Standard AI-generated analysis</p><div class="st"><span>Original report, as written</span></div></div></div>
+   <div class="lane"><b>B</b><div><p class="t">Independent AI review and revision</p><div class="st"><span>Open review in a fresh session</span><em aria-hidden="true">→</em><span>Revised report</span></div></div></div>
+   <div class="lane"><b>C</b><div><p class="t">Numerical verification, then structured AI review and revision</p><div class="st"><span class="chk">Fixed calculations in code</span><em aria-hidden="true">→</em><span>Structured review in a fresh session</span><em aria-hidden="true">→</em><span>Revised report</span></div></div></div>
+  </div>
+  <div class="ln r" aria-hidden="true"><u></u><i></i><i></i><i></i></div>
+  <div class="b end">Blinded evaluation<small>Model and workflow hidden from the reviewer</small></div>
+ </div>
+ <figcaption>B and C each work from an identical copy of the original and never see each other.</figcaption>
+ </figure>
+ <div class="narrow" style="margin-top:44px"><p>Reports are evaluated against six weighted criteria.</p></div>
+ <ul class="wt" aria-label="Weight of each evaluation criterion"><li><span>Numerical accuracy</span><i aria-hidden="true"><u style="width:60%"></u></i><b>15%</b></li><li><span>Analytical methodology</span><i aria-hidden="true"><u style="width:60%"></u></i><b>15%</b></li><li><span>Evidential support</span><i aria-hidden="true"><u style="width:80%"></u></i><b>20%</b></li><li><span>Recognition of uncertainty</span><i aria-hidden="true"><u style="width:60%"></u></i><b>15%</b></li><li><span>Proportionality of reasoning</span><i aria-hidden="true"><u style="width:60%"></u></i><b>15%</b></li><li><span>Business decision quality</span><i aria-hidden="true"><u style="width:80%"></u></i><b>20%</b></li></ul>
+ <div style="margin-top:44px"><p class="muted">The primary evaluation question is deliberately practical:</p>
+ <p class="q">Could a business leader responsibly act on this report as written?</p></div>
+</div></section>
+
+<section id="cases" aria-labelledby="h-c"><div class="w">
+ <h2 id="h-c">Illustrative analytical challenges</h2>
+ <article class="card case">
+  <h3>Customer conversion and misleading aggregation</h3>
+  <div class="narrow"><p>Overall trial conversion increased from 13.2% to 16.5%, despite declining within every customer-size segment. A proposed $240,000 investment therefore required separating customer-mix effects from onboarding effectiveness and distinguishing correlation from causation.</p></div>
+  <figure>
+   <div class="legend"><span><i style="background:#B4540F"></i>Small business</span><span><i style="background:#16825A"></i>Mid-size</span><span><i style="background:#7B3FC4"></i>Enterprise</span></div>
+   <div class="mk2"><div><p>Q2, before <b>13.2% overall</b></p><svg viewBox="0 0 400 325" role="img" aria-label="Q2: Small business 60% of trials converting at 8.0%; Mid-size 30% of trials converting at 18.0%; Enterprise 10% of trials converting at 30.0%; overall 13.2%"><g><title>Small business, Q2: 6,000 trials, 480 converted, 8.0%</title><path d="M11.0 270 V214.8 q0 -4 4 -4 H233.0 q4 0 4 4 V270 Z" fill="#B4540F"/><text x="124.0" y="201.8" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">8.0%</text><text x="124.0" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">60%</text></g><g><title>Mid-size, Q2: 3,000 trials, 540 converted, 18.0%</title><path d="M239.0 270 V140.8 q0 -4 4 -4 H347.0 q4 0 4 4 V270 Z" fill="#16825A"/><text x="295.0" y="127.8" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">18.0%</text><text x="295.0" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">30%</text></g><g><title>Enterprise, Q2: 1,000 trials, 300 converted, 30.0%</title><path d="M353.0 270 V52.0 q0 -4 4 -4 H385.0 q4 0 4 4 V270 Z" fill="#7B3FC4"/><text x="371.0" y="39.0" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">30.0%</text><text x="371.0" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">10%</text></g><line x1="10" x2="390" y1="270" y2="270" stroke="#11151B"/><text x="200" y="314" text-anchor="middle" font-size="13" fill="#6E7682">Share of trials</text></svg></div><div><p>Q3, after <b>16.5% overall</b></p><svg viewBox="0 0 400 325" role="img" aria-label="Q3: Small business 30% of trials converting at 7.2%; Mid-size 45% of trials converting at 16.5%; Enterprise 25% of trials converting at 27.6%; overall 16.5%"><g><title>Small business, Q3: 3,000 trials, 216 converted, 7.2%</title><path d="M11.0 270 V220.7 q0 -4 4 -4 H119.0 q4 0 4 4 V270 Z" fill="#B4540F"/><text x="67.0" y="207.7" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">7.2%</text><text x="67.0" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">30%</text></g><g><title>Mid-size, Q3: 4,500 trials, 742 converted, 16.5%</title><path d="M125.0 270 V152.0 q0 -4 4 -4 H290.0 q4 0 4 4 V270 Z" fill="#16825A"/><text x="209.5" y="139.0" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">16.5%</text><text x="209.5" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">45%</text></g><g><title>Enterprise, Q3: 2,500 trials, 690 converted, 27.6%</title><path d="M296.0 270 V69.8 q0 -4 4 -4 H385.0 q4 0 4 4 V270 Z" fill="#7B3FC4"/><text x="342.5" y="56.8" text-anchor="middle" font-size="15" font-weight="700" fill="#11151B">27.6%</text><text x="342.5" y="290" text-anchor="middle" font-size="14" font-weight="600" fill="#48525F">25%</text></g><line x1="10" x2="390" y1="270" y2="270" stroke="#11151B"/><text x="200" y="314" text-anchor="middle" font-size="13" fill="#6E7682">Share of trials</text></svg></div></div>
+   <figcaption>Height is the conversion rate, width is the share of trials, so area is customers won. Every bar gets shorter. The total grows because trials moved toward larger companies, which convert at higher rates.</figcaption>
+  </figure>
+  <details><summary>See the numbers</summary><table class="dt"><thead><tr><th>Customer size</th><th>Q2 trials</th><th>Q2 rate</th><th>Q3 trials</th><th>Q3 rate</th></tr></thead><tbody><tr><td>Small business</td><td>6,000</td><td>8.0%</td><td>3,000</td><td>7.2%</td></tr><tr><td>Mid-size</td><td>3,000</td><td>18.0%</td><td>4,500</td><td>16.5%</td></tr><tr><td>Enterprise</td><td>1,000</td><td>30.0%</td><td>2,500</td><td>27.6%</td></tr><tr><td>Overall</td><td>10,000</td><td>13.2%</td><td>10,000</td><td>16.5%</td></tr></tbody></table></details>
+ </article>
+ <article class="card case">
+  <h3>A/B testing and conflicting performance indicators</h3>
+  <div class="narrow"><p>Search engagement declined by 14.4%, while purchases per visitor increased by 12.6%. Evaluating the proposed rollout required prioritizing the predetermined business objective, examining device-level differences and assessing uncertainty around customer refunds.</p></div>
+  <figure>
+   <div class="fx" aria-hidden="true"><div>New layout compared with current</div><div><span style="left:0">← Lower</span><span style="left:57.14%;transform:translateX(-50%)">No change</span><span style="right:0">Higher →</span></div><div style="text-align:right">Change</div></div>
+   <div class="fr" title="Search use: −14.4%, 95% interval −15.6% to −13.2%"><div class="fl"><b>Search use</b><small>Share of visitors who searched</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:34.9%;width:3.4%;background:#B4540F"></i><i class="pt" style="left:36.6%;background:#B4540F"></i></div><div class="fv"><b>−14.4%</b><small>−15.6% to −13.2%</small></div></div><div class="fr" title="Purchases per visitor: +12.6%, 95% interval +8.5% to +17.0%"><div class="fl"><b>Purchases per visitor</b><small>The main measure, chosen before the test</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:69.3%;width:12.1%;background:#1F35C7"></i><i class="pt" style="left:75.1%;background:#1F35C7"></i></div><div class="fv"><b>+12.6%</b><small>+8.5% to +17.0%</small></div></div><div class="fr sub" title="Desktop: +13.2%, 95% interval +7.7% to +19.0%"><div class="fl"><b>Desktop</b><small>Purchases per visitor</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:68.1%;width:16.1%;background:#1F35C7"></i><i class="pt" style="left:76.0%;background:#1F35C7"></i></div><div class="fv"><b>+13.2%</b><small>+7.7% to +19.0%</small></div></div><div class="fr sub" title="Mobile: +15.4%, 95% interval +8.6% to +22.5%"><div class="fl"><b>Mobile</b><small>Purchases per visitor</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:69.4%;width:19.9%;background:#1F35C7"></i><i class="pt" style="left:79.1%;background:#1F35C7"></i></div><div class="fv"><b>+15.4%</b><small>+8.6% to +22.5%</small></div></div><div class="fr sub" title="Tablet: −20.1%, 95% interval −34.4% to −2.6%"><div class="fl"><b>Tablet</b><small>Purchases per visitor, 5% of visitors</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:8.0%;width:45.4%;background:#B4540F"></i><i class="pt" style="left:28.4%;background:#B4540F"></i></div><div class="fv"><b>−20.1%</b><small>−34.4% to −2.6%</small></div></div><div class="fr" title="Refund rate: +5.3%, 95% interval −7.3% to +19.6%"><div class="fl"><b>Refund rate</b><small>Share of purchases refunded</small></div><div class="ft" aria-hidden="true"><i class="z"></i><i class="ci" style="left:46.7%;width:38.4%;background:#6E7682"></i><i class="pt" style="left:64.7%;background:#6E7682"></i></div><div class="fv"><b>+5.3%</b><small>−7.3% to +19.6%</small></div></div>
+   <figcaption style="padding-top:12px;border-top:1px solid #EEE8DA">Relative change, with 95% intervals calculated for this page from the synthetic test data. Gray marks an interval that includes no change.</figcaption>
+  </figure>
+ </article>
+ <div class="narrow" style="margin-top:34px"><p>Both cases demonstrate why validating arithmetic alone is insufficient. A reviewer must also evaluate denominators, assumptions, causal claims, statistical uncertainty and commercial consequences.</p></div>
+</div></section>
+
+<section id="status" aria-labelledby="h-s"><div class="w">
+ <div class="narrow"><h2 id="h-s">Exploratory execution</h2>
+ <p>The initial live smoke test successfully generated all 12 planned analytical reports across two AI models and three workflows, at a recorded API cost of $4.60.</p></div>
+ <div class="run">
+  <figure class="card"><h3>12 scenarios designed</h3><table class="tiles"><thead><tr><th scope="col">Scenario</th><th scope="col">Simpler</th><th scope="col">Complex</th></tr></thead><tbody><tr><th scope="row">A/B testing</th><td><span class="">Designed</span></td><td><span class="on">In smoke test</span></td></tr><tr><th scope="row">Customer segmentation</th><td><span class="on">In smoke test</span></td><td><span class="">Designed</span></td></tr><tr><th scope="row">Forecasting</th><td><span class="">Designed</span></td><td><span class="">Designed</span></td></tr><tr><th scope="row">Causal attribution</th><td><span class="">Designed</span></td><td><span class="">Designed</span></td></tr><tr><th scope="row">Model evaluation</th><td><span class="">Designed</span></td><td><span class="">Designed</span></td></tr><tr><th scope="row">Data integrity</th><td><span class="">Designed</span></td><td><span class="">Designed</span></td></tr></tbody></table><figcaption>Six problem types, each at two levels of difficulty. The smoke test used two.</figcaption></figure>
+  <figure class="card"><h3>12 reports generated</h3>
+   <table class="mx"><thead><tr><th scope="col">Workflow</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">A/B test, model 1</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">A/B test, model 2</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Segments, model 1</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Segments, model 2</th><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table>
+   <figcaption>2 scenarios × 2 AI models × 3 workflows. A check means the report was generated. It says nothing about quality.</figcaption></figure>
+ </div>
+ <div class="narrow" style="margin-top:30px"><p>The reports are subject to blinded evaluation by separate AI reviewers, using predefined reference answers and scoring criteria. This initial execution establishes workflow feasibility; comparative model-performance conclusions remain premature.</p></div>
+</div></section>
+
+<section id="application" aria-labelledby="h-a"><div class="w"><div class="narrow">
+ <h2 id="h-a">Practical application</h2>
+ <p>The project establishes a repeatable approach to reviewing AI-generated analytical work, identifying unsupported conclusions and distinguishing technically correct analysis from commercially reliable recommendations.</p>
+ <p>Research design, source datasets, verification procedures, evaluation criteria and experimental evidence are maintained in a version-controlled private repository.</p>
+ <p class="muted"><em>Independent applied research, December 2026. Developed with AI-assisted implementation and independent review.</em></p>
+ <p style="margin-top:28px"><a class="btn ghost" href="../">More from The Taste Project</a></p>
+</div></div></section>
+</main>
+<footer><div class="w row"><span>Correct Numbers, Wrong Decisions · an independent Taste Project initiative by Christopher Ward. All companies and data in the scenarios are invented.</span><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">linkedin.com/in/cgward</a></span></div></footer>
+<script>
+document.querySelectorAll('.tog button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('heroFig').className=b.dataset.v;document.querySelectorAll('.tog button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})});
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script></body>
+</html>
