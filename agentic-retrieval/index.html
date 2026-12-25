@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>When the Searcher Is an AI Agent · Agentic retrieval case study · Christopher Ward</title>
+<meta name="description" content="How two commercial SaaS products, Skoolgrades and Chime In, use agentic retrieval: what the agent retrieves, when it stops, when it abstains, how it is bounded, and how it will be evaluated. A product and research case study by Christopher Ward.">
+<link rel="canonical" href="https://cgw-portfolio.vercel.app/agentic-retrieval/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cgw-portfolio.vercel.app/agentic-retrieval/">
+<meta property="og:title" content="When the Searcher Is an AI Agent">
+<meta property="og:description" content="Designing agentic retrieval for commercial SaaS products: Skoolgrades and Chime In.">
+<meta property="og:image" content="https://cgw-portfolio.vercel.app/agentic-retrieval/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three stages: human search, conventional RAG, and agentic retrieval with evaluate, retrieve again or abstain, verify and human approval">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the Searcher Is an AI Agent">
+<meta name="twitter:description" content="Designing agentic retrieval for commercial SaaS products: Skoolgrades and Chime In.">
+<meta name="twitter:image" content="https://cgw-portfolio.vercel.app/agentic-retrieval/og.jpg">
+<meta name="author" content="Christopher Ward">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#6E7682;--rule:#DED9CC;--blue:#1F35C7;
+/* the four roles, used in every diagram */
+--det:#4E5866;--detf:#ECE8DC;--ai:#1F35C7;--aif:#E7EAFB;--ev:#A84D0C;--evf:#FBEBDC;--hu:#13774F;--huf:#DDF1E7;--bad:#B3261E;--badf:#FBE4E1;
+--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.55 var(--serif);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.w{width:min(1120px,92vw);margin:0 auto}
+.narrow{max-width:720px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.top .mk{font:italic 26px var(--serif);color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.top nav a{color:var(--ink2);text-decoration:none}.top nav a:hover{color:var(--ink)}
+@media (max-width:760px){.top nav{display:none}}
+.crumb{padding-top:18px;font:600 13px var(--sans)}.crumb a{color:var(--ink2);text-decoration:none}.crumb a:hover{color:var(--ink)}
+.k{font:800 13px var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6.4vw,80px);line-height:.98;margin:0 0 20px}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.06;margin:0 0 18px}
+h3{font-size:clamp(22px,2.4vw,27px);line-height:1.2;margin:34px 0 10px}
+h4{font:700 15px var(--sans);letter-spacing:.01em;margin:0 0 6px}
+.lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-style:italic;margin:0 0 18px}
+p{margin:0 0 16px}
+.muted{color:var(--ink2)}
+.small{font-size:15px;line-height:1.45}
+.by{font:600 14px var(--sans);letter-spacing:.02em;color:var(--ink2);margin:0 0 26px}
+section{padding:clamp(48px,7vw,92px) 0;border-top:1px solid var(--rule)}
+.num{font:800 12px var(--sans);letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+figure{margin:30px 0 0}
+figcaption{font:500 14px/1.45 var(--sans);color:var(--ink2);margin-top:12px;max-width:820px}
+.figt{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
+.ill{display:inline-block;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#6B4500;background:#FFF0D6;border-radius:5px;padding:3px 8px;margin-left:6px;vertical-align:2px}
+.meas{background:#DDF1E7;color:#0E5A3B}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.q{font:italic clamp(24px,3.2vw,38px)/1.18 var(--serif);max-width:860px;margin:6px 0 0;padding-left:22px;border-left:3px solid var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ivory);font:650 15px var(--sans);text-decoration:none;border:1.5px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+ul.tight{margin:0 0 16px;padding-left:22px}ul.tight li{margin:0 0 6px}
+
+/* status pills */
+.st{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;font:700 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap;vertical-align:2px}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.live{color:var(--hu)}.st.test{color:#8A5A00}.st.prop{color:#6B3BB0}.st.pend{color:var(--ink3)}
+.stline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font:600 13.5px var(--sans);color:var(--ink2);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;border:1.5px solid}
+.l-det{background:var(--detf);border-color:var(--det)!important}.l-ai{background:var(--aif);border-color:var(--ai)!important}.l-ev{background:var(--evf);border-color:var(--ev)!important}.l-hu{background:var(--huf);border-color:var(--hu)!important}
+
+/* node */
+.n{display:inline-block;padding:9px 12px;border-radius:10px;border:1.5px solid;font:650 14px/1.25 var(--sans);background:var(--card)}
+.n small{display:block;font-weight:500;font-size:12.5px;opacity:.85;margin-top:2px}
+.n.det{background:var(--detf);border-color:var(--det);color:#232a33}
+.n.ai{background:var(--aif);border-color:var(--ai);color:#14227F}
+.n.ev{background:var(--evf);border-color:var(--ev);color:#6A3006}
+.n.hu{background:var(--huf);border-color:var(--hu);color:#0B4A31}
+.n.bad{background:var(--badf);border-color:var(--bad);color:#7A1812}
+.n.skip{background:transparent;border-style:dashed;border-color:#A39C8A;color:var(--ink2)}
+.n.dec{border-width:2.5px}
+
+/* horizontal flow (wraps; vertical on small screens) */
+ol.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:10px}
+ol.flow>li{display:flex;align-items:center}
+ol.flow>li:not(:last-child)::after{content:"→";font:700 18px var(--sans);color:#9A9381;margin:0 9px}
+ol.flow>li.back::after{content:"↺";}
+@media (max-width:640px){ol.flow{row-gap:8px}ol.flow>li:not(:last-child)::after{font-size:15px;margin:0 6px}.n{padding:7px 9px;font-size:13px}.n small{font-size:11.5px}.arch>.tag{font-size:10.5px;right:14px;line-height:1.3}.arch{padding-top:44px}}
+
+/* hero stages */
+.stages{display:grid;gap:14px}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center;padding:16px;border-radius:14px;background:#EFEBE0}
+.stage.ag{background:var(--card);border:1.5px solid var(--ai);box-shadow:0 1px 0 var(--rule)}
+.stage h4{font-size:16px;margin:0}
+.stage p{font:500 13px/1.35 var(--sans);color:var(--ink2);margin:4px 0 0}
+.ag .fork{display:inline-flex;flex-direction:column;gap:4px}
+.ag .fork .n{display:block}
+@media (max-width:760px){.stage{grid-template-columns:1fr;gap:10px}}
+
+/* stat strip */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:24px;border-top:1px solid var(--rule)}
+.facts b{display:block;font:300 clamp(36px,4.6vw,56px)/1 var(--serif);letter-spacing:-.02em}
+.facts span{display:block;font:600 13.5px/1.35 var(--sans);color:var(--ink2);margin-top:8px}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;padding:clamp(24px,4vw,50px) 0 10px;align-items:start}
+.hero aside{font:500 15px/1.5 var(--sans);color:var(--ink2);border-left:3px solid var(--rule);padding-left:18px;margin-top:8px}
+.hero aside b{color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:20px}}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.prin .card{display:flex;flex-direction:column}
+.prin .card .lt{font:800 13px var(--sans);color:var(--blue);letter-spacing:.1em;margin:0 0 6px}
+.prin .card h3{margin:0 0 8px;font-size:23px}
+.prin .card p{font-size:16.5px;line-height:1.5;margin:0 0 10px}
+.prin .card .ex{margin-top:auto;font:500 13.5px/1.45 var(--sans);color:var(--ink2);border-top:1px solid #EEE8DA;padding-top:10px}
+.prin .card.wide{grid-column:1/-1}
+@media (max-width:760px){.prin{grid-template-columns:1fr}}
+
+/* matrix */
+.mtx{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--sans);margin-top:8px}
+.mtx th,.mtx td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.mtx thead th{font:800 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-bottom:2px solid var(--ink)}
+.mtx tbody th{font-weight:700;color:var(--ink2);width:22%}
+.mtx td{width:39%}
+.mtx tr.hl td{background:#FBF8EF}
+@media (max-width:700px){.mtx thead{display:none}.mtx,.mtx tbody,.mtx tr,.mtx th,.mtx td{display:block;width:auto!important}.mtx tr{padding:12px 0;border-bottom:1px solid var(--rule)}.mtx th,.mtx td{border:0;padding:4px 0}.mtx tbody th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}.mtx td::before{content:attr(data-p);display:block;font:800 12px var(--sans);color:var(--blue);letter-spacing:.06em}}
+
+/* lanes */
+.arch{position:relative;border:2px dashed #8E8776;border-radius:18px;padding:34px clamp(12px,2vw,22px) 18px;margin-top:8px}
+.arch>.tag{position:absolute;top:-13px;left:18px;background:var(--ivory);padding:0 10px;font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.lane{border-radius:12px;background:#EFEBE0;padding:14px;margin-bottom:14px}
+.lane h4{margin:0 0 10px;color:var(--ink2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lane .meta{font:500 13px/1.4 var(--sans);color:var(--ink2);margin:10px 0 0}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:6px}
+.out .card{font:500 14px/1.45 var(--sans)}
+@media (max-width:700px){.out{grid-template-columns:1fr}}
+.ro{display:inline-block;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--det);border:1.5px solid var(--det);border-radius:6px;padding:2px 7px;margin-left:6px}
+
+/* decision loop */
+.loop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+.spine{list-style:none;margin:0;padding:0;counter-reset:s}
+.spine>li{position:relative;padding:0 0 18px 46px}
+.spine>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--ivory);font:800 13px/30px var(--sans);text-align:center}
+.spine>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:38px;bottom:2px;border-left:2px solid #B9B19E}
+.spine .n{display:block}
+.spine .why{font:500 13.5px/1.45 var(--sans);color:var(--ink2);margin:6px 0 0}
+.spine .yes{font:800 12px var(--sans);color:var(--hu);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0}
+.branch{border:1.5px solid var(--ai);border-radius:14px;padding:18px;background:var(--card)}
+.branch .no{font:800 12px var(--sans);color:var(--bad);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.branch ol.flow{margin-bottom:12px}
+.counter{display:flex;gap:6px;margin:6px 0 12px;font:700 12.5px var(--sans);color:var(--ink2);align-items:center;flex-wrap:wrap}
+.counter u{display:inline-block;text-decoration:none;width:26px;height:26px;border-radius:6px;border:1.5px solid var(--det);background:var(--detf);text-align:center;line-height:23px}
+@media (max-width:860px){.loop{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.modes .card{font:500 14.5px/1.45 var(--sans)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.dots i{width:16px;height:16px;border-radius:4px;background:var(--evf);border:1.5px solid var(--ev)}
+.dots.dq i.qq{background:var(--detf);border-color:var(--det)}
+.dots .gap{width:10px;border:0;background:none}
+@media (max-width:700px){.modes{grid-template-columns:1fr}}
+
+/* similarity scale */
+.scale{margin-top:10px;font:600 13px var(--sans)}
+.srow{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid #EEE8DA}
+.srow .lab{font:600 14px/1.3 var(--sans)}.srow .lab small{display:block;font-weight:500;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.trk{position:relative;height:34px;background:linear-gradient(90deg,#EFEBE0,#EFEBE0);border-radius:6px}
+.trk i{position:absolute;display:block}
+.trk .band{top:9px;height:16px;border-radius:4px}
+.trk .tick{top:3px;bottom:3px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.trk .dot{top:12px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink2)}
+.trk .thr{top:-4px;bottom:-4px;border-left:2px dashed var(--bad)}
+.axis{position:relative;height:20px;margin-left:246px;color:var(--ink3);font:600 12px var(--sans)}
+.axis span{position:absolute;transform:translateX(-50%)}
+@media (max-width:700px){.srow{grid-template-columns:1fr;gap:6px}.axis{margin-left:0}}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.ba .card h4{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ba .card .res{font:300 34px/1 var(--serif);margin:14px 0 4px}
+.ba .card .rs{font:600 13px var(--sans);color:var(--ink2)}
+.bar{height:14px;border-radius:7px;background:#EFEBE0;overflow:hidden;display:flex;margin:12px 0 4px}
+.bar i{display:block;height:100%}
+@media (max-width:760px){.ba{grid-template-columns:1fr}}
+
+/* economics list */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ledger .card ul{margin:8px 0 0;padding-left:20px;font:500 14.5px/1.5 var(--sans)}
+.ledger .card ul li{margin-bottom:4px}
+.ledger .zero li::marker{content:"○  "}
+.ledger .some li::marker{content:"●  ";color:var(--ev)}
+@media (max-width:760px){.ledger{grid-template-columns:1fr}}
+
+/* trust grid */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.trust div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;font:500 14px/1.45 var(--sans)}
+.trust b{display:block;font-size:14.5px;margin-bottom:4px}
+@media (max-width:860px){.trust{grid-template-columns:1fr 1fr}}@media (max-width:520px){.trust{grid-template-columns:1fr}}
+
+/* status columns */
+.stcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.stcols ul{list-style:none;margin:10px 0 0;padding:0;font:500 14.5px/1.45 var(--sans)}
+.stcols li{padding:7px 0;border-top:1px solid #EEE8DA}
+@media (max-width:700px){.stcols{grid-template-columns:1fr}}
+
+/* scorecards (reusable results component) */
+.sc{width:100%;border-collapse:collapse;font:500 14.5px/1.4 var(--sans)}
+.sc th,.sc td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.sc thead th{font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-bottom:2px solid var(--ink)}
+.sc tbody th{font-weight:700;white-space:nowrap}
+.sc td.r{min-width:110px}
+.res-p{display:inline-block;padding:4px 10px;border-radius:6px;border:1.5px dashed #A39C8A;color:var(--ink3);font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.res-v{font:400 24px/1 var(--serif)}
+.res-v small{display:block;font:600 12px var(--sans);color:var(--ink2);margin-top:4px}
+.sc .tgt{font-weight:700}
+@media (max-width:760px){.sc thead{display:none}.sc,.sc tbody,.sc tr,.sc th,.sc td{display:block}.sc tr{padding:12px 0;border-bottom:1px solid var(--rule)}.sc th,.sc td{border:0;padding:3px 0}.sc td::before{content:attr(data-l);display:block;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}}
+.asof{font:600 13px var(--sans);color:var(--ink2);margin:12px 0 0}
+
+/* three sources */
+.three{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.grp{border-radius:14px;padding:14px;background:#EFEBE0}
+.grp>h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+.grp .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.src{background:var(--evf);border:1.5px solid var(--ev);border-radius:12px;padding:14px;font:500 13.5px/1.45 var(--sans);color:#4A2203;height:100%}
+.src b{display:block;font-size:16px;color:#6A3006}
+.src em{display:block;font:italic 16px/1.3 var(--serif);color:var(--ink);margin:6px 0 8px}
+.funnel{text-align:center;font:700 22px var(--sans);color:#9A9381;margin:8px 0}
+.wfbox{border:1.5px solid var(--ai);border-radius:14px;padding:16px;background:var(--card)}
+.wfbox h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ai);margin:0 0 10px}
+@media (max-width:760px){.three{grid-template-columns:1fr}.grp .two{grid-template-columns:1fr}.src{height:auto}}
+
+/* paths */
+.paths{display:grid;gap:14px}
+.path{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--rule)}
+.path h4{margin:0 0 12px}
+
+/* edits loop */
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.sig .card{font:500 14.5px/1.45 var(--sans)}
+.wt{height:10px;border-radius:5px;background:var(--hu);margin:10px 0 4px}
+@media (max-width:700px){.sig{grid-template-columns:1fr}}
+.pref{display:inline-block;margin-top:4px;font:800 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--hu);color:#fff;border-radius:4px;padding:2px 6px}
+
+/* controls */
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.ctl div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink2)}
+.ctl b{display:block;font:400 28px/1.05 var(--serif);color:var(--ink);margin-bottom:6px}
+@media (max-width:860px){.ctl{grid-template-columns:1fr 1fr}}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:20px}
+.lessons article{padding:22px 0;border-top:1px solid var(--rule)}
+.lessons h3{margin:0 0 10px}
+.lessons p{font-size:17px}
+.lessons .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;font:500 13.5px/1.4 var(--sans);color:var(--ink2);margin-top:10px}
+.lessons .pair div{border-left:3px solid var(--rule);padding-left:10px}
+.lessons .pair b{display:block;color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:860px){.lessons{grid-template-columns:1fr}}
+
+/* economics svg */
+.econ svg{width:100%;height:auto;display:block;max-width:900px}
+.econ text{font-family:var(--sans)}
+
+/* career */
+.career{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.career li{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;position:relative;font:500 14px/1.45 var(--sans);color:var(--ink2)}
+.career li .who{display:inline-block;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 7px;margin-bottom:10px}
+.career li h4{font:400 22px/1.15 var(--serif);color:var(--ink);margin:0 0 6px}
+.career li a{font-weight:700}
+.career li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font:700 18px var(--sans);color:#9A9381;background:var(--ivory);width:12px;text-align:center}
+@media (max-width:860px){.career{grid-template-columns:1fr}.career li:not(:last-child)::after{content:"↓";right:auto;left:22px;top:auto;bottom:-20px;transform:none}}
+
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.related a{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);font:650 14px var(--sans);color:var(--ink);text-decoration:none}
+.related a:hover{border-color:var(--ink)}
+details{margin-top:16px;font:500 15px/1.5 var(--sans)}summary{cursor:pointer;color:var(--ink2);min-height:32px;font-weight:700}
+details ul{padding-left:20px}details li{margin-bottom:8px}
+footer{padding:34px 0 60px;border-top:1px solid var(--rule);font:500 14px var(--sans);color:var(--ink2)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<div class="w top"><a class="mk" href="../">Christopher Ward</a><nav aria-label="Page sections"><a href="#framework">Framework</a><a href="#skoolgrades">Skoolgrades</a><a href="#chime-in">Chime In</a><a href="#synthesis">Synthesis</a><a href="#status">Status</a></nav></div>
+<div class="w crumb"><a href="../">← Portfolio</a></div>
+<main>
+
+<!-- ============ HERO ============ -->
+<div class="w hero">
+ <div>
+  <p class="k">The Taste Project · Product and research case study</p>
+  <h1>When the Searcher Is an AI&nbsp;Agent</h1>
+  <p class="lede">Designing agentic retrieval for commercial SaaS products</p>
+  <p class="by">Christopher Ward · Head of Product Research &amp; Innovation, The Taste Project · December 2026</p>
+  <p>For much of my career, I designed search and discovery systems for people. More recently, I've been designing retrieval systems in which the searcher is an AI agent.</p>
+  <p>That changes the problem.</p>
+  <p>A person can look at a set of search results and decide whether they have found enough information. An AI agent needs a mechanism for making that judgment itself: whether the evidence is relevant, sufficient and trustworthy, whether another search is worth performing, and whether it should proceed at all.</p>
+  <p>I've been exploring these questions through two commercial SaaS products, Skoolgrades and Chime In. Both use retrieval to inform AI decisions, but each asks the agent to find a different kind of evidence.</p>
+ </div>
+ <aside>
+  <p><b>My role.</b> I designed the product requirements, retrieval workflows, evaluation criteria and commercial tradeoffs, and built both products with Claude as an engineering partner.</p>
+  <p><b>What this page is.</b> A design record, not a results report. Each part is marked as live, in test, proposed or pending. No retrieval, acceptance, latency or cost result is claimed before it is measured.</p>
+  <div class="stline"><span class="st live"><i></i>Live</span><span class="st test"><i></i>Owner test</span><span class="st prop"><i></i>Proposed</span><span class="st pend"><i></i>Pending</span></div>
+ </aside>
+</div>
+
+<div class="w">
+ <p class="num" style="margin-top:34px">Central thesis</p>
+ <p class="q">When the searcher is an AI agent, retrieval becomes part of the reasoning process rather than simply a way to supply information.</p>
+
+ <!-- VISUAL 1 -->
+ <figure aria-labelledby="v1cap">
+  <p class="figt">Figure 1 · From human search to agentic retrieval</p>
+  <div class="legend" aria-label="Colour key used in every diagram on this page">
+   <span><i class="l-det"></i>Deterministic software</span><span><i class="l-ai"></i>AI judgment</span><span><i class="l-ev"></i>Retrieved evidence</span><span><i class="l-hu"></i>Human decision</span>
+  </div>
+  <div class="stages">
+   <div class="stage">
+    <div><h4>Human search</h4><p>The person decides when they have enough.</p></div>
+    <ol class="flow" aria-label="Human search steps"><li><span class="n det">Query</span></li><li><span class="n ev">Ranked results</span></li><li><span class="n hu">Human judgment</span></li><li><span class="n hu">Action</span></li></ol>
+   </div>
+   <div class="stage">
+    <div><h4>Conventional RAG</h4><p>Whatever is retrieved goes straight into generation.</p></div>
+    <ol class="flow" aria-label="Conventional RAG steps"><li><span class="n det">Query</span></li><li><span class="n ev">Retrieve</span></li><li><span class="n ai">Generate</span></li><li><span class="n det">Output</span></li></ol>
+   </div>
+   <div class="stage ag">
+    <div><h4>Agentic retrieval</h4><p>Judgment and stopping decisions move inside the retrieval loop.</p></div>
+    <ol class="flow" aria-label="Agentic retrieval steps"><li><span class="n det">Objective</span></li><li><span class="n ev">Retrieve</span></li><li><span class="n ai dec">Evaluate evidence</span></li><li><span class="fork"><span class="n ai">Proceed</span><span class="n ai">Retrieve again <small>bounded</small></span><span class="n ai">Abstain</span></span></li><li><span class="n det">Verify</span></li><li><span class="n hu">Human approval</span></li></ol>
+   </div>
+  </div>
+  <figcaption id="v1cap">The two new steps are “evaluate evidence” and the three-way decision after it. The objective is not maximum retrieval or maximum autonomy. It is sufficient evidence to support a useful, defensible next action.</figcaption>
+ </figure>
+
+ <div class="facts">
+  <div><b>2</b><span>commercial products, two kinds of evidence: earlier answers, and situational and personal context</span></div>
+  <div><b>109/109</b><span>posts indexed in the Skoolgrades community, the first live retrieval index</span></div>
+  <div><b>≤ 2</b><span>query rewrites before Skoolgrades abstains. Chime In allows one automatic rewrite</span></div>
+  <div><b>0</b><span>comparative results claimed. Both evaluations are designed and pending</span></div>
+ </div>
+</div>
+
+<!-- ============ FRAMEWORK ============ -->
+<section id="framework" aria-labelledby="h-fw"><div class="w">
+ <div class="narrow">
+  <p class="num">01 · The common design framework</p>
+  <h2 id="h-fw">Seven principles, applied twice</h2>
+  <p>Traditional search helps people find relevant material. Conventional RAG retrieves material and passes it to a generation model. Agentic retrieval adds decisions: what information is needed, which mechanism to use, whether the material actually answers the question, whether another search is justified, when to stop, when to abstain, and what must be checked before anything reaches the user.</p>
+  <p>Both products were designed against the same seven principles.</p>
+ </div>
+ <div class="prin">
+  <div class="card"><p class="lt">A</p><h3>Retrieval serves a decision</h3><p>The purpose is not to find semantically similar content. Similarity is evidence, not the decision itself.</p><p class="ex"><b>Skoolgrades:</b> does an earlier post answer this member's question?<br><b>Chime In:</b> is this conversation worth joining, and is this reply appropriate?</p></div>
+  <div class="card"><p class="lt">B</p><h3>Retrieve selectively</h3><p>Retrieval costs something even when an embedding or vector search has no API charge: latency, storage, context tokens, operational complexity and the chance of pulling in irrelevant evidence.</p><p class="ex"><b>Skoolgrades</b> bounds rewrites and retries. <b>Chime In</b> proposes skipping lookups that can't contribute, such as reply memory for a new user.</p></div>
+  <div class="card"><p class="lt">C</p><h3>Separate deterministic operations from AI judgment</h3><p>Database scoping, vector ranking, access control, fixed rules and iteration limits are handled in code. AI is used for semantic relevance, contextual fit, voice and whether evidence is sufficient.</p><p class="ex">This split is an architectural choice and a commercial one: deterministic steps are cheap, predictable and testable.</p></div>
+  <div class="card"><p class="lt">D</p><h3>Make abstention a valid outcome</h3><p>An agent should never have to produce an answer or reply simply because it searched.</p><p class="ex"><b>Skoolgrades:</b> no suitable earlier answer means an explicit “no past answer found”.<br><b>Chime In:</b> a thread can be rejected, or a draft withheld.</p></div>
+  <div class="card"><p class="lt">E</p><h3>Bound agent autonomy</h3><p>A loop without a stopping rule consumes resources and produces less predictable output. The agent decides inside a fixed structure.</p><p class="ex"><b>Skoolgrades:</b> at most two query rewrites.<br><b>Chime In:</b> one automatic rewrite after a failed draft check.</p></div>
+  <div class="card"><p class="lt">F</p><h3>Keep the human at the point of consequence</h3><p>Neither system publishes a generated reply on its own. The person keeps authority over what is said in their name.</p><p class="ex">Skoolgrades' retrieval tool is read-only. Chime In posts only text the user has explicitly approved.</p></div>
+  <div class="card wide"><p class="lt">G</p><h3>Evaluate outcomes, not retrieval activity</h3><p>More documents retrieved, more model calls and more generated text are not success metrics. The test is whether retrieval contributed to the intended outcome: a grounded answer, an appropriate reply, or a defensible decision not to act.</p></div>
+ </div>
+
+ <!-- VISUAL 2 -->
+ <figure aria-labelledby="v2cap">
+  <p class="figt">Figure 2 · Shared principles, different decisions</p>
+  <table class="mtx">
+   <thead><tr><th scope="col">Dimension</th><th scope="col">Skoolgrades · Answered Before</th><th scope="col">Chime In · Context before generation</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Primary problem</th><td data-p="Skoolgrades">Members repeat questions that were already answered</td><td data-p="Chime In">Finding and joining relevant conversations</td></tr>
+    <tr><th scope="row">Retrieval objective</th><td data-p="Skoolgrades">Find an existing answer</td><td data-p="Chime In">Find contextual evidence for a useful reply</td></tr>
+    <tr><th scope="row">Evidence sources</th><td data-p="Skoolgrades">Earlier posts in the same community</td><td data-p="Chime In">Threads, approved replies, community rules and past outcomes</td></tr>
+    <tr class="hl"><th scope="row">AI judgment</th><td data-p="Skoolgrades">Does this source answer the question?</td><td data-p="Chime In">Is this thread suitable, and does the draft fit?</td></tr>
+    <tr><th scope="row">Iteration</th><td data-p="Skoolgrades">Reformulate the query and retrieve again</td><td data-p="Chime In">Check a draft, rewrite it if flagged</td></tr>
+    <tr class="hl"><th scope="row">Stopping rule</th><td data-p="Skoolgrades">At most two retrieval retries, then abstain</td><td data-p="Chime In">One automatic rewrite</td></tr>
+    <tr><th scope="row">Trust boundary</th><td data-p="Skoolgrades">Source citation and owner review</td><td data-p="Chime In">Per-user isolation and explicit approval</td></tr>
+    <tr><th scope="row">Intended success</th><td data-p="Skoolgrades">Useful, grounded answers</td><td data-p="Chime In">Appropriate, authentic replies</td></tr>
+    <tr class="hl"><th scope="row">Feature status</th><td data-p="Skoolgrades"><span class="st live"><i></i>Live</span> Connector retrieval<br><span class="st pend"><i></i>Pending</span> Evaluation</td><td data-p="Chime In"><span class="st prop"><i></i>Proposed</span> Specification complete, feature not launched<br><span class="st test"><i></i>Owner test</span> One reply-memory slice, since 25 Dec</td></tr>
+   </tbody>
+  </table>
+  <figcaption id="v2cap">The same principles produce different designs because the decisions differ. Skoolgrades asks whether a fact already exists. Chime In asks whether and how a particular person should speak in a particular place.</figcaption>
+ </figure>
+</div></section>
+
+<!-- ============ SKOOLGRADES ============ -->
+<section id="skoolgrades" aria-labelledby="h-sg"><div class="w">
+ <div class="narrow">
+  <p class="num">02 · Case study one</p>
+  <p class="k">Skoolgrades · Answered Before</p>
+  <h2 id="h-sg">Making a community's own answers findable at the moment they're needed</h2>
+  <div class="stline"><span class="st live"><i></i>Retrieval live</span><span class="st pend"><i></i>Evaluation pending</span></div>
+  <h3>The user problem</h3>
+  <p>Online communities build up valuable answers over time, yet members keep asking questions that were already addressed. Keyword search misses many of those earlier posts because people describe the same problem in different words.</p>
+  <p>The opportunity is to make existing community knowledge useful at the moment another member needs it, without the owner having to remember every past thread.</p>
+  <h3>The product approach</h3>
+  <p>Answered Before finds recent questions that are unanswered or lightly answered, retrieves earlier posts from the same community that may answer them, and helps the owner prepare a short reply that cites the source. It searches only communities that the signed-in account owns or administers.</p>
+  <p>In the current connector, the owner's own Claude session does the agentic part: it judges the retrieved evidence, rewrites the query when nothing fits, and drafts the reply. Skoolgrades does the deterministic part: scoping, embedding and ranking.</p>
+
+  <h3>Architectural decisions, in plain language</h3>
+  <ul class="tight">
+   <li><b>Postgres with pgvector</b> holds the index, beside the posts it describes. No new database vendor.</li>
+   <li><b>gte-small embeddings, 384 dimensions,</b> run by Supabase's built-in inference in an Edge Function. Text never leaves the platform for an embedding API.</li>
+   <li><b>Half-precision vectors,</b> about 0.8 KB per post (384 values × 2 bytes).</li>
+   <li><b>One embedding per post.</b> The original text stays in the source table, so the index holds no copy of it. Long posts embed the title and opening text; chunking is a later step.</li>
+   <li><b>Content hashing.</b> A post is embedded again only if its text has changed.</li>
+   <li><b>Six-hourly refresh</b> for communities that have been indexed.</li>
+   <li><b>Exact cosine search, not approximate.</b> A single community holds at most a few thousand posts, so a full scan takes milliseconds. Approximate nearest-neighbour indexes are unnecessary at this size, and they can lose recall when results are filtered to one community, which is exactly how every query here is filtered.</li>
+   <li><b>Community isolation enforced on the server,</b> inside the database function, failing closed. The agent can't widen its own scope.</li>
+   <li><b>A read-only connector tool,</b> with source-linked drafts: every draft points at the earlier post it relies on.</li>
+  </ul>
+ </div>
+
+ <!-- VISUAL 3 -->
+ <figure aria-labelledby="v3cap">
+  <p class="figt">Figure 3 · Indexing and retrieval architecture <span class="st live" style="margin-left:6px"><i></i>Live</span></p>
+  <div class="legend"><span><i class="l-det"></i>Deterministic</span><span><i class="l-ai"></i>AI judgment</span><span><i class="l-ev"></i>Evidence</span><span><i class="l-hu"></i>Human</span></div>
+  <div class="arch">
+   <span class="tag">Tenant boundary · one community, resolved on the server</span>
+   <div class="lane">
+    <h4>Indexing lane · runs on a schedule</h4>
+    <ol class="flow" aria-label="Indexing steps"><li><span class="n ev">Community posts</span></li><li><span class="n det">Content hash <small>skip if unchanged</small></span></li><li><span class="n det">Embedding function <small>gte-small · 384 dims</small></span></li><li><span class="n det">pgvector <small>half precision</small></span></li><li class="back"><span class="n det">Scheduled refresh <small>every 6 hours</small></span></li></ol>
+   </div>
+   <div class="lane" style="background:#E9ECF8">
+    <h4>Retrieval lane · the connector tool <span class="ro">Read-only</span></h4>
+    <ol class="flow" aria-label="Retrieval steps"><li><span class="n det">Open question</span></li><li><span class="n det">Community-scoped vector search <small>exact cosine</small></span></li><li><span class="n ev">Candidate earlier posts</span></li><li><span class="n ai dec">AI relevance judgment</span></li><li><span class="n ai">Rewrite and retry <small>if needed, ≤ 2</small></span></li><li><span class="n ai">Cited draft or abstention</span></li></ol>
+   </div>
+  </div>
+  <div class="out">
+   <div class="card" style="border-color:var(--hu)"><span class="n hu" style="margin-bottom:8px">Owner review</span><br>The owner sees the question, the earlier post and the draft, then posts, edits or discards it. <b>Posting is outside the connector's authority:</b> the tool can read and rank, never publish.</div>
+   <div class="card"><b>What never leaves the boundary.</b> Tool output carries no member names, IDs or email addresses. Questions and candidates are always drawn from the same community, and only posts written before the question can be offered as its answer.</div>
+  </div>
+  <figcaption id="v3cap">The dashed line is enforced in the database, not in the prompt. Every step inside it except the AI judgments is deterministic and testable.</figcaption>
+ </figure>
+
+ <!-- VISUAL 4 -->
+ <figure aria-labelledby="v4cap">
+  <p class="figt">Figure 4 · The bounded decision loop</p>
+  <div class="loop">
+   <ol class="spine">
+    <li><span class="n det">Identify an open member question</span><p class="why">A recent post that asks something and has 0–2 comments. Owner and admin posts are excluded.</p></li>
+    <li><span class="n ev">Retrieve candidate earlier posts</span><p class="why">Ranked by cosine similarity within the community.</p></li>
+    <li><span class="n ai dec">Judge: does any candidate actually answer the question?</span><p class="why">Read the content. The similarity score is a ranking, not proof.</p><p class="yes">Yes ↓</p></li>
+    <li><span class="n ai">Draft a source-linked reply, under 80 words</span><p class="why">Answers in one or two sentences and links the earlier post. No source, no draft.</p></li>
+    <li><span class="n hu">Present the draft and its source to the owner</span><p class="why">The owner judges the match, not the score.</p></li>
+   </ol>
+   <div class="branch" aria-label="What happens when no candidate answers">
+    <p class="no">No candidate answers ↓</p>
+    <ol class="flow" aria-label="Retry branch"><li><span class="n ai">Reformulate the query <small>plainer or different words</small></span></li><li class="back"><span class="n ev">Retrieve again <small>back to step 3</small></span></li></ol>
+    <div class="counter" aria-label="Retry limit: at most two retries">Retries allowed <u>1</u><u>2</u> then stop</div>
+    <span class="n ai" style="display:block">Abstain: “no past answer found”</span>
+    <p class="small muted" style="margin:10px 0 0;font-family:var(--sans)">Never invent an answer. An abstention is a correct outcome when the community hasn't answered this before.</p>
+   </div>
+  </div>
+  <div class="modes">
+   <div class="card"><h4>Mode 1 · Open questions</h4>The first call returns up to <b>three open questions</b>, each with <b>three candidate earlier posts</b>.
+    <div class="dots dq" aria-hidden="true"><i class="qq"></i><i></i><i></i><i></i><i class="gap"></i><i class="qq"></i><i></i><i></i><i></i><i class="gap"></i><i class="qq"></i><i></i><i></i><i></i></div>
+    Candidates must predate the question, and the question itself is excluded.</div>
+   <div class="card"><h4>Mode 2 · Explicit query</h4>A rewritten query, or the owner's own question, returns <b>five candidate posts</b>.
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    This is the mode the agent uses to retry.</div>
+  </div>
+  <figcaption id="v4cap">Semantic similarity decides what the agent reads. Answer sufficiency, judged on the content, decides what it does. The two modes return different numbers of candidates on purpose: a broad first pass across several questions, then a deeper look at one.</figcaption>
+ </figure>
+
+ <!-- similarity -->
+ <div class="narrow">
+  <h3 id="similarity">The similarity problem</h3>
+  <p>One observation from the build changed the design. gte-small similarity scores bunch together: candidates returned during the build clustered roughly between 0.79 and 0.93, and that range included unrelated posts.</p>
+  <p>A high score is therefore not evidence that an earlier post answers the question. A fixed threshold would either let unrelated posts through or reject real answers phrased differently. So the agent reads the retrieved content and decides, and the tool tells it so.</p>
+ </div>
+ <figure aria-labelledby="v5cap">
+  <p class="figt">Figure 5 · Why a fixed threshold fails</p>
+  <div class="scale" role="img" aria-label="Similarity scale from 0.6 to 1.0. Candidates seen in the build: about 0.79 to 0.93. All post pairs in the indexed community, measured 25 December: minimum 0.71, middle 90 percent 0.77 to 0.90, median 0.84, maximum 0.98. An illustrative fixed threshold at 0.85 falls in the middle of the crowd.">
+   <div class="srow"><div class="lab">Candidates returned in the build <small>observed range, related and unrelated</small></div><div class="trk"><i class="band" style="left:47.5%;width:35%;background:var(--ev);opacity:.55"></i></div></div>
+   <div class="srow"><div class="lab">Every pair of posts in the indexed community <span class="ill meas">Measured</span><small>5,886 pairs · middle 90% shaded · median marked</small></div><div class="trk"><i class="dot" style="left:27.25%"></i><i class="band" style="left:41.75%;width:32%;background:var(--det);opacity:.45"></i><i class="tick" style="left:58.75%"></i><i class="dot" style="left:95.25%"></i></div></div>
+   <div class="srow"><div class="lab">A fixed cut-off <span class="ill">Illustrative</span><small>any line here splits the crowd</small></div><div class="trk"><i class="band" style="left:41.75%;width:32%;background:var(--det);opacity:.2"></i><i class="thr" style="left:62.5%"></i></div></div>
+   <div class="axis" aria-hidden="true"><span style="left:0%">0.60</span><span style="left:25%">0.70</span><span style="left:50%">0.80</span><span style="left:75%">0.90</span><span style="left:100%">1.00</span></div>
+  </div>
+  <figcaption id="v5cap">Middle row measured on 25 December 2026 across all posts in the indexed community (post-to-post cosine similarity: minimum 0.71, median 0.84, 90% of pairs between 0.77 and 0.90). Most pairs of posts are unrelated, yet almost all of them score above 0.75. That is why relevance is judged on the content. The bottom row is illustrative only.</figcaption>
+ </figure>
+
+ <!-- backfill -->
+ <div class="narrow">
+  <h3>A production engineering lesson: the embedding backfill</h3>
+  <p>Indexing a community means embedding every earlier post once. The Edge Function that runs the model has a small CPU budget per call, and the first design didn't respect it.</p>
+ </div>
+ <figure aria-labelledby="v6cap">
+  <p class="figt">Figure 6 · Adapting to an operational constraint</p>
+  <div class="ba">
+   <div class="card" style="border-color:var(--bad)">
+    <h4>First attempt <span class="n bad" style="padding:3px 8px;font-size:12px">Failed</span></h4>
+    <ol class="flow" aria-label="First attempt"><li><span class="n det">Batches of 15</span></li><li><span class="n bad">CPU limit hit</span></li><li><span class="n bad">Stopped</span></li></ol>
+    <div class="bar" role="img" aria-label="55 of 109 posts embedded before failure"><i style="width:50.5%;background:var(--det)"></i></div>
+    <p class="rs">55 of 109 posts embedded before the function hit its CPU limit</p>
+   </div>
+   <div class="card" style="border-color:var(--hu)">
+    <h4>Revised implementation <span class="n hu" style="padding:3px 8px;font-size:12px">Indexed</span></h4>
+    <ol class="flow" aria-label="Revised implementation"><li><span class="n det">Batches of 4</span></li><li><span class="n det">Save each row as it's embedded</span></li><li><span class="n det">Bounded retry on HTTP 546</span></li></ol>
+    <div class="bar" role="img" aria-label="All 109 of 109 posts embedded"><i style="width:50.5%;background:var(--det)"></i><i style="width:49.5%;background:var(--hu)"></i></div>
+    <p class="rs">The remaining 58 posts embedded in 41 seconds · 109 of 109 indexed</p>
+   </div>
+  </div>
+  <figcaption id="v6cap">Three changes made the job resumable rather than faster: smaller batches stay inside the CPU budget, saving row by row means a cut-off call loses nothing, and HTTP 546 (the platform's resource-limit error) triggers a capped retry instead of a failure. This is a record of one run, not a controlled benchmark, so no throughput improvement is claimed.</figcaption>
+ </figure>
+
+ <!-- economics -->
+ <div class="narrow">
+  <h3>Commercial economics</h3>
+  <p>Two choices keep the marginal cost of the live path low: Supabase's built-in embedding inference instead of a paid embedding API, and the customer's own Claude session, through the connector, instead of a model Skoolgrades pays for. Low is not zero.</p>
+ </div>
+ <div class="ledger">
+  <div class="card"><h4>No incremental charge to Skoolgrades</h4><ul class="zero"><li>Embedding-model API</li><li>Vector-search API</li><li>Drafting model (the owner's Claude writes the draft)</li></ul></div>
+  <div class="card"><h4>Costs that still exist</h4><ul class="some"><li>Database storage and compute, and Edge Function invocations</li><li>Scheduled refresh jobs</li><li>The customer's own Claude usage</li><li>Owner labelling time for the evaluation</li><li>A future paid in-app drafting path, <b>not yet built</b>, with its own model cost</li></ul></div>
+ </div>
+ <p class="small muted" style="max-width:720px;margin-top:14px;font-family:var(--sans)">The hidden cost is trust. A confident wrong draft damages it more than a missing one, which is why drafts never post without the owner and always show their source.</p>
+
+ <!-- trust -->
+ <div class="narrow"><h3>Trust and privacy, enforced in the architecture</h3><p>None of these depends on the agent following instructions.</p></div>
+ <div class="trust">
+  <div><b>Server-side community resolution</b>The server decides which community a session may see. The agent never supplies it.</div>
+  <div><b>Community-scoped database functions</b>The search function checks scope itself and fails closed.</div>
+  <div><b>Restricted database access</b>The index table has no public or user-level read policy. Reads go only through the scoped function.</div>
+  <div><b>No member identities in output</b>No member names, IDs or email addresses in what the tool returns.</div>
+  <div><b>Source citations</b>Every draft links the earlier post, so the owner checks the evidence.</div>
+  <div><b>No autonomous posting</b>The tool is read-only. Posting is always the owner's act.</div>
+ </div>
+ <p class="small muted" style="max-width:720px;margin-top:14px;font-family:var(--sans)"><b>Open policy decision.</b> Links to the community's own posts are included in tool output today, because they are the citations. Whether that holds beyond admin accounts is undecided and will be settled before wider rollout.</p>
+
+ <!-- status -->
+ <h3>Current status</h3>
+ <div class="stcols">
+  <div class="card"><span class="st live"><i></i>Live</span><ul><li>Vector storage and exact search</li><li>Embedding function</li><li>Backfill and six-hourly refresh pipeline</li><li>Read-only connector retrieval tool</li><li>Owner and admin posts excluded from open questions</li><li>Skoolgrades community indexed, 109 of 109 posts</li></ul></div>
+  <div class="card"><span class="st pend"><i></i>Pending</span><ul><li>Tech Mastery backfill (started, not complete)</li><li>Hand-labelled evaluation dataset</li><li>Classic versus agentic retrieval comparison</li><li>Wider rollout beyond admin accounts</li><li>In-app drafting interface and paid-model path</li></ul></div>
+ </div>
+</div></section>
+
+<!-- ============ SKOOLGRADES EVAL ============ -->
+<section id="sg-eval" aria-labelledby="h-sge"><div class="w">
+ <div class="narrow">
+  <p class="num">03 · Skoolgrades evaluation design</p>
+  <h2 id="h-sge">Does the agentic loop earn its extra calls?</h2>
+  <p>Evaluation is a product decision here, not an appendix. The agentic loop costs more calls than a single search. It is worth shipping only if it finds answers the single search misses, or abstains where the single search would have offered a wrong match.</p>
+  <p>The planned dataset has <b>30 answerable questions</b>, each paired with the earlier post that answers it, and <b>10 questions with no suitable earlier answer</b>. Two conditions are compared on the same 40:</p>
+  <ul class="tight"><li><b>Classic retrieval.</b> One search using the original question.</li><li><b>Agentic retrieval.</b> Retrieve, judge, reformulate and retry up to twice.</li></ul>
+ </div>
+ <figure aria-labelledby="v7cap">
+  <p class="figt">Figure 7 · Evaluation scorecard <span class="st pend" style="margin-left:6px"><i></i>All results pending</span></p>
+  <div class="card">
+   <table class="sc" data-results="skoolgrades">
+    <thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Target</th><th scope="col">Classic</th><th scope="col">Agentic</th></tr></thead>
+    <tbody>
+     <tr data-m="recall5"><th scope="row">Recall@5</th><td data-l="What it measures">Whether the known answer appears among five retrieved candidates (30 answerable questions)</td><td data-l="Target" class="tgt">At least 70%</td><td data-l="Classic" class="r" data-c="classic"><span class="res-p">Pending</span></td><td data-l="Agentic" class="r" data-c="agentic"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="abstain"><th scope="row">Abstention</th><td data-l="What it measures">Whether the system correctly declines the 10 unanswerable questions</td><td data-l="Target" class="tgt">Tracked</td><td data-l="Classic" class="r" data-c="classic"><span class="res-p">Pending</span></td><td data-l="Agentic" class="r" data-c="agentic"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="usable"><th scope="row">Usable drafts</th><td data-l="What it measures">Share of drafts the owner would post with no or light edits</td><td data-l="Target" class="tgt">At least 60%</td><td data-l="Classic" class="r" data-c="classic"><span class="res-p">Pending</span></td><td data-l="Agentic" class="r" data-c="agentic"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="cost"><th scope="row">Cost per draft</th><td data-l="What it measures">Model spend attributable to drafting, reported separately for each cost boundary (below)</td><td data-l="Target" class="tgt">At most $0.005</td><td data-l="Classic" class="r" data-c="classic"><span class="res-p">Pending</span></td><td data-l="Agentic" class="r" data-c="agentic"><span class="res-p">Pending</span></td></tr>
+    </tbody>
+   </table>
+   <p class="asof" data-asof="skoolgrades">No measurements yet. Results will be added here when the labelled set has been run.</p>
+  </div>
+  <figcaption id="v7cap"><b>Two cost boundaries.</b> On the connector path, drafting runs in the owner's own Claude session, so the model cost falls on the customer's plan and Skoolgrades' drafting cost is zero by construction. The $0.005 target applies to the proposed paid in-app path, where Skoolgrades pays for the model. The two will be reported separately, never averaged.</figcaption>
+ </figure>
+</div></section>
+
+<!-- ============ CHIME IN ============ -->
+<section id="chime-in" aria-labelledby="h-ci"><div class="w">
+ <div class="narrow">
+  <p class="num">04 · Case study two</p>
+  <p class="k">Chime In · Context before generation</p>
+  <h2 id="h-ci">Finding the right conversations, and replying as yourself</h2>
+  <div class="stline"><span class="st live"><i></i>Product in live beta</span><span class="st prop"><i></i>Agentic retrieval proposed</span><span class="st test"><i></i>One slice in owner test</span></div>
+  <h3>The user problem</h3>
+  <p>Small business owners and coaches grow by taking part helpfully in relevant online conversations. Doing it by hand takes hours. Generic AI-written replies can be repetitive, inappropriate, promotional, or unlike the owner's voice.</p>
+  <p>The existing drafting workflow has four gaps:</p>
+  <ul class="tight"><li>Keyword matching misses relevant conversations.</li><li>Drafting has no lasting memory of what the user approved and how they wrote it.</li><li>Repeat checks lack enough history to catch reused wording.</li><li>Community rules and past mistakes aren't reliably carried forward.</li></ul>
+  <h3>The product approach</h3>
+  <p>The proposed architecture adds three distinct evidence sources before drafting. Each lookup answers a different question, and the agent uses the answers to decide whether to proceed and how to draft.</p>
+ </div>
+
+ <!-- VISUAL 8 -->
+ <figure aria-labelledby="v8cap">
+  <p class="figt">Figure 8 · Three retrieval systems, one decision <span class="st prop" style="margin-left:6px"><i></i>Proposed</span></p>
+  <div class="three">
+   <div class="grp"><h4>Retrieving conversations · what to join</h4>
+    <div class="src"><b>Find threads</b><em>Which conversations are worth joining?</em>Semantic relevance, momentum, freshness, and competition for attention.</div>
+   </div>
+   <div class="grp"><h4>Retrieving context · how to compose</h4>
+    <div class="two">
+     <div class="src"><b>Similar past replies</b><em>How has this person responded in comparable situations?</em>Approved replies, the user's edits, and earlier writing examples.</div>
+     <div class="src"><b>Community context</b><em>What are the rules here, and what happened before?</em>Rules, restrictions and past outcomes.</div>
+    </div>
+   </div>
+  </div>
+  <div class="funnel" aria-hidden="true">↓</div>
+  <div class="wfbox"><h4>Bounded drafting workflow</h4>
+   <ol class="flow" aria-label="Drafting workflow"><li><span class="n ev">Evidence gathering</span></li><li><span class="n ai dec">Suitability decision</span></li><li><span class="n ai">Draft</span></li><li><span class="n det">Repeat and rule check</span></li><li><span class="n ai">One rewrite <small>if flagged</small></span></li><li><span class="n hu">User approval</span></li></ol>
+  </div>
+  <figcaption id="v8cap">The first source finds the conversation. The other two supply evidence used to compose the reply in it. Keeping them separate matters: a thread can be highly relevant to someone's expertise and still be the wrong place to post.</figcaption>
+ </figure>
+
+ <div class="narrow">
+  <h3>The agent loop</h3>
+  <p>The proposed daily workflow:</p>
+  <ol class="tight">
+   <li>Find candidate conversations.</li><li>Decide whether each is worth joining.</li><li>Retrieve community context where useful.</li><li>Retrieve relevant past replies where available.</li><li>Draft in the user's voice.</li><li>Check for repetition and rule violations.</li><li>Rewrite once if flagged.</li><li>Present to the user for approval.</li><li>Store the approved or edited text, with consent.</li>
+  </ol>
+  <p>The agent can choose whether a lookup is useful. The order of the major steps stays fixed. That is deliberate: bounded agency, not open-ended autonomous orchestration.</p>
+ </div>
+
+ <!-- VISUAL 9 -->
+ <figure aria-labelledby="v9cap">
+  <p class="figt">Figure 9 · Selective retrieval and early exit <span class="ill">Illustrative paths</span></p>
+  <div class="paths">
+   <div class="path"><h4>Established user, established community</h4>
+    <ol class="flow" aria-label="Full path"><li><span class="n ev">Retrieve thread</span></li><li><span class="n ev">Retrieve community context</span></li><li><span class="n ev">Retrieve reply memory</span></li><li><span class="n ai">Draft</span></li><li><span class="n det">Check</span></li><li><span class="n hu">Approve</span></li></ol></div>
+   <div class="path"><h4>New user: nothing to remember yet</h4>
+    <ol class="flow" aria-label="New user path"><li><span class="n ev">Retrieve thread</span></li><li><span class="n ev">Retrieve community context</span></li><li><span class="n skip">Reply memory skipped <small>no approved replies yet</small></span></li><li><span class="n ai">Draft</span></li><li><span class="n det">Check</span></li><li><span class="n hu">Approve</span></li></ol></div>
+   <div class="path"><h4>Unsuitable thread: exit early</h4>
+    <ol class="flow" aria-label="Early exit path"><li><span class="n ev">Retrieve thread</span></li><li><span class="n ev">Community context <small>restrictions identified</small></span></li><li><span class="n ai dec">Reject thread</span></li><li><span class="n skip">No memory lookup, no draft</span></li></ol></div>
+  </div>
+  <figcaption id="v9cap">Illustrative paths through the proposed architecture. Conditional lookup selection has not launched. The early exit saves a lookup, a model call and, more importantly, a reply that shouldn't exist.</figcaption>
+ </figure>
+
+ <div class="narrow">
+  <h3>Learning from human edits</h3>
+  <p>This is the design's main differentiator. The system is meant to learn not from the text the AI generated, but from the difference between the generated draft and the text the user finally approved.</p>
+  <p>Edited replies carry more weight because they hold stronger evidence of what the user prefers. Treating every approval as equally informative is a trap: a user may approve a merely adequate draft, and a system that learns from that will reinforce bland writing.</p>
+ </div>
+
+ <!-- VISUAL 10 -->
+ <figure aria-labelledby="v10cap">
+  <p class="figt">Figure 10 · Human approval as a learning loop</p>
+  <ol class="flow" aria-label="Learning loop"><li><span class="n ai">Draft</span></li><li><span class="n hu">User edits<br><span class="pref">Preference signal</span></span></li><li><span class="n hu">Approved final reply</span></li><li><span class="n det">Consent-controlled memory</span></li><li><span class="n ev">Future retrieval</span></li><li class="back"><span class="n ai">Better-informed draft</span></li></ol>
+  <div class="sig">
+   <div class="card"><h4>Approved unchanged</h4>Weak evidence. It may mean “good”, or only “good enough”.<div class="wt" style="width:35%;opacity:.55"></div><span class="small muted">lower weight</span></div>
+   <div class="card"><h4>Edited, then approved</h4>Strong evidence. The edit shows what the user wanted and the draft lacked.<div class="wt" style="width:85%"></div><span class="small muted">higher weight</span></div>
+  </div>
+  <figcaption id="v10cap">This is retrieval-based personalization: past replies are looked up and shown to the drafting model as examples. No model is fine-tuned or trained by reinforcement learning, and the user can switch memory off.</figcaption>
+ </figure>
+
+ <div class="narrow">
+  <h3>Architectural decisions</h3>
+  <p>The proposal uses the shared Postgres and pgvector store that already holds community data, rather than a separate edge vector service.</p>
+  <ul class="tight"><li><b>Benefit:</b> reuse of existing community data.</li><li><b>Benefit:</b> one vector store and one embedding pipeline.</li><li><b>Benefit:</b> less duplication and operational complexity.</li><li><b>Tradeoff:</b> more dependence on the shared database's availability.</li></ul>
+  <p>The retrieval layer is meant to stay independent of the drafting interface, so the same lookups can serve drafting in a connector session or on the server.</p>
+  <h3>Cost and operational controls</h3>
+  <p>The aim is predictable cost and explainable output in a subscription product, where a heavy user must not turn into an unbounded bill.</p>
+ </div>
+ <div class="ctl">
+  <div><b>Skip</b>lookups that can't contribute</div>
+  <div><b>Batch</b>retrieval operations</div>
+  <div><b>3</b>voice examples per draft, at most</div>
+  <div><b>300</b>characters per example, at most</div>
+  <div><b>1</b>automatic rewrite</div>
+  <div><b>30 days</b>proposed pruning of community posts</div>
+  <div><b>Lock</b>the embedding model before large-scale indexing</div>
+  <div><b>Skool</b>first, for automated outcome checking</div>
+ </div>
+
+ <div class="narrow">
+  <h3>Privacy and approval</h3>
+  <p>The proposed trust model, treated as <b>launch requirements</b> rather than verified capabilities:</p>
+  <ul class="tight"><li>Explicit opt-in for reply memory.</li><li>Per-user isolation.</li><li>Controls to view, export and delete memory.</li><li>Retention until deletion, or 90 days after cancellation.</li><li>No storage of other people's private messages.</li><li>Explicit approval before posting, and only the approved text may be posted.</li></ul>
+  <p class="small muted" style="font-family:var(--sans)"><b>Not yet settled.</b> The specification says reply memory should hold only the user's final text and the thread link, but it also describes storing the draft beside the final text, which is what measuring edits requires. Until that is resolved, this page makes no data-minimization claim.</p>
+
+  <h3>Current status</h3>
+  <p>Chime In itself is a live beta, sold as usage credits: $29 for 1,000 credits. Its infrastructure already includes pgvector and a collected corpus of about 83,000 external community posts and 19,000 comments. None of that corpus has been embedded yet.</p>
+  <p>The agentic retrieval enhancement is specified, not launched. Since the specification was written, one slice has entered an <b>owner-only test</b> (25 December 2026): approved replies are saved, up to three are offered as voice examples, edited replies rank higher, and a draft that reuses a run of five or more words from a reply in the last 60 days gets one rewrite. That test matches past replies by shared words rather than embeddings, and it doesn't yet have the view, export and delete controls listed above, which is one reason it is limited to owner accounts.</p>
+ </div>
+</div></section>
+
+<!-- ============ CHIME IN EVAL ============ -->
+<section id="ci-eval" aria-labelledby="h-cie"><div class="w">
+ <div class="narrow">
+  <p class="num">05 · Chime In evaluation design</p>
+  <h2 id="h-cie">Approval without edits is the outcome that matters</h2>
+  <p>For Chime In, the useful question isn't whether retrieval found similar text. It's whether the user could send the draft as written. A reply approved without edits means the system understood the conversation, the place and the person. Edit size measures how far it missed when it did miss.</p>
+  <p>The proposed test compares two weeks with retrieval against two weeks without it, on the founder's account. It is exploratory, not a randomized controlled experiment: time-period effects, changing thread populations and the user adapting to the tool can all move the numbers.</p>
+ </div>
+ <figure aria-labelledby="v11cap">
+  <p class="figt">Figure 11 · Evaluation scorecard <span class="st pend" style="margin-left:6px"><i></i>All results pending</span></p>
+  <div class="card">
+   <table class="sc" data-results="chimein">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Intended direction</th><th scope="col">Without retrieval</th><th scope="col">With retrieval</th></tr></thead>
+    <tbody>
+     <tr data-m="noedit"><th scope="row">Drafts approved without edits</th><td data-l="Intended direction">Increase</td><td data-l="Without retrieval" class="r" data-c="without"><span class="res-p">Pending</span></td><td data-l="With retrieval" class="r" data-c="with"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="editsize"><th scope="row">Edit size</th><td data-l="Intended direction">Decrease</td><td data-l="Without retrieval" class="r" data-c="without"><span class="res-p">Pending</span></td><td data-l="With retrieval" class="r" data-c="with"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="repeat"><th scope="row">Repeat flags per 100 drafts</th><td data-l="Intended direction">Decrease</td><td data-l="Without retrieval" class="r" data-c="without"><span class="res-p">Pending</span></td><td data-l="With retrieval" class="r" data-c="with"><span class="res-p">Pending</span></td></tr>
+     <tr data-m="missed"><th scope="row">Relevant threads missed by keyword search</th><td data-l="Intended direction">Identify and count</td><td data-l="Without retrieval" class="r" data-c="without"><span class="res-p">Pending</span></td><td data-l="With retrieval" class="r" data-c="with"><span class="res-p">Pending</span></td></tr>
+    </tbody>
+   </table>
+   <p class="asof" data-asof="chimein">No measurements yet. Exploratory, single account, two periods.</p>
+  </div>
+  <figcaption id="v11cap">The specification's starting repeat threshold is 0.90 similarity, supplemented by phrase matching. That is a hypothesis to calibrate, not a validated optimum. The owner-only test currently uses phrase matching alone.</figcaption>
+ </figure>
+</div></section>
+
+<!-- ============ SYNTHESIS ============ -->
+<section id="synthesis" aria-labelledby="h-syn"><div class="w">
+ <div class="narrow">
+  <p class="num">06 · Cross-case analysis</p>
+  <h2 id="h-syn">What the two systems teach</h2>
+  <p>Put side by side, the two products show which parts of agentic retrieval generalize and which depend on the decision being made.</p>
+ </div>
+ <div class="lessons">
+  <article><h3>Relevance is not sufficiency</h3><p>A post can be semantically close to a question without answering it. A conversation can match someone's expertise without being appropriate to join. Both systems need a judgment that vector similarity can't make.</p><div class="pair"><div><b>Skoolgrades</b>Close in meaning, but no answer in it</div><div><b>Chime In</b>On topic, but rules forbid promotion</div></div></article>
+  <article><h3>Different evidence supports different decisions</h3><p>Skoolgrades retrieves factual and explanatory evidence. Chime In retrieves situational evidence, behavioural history and personal preference. RAG isn't limited to answering factual questions from a document collection.</p><div class="pair"><div><b>Skoolgrades</b>What was said before</div><div><b>Chime In</b>Where, to whom, and how this person speaks</div></div></article>
+  <article><h3>Agency is a spectrum</h3><p>Neither system needs unrestricted autonomy. The design question is which decisions benefit from AI discretion and which should stay predictable.</p><div class="pair"><div><b>Skoolgrades</b>A bounded query-rewrite loop</div><div><b>Chime In</b>Fixed sequence, conditional lookups, bounded revision</div></div></article>
+  <article><h3>Retrieval has diminishing returns</h3><p>Every extra lookup adds cost, latency and possible noise. The aim is enough useful evidence, not every available source.</p><div class="pair"><div><b>Skoolgrades</b>Stop after two rewrites</div><div><b>Chime In</b>Skip lookups with nothing to add</div></div></article>
+  <article><h3>Human feedback serves different purposes</h3><p>In Skoolgrades the person checks that an answer is useful and grounded. In Chime In the person also supplies a preference signal, through their edits, that shapes future drafts.</p><div class="pair"><div><b>Skoolgrades</b>Verification</div><div><b>Chime In</b>Verification plus preference</div></div></article>
+  <article><h3>Trust must be architectural</h3><p>Access control, isolation, iteration limits and approval gates can't depend only on instructions in a prompt. They have to exist in the system, where the agent can't talk its way past them.</p><div class="pair"><div><b>Skoolgrades</b>Scope checked in the database</div><div><b>Chime In</b>Only approved text can be posted</div></div></article>
+  <article style="grid-column:1/-1"><h3>Evaluation must follow the actual objective</h3><p>Skoolgrades can use a retrieval metric, recall@5, alongside answer usability and abstention. Chime In needs behavioural measures: approval without edits, edit size and repetition. A single universal retrieval metric would hide the differences that matter most between these products.</p></article>
+ </div>
+
+ <!-- VISUAL 12 -->
+ <figure class="econ" aria-labelledby="v12cap" style="margin-top:44px">
+  <p class="figt">Figure 12 · The economics of bounded agency <span class="ill">Conceptual model, not measured</span></p>
+  <svg viewBox="0 0 760 400" role="img" aria-labelledby="econT econD">
+   <title id="econT">Conceptual tradeoff between additional retrieval and its value</title>
+   <desc id="econD">As retrieval and reasoning increase, evidence quality rises quickly and then flattens, while cost and latency keep rising. Where evidence quality crosses the level needed for the decision, further retrieval has diminishing value. The region after that point is shaded.</desc>
+   <rect x="0" y="0" width="760" height="400" fill="none"/>
+   <rect x="368" y="40" width="352" height="290" fill="#EFEBE0"/>
+   <text x="544" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="#6E7682">diminishing value</text>
+   <line x1="70" y1="330" x2="720" y2="330" stroke="#11151B" stroke-width="2"/>
+   <line x1="70" y1="330" x2="70" y2="40" stroke="#11151B" stroke-width="2"/>
+   <line x1="70" y1="150" x2="720" y2="150" stroke="#13774F" stroke-width="2.5" stroke-dasharray="8 7"/>
+   <text x="78" y="140" font-size="17" font-weight="700" fill="#13774F">decision sufficiency</text>
+   <path d="M70 320 C 170 210, 270 158, 368 150 S 600 128, 720 122" fill="none" stroke="#1F35C7" stroke-width="4"/>
+   <text x="610" y="110" font-size="17" font-weight="700" fill="#1F35C7" text-anchor="middle">evidence quality</text>
+   <path d="M70 318 C 300 300, 520 230, 720 120" fill="none" stroke="#A84D0C" stroke-width="4" stroke-dasharray="2 0"/>
+   <text x="565" y="280" font-size="17" font-weight="700" fill="#A84D0C" text-anchor="middle">cost and latency</text>
+   <line x1="368" y1="40" x2="368" y2="330" stroke="#11151B" stroke-width="2"/>
+   <circle cx="368" cy="150" r="8" fill="#11151B"/>
+   <text x="356" y="32" font-size="17" font-weight="800" fill="#11151B" text-anchor="end">stop here</text>
+   <text x="395" y="362" font-size="16" fill="#48525F" text-anchor="middle">additional retrieval and reasoning (lookups, rewrites, model calls) →</text>
+   <text x="30" y="190" font-size="16" fill="#48525F" text-anchor="middle" transform="rotate(-90 30 190)">value or cost →</text>
+  </svg>
+  <figcaption id="v12cap">A conceptual model, not an experimentally measured curve. Its job is to locate the design decision: the stopping rule belongs near the point where the evidence is good enough for the decision at hand, not where retrieval runs out of sources.</figcaption>
+ </figure>
+ <p class="q" style="margin-top:34px">The right amount of retrieval is the amount that makes the next decision sufficiently defensible.</p>
+ <div class="narrow" style="margin-top:28px">
+  <p>The same principle runs through two of my evaluation studies. The <a href="../clickhouse/">ClickHouse adversarial evaluation</a> found value in targeted verification rather than checking everything. <a href="../correct-numbers/">Correct Numbers, Wrong Decisions</a> asks whether the amount of reasoning is proportionate to the decision. Neither study tests these retrieval architectures, and neither validates them. They share a question: how much checking is enough for the decision in front of you?</p>
+ </div>
+</div></section>
+
+<!-- ============ CAREER ============ -->
+<section id="career" aria-labelledby="h-car"><div class="w">
+ <div class="narrow">
+  <p class="num">07 · A consistent question</p>
+  <h2 id="h-car">From human search to agentic retrieval</h2>
+ </div>
+ <figure aria-labelledby="v13cap" style="margin-top:10px">
+  <p class="figt">Figure 13 · Who the searcher is</p>
+  <ol class="career">
+   <li><span class="who" style="background:var(--huf);color:var(--hu)">Searcher: people</span><h4>Shutterstock</h4>Search and discovery that helped people navigate a catalogue of about 100 million creative assets. <a href="../shutterstock/">Case study</a></li>
+   <li><span class="who" style="background:var(--evf);color:var(--ev)">Searcher: people, by taste</span><h4>Sunograph</h4>Semantic discovery, taste relationships and serendipitous recommendation. <a href="../taste/">The Boundaries of Taste</a></li>
+   <li><span class="who" style="background:var(--aif);color:var(--ai)">Searcher: AI agent</span><h4>Skoolgrades and Chime In</h4>Retrieval that supplies evidence to AI agents and helps them decide what to do next. <a href="../skoolgrades/">Skoolgrades</a> · <a href="../chime-in/">Chime In</a></li>
+   <li><span class="who" style="background:var(--detf);color:var(--det)">Checking the agent</span><h4>ClickHouse and Correct Numbers</h4>Evaluating AI reasoning, verification and the reliability of the decisions that follow. <a href="../clickhouse/">ClickHouse</a> · <a href="../correct-numbers/">Correct Numbers</a></li>
+  </ol>
+  <figcaption id="v13cap">The colour of each label follows the key used throughout this page.</figcaption>
+ </figure>
+ <div class="narrow" style="margin-top:36px">
+  <p class="lede" style="font-style:normal">The fundamental question has remained remarkably consistent throughout my career: how do we help someone find enough of the right information to make a useful next move?</p>
+  <p>What has changed is that the searcher is increasingly an AI agent. Designing for that searcher means making the judgments surrounding retrieval explicit, measurable and commercially sustainable.</p>
+  <div class="related" aria-label="Related work"><a href="../taste/">The Taste Project</a><a href="../skoolgrades/">Skoolgrades case study</a><a href="../chime-in/">Chime In case study</a><a href="../shutterstock/">Shutterstock</a><a href="../correct-numbers/">Correct Numbers, Wrong Decisions</a><a href="../clickhouse/">ClickHouse evaluation</a></div>
+ </div>
+</div></section>
+
+<!-- ============ STATUS & EVIDENCE ============ -->
+<section id="status" aria-labelledby="h-st"><div class="w"><div class="narrow">
+ <p class="num">08 · Status and evidence</p>
+ <h2 id="h-st">What is live, proposed and pending</h2>
+ <ul class="tight" style="font-family:var(--sans);font-size:15.5px">
+  <li><span class="st live"><i></i>Live</span> Skoolgrades Answered Before retrieval: index, embedding function, refresh pipeline, read-only connector tool, one community fully indexed.</li>
+  <li><span class="st live"><i></i>Live</span> Chime In as a product, in beta.</li>
+  <li><span class="st test"><i></i>Owner test</span> Chime In reply memory, first slice (word matching, owner accounts only), from 25 December 2026.</li>
+  <li><span class="st prop"><i></i>Proposed</span> Chime In thread retrieval, community-context retrieval, conditional lookup selection, embedding-based reply memory, and the privacy controls listed as launch requirements.</li>
+  <li><span class="st pend"><i></i>Pending</span> Both evaluations; the Skoolgrades in-app drafting path; wider rollout of either feature.</li>
+ </ul>
+ <details>
+  <summary>How the evidence on this page was checked</summary>
+  <ul>
+   <li><b>Implementation facts</b> (models, dimensions, batch sizes, limits, refresh interval, candidate counts, the 80-word draft rule) were checked against the shipped code on 25 December 2026.</li>
+   <li><b>Index coverage</b> (109 of 109) and the <b>post-pair similarity distribution</b> in Figure 5 were measured directly in the database on 25 December 2026.</li>
+   <li><b>The backfill timings</b> (55 posts before failure, 58 posts in 41 seconds) and the 0.79–0.93 candidate range are records from the build session, not repeated measurements.</li>
+   <li><b>Chime In corpus sizes</b> are approximate table counts. <b>Proposed</b> items come from the product specifications. Diagrams marked illustrative or conceptual are not data.</li>
+   <li>No member content, member identities, customer data or credentials appear on this page. Source code is private and is described here only at the level of architecture.</li>
+  </ul>
+ </details>
+</div></div></section>
+</main>
+<footer><div class="w row"><span>When the Searcher Is an AI Agent · a Taste Project case study by Christopher Ward, December 2026. Built with Claude as an engineering partner.</span><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">linkedin.com/in/cgward</a></span></div></footer>
+<script>
+/* Reusable results component. When an evaluation has run, fill in the values here; every empty value stays "Pending".
+   Example: RESULTS.skoolgrades.asOf = "2027-01-15"; RESULTS.skoolgrades.rows.recall5 = {classic:"62%", agentic:"78%", note:"n = 30"}; */
+var RESULTS = {
+  skoolgrades: { asOf: null, rows: { recall5: {}, abstain: {}, usable: {}, cost: {} } },
+  chimein:     { asOf: null, rows: { noedit: {}, editsize: {}, repeat: {}, missed: {} } }
+};
+(function(){
+  Object.keys(RESULTS).forEach(function(key){
+    var set = RESULTS[key], tbl = document.querySelector('table[data-results="'+key+'"]');
+    if(!tbl) return;
+    var any = false;
+    tbl.querySelectorAll('tr[data-m]').forEach(function(tr){
+      var r = set.rows[tr.getAttribute('data-m')] || {};
+      tr.querySelectorAll('td[data-c]').forEach(function(td){
+        var v = r[td.getAttribute('data-c')];
+        if(v === undefined || v === null || v === '') return;
+        any = true;
+        td.innerHTML = '<span class="res-v">'+String(v)+(r.note?'<small>'+String(r.note)+'</small>':'')+'</span>';
+      });
+    });
+    var p = document.querySelector('[data-asof="'+key+'"]');
+    if(any && p) p.textContent = 'Measured ' + (set.asOf || '') + '. Values not shown are still pending.';
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+</body>
+</html>
