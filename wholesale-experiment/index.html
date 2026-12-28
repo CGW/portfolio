@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wholesale Refinement · Christopher Ward</title><meta name="description" content="A wholesale discovery study comparing retailer fit, new inventory and supplier exposure across 1,536 simulated products.">
+<title>Wholesale Refinement · Christopher Ward</title><meta name="description" content="When is an answer worth interrupting discovery? See the findings from 288 simulated wholesale buying scenarios and try the experiment.">
 <style>
 *{box-sizing:border-box}body{--paper:#f8f6ef;--ink:#252722;--muted:#5e6057;--line:#d5d3c8;--accent:#963d27;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,sans-serif;width:min(1160px,92vw);margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font:normal 32px/1.09 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(38px,5.25vw,72px);margin:7px 0 11px}h3{font-size:24px}a,button{color:var(--accent);text-underline-offset:3px}button,select{cursor:pointer;font:inherit}button{background:none;border:0;text-decoration:underline;padding:4px}button:focus,select:focus,a:focus,summary:focus{outline:3px solid #1852af;outline-offset:3px}
 .row,header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:17px 0;font-size:14px;border-bottom:1px solid var(--line)}header strong{font:bold 20px Georgia}footer{border-top:1px solid var(--line);margin:32px 0}main{padding-top:27px}.cap,label{display:block;color:var(--accent);font:bold 11px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}.intro{font:20px/1.42 Georgia;max-width:875px}.deck{margin:24px 0 18px}.deck .row{margin-bottom:9px}.note,small,.actions,td,th{font:14px/1.42 Arial;color:var(--muted)}small{display:block}
@@ -13,11 +13,44 @@
 body{--paper:#f4f6f3;--accent:#075e54;--ink:#172e32;--muted:#465d5f;--line:#cbd6d1}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#dfeae5;margin:16px 0 0;padding:13px 17px}.controls div{min-width:0}select{margin-bottom:0}.controls details{grid-column:1/-1;padding:0;border-top:0}.controls summary{padding:0}.advanced{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.kpis button{display:block;text-decoration:none;text-align:left;border:1px solid var(--line);border-radius:8px;background:white;padding:11px;color:var(--ink)}.kpis button[aria-pressed=true]{background:var(--ink);color:white}.kpis b{display:block;margin-bottom:3px}.kpis span{font-size:13px;display:block}.banner{padding:14px 18px;background:#ffedc8;color:#403319;border-left:4px solid #b67524;margin:13px 0}.banner p{margin:4px 0;font:18px/1.35 Georgia}.banner button{color:#71440a}.banner button[aria-pressed=true]{background:#704215;color:white;border-radius:4px;text-decoration:none}.banner .actions{margin:5px 0}article{background:white}.object{position:relative;background:#e6ebe7;padding:8px;display:flex;align-items:center;justify-content:center;height:145px}.object svg{width:181px;max-height:100%}.object .badge{position:absolute;top:8px;left:8px;background:white;font-size:12px;padding:3px 6px;border-radius:4px}.info{padding:13px}.info button{font-size:14px;padding:4px 0}.info h3{margin:4px 0}.object .twin{width:34%;margin-left:-18px}.money{color:var(--accent);font-weight:bold;font-size:19px}.info small{font-size:14px}.info details{border-top:1px solid var(--line)}.info summary{font-size:13px;padding:6px 0}.flag{font-weight:bold}.row h2{font-size:27px}.tablewrap{max-width:100%}.muted{color:var(--muted)}.chip{background:#e2eee8;text-decoration:none;padding:6px 10px;border-radius:5px;font-size:14px}#trail button{font-size:14px}.bottom li{max-width:800px;margin-bottom:8px}.bottom h3{margin-top:16px}.small{font-size:14px}.pair{display:flex;gap:12px}.pair>div{flex:1;background:#e8eee8;padding:14px;border-radius:9px}
 @media(max-width:850px){.controls,.kpis,.advanced{grid-template-columns:1fr 1fr}.object svg{width:144px}.object .badge{font-size:11px}.kpis button{padding:7px}.kpis span{font-size:12px}.controls{padding:10px;gap:8px}.row h2{font-size:23px}.info h3{font-size:20px}.pair{display:block}.pair>div{margin:8px 0}}
 @media(max-width:760px){.object{height:auto;flex-direction:column}.object svg{max-width:100%}.object .twin{margin:-12px 0 0;width:67%}.object .badge{top:4px;left:4px}.info{padding:9px}.info small{font-size:12px}.info .row{font-size:12px}.money{font-size:16px}.banner p{font-size:16px}.banner{padding:10px}.kpis b{font-size:14px}.intro{font-size:17px}.controls select{font-size:14px}.kpis button{padding:9px 6px}.cards article{grid-template-columns:32% 1fr}}
+.opening{padding-top:2px}.skip{font-size:14px}.opening h1{max-width:1110px;font-size:clamp(34px,3.9vw,48px);line-height:1.07;letter-spacing:-.034em;margin:19px 0 17px;text-wrap:balance}.answer{max-width:1070px;font:20px/1.45 Georgia,serif;color:#304c4d}.answer strong{color:var(--ink)}.findings{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(22px,4vw,55px);align-items:center;margin:26px 0 12px}.result{border-radius:12px;padding:24px 27px;background:#133c3b;color:#f5fbf4}.result .cap{color:#b6e6d6}.result h2{color:#c6ddd4;letter-spacing:-.035em;font:normal 30px Georgia,serif;margin:8px 0 10px}.result h2 span{font-size:62px;color:white;line-height:1}.result p,.insights p{line-height:1.45}.result .scope{color:#d0e3db;font-size:14px;line-height:1.42;margin:17px 0 0}.scorebar{display:flex;gap:3px;height:13px;border-radius:4px;overflow:hidden;margin:18px 0 7px}.scorebar i:first-child{flex:193;background:#92ddbf}.scorebar i:last-child{flex:95;background:#ffce80}.legend{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.legend span:first-child{color:#a7ebcd}.legend span:last-child{color:#ffdc99}.insights h3{margin:12px 0 8px;font-size:clamp(23px,2.1vw,28px);line-height:1.12}.insights p{color:#354e50;max-width:59ch}.insights p+h3{padding-top:17px;margin-top:18px;border-top:1px solid var(--line)}.design{border-bottom:1px solid #aebfba;padding:0 0 8px;margin-bottom:26px}.design p{max-width:84ch;color:#375554;font-size:15px;margin-bottom:13px}#experiment{scroll-margin:20px}#experiment h2{font-size:clamp(30px,3vw,42px);margin:7px 0 10px}.guide{max-width:870px}.try-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 0;font-size:14px}.try-actions span{font-weight:bold;margin-right:5px}.try-actions button{border:1px solid #b1cfc3;padding:8px 12px}.try-actions button:hover,.try-actions button:focus{color:white;background:var(--accent)}.controls{scroll-margin:12px}.opening a[href="#experiment"]{white-space:nowrap}#math .reason{background:#e5eee7}#math{scroll-margin:16px}
+@media(max-width:800px){.findings{grid-template-columns:1fr;gap:20px}.opening h1{font-size:clamp(31px,6.6vw,42px);margin-top:13px}.opening .row{gap:7px}.answer{font-size:18px}.result{padding:18px}.findings{margin-top:19px}.result h2 span{font-size:50px}.opening .cap{font-size:10px}.try-actions span{width:100%}.try-actions button{font-size:13px;padding:9px}.legend{font-size:12px}.insights p,.result p,.guide{font-size:15px}.insights p+h3{margin-top:14px;padding-top:14px}.skip{font-size:13px}.result .scope{font-size:13px}}
 </style></head>
 <body><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Christopher Ward, home"><strong>Christopher Ward</strong></a><a id="back" href="../">← Product Research &amp; Innovation</a></header>
-<main><div class="cap">Wholesale Refinement &nbsp; / &nbsp; 1,536 synthetic SKUs · 32 brands</div>
-<h1>Is one question worth asking?</h1>
-<p class="intro">Your shop has room for eight mugs. A brand you like requires a larger order. Could one question about complementary stock improve the shortlist enough to interrupt discovery?</p>
+<main>
+<section aria-labelledby="research-title" class="opening">
+<div class="row"><div class="cap">Wholesale Refinement &nbsp; / &nbsp; Independent research</div><a class="skip" href="#experiment">Try the experiment ↓</a></div>
+<h1 id="research-title">How should a discovery system decide what it needs to know about a customer, and when is that information valuable enough to ask for it?</h1>
+<p class="answer"><strong>Start with the decision the answer could change.</strong> Compare what you’d recommend for each possible answer. Ask only if the expected gain outweighs the cost of interrupting the customer.</p>
+<div class="findings">
+<div class="result">
+<div class="cap">The result &nbsp; / &nbsp; 288 simulated buying scenarios</div>
+<h2><span>193</span> of 288</h2>
+<p>Knowing whether a retailer would stock a second product improved the expected shortlist score in 193 scenarios. In the other 95, it made no difference to the score.</p>
+<div class="scorebar" aria-hidden="true"><i></i><i></i></div>
+<div class="legend"><span>193 · Higher score</span><span>95 · No gain</span></div>
+<p class="scope">I gave “yes” and “no” equal odds. The simulation measures ranking points. The cost of asking and the effect on sales remain unknown.</p>
+</div>
+<div class="insights">
+<div class="cap">What I learned</div>
+<h3>A different answer can change every result.</h3>
+<p>With $150 and room for eight mugs, a shop had five mugs-only options. When the buyer agreed to stock a matching item, the system recommended six mugs. None appeared on the first list.</p>
+<h3>Sometimes the buyer needs an explanation.</h3>
+<p>In <strong>72 of the 95</strong> scenarios with no gain, every feasible order required a second product. I’d show how far the buyer was from the brand’s minimum before suggesting extra stock.</p>
+</div>
+</div>
+<details class="design"><summary>How I tested the question</summary>
+<p>I used 1,536 fictional products from 32 brands. I crossed four shop profiles, six categories, three budgets ($100, $150 and $210) and four capacities (6, 8, 12 and 18 units). I held the minimum unit margin at 45% and delivery at 21 days.</p>
+<p>The Balanced rule rewards a close match and fresh inventory while limiting each brand to one result. For each scenario I compared a single shortlist with two lists tailored to the possible answers, weighting yes and no equally. A perfect answer gives the maximum possible gain under these assumptions. Real customers can skip questions, change their minds or leave.</p>
+<p>These figures describe this fixed simulation. The controls below change one scenario at a time. To decide when to ask in practice, I’d test the impact on search exits, first orders and reorders.</p>
+</details>
+</section>
+<section id="experiment" aria-labelledby="try-title">
+<div class="cap">Interactive experiment &nbsp; / &nbsp; 1,536 synthetic SKUs · 32 brands</div>
+<h2 id="try-title">Would you stock a second product?</h2>
+<p class="guide">You’re buying mugs for a kitchen shop. Some brands require a larger opening order than you can fit on the shelf. Would you add a case of coasters from the same brand? Switch between “No” and “Yes” below to see who makes the shortlist.</p>
+<div class="try-actions"><span>Compare two starting points</span><button type="button" class="chip" id="eight">8 mugs · the answer helps</button><button type="button" class="chip" id="six">6 mugs · only pairs fit</button></div>
+</section>
 <noscript>Enable JavaScript to run the experiment.</noscript>
 <div class="controls" id="controls"><div><label for="h">Your shop</label><select id="h"></select></div><div><label for="k">Find a product</label><select id="k"></select></div><div><label for="b">Opening budget</label><select id="b"></select></div><div><label for="c">Room for main item</label><select id="c"></select></div>
 <details id="more"><summary>Filter by color, style, lid, brand, margin or delivery</summary><div class="advanced">
@@ -32,9 +65,9 @@ body{--paper:#f4f6f3;--accent:#075e54;--ink:#172e32;--muted:#465d5f;--line:#cbd6
 <p class="note" id="hint"></p><div class="cards" id="cards"></div></section>
 <section class="bottom"><div class="cap">Discovery paths</div><h2>Follow the buyer’s lead</h2><p>Keep this brief and take a different path. Brand and color links on each result narrow your search. You can step back at any time.</p>
 <div class="tablewrap"><table><thead><tr><th>Next move</th><th>Eligible SKUs¹</th><th>Top brands</th><th>Fresh items</th><th>Need a pair</th></tr></thead><tbody id="branches"></tbody></table></div><small>¹ Counts include conditional options when the chance of accepting a pair is above zero. A new search can reveal an empty shelf. The model never quietly loosens a filter.</small></section>
-<section class="bottom" id="math"><div class="cap">Engineering question</div><h2>When is one question worth asking?</h2>
-<p>Imagine that a shop might be open to a second product. Before asking, the system must choose one shortlist. After asking, it can rank separately for each answer. The difference is the value of knowing the answer under these assumptions.</p>
-<p class="note">In a fixed test of 288 synthetic briefs, asking had positive modeled value in 193 and zero value in 95. The test crossed four shops, six categories, three budgets and four capacities under Balanced ranking at 50% willingness. These frequencies depend on the catalog and assumptions. They do not predict how often real retailers should be asked.</p>
+<section class="bottom" id="math"><div class="cap">The calculation for your current settings</div><h2>What could the answer change?</h2>
+<p>Before asking, the system has to choose one list. With an answer, it can choose the best list for “no” or the best list for “yes.” The difference in expected scores is the most that asking could help, before counting the interruption.</p>
+<p class="note">Each product earns points for how well it fits your shop. If a product requires a second purchase, its expected score depends on the chance you’ll accept that extra case. Change the probability below to see what the system gains by asking.</p>
 <div class="row"><label for="p">Assumed chance of accepting a match</label><select style="width:160px" id="p"></select></div>
 <div class="pair" id="fork"></div><p class="reason" id="value"></p>
 <div id="sensitivity" class="tablewrap"></div>
@@ -221,7 +254,9 @@ function paint(){
  attach('ask',i=>step({p:ps[i]},answers[i]));
  const changes=ids(yes).filter(id=>!ids(no).includes(id)).length;
  el('question').textContent=(o.p>0&&o.p<100?'At '+o.p+'% willingness, an answer is worth up to '+round(gain)+' model points. ':'Your answer is known. ')+(changes?changes+' different '+(changes===1?'SKU enters':'SKUs enter')+' the shortlist if you switch from no to yes.':'No new SKU enters when you switch to yes.');
- if(!no.length&&yes.length)el('question').textContent+=' No single-product order fits this brief.';
+ if(!no.length&&yes.length)el('question').textContent='Only mixed orders fit. A “no” leaves no qualifying order. Show the constraint so the buyer can decide whether to add stock.';
+ if(!yes.length)el('question').textContent='Neither answer produces a qualifying order. Try relaxing a filter.';
+ if(no.length&&o.p>0&&o.p<100&&gain<.01)el('question').textContent='Knowing the answer adds no ranking points here. The current shortlist already scores as well as asking.';
  el('heading').textContent=rules[o.rule]+' · '+n.n+' of 6 slots';
  el('hint').textContent='Each card is a separate order. '+(n.need?n.need+' require a matching case. ':'')+'Choose a brand, color or style to narrow the results.';
  el('cards').innerHTML=top.map(card).join('')||'<div class="empty">No order fits. Try more shelf space or a different filter. <button data-clear="1">Clear filters</button></div>';
@@ -230,12 +265,20 @@ function paint(){
  el('branches').innerHTML=paths.map(([name,patch])=>{const v={...o,...patch},a=pool(v),b=choose(a,v.p/100,v.rule),s=stat(b);return '<tr><td><button>'+name+' →</button></td><td>'+a.filter(z=>v.p||z.alone).length+'</td><td>'+([...new Set(b.map(z=>makers[z.x.a]))].join(', ')||'None')+'</td><td>'+s.fresh+'</td><td>'+s.need+'</td></tr>'}).join('');
  attach('branches',i=>step(paths[i][1],paths[i][0],true));
  el('fork').innerHTML=[no,yes].map((v,i)=>'<div><strong>'+(i?'Yes · allow a pair':'No · main item alone')+'</strong><p class="small">'+(v.map(z=>makers[z.x.a]+' '+SKU(z.x)).join(' · ')||'No order fits')+'</p><small>'+sum(v)+' points · '+stat(v).brands+' brands</small></div>').join('');
- el('value').textContent=round(known)+' expected points with an answer − '+round(blind)+' without = '+round(gain)+' points. '+(gain<.01?'No ranking gain. If no single-item order fits, explain the constraint. Knowing intent may still prevent frustration.':'Only ask if the measured cost of interrupting is lower. The cost is unknown.');
+ el('value').textContent=round(known)+' expected points with an answer − '+round(blind)+' without = '+round(gain)+' points. '+(gain<.01?(o.p===100||o.p===0?'The model already assumes a definite answer. Asking again adds no information.':!yes.length?'No order fits either way. Show the limiting constraint.':!no.length?'Only mixed orders fit. Explain the minimum before asking the buyer to add stock.':'A single list already achieves the best expected score. There is no ranking benefit to asking.'):'Only ask if the measured cost of interrupting is lower. This simulation does not measure that cost.');
  el('sensitivity').innerHTML='<table><thead><tr><th>Willingness</th><th>Before asking</th><th>After asking</th><th>Potential gain</th><th>Need a pair</th></tr></thead><tbody>'+[0,25,50,75,100].map(v=>{const p=v/100,s=stat(choose(all,p,o.rule)),u=(1-p)*sum(no)+p*sum(yes);return '<tr><td><button>'+v+'%</button></td><td>'+round(s.utility)+'</td><td>'+round(u)+'</td><td>'+round(Math.max(0,u-s.utility))+'</td><td>'+s.need+'</td></tr>'}).join('')+'</tbody></table>';
  attach('sensitivity',i=>step({p:25*i},25*i+'%'));
  el('weights').textContent='Fit starts at 40. This shop gets 22 points for '+tones[r[0]]+', 16 for '+genres[r[1]]+' and 14 for '+styles[r[2]]+', plus 0.4 points per unit margin percentage point above 40, rounded to the nearest point. Closest fit uses this score alone. Fresh finds adds 32 for a new design. More brands uses fit with a one-product cap per brand. Balanced keeps that cap and adds 12 for freshness. All weights and shop profiles are illustrative.';
 }
 boot();paint();
+for(const [id,capacity] of [['six',6],['eight',8]]){
+ el(id).onclick=()=>{
+  step({...defaults,c:capacity},capacity+' mugs · $150');
+  el('more').open=false;
+  el('controls').scrollIntoView({block:'start'});
+  el('h').focus({preventScroll:true});
+ };
+}
 
 </script>
 <script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
