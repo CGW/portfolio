@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wholesale Refinement · Christopher Ward</title><meta name="description" content="A wholesale discovery study comparing retailer fit, new inventory and supplier exposure across 1,536 simulated products.">
+<style>
+*{box-sizing:border-box}body{--paper:#f8f6ef;--ink:#252722;--muted:#5e6057;--line:#d5d3c8;--accent:#963d27;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,sans-serif;width:min(1160px,92vw);margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font:normal 32px/1.09 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(38px,5.25vw,72px);margin:7px 0 11px}h3{font-size:24px}a,button{color:var(--accent);text-underline-offset:3px}button,select{cursor:pointer;font:inherit}button{background:none;border:0;text-decoration:underline;padding:4px}button:focus,select:focus,a:focus,summary:focus{outline:3px solid #1852af;outline-offset:3px}
+.row,header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:17px 0;font-size:14px;border-bottom:1px solid var(--line)}header strong{font:bold 20px Georgia}footer{border-top:1px solid var(--line);margin:32px 0}main{padding-top:27px}.cap,label{display:block;color:var(--accent);font:bold 11px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}.intro{font:20px/1.42 Georgia;max-width:875px}.deck{margin:24px 0 18px}.deck .row{margin-bottom:9px}.note,small,.actions,td,th{font:14px/1.42 Arial;color:var(--muted)}small{display:block}
+#gallery{display:grid;grid-template-columns:repeat(16,1fr);gap:8px}#gallery button{padding:0;line-height:0;border:2px solid transparent;border-radius:4px;position:relative}#gallery button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);border-color:white}#gallery button[aria-pressed=true]:after{content:"✓";position:absolute;bottom:2px;right:2px;width:19px;border-radius:50%;background:#21231c;color:white;font:14px/19px Arial}svg{display:block;width:100%}
+.work{display:grid;grid-template-columns:284px 1fr;gap:24px;align-items:start}.controls{border-radius:12px;background:#ece9df;padding:17px 18px}.controls label{color:var(--muted);letter-spacing:.075em}select{display:block;width:100%;margin:5px 0 12px;color:var(--ink);background:#fffef9;border:1px solid #c8c4b8;border-radius:6px;padding:8px;font-size:15px;line-height:1.3}
+.actions{justify-content:flex-start}.actions button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;color:var(--accent);font-weight:bold;font-size:15px;padding:11px 0}.controls summary{padding:5px 0 10px}.controls details{border-top:1px solid var(--line);padding-top:6px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}article{border:1px solid var(--line);border-radius:12px;background:#fffefa;overflow:hidden}.object{background:#e8e4da;padding:15px 4px}.object svg{filter:drop-shadow(3px 6px 4px #45290924)}.info{padding:14px}.info .row{gap:4px;font-size:14px}.info h3{margin:6px 0}.info small{font-size:13px;margin:5px 0}.reason{border-left:3px solid var(--accent);font:18px/1.4 Georgia;padding:9px 16px;background:#f1e7db}.sum{font:24px Georgia}.bottom{border-top:1px solid var(--line);margin-top:27px;padding-top:24px}.bottom p{max-width:800px;margin:10px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:36px}.tablewrap{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{font-weight:bold;color:var(--ink)}td button{font:inherit;text-align:left;padding:4px 0}td.on{background:#ede2d1}td small{font-size:12px}.empty{padding:22px;background:#eee7db;grid-column:1/-1}.empty p{margin:12px 0}.bottom details{border-top:1px solid var(--line)}.actions .primary{background:var(--ink);color:white;padding:8px 13px;border-radius:5px;text-decoration:none}.flag{color:var(--accent);font-size:13px}#exposure{margin-top:12px}
+@media(max-width:970px){.work{grid-template-columns:228px 1fr;gap:14px}.cards{gap:6px}.info{padding:10px}.info h3{font-size:20px}#gallery{grid-template-columns:repeat(8,1fr)}.deck{max-width:610px}}
+@media(max-width:760px){header strong{font-size:17px}header{font-size:12px;gap:6px}main{padding-top:19px}.intro{font-size:17px}.deck{margin:15px 0}.work,.split{display:block}.controls{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls div{min-width:0}.controls details{grid-column:1/-1}.controls summary{padding-bottom:3px}select{padding:7px 1px;font-size:14px;margin-bottom:3px}#output{margin-top:17px}h2{font-size:26px}.sum{font-size:20px}.row{gap:6px}.split>div{margin:18px 0}.cards{display:block}article{display:grid;grid-template-columns:36% 1fr;margin:7px 0}.object{display:grid;align-items:center;padding:0}.info small{margin:2px 0;font-size:12px}.info h3{margin:4px 0}.info .row{font-size:13px}.note{font-size:13px}.reason{font-size:16px}.actions{gap:8px}th,td{font-size:13px;padding:7px 4px}.cap,label{font-size:10px}.deck .row{display:block}#caption{display:block;margin-top:3px}#gallery{gap:6px}}
+.minis{display:flex;width:110px;gap:3px;margin:6px 0}.minis svg{width:33px;height:33px}#swap{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:7px;margin:14px 0}#swap button{border:1px solid var(--line);border-radius:8px;background:#fffdf9;text-align:left;text-decoration:none;padding:9px;font-size:14px}#swap button:hover{border-color:var(--accent)}#swap small{font-size:13px}#compare button{font-weight:bold;text-align:left}
+body{--paper:#f4f6f3;--accent:#075e54;--ink:#172e32;--muted:#465d5f;--line:#cbd6d1}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#dfeae5;margin:16px 0 0;padding:13px 17px}.controls div{min-width:0}select{margin-bottom:0}.controls details{grid-column:1/-1;padding:0;border-top:0}.controls summary{padding:0}.advanced{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.kpis button{display:block;text-decoration:none;text-align:left;border:1px solid var(--line);border-radius:8px;background:white;padding:11px;color:var(--ink)}.kpis button[aria-pressed=true]{background:var(--ink);color:white}.kpis b{display:block;margin-bottom:3px}.kpis span{font-size:13px;display:block}.banner{padding:14px 18px;background:#ffedc8;color:#403319;border-left:4px solid #b67524;margin:13px 0}.banner p{margin:4px 0;font:18px/1.35 Georgia}.banner button{color:#71440a}.banner button[aria-pressed=true]{background:#704215;color:white;border-radius:4px;text-decoration:none}.banner .actions{margin:5px 0}article{background:white}.object{position:relative;background:#e6ebe7;padding:8px;display:flex;align-items:center;justify-content:center;height:145px}.object svg{width:181px;max-height:100%}.object .badge{position:absolute;top:8px;left:8px;background:white;font-size:12px;padding:3px 6px;border-radius:4px}.info{padding:13px}.info button{font-size:14px;padding:4px 0}.info h3{margin:4px 0}.object .twin{width:34%;margin-left:-18px}.money{color:var(--accent);font-weight:bold;font-size:19px}.info small{font-size:14px}.info details{border-top:1px solid var(--line)}.info summary{font-size:13px;padding:6px 0}.flag{font-weight:bold}.row h2{font-size:27px}.tablewrap{max-width:100%}.muted{color:var(--muted)}.chip{background:#e2eee8;text-decoration:none;padding:6px 10px;border-radius:5px;font-size:14px}#trail button{font-size:14px}.bottom li{max-width:800px;margin-bottom:8px}.bottom h3{margin-top:16px}.small{font-size:14px}.pair{display:flex;gap:12px}.pair>div{flex:1;background:#e8eee8;padding:14px;border-radius:9px}
+@media(max-width:850px){.controls,.kpis,.advanced{grid-template-columns:1fr 1fr}.object svg{width:144px}.object .badge{font-size:11px}.kpis button{padding:7px}.kpis span{font-size:12px}.controls{padding:10px;gap:8px}.row h2{font-size:23px}.info h3{font-size:20px}.pair{display:block}.pair>div{margin:8px 0}}
+@media(max-width:760px){.object{height:auto;flex-direction:column}.object svg{max-width:100%}.object .twin{margin:-12px 0 0;width:67%}.object .badge{top:4px;left:4px}.info{padding:9px}.info small{font-size:12px}.info .row{font-size:12px}.money{font-size:16px}.banner p{font-size:16px}.banner{padding:10px}.kpis b{font-size:14px}.intro{font-size:17px}.controls select{font-size:14px}.kpis button{padding:9px 6px}.cards article{grid-template-columns:32% 1fr}}
+</style></head>
+<body><header><strong>Christopher Ward</strong><a id="back" href="../">← Product Research &amp; Innovation</a></header>
+<main><div class="cap">Wholesale Refinement &nbsp; / &nbsp; 1,536 synthetic SKUs · 32 brands</div>
+<h1>Is one question worth asking?</h1>
+<p class="intro">Your shop has room for eight mugs. A brand you like requires a larger order. Could one question about complementary stock improve the shortlist enough to interrupt discovery?</p>
+<noscript>Enable JavaScript to run the experiment.</noscript>
+<div class="controls" id="controls"><div><label for="h">Your shop</label><select id="h"></select></div><div><label for="k">Find a product</label><select id="k"></select></div><div><label for="b">Opening budget</label><select id="b"></select></div><div><label for="c">Room for main item</label><select id="c"></select></div>
+<details id="more"><summary>Filter by color, style, lid, brand, margin or delivery</summary><div class="advanced">
+<div><label for="t">Color</label><select id="t"></select></div><div><label for="s">Style</label><select id="s"></select></div><div><label for="l">Mugs with lids</label><select id="l"></select></div>
+<div><label for="a">Brand</label><select id="a"></select></div><div><label for="m">Minimum unit margin</label><select id="m"></select></div><div><label for="d">Delivery within</label><select id="d"></select></div>
+</div></details></div>
+<div class="row"><div id="trail"></div><div class="actions"><button id="undo">Back one step</button><button id="reset">Reset</button></div></div>
+<section id="results"><div class="row"><h2>Compare ranking choices</h2><span class="note" id="scope"></span></div>
+<div class="kpis" id="kpis"></div>
+<div class="banner"><strong>Would you stock a matching item from this brand to meet its opening minimum?</strong><div class="actions" id="ask"></div><p id="question" aria-live="polite"></p></div>
+<div class="row"><h2 id="heading"></h2><a href="#math">How the model works ↓</a></div>
+<p class="note" id="hint"></p><div class="cards" id="cards"></div></section>
+<section class="bottom"><div class="cap">Discovery paths</div><h2>Follow the buyer’s lead</h2><p>Keep this brief and take a different path. Brand and color links on each result narrow your search. You can step back at any time.</p>
+<div class="tablewrap"><table><thead><tr><th>Next move</th><th>Eligible SKUs¹</th><th>Top brands</th><th>Fresh items</th><th>Need a pair</th></tr></thead><tbody id="branches"></tbody></table></div><small>¹ Counts include conditional options when the chance of accepting a pair is above zero. A new search can reveal an empty shelf. The model never quietly loosens a filter.</small></section>
+<section class="bottom" id="math"><div class="cap">Engineering question</div><h2>When is one question worth asking?</h2>
+<p>Imagine that a shop might be open to a second product. Before asking, the system must choose one shortlist. After asking, it can rank separately for each answer. The difference is the value of knowing the answer under these assumptions.</p>
+<p class="note">In a fixed test of 288 synthetic briefs, asking had positive modeled value in 193 and zero value in 95. The test crossed four shops, six categories, three budgets and four capacities under Balanced ranking at 50% willingness. These frequencies depend on the catalog and assumptions. They do not predict how often real retailers should be asked.</p>
+<div class="row"><label for="p">Assumed chance of accepting a match</label><select style="width:160px" id="p"></select></div>
+<div class="pair" id="fork"></div><p class="reason" id="value"></p>
+<div id="sensitivity" class="tablewrap"></div>
+<details><summary>Inspect the ranking algorithm and limits</summary>
+<p>Every brand offers eight designs in each of six categories. Start with 256 items in the chosen category. Apply explicit filters to the main item. Both items must meet the margin floor and delivery deadline. Unit margin is (retail price − wholesale cost) / retail price before freight and taxes. The maximum arrival time is the later of the two product lead times.</p>
+<p>For each product, enumerate whole cases up to capacity. Allow one extra case from a related category of the same brand if it shares a palette, style or genre. The extra item uses separate space. Keep orders between the brand minimum and budget, inclusive. Show the cheapest single-product solution when available, otherwise the cheapest mixed order. Break ties in favor of fewer additions, more shared attributes and fewer primary units. Each card is an independent opening order. Do not combine costs across cards.</p>
+<p id="weights"></p>
+<p>Multiply each score by 1 for an item that works alone or by the assumed acceptance probability for an item requiring a pair. Sort descending, with lower SKU number breaking ties. Skip zero scores. More brands and Balanced allow only the best item per brand. Under an additive score and a one-brand cap this selects the best six eligible scores. Unfilled positions score zero. Expected fit on the buttons is the sum of willingness-weighted fit scores without the freshness bonus divided by six. Brand and freshness counts describe the displayed list. Fresh means listed within 30 days.</p>
+<p>The value of a perfect answer is (1 − p) × best score if no + p × best score if yes − best expected score before asking. Each score is a sum over six positions. This is an upper bound under the toy model. The same visitor may accept coasters and decline a tray. A real system would estimate that difference and account for skips, trust, interruption cost, latency and substitution. Points do not represent money or conversion.</p>
+</details><details><summary>What I would test with search engineering</summary>
+<p>Run the basket check on a bounded group of retrieved candidates. Cache brand minimums, indexed case totals and compatible in-stock products. Revalidate availability, shipment group and actual pricing before showing a combination. Keep exact intent filters intact. A buyer looking for a lidded mug should still get one.</p>
+<p>Start offline with de-identified shopping sessions and human judgments of fit. Compare the current ranking, a strict feasibility filter, conditional reranking and an optional question. Evaluate relevance at six, order feasibility, distinct brands, fresh items, exposure for small suppliers, and p95 latency. Track failures by store type, new versus repeat buyers, and sparse queries.</p>
+<p>Estimate interruption cost in the same units as expected benefit through random assignment. Compare no question, always ask and ask selectively. Use every assigned retailer in the denominator. Look for an opening order with a new brand within 30 days followed by a reorder with that brand within 90 more days. Watch search exits, returns, gross margin and seller concentration. Reorders give only indirect evidence of sell-through.</p></details>
+<details><summary>What the public storefront can tell us</summary>
+<p>I reviewed the first six top-product cards on four public Faire discovery pages in indexed snapshots retrieved December 28, 2026. A listing may appear on multiple pages. Wholesale prices were locked on all 24 cards. These are observations of public merchandising. The personalized ranking function, buyer history and underlying stock are unknown.</p>
+<div class="tablewrap"><table><thead><tr><th>Public page</th><th>Brands in six</th><th>Most slots for one brand</th><th>“New” labels</th></tr></thead><tbody>
+<tr><th><a href="https://www.faire.com/discover/ceramic-mug">Ceramic mug</a></th><td>4</td><td>3</td><td>0</td></tr>
+<tr><th><a href="https://www.faire.com/discover/ceramic-mugs">Ceramic mugs</a></th><td>5</td><td>2</td><td>0</td></tr>
+<tr><th><a href="https://www.faire.com/discover/ceramic-mug-with-lid">With lid</a></th><td>5</td><td>2</td><td>1</td></tr>
+<tr><th><a href="https://www.faire.com/discover/mugs-ceramic-handmade">Handmade</a></th><td>5</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p>Five of the six titles on the lid page mentioned a lid. The sixth title left it unclear. A missing label cannot establish a product’s attributes or age. No observation here establishes that a ranking is wrong. The simulation uses invented products and commercial terms throughout.</p>
+<p>Background from Faire · <a href="https://craft.faire.com/how-we-rebuilt-search-ranking-at-faire-with-deep-learning-14f080679c83">Ranking engineering</a> · <a href="https://www.faire.com/support/articles/360060904552">Personalization</a> · <a href="https://www.faire.com/support/articles/360016302912">Order minimums</a></p></details>
+<p><a href="./mug/" id="original">Start smaller with the original six-brand mug experiment →</a></p>
+</section>
+</main><footer><strong>Christopher Ward · Product Explorer</strong><span>Independent study · AI-assisted simulation · December 2026</span></footer>
+<script>
+const tones=['Terracotta','Marine','Meadow','Lilac'],
+ colors=[['#fbe7c9','#ad4129','#ed9964','#402733'],['#e1f1ed','#144688','#68b8bd','#112851'],['#f5efcd','#246353','#a6b963','#142f31'],['#fbe1dc','#76528a','#d790ad','#39264e']],
+ styles=['Graphic','Linework','Cut paper','Folk'],
+ genres=['Landscape','Botanical','Abstract','Still life'],
+ cues=['Artist’s story','Studio process','Place memory','Edition notes'],
+ labels=['Low Tide','Fieldbook','Side Street','Day Room'],
+ artists=['Sol V.','Jo K.','Tess C.','Alex D.','Lulu R.','Amir J.','Lee B.','Noa M.'];
+// Each row holds title, palette, style, genre, maker, label, context, price premium.
+const works=[
+ ['Last Light',0,0,0,0,0,2,4],['Tidal Lines',1,1,0,1,0,1,2],['Orchard Hill',2,2,0,2,1,0,8],['Dusk Valley',3,3,0,3,2,3,4],
+ ['Garden Shift',2,0,1,4,1,3,0],['Wild Oat',0,1,1,5,3,0,4],['Paper Lilies',3,2,1,6,2,1,8],['Cornflowers',1,3,1,7,3,2,6],
+ ['Orbit',3,0,2,5,3,2,6],['Ripple',2,1,2,7,3,3,4],['Interlock',1,2,2,4,1,0,2],['Tile No. 8',0,3,2,1,0,1,0],
+ ['Blue Hour',1,0,3,6,2,3,8],['Vessel Study',3,1,3,2,1,0,2],['Sunday Pears',0,2,3,0,0,1,4],['Olive Table',2,3,3,3,2,2,6]
+].map(([name,t,s,g,a,b,c,p],id)=>({name,t,s,g,a,b,c,p,id}));
+const products=['Art print','Throw pillow','Blanket','Serving tray','Mug','Coasters','Notebook','Desk mat','Tote bag','Pouch','Wall hanging','Table runner'];
+
+const types=['Mug','Coaster set','Serving tray','Notebook','Tote bag','Pouch'],shapes=[4,5,3,6,8,9],
+ makers=['Alto','Birch','Cove','Dovetail','Elm','Fig','Grove','Harbor','Ivy','Juniper','Kiln','Linen','Moss','Nacre','Oak','Palm','Quill','Reed','Sol','Tide','Umber','Vale','Willow','Yarrow','Zinnia','Beacon','Cedar','Drift','Fennel','Lark','Pear','Thyme'],
+ briefs=['Coastal gifts','Garden shop','Modern home','Kitchen boutique'],
+ targets=[[1,0,1],[2,1,3],[3,2,0],[0,3,2]],
+ routes=['Coffee counter','Breakfast table','Gift shop','Market day','Travel display','Everyday carry'],
+ mates=[[1,2],[0,2],[0,1],[4,5],[3,5],[3,4]],
+ rules=['Closest fit','Fresh finds','More brands','Balanced'],
+ defaults={k:0,h:3,t:-1,s:-1,l:0,b:150,c:8,m:45,d:21,a:-1,p:50,rule:3};
+function rand(seed){let z=seed+127;return n=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return Math.floor(z/4294967296*n)}}
+const inventory=Array.from({length:1536},(_,id)=>{
+ const a=Math.floor(id/48),k=Math.floor(id/8)%6,j=id%8,rn=rand(107*id+93),w=works[(a*7+j*5+k*3)%16],
+ t=(a+Math.floor(j/3)+k)%4,unit=[8,5,12,4,8,5][k]+rn(6),msrp=Math.round(unit*[1.8,2,2.2,2.4][rn(4)]),
+ pack=[2,4,6][rn(3)],age=1+rn(180),days=[7,10,14,21,28][rn(5)],
+ min=[80,100,120,150,180][a%5],lid=k===0&&rn(2)===1;
+ return {id,a,k,t,w:{...w,t},s:w.s,unit,msrp,pack,age,days,min,lid,margin:100*(msrp-unit)/msrp};
+});
+const SKU=x=>'S'+String(x.id+1).padStart(4,'0'), title=x=>x.w.name+' '+types[x.k].toLowerCase();
+function fit(x,o){
+ const [tone,genre,style]=targets[o.h];
+ return 40+22*(x.t===tone)+16*(x.w.g===genre)+14*(x.s===style)+Math.round((x.margin-40)*.4)
+}
+function orders(x,o){
+ const sets=[];
+ const extras=mates[x.k].flatMap(k=>inventory.slice(48*x.a+k*8,48*x.a+k*8+8))
+  .filter(e=>e.days<=o.d&&e.margin>=o.m&&(e.t===x.t||e.w.g===x.w.g||e.s===x.s));
+ for(let qty=x.pack;qty<=o.c;qty+=x.pack){
+  const cash=qty*x.unit;
+  if(cash>o.b)break;
+  if(cash>=x.min)sets.push({qty,cost:cash,extra:null,links:0});
+  for(const e of extras){
+   const cost=cash+e.pack*e.unit;
+   if(cost>=x.min&&cost<=o.b)sets.push({qty,cost,extra:e,links:+(x.t===e.t)+(x.s===e.s)+(x.w.g===e.w.g)});
+  }
+ }
+ return sets.sort((u,v)=>u.cost-v.cost||Number(!!u.extra)-Number(!!v.extra)||v.links-u.links||u.qty-v.qty||(u.extra?u.extra.id-v.extra.id:0));
+}
+function pool(o){
+ return inventory.filter(x=>x.k===o.k&&(o.t<0||o.t===x.t)&&(o.s<0||o.s===x.s)&&(o.a<0||o.a===x.a)
+   &&(!o.l||o.k!==0||x.lid)&&x.margin>=o.m&&x.days<=o.d&&x.min<=o.b)
+ .map(x=>{let deals=orders(x,o);return {x,deals,alone:deals.find(y=>!y.extra),fit:fit(x,o)}}).filter(z=>z.deals.length);
+}
+function value(z,rule){return z.fit+(z.x.age<=30?[0,32,0,12][rule]:0)}
+function choose(all,p,rule){
+ const top=[],seen=new Set(),distinct=rule>1;
+ const scored=all.map(z=>({...z,score:value(z,rule)*(z.alone?1:p)})).filter(z=>z.score>0)
+  .sort((a,b)=>b.score-a.score||a.x.id-b.x.id);
+ for(const z of scored){if(distinct&&seen.has(z.x.a))continue;seen.add(z.x.a);top.push(z);if(top.length===6)break}
+ return top;
+}
+function stat(top){return {n:top.length,brands:new Set(top.map(z=>z.x.a)).size,fresh:top.filter(z=>z.x.age<=30).length,fit:top.reduce((s,z)=>s+z.fit,0),need:top.filter(z=>!z.alone).length,utility:top.reduce((s,z)=>s+z.score,0)}}
+function study(o){
+ const all=pool(o),p=o.p/100,table=rules.map((name,i)=>choose(all,p,i)),top=table[o.rule],no=choose(all,0,o.rule),yes=choose(all,1,o.rule),
+ known=(1-p)*stat(no).utility+p*stat(yes).utility,blind=stat(top).utility;
+ return {all,top,no,yes,table,known,blind,gain:Math.max(0,known-blind)}
+}
+
+// SVG textile swatches. Each vector pattern is clipped to the selected product silhouette.
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function design(w){
+ const [paper,ink,mid,dark]=colors[w.t];
+ const C=(x,y,r,f=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',
+ P=(d,f=ink,stroke='none',sw=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',
+ L=(d,f=ink,sw=2)=>P(d,'none',f,sw),
+ petals=(x,y,r)=>'<g transform="translate('+x+' '+y+') scale('+r+')">'+repeat(8,i=>'<ellipse cy="-10" rx="4" ry="9" fill="'+ink+'" transform="rotate('+45*i+')"/>')+C(0,0,6,paper)+C(0,0,3,mid)+'</g>';
+ let d='<rect width="100" height="100" fill="'+paper+'"/>';
+ switch(w.id){
+ case 0:d+=C(65,32,20,mid)+P('M0 49Q30 18 61 54L100 67V100H0Z')+P('M0 74Q68 67 100 39V100H0Z',dark)+P('M0 83Q50 68 82 100H0Z',mid);break;
+ case 1:d+=C(37,34,21,mid)+repeat(13,i=>L('M-5 '+(42+i*5)+'q23 -16 53 1t62 -8',i%3?ink:dark,1.8));break;
+ case 2:d+=P('M0 33L33 17L69 56L100 28V100H0Z',mid)+P('M0 77L66 48L100 75V100H0Z')+P('M35 100L57 62L50 40L68 62L65 100',paper)+C(30,49,12,dark)+L('M30 50V76',dark,3);break;
+ case 3:d+=C(51,34,17)+repeat(16,i=>'<g transform="rotate('+i*22.5+' 51 34)">'+L('M51 12V5',mid,3)+'</g>')+P('M0 36Q35 53 65 100H0Z',mid)+P('M0 98Q55 56 100 38V100Z')+repeat(5,i=>L('M'+(15+i*19)+' 94v-12m-5 5l5 4 5-4',paper));break;
+ case 4:d+=L('M50 105V12',dark,3)+repeat(6,i=>'<g transform="translate(50 '+(39+i*11)+') scale('+(i%2?1:-1)+' 1)">'+P('M0 0Q42 1 43-25Q10-27 0 0',i%3?ink:mid)+'</g>')+C(50,14,10,mid);break;
+ case 5:d+=C(40,56,30,mid)+L('M32 105Q49 22 74 7',dark)+repeat(9,i=>'<g transform="translate('+(66-i*3.4)+' '+(20+i*8)+') scale('+(i%2?1:-1)+' 1)">'+L('M0 0Q20 4 22-18Q6-19 0 0Z',dark,1.45)+'</g>');break;
+ case 6:d+=P('M0 100Q0 43 48 59L52 100M39 100L93 36Q104 90 81 100',dark)+P('M5 10L32 29L54 5L72 33L91 12Q96 84 54 74Q11 69 5 10',mid)+P('M14 37L43 49L52 25L66 46L91 33Q59 107 14 37');break;
+ case 7:d+=repeat(9,i=>petals(15+35*(i%3),15+35*Math.floor(i/3),i===4?1.12:.72));break;
+ case 8:d+=C(35,34,28)+C(35,34,14,paper)+C(70,68,31,mid)+P('M7 86L87 6L94 13L14 93Z',dark);break;
+ case 9:d+=repeat(13,i=>'<ellipse cx="46" cy="50" rx="'+(7+i*4)+'" ry="'+(12+i*4)+'" transform="rotate(32 46 50)" fill="none" stroke="'+(i%4?ink:mid)+'" stroke-width="2.2"/>');break;
+ case 10:d+=P('M0 0H43V51H0M46 51H100V100H46Z')+C(72,29,25,mid)+P('M0 100A48 48 0 0 1 48 52V100',dark)+C(71,73,14,paper);break;
+ case 11:d+=repeat(16,i=>'<g transform="translate('+(i%4*25)+' '+Math.floor(i/4)*25+')">'+P('M12.5 0L25 12.5L12.5 25L0 12.5Z',i%3?ink:mid)+C(12.5,12.5,5,paper)+'</g>');break;
+ case 12:d+=P('M0 64H100V100H0Z',mid)+P('M20 20H39V39Q60 78 40 86H17Q4 74 20 39Z')+C(70,65,21,dark)+C(65,59,15,paper)+L('M71 48L77 30',ink,4);break;
+ case 13:d+=C(62,40,31,mid)+L('M12 86H90M30 86Q11 55 38 39L34 16H62L58 39Q84 50 66 86ZM64 45Q97 31 73 66M34 22H61M33 45H65M24 64H73',dark,2.4);break;
+ case 14:d+=P('M0 69L100 59V100H0Z',dark)+P('M22 30L41 40L56 64L43 88L15 79L11 55Z',mid)+P('M71 20L83 57L91 65L74 86L44 79L43 58Z')+P('M67 28Q33 28 41 6Q66 9 67 28M30 39L16 17L22 15Z',dark);break;
+ case 15:d+=P('M6 54H94Q90 93 50 93Q10 93 6 54')+repeat(5,i=>C(22+14*i,46-i%2*9,8,dark))+repeat(5,i=>C(22+i*14,66,4,paper))+L('M49 37L61 8',ink,3)+P('M54 23Q29 23 30 5Q48 4 54 23M57 16Q64 2 82 9Q72 26 57 16',mid);break;
+ }
+ return d;
+}
+function swatch(w){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+design(w)+'</svg>'}
+function object(w,k,id){
+ const box=(x,y,a,b,r)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+r+'"/>',
+ line=(d,stroke='#483c31',width=3)=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'"/>',
+ mug='<path d="M56 42H159L154 131Q153 146 139 146H77Q62 146 61 132Z"/>';
+ const shape=[box(56,15,118,144,0),'<path d="M46 18Q115 28 182 18Q173 81 183 153Q113 143 45 152Q56 88 46 18"/>',box(46,27,138,117,6),box(20,30,190,115,9),mug,box(54,24,122,122,22),box(64,15,102,142,6),box(12,35,206,106,12),'<path d="M50 48H180L172 157H58Z"/>',box(35,41,160,91,9),box(55,23,120,125,1),box(10,52,210,72,3)][k];
+ let under='',over='';
+ if(k===0)under='<rect x="46" y="5" width="138" height="164" fill="#523a2a"/><rect x="50" y="9" width="130" height="156" fill="white"/>';
+ if(k===1)over='<g fill="none" stroke="#483124" stroke-opacity=".22" stroke-width="4">'+shape+'</g>';
+ if(k===2||k===10)over=repeat(27,i=>line('M'+(k===2?50+5*i:56+4.5*i)+' '+(k===2?144:148)+'v9','#a38566',2));
+ if(k===3)under='<rect x="12" y="22" width="206" height="131" rx="15" fill="#9d7050"/>';
+ if(k===4){under=line('M150 63C214 32 213 130 150 117','#fffefa',14);over='<ellipse cx="107.5" cy="42" rx="51.5" ry="6" fill="#fff"/><ellipse cx="107.5" cy="42" rx="47" ry="4" fill="#c6b8a7"/>'}
+ if(k===5)under='<rect x="58" y="29" width="122" height="122" rx="22" fill="#a8886b"/>';
+ if(k===6)over=line('M76 15V157','#24211f66',4)+line('M151 15V157','#b48d61',4);
+ if(k===7)over='<rect x="151" y="62" width="24" height="38" rx="12" fill="#fff" transform="rotate(14 163 81)"/>';
+ if(k===8)under=line('M82 54C82-10 148-10 148 54','#b29374',9);
+ if(k===9)over=line('M38 45H193','#422d24',5)+line('M48 42L30 59','#af8949',5);
+ if(k===10)under=line('M46 21H184','#944c2d',6);
+ return '<svg viewBox="0 0 230 175" role="img" aria-label="'+w.name+' on a '+products[k]+'"><defs><clipPath id="'+id+'">'+shape+'</clipPath></defs>'+under+'<g clip-path="url(#'+id+')"><svg width="230" height="175" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">'+design(w)+'</svg><path d="M40 0L87 175H115L71 0Z" fill="white" opacity=".085"/></g>'+over+'</svg>';
+}
+
+const el=id=>document.getElementById(id);
+let o={...defaults},trail=[];
+const opt={k:types,h:briefs,s:styles,t:tones,a:makers,l:['Either','Lid required'],m:[0,40,45,50,55],b:[80,100,120,150,180,210,240,300],c:[4,6,8,10,12,16,18,24],d:[7,10,14,21,28],p:[0,10,20,25,30,40,50,60,65,70,75,80,90,100]};
+const ids=list=>list.map(z=>SKU(z.x)),pct=n=>Math.round(n)+'%',round=n=>n.toFixed(1),sum=z=>stat(z).utility;
+function step(patch,name,go=false){
+ trail.push({o:{...o},name});
+ o={...o,...patch};if(o.k!==0)o.l=0;paint();
+ if(go)el('results').scrollIntoView();
+}
+function boot(){
+ for(const k in opt){
+  const numeric=typeof opt[k][0]==='number';
+  el(k).innerHTML=(defaults[k]===-1?'<option value="-1">Any</option>':'')+opt[k].map((x,i)=>'<option value="'+(numeric?x:i)+'">'+(k==='b'?'$':'')+x+({p:'%',m:'%',c:' units',d:' days'}[k]||'')+'</option>').join('');
+  el(k).onchange=()=>step({[k]:+el(k).value},el(k).selectedOptions[0].textContent);
+ }
+ el('undo').onclick=()=>{if(trail.length)o=trail.pop().o;paint()};
+ el('reset').onclick=()=>{trail=[];o={...defaults};el('more').open=false;paint()};
+}
+function attach(id,fn){el(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(i,b))}
+function card(z,i){
+ const x=z.x,y=z.alone||z.deals[0],e=y.extra;
+ function line(v,n){return n+' × $'+v.unit+' '+title(v)+(v.lid?' with lid':'')}
+ return '<article><div class="object">'+object(x.w,shapes[x.k],'main'+i)+(e?'<div class="twin">'+object(e.w,shapes[e.k],'extra'+i)+'</div>':'')+'<span class="badge">'+(i+1)+' · '+SKU(x)+(x.age<=30?' · New':'')+'</span></div><div class="info"><div class="row"><button data-a="'+x.a+'">'+makers[x.a]+' ↗</button><span class="money">$'+y.cost+'</span></div><h3>'+title(x)+'</h3><span class="flag">'+(e?'Needs a second product':'Works alone')+'</span><small>'+line(x,y.qty)+(e?' + '+line(e,e.pack):'')+'</small><small>$'+x.min+' minimum · '+Math.max(x.days,e?e.days:0)+' days · '+pct(x.margin)+' main margin</small><button data-t="'+x.t+'">'+tones[x.t]+' ↗</button> · <button data-s="'+x.s+'">'+styles[x.s]+' ↗</button><details><summary>Why here? View order options</summary><small>Fit '+z.fit+' · listed '+x.age+' days ago · expected score '+round(z.score)+'. Main case of '+x.pack+', retail $'+x.msrp+' each.</small>'+z.deals.filter(a=>o.p||!a.extra).map(a=>'<small>$'+a.cost+' · '+a.qty+' main'+(a.extra?' + '+line(a.extra,a.extra.pack)+' ('+SKU(a.extra)+')':' alone')+'</small>').join('')+'</details></div></article>'
+}
+function paint(){
+ const {all,top,no,yes,table,known,blind,gain}=study(o),n=stat(top),r=targets[o.h];
+ for(const k in opt)el(k).value=o[k];
+ el('l').disabled=o.k!==0;el('undo').disabled=!trail.length;
+ const filters=[o.a>=0?makers[o.a]:'',o.t>=0?tones[o.t]:'',o.s>=0?styles[o.s]:'',o.l?'Lid required':'',o.m+'% margin',o.d+' days'].filter(Boolean);
+ el('trail').innerHTML='<span class="note">'+filters.join(' · ')+'</span>'+(trail.length?'<small>Path · '+trail.slice(-4).map(t=>t.name).join(' → ')+'</small>':'');
+ el('scope').textContent=all.filter(z=>o.p||z.alone).length+' eligible out of 256 · '+tones[r[0]]+' / '+genres[r[1]]+' / '+styles[r[2]];
+ el('kpis').innerHTML=table.map((v,i)=>{const a=stat(v);return '<button aria-pressed="'+(i===o.rule)+'"><b>'+rules[i]+'</b><span>'+round(v.reduce((n,z)=>n+z.fit*(z.alone?1:o.p/100),0)/6)+' expected fit · '+a.fresh+' new · '+a.brands+' brands</span><span>'+a.need+' need a pair</span></button>'}).join('');
+ attach('kpis',i=>step({rule:i},rules[i]));
+ const ps=[0,50,100],answers=['No, just this item','Unsure · 50%','Yes, one more case'];
+ el('ask').innerHTML=answers.map((a,i)=>'<button aria-pressed="'+(ps[i]===o.p)+'">'+(ps[i]===o.p?'✓ ':'')+a+'</button>').join('');
+ attach('ask',i=>step({p:ps[i]},answers[i]));
+ const changes=ids(yes).filter(id=>!ids(no).includes(id)).length;
+ el('question').textContent=(o.p>0&&o.p<100?'At '+o.p+'% willingness, an answer is worth up to '+round(gain)+' model points. ':'Your answer is known. ')+(changes?changes+' different '+(changes===1?'SKU enters':'SKUs enter')+' the shortlist if you switch from no to yes.':'No new SKU enters when you switch to yes.');
+ if(!no.length&&yes.length)el('question').textContent+=' No single-product order fits this brief.';
+ el('heading').textContent=rules[o.rule]+' · '+n.n+' of 6 slots';
+ el('hint').textContent='Each card is a separate order. '+(n.need?n.need+' require a matching case. ':'')+'Choose a brand, color or style to narrow the results.';
+ el('cards').innerHTML=top.map(card).join('')||'<div class="empty">No order fits. Try more shelf space or a different filter. <button data-clear="1">Clear filters</button></div>';
+ attach('cards',(i,b)=>{if(b.dataset.clear)return step({a:-1,t:-1,s:-1,l:0,m:0,d:28},'Clear filters',true);let k=Object.keys(b.dataset)[0];step({[k]:+b.dataset[k]},b.textContent.split(' ↗')[0],true)});
+ const paths=[['Only this item',{p:0}],['Allow a pair',{p:100}],['Next budget',{b:opt.b[opt.b.indexOf(o.b)+1]}],['More shelf space',{c:opt.c[opt.c.indexOf(o.c)+1]}],['All brands',{a:-1}],['All colors',{t:-1}],['All styles',{s:-1}],[o.l?'Any mug':'Lid required',{l:o.l?0:1}],...mates[o.k].map(k=>['Explore '+types[k].toLowerCase(),{k,l:0}])].filter(([name,obj])=>{const k=Object.keys(obj)[0];return obj[k]!==undefined&&obj[k]!==o[k]&&(k!=='l'||o.k===0)});
+ el('branches').innerHTML=paths.map(([name,patch])=>{const v={...o,...patch},a=pool(v),b=choose(a,v.p/100,v.rule),s=stat(b);return '<tr><td><button>'+name+' →</button></td><td>'+a.filter(z=>v.p||z.alone).length+'</td><td>'+([...new Set(b.map(z=>makers[z.x.a]))].join(', ')||'None')+'</td><td>'+s.fresh+'</td><td>'+s.need+'</td></tr>'}).join('');
+ attach('branches',i=>step(paths[i][1],paths[i][0],true));
+ el('fork').innerHTML=[no,yes].map((v,i)=>'<div><strong>'+(i?'Yes · allow a pair':'No · main item alone')+'</strong><p class="small">'+(v.map(z=>makers[z.x.a]+' '+SKU(z.x)).join(' · ')||'No order fits')+'</p><small>'+sum(v)+' points · '+stat(v).brands+' brands</small></div>').join('');
+ el('value').textContent=round(known)+' expected points with an answer − '+round(blind)+' without = '+round(gain)+' points. '+(gain<.01?'No ranking gain. If no single-item order fits, explain the constraint. Knowing intent may still prevent frustration.':'Only ask if the measured cost of interrupting is lower. The cost is unknown.');
+ el('sensitivity').innerHTML='<table><thead><tr><th>Willingness</th><th>Before asking</th><th>After asking</th><th>Potential gain</th><th>Need a pair</th></tr></thead><tbody>'+[0,25,50,75,100].map(v=>{const p=v/100,s=stat(choose(all,p,o.rule)),u=(1-p)*sum(no)+p*sum(yes);return '<tr><td><button>'+v+'%</button></td><td>'+round(s.utility)+'</td><td>'+round(u)+'</td><td>'+round(Math.max(0,u-s.utility))+'</td><td>'+s.need+'</td></tr>'}).join('')+'</tbody></table>';
+ attach('sensitivity',i=>step({p:25*i},25*i+'%'));
+ el('weights').textContent='Fit starts at 40. This shop gets 22 points for '+tones[r[0]]+', 16 for '+genres[r[1]]+' and 14 for '+styles[r[2]]+', plus 0.4 points per unit margin percentage point above 40, rounded to the nearest point. Closest fit uses this score alone. Fresh finds adds 32 for a new design. More brands uses fit with a one-product cap per brand. Balanced keeps that cap and adds 12 for freshness. All weights and shop profiles are illustrative.';
+}
+boot();paint();
+
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+</body></html>

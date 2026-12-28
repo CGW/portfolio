@@ -10,6 +10,26 @@
       "source": "/taste/b01/(.*)",
       "destination": "/correct-numbers/$1",
       "permanent": false
+    },
+    {
+      "source": "/faire",
+      "destination": "/wholesale-experiment/",
+      "permanent": false
+    },
+    {
+      "source": "/faire/",
+      "destination": "/wholesale-experiment/",
+      "permanent": false
+    },
+    {
+      "source": "/FAIRE",
+      "destination": "/wholesale-experiment/",
+      "permanent": false
+    },
+    {
+      "source": "/FAIRE/",
+      "destination": "/wholesale-experiment/",
+      "permanent": false
     }
   ]
 }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What belongs together? · Christopher Ward</title>
+<meta name="description" content="Build a three-piece collection from one artwork. Test how personal taste, artist context and brand preference shape retail discovery.">
+<style>
+*{box-sizing:border-box}body{--paper:#f8f6ef;--ink:#252722;--muted:#5e6057;--line:#d5d3c8;--accent:#963d27;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,sans-serif;width:min(1160px,92vw);margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font:normal 32px/1.09 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(38px,5.25vw,72px);margin:7px 0 11px}h3{font-size:24px}a,button{color:var(--accent);text-underline-offset:3px}button,select{cursor:pointer;font:inherit}button{background:none;border:0;text-decoration:underline;padding:4px}button:focus,select:focus,a:focus,summary:focus{outline:3px solid #1852af;outline-offset:3px}
+.row,header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:17px 0;font-size:14px;border-bottom:1px solid var(--line)}header strong{font:bold 20px Georgia}footer{border-top:1px solid var(--line);margin:32px 0}main{padding-top:27px}.cap,label{display:block;color:var(--accent);font:bold 11px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}.intro{font:20px/1.42 Georgia;max-width:875px}.deck{margin:24px 0 18px}.deck .row{margin-bottom:9px}.note,small,.actions,td,th{font:14px/1.42 Arial;color:var(--muted)}small{display:block}
+#gallery{display:grid;grid-template-columns:repeat(16,1fr);gap:8px}#gallery button{padding:0;line-height:0;border:2px solid transparent;border-radius:4px;position:relative}#gallery button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);border-color:white}#gallery button[aria-pressed=true]:after{content:"✓";position:absolute;bottom:2px;right:2px;width:19px;border-radius:50%;background:#21231c;color:white;font:14px/19px Arial}svg{display:block;width:100%}
+.work{display:grid;grid-template-columns:284px 1fr;gap:24px;align-items:start}.controls{border-radius:12px;background:#ece9df;padding:17px 18px}.controls label{color:var(--muted);letter-spacing:.075em}select{display:block;width:100%;margin:5px 0 12px;color:var(--ink);background:#fffef9;border:1px solid #c8c4b8;border-radius:6px;padding:8px;font-size:15px;line-height:1.3}
+.actions{justify-content:flex-start}.actions button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;color:var(--accent);font-weight:bold;font-size:15px;padding:11px 0}.controls summary{padding:5px 0 10px}.controls details{border-top:1px solid var(--line);padding-top:6px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}article{border:1px solid var(--line);border-radius:12px;background:#fffefa;overflow:hidden}.object{background:#e8e4da;padding:15px 4px}.object svg{filter:drop-shadow(3px 6px 4px #45290924)}.info{padding:14px}.info .row{gap:4px;font-size:14px}.info h3{margin:6px 0}.info small{font-size:13px;margin:5px 0}.reason{border-left:3px solid var(--accent);font:18px/1.4 Georgia;padding:9px 16px;background:#f1e7db}.sum{font:24px Georgia}.bottom{border-top:1px solid var(--line);margin-top:27px;padding-top:24px}.bottom p{max-width:800px;margin:10px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:36px}.tablewrap{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{font-weight:bold;color:var(--ink)}td button{font:inherit;text-align:left;padding:4px 0}td.on{background:#ede2d1}td small{font-size:12px}.empty{padding:22px;background:#eee7db;grid-column:1/-1}.empty p{margin:12px 0}.bottom details{border-top:1px solid var(--line)}.actions .primary{background:var(--ink);color:white;padding:8px 13px;border-radius:5px;text-decoration:none}.flag{color:var(--accent);font-size:13px}#exposure{margin-top:12px}
+@media(max-width:970px){.work{grid-template-columns:228px 1fr;gap:14px}.cards{gap:6px}.info{padding:10px}.info h3{font-size:20px}#gallery{grid-template-columns:repeat(8,1fr)}.deck{max-width:610px}}
+@media(max-width:760px){header strong{font-size:17px}header{font-size:12px;gap:6px}main{padding-top:19px}.intro{font-size:17px}.deck{margin:15px 0}.work,.split{display:block}.controls{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls div{min-width:0}.controls details{grid-column:1/-1}.controls summary{padding-bottom:3px}select{padding:7px 1px;font-size:14px;margin-bottom:3px}#output{margin-top:17px}h2{font-size:26px}.sum{font-size:20px}.row{gap:6px}.split>div{margin:18px 0}.cards{display:block}article{display:grid;grid-template-columns:36% 1fr;margin:7px 0}.object{display:grid;align-items:center;padding:0}.info small{margin:2px 0;font-size:12px}.info h3{margin:4px 0}.info .row{font-size:13px}.note{font-size:13px}.reason{font-size:16px}.actions{gap:8px}th,td{font-size:13px;padding:7px 4px}.cap,label{font-size:10px}.deck .row{display:block}#caption{display:block;margin-top:3px}#gallery{gap:6px}}
+.minis{display:flex;width:110px;gap:3px;margin:6px 0}.minis svg{width:33px;height:33px}#swap{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:7px;margin:14px 0}#swap button{border:1px solid var(--line);border-radius:8px;background:#fffdf9;text-align:left;text-decoration:none;padding:9px;font-size:14px}#swap button:hover{border-color:var(--accent)}#swap small{font-size:13px}#compare button{font-weight:bold;text-align:left}</style></head>
+<body><header><strong>Christopher Ward</strong><a id="back" href="../">← Product Research &amp; Innovation</a></header>
+<main><div class="cap">Retail discovery &nbsp; / &nbsp; Independent experiment</div>
+<h1>What belongs together?</h1>
+<p class="intro">You found a print you love. Would you put it on everything, pick up a color from it, or pair it with something unexpected? Start with one artwork and build a set of three.</p>
+<noscript>Enable JavaScript to curate a set.</noscript>
+<section class="deck"><div class="row"><strong>Choose your starting artwork</strong><span class="note" id="caption"></span></div><div id="gallery"></div></section>
+<div class="work"><div class="controls" id="choices">
+<div><label for="r">Where it goes</label><select id="r"></select></div>
+<div><label for="m">How it fits</label><select id="m"></select></div>
+<div><label for="d">Set budget</label><select id="d"></select></div>
+<div><label for="c">What feels authentic?</label><select id="c"></select></div>
+<details id="more"><summary>Color, style, genre &amp; brand</summary>
+<label for="t">Color palette</label><select id="t"></select>
+<label for="s">Visual style</label><select id="s"></select>
+<label for="g">Genre</label><select id="g"></select>
+<label for="b">Brand</label><select id="b"></select>
+<p class="note">These preferences guide the two companion pieces. Repeat mode keeps the same art on all three.</p></details></div>
+<section id="output"><div aria-live="polite" aria-atomic="true"><div class="row"><h2 id="room"></h2><strong id="total" class="sum"></strong></div>
+<div class="cards" id="cards"></div><p class="reason" id="reason"></p></div>
+<div class="actions"><button id="next" class="primary">Another pairing →</button><button id="pin">Save for comparison</button><button id="reset">Reset</button><span id="position"></span></div>
+<div id="saved"></div></section></div>
+<section class="bottom"><div class="cap">Curation choices</div><h2>How much should the pieces have in common?</h2>
+<p id="mix" class="reason"></p>
+<p>The three rows compare first choices. Each companion can share the starting work’s palette, style and genre. Six links means both pieces share all three attributes. A low count can be the right choice for a shopper who wants contrast.</p>
+<div class="tablewrap"><table><thead><tr><th>Rule</th><th>Designs in order</th><th>Visual links</th><th>Variation</th><th>Exposure</th><th>Set</th></tr></thead><tbody id="compare"></tbody></table></div>
+<h3>Keep the artwork. Change the objects.</h3><p class="note">Each option uses the best available pairing for another occasion within your budget. Select one to see the designs on the objects.</p><div id="swap"></div></section>
+<section class="bottom"><div class="cap">The recommendation matrix</div><h2>One starting piece, fifteen ways to shop</h2>
+<p>Each cell shows the two companions that rank first for that brief. Pick a cell to try it. The starting piece, spending limit and any color, style, genre or brand preferences stay fixed.</p>
+<div class="tablewrap"><table><thead id="head"></thead><tbody id="matrix"></tbody></table></div>
+<p class="note" id="exposure"></p></section>
+<section class="bottom split"><div><div class="cap">The shopper</div><h2>What makes a set feel personal?</h2>
+<p>At Society6, I worked on personalization, product merchandising and the relationship between aesthetic preference and purchasing behavior. A shopper might start in a category like pillows and leave with a very different idea of what they want.</p>
+<p>Try choosing a studio process. You might care how a work was made. Someone else might want a memory of a place. These are different reasons to connect with a piece. Only the shopper can say whether the connection feels authentic.</p></div>
+<div><div class="cap">The merchant</div><h2>Who gets the other two spots?</h2>
+<p id="sides"></p><p>Repeating a bestseller gives its maker more space. A coordinated collection can introduce another artist, but it can also feel less personal. I’d let the shopper switch between the two and keep the first piece fixed.</p></div></section>
+<section class="bottom"><details><summary>Inspect the artwork, prices and ranking rules</summary>
+<p>The artwork is original. All labels, artist names, notes and USD prices are fictional. The vector drawings illustrate how the same design changes across objects. Every design is available on every object. The context tags describe imagined catalog information. They do not authenticate a work.</p>
+<div class="tablewrap"><table><thead><tr><th>Design</th><th>Artist · brand</th><th>Palette · style · genre</th><th>Context</th><th>Premium</th></tr></thead><tbody id="catalog"></tbody></table></div>
+<p id="costs"></p><p>Hold the first artwork fixed. Repeat uses the same work three times. Echo and contrast try every ordered pair of different companion works, excluding the starting design. Drop sets above budget. Show only the highest-ranked assignment for each pair. The displayed count covers unique pairs for the current brief.</p>
+<p>Echo gives three points per shared color, style or genre with the first piece and two for each link between companions. Contrast gives four for exactly one link to the starting piece across the pair, subtracts one per link, and adds three when the companions share no visual attribute. Explicit visual preferences replace the default color, style or genre match weight with nine points per match. The separate link terms still apply. A selected context or brand adds eight per matching companion.</p>
+<p id="edit"></p><p>These are transparent design assumptions. Many combinations produce the same result. Counts describe possible displays only. There are no customer observations, conversion estimates or real merchant rankings here.</p></details>
+<details><summary>How I’d test this with shoppers</summary><p>Start with a blinded choice. Hold the first artwork, objects and price constant, randomize left and right, then ask which set the shopper would take home, including neither. Ask what holds it together before revealing the artists and their stories. Check whether showing those details changes the choice.</p>
+<p>Then assign shoppers at random to repeated artwork or an optional curated set. Measure the share of all assigned shoppers who buy at least two distinct product types from the set within seven days. Check total purchase rate, returns after the full return window, margin, and how impressions shift across artists and merchants. Keep the experiment open through the full follow-up period.</p></details>
+<p class="note">Independent concept inspired by <a href="https://society6.com/">Society6’s public storefront</a>. All designs and data here are illustrative. No affiliation or endorsement is implied. Saved sets clear when you reload.</p></section>
+</main><footer><strong>Christopher Ward · Product Explorer</strong><span>AI-assisted simulation · December 2026</span></footer>
+<script>
+const tones=['Terracotta','Marine','Meadow','Lilac'],
+ colors=[['#fbe7c9','#ad4129','#ed9964','#402733'],['#e1f1ed','#144688','#68b8bd','#112851'],['#f5efcd','#246353','#a6b963','#142f31'],['#fbe1dc','#76528a','#d790ad','#39264e']],
+ styles=['Graphic','Linework','Cut paper','Folk'],
+ genres=['Landscape','Botanical','Abstract','Still life'],
+ cues=['Artist’s story','Studio process','Place memory','Edition notes'],
+ labels=['Low Tide','Fieldbook','Side Street','Day Room'],
+ artists=['Sol V.','Jo K.','Tess C.','Alex D.','Lulu R.','Amir J.','Lee B.','Noa M.'];
+// Each row holds title, palette, style, genre, maker, label, context, price premium.
+const works=[
+ ['Last Light',0,0,0,0,0,2,4],['Tidal Lines',1,1,0,1,0,1,2],['Orchard Hill',2,2,0,2,1,0,8],['Dusk Valley',3,3,0,3,2,3,4],
+ ['Garden Shift',2,0,1,4,1,3,0],['Wild Oat',0,1,1,5,3,0,4],['Paper Lilies',3,2,1,6,2,1,8],['Cornflowers',1,3,1,7,3,2,6],
+ ['Orbit',3,0,2,5,3,2,6],['Ripple',2,1,2,7,3,3,4],['Interlock',1,2,2,4,1,0,2],['Tile No. 8',0,3,2,1,0,1,0],
+ ['Blue Hour',1,0,3,6,2,3,8],['Vessel Study',3,1,3,2,1,0,2],['Sunday Pears',0,2,3,0,0,1,4],['Olive Table',2,3,3,3,2,2,6]
+].map(([name,t,s,g,a,b,c,p],id)=>({name,t,s,g,a,b,c,p,id}));
+const products=['Art print','Throw pillow','Blanket','Serving tray','Mug','Coasters','Notebook','Desk mat','Tote bag','Pouch','Wall hanging','Table runner'],
+ prices=[30,34,54,38,16,19,15,28,24,18,44,32],
+ rooms=[['Reading corner',0,1,2],['Coffee break',3,4,5],['Writing desk',0,6,7],['Day out',8,9,6],['Dining table',11,3,5],['Window seat',10,1,4],['Studio shelf',0,4,6],['Host gift',4,5,9]],
+ modes=['Repeat the print','Find an echo','Add contrast'],
+ budgets=[75,95,115,135,160],
+ defaults={i:0,r:0,m:1,t:-1,s:-1,g:-1,c:-1,b:-1,d:135};
+const editorial=[0,1,2,3,1,2,0,2,1,2,0,3];
+const cost=(w,k)=>prices[k]+w.p;
+function rank(o){
+ const hero=works[o.i],ks=rooms[o.r].slice(1),choices=[],base=ks.reduce((n,k)=>n+prices[k],hero.p);
+ const match=(x,k)=>x[k]===(o[k]<0?hero[k]:o[k]);
+ const weight=x=>['t','s','g'].reduce((n,k)=>n+(o[k]<0?(o.m===2?0:2):9)*Number(match(x,k)),0)
+  +8*Number(o.c>=0&&o.c===x.c)+8*Number(o.b>=0&&o.b===x.b);
+ const same=(x,y)=>['t','s','g'].filter(k=>x[k]===y[k]).length;
+ for(const x of works)for(const y of works){
+  if(o.m===0?(x!==hero||y!==hero):(x===hero||y===hero||x===y))continue;
+  const total=base+x.p+y.p;
+  if(total>o.d)continue;
+  const pair=same(x,y),related=same(x,hero)+same(y,hero);
+  const score=o.m===0?0:weight(x)+weight(y)+(o.m===1?2*pair+related:4*Number(related===1)+3*Number(pair===0)-related)
+   +Number(x.g===editorial[ks[1]])+Number(y.g===editorial[ks[2]]);
+  choices.push({set:[hero,x,y],total,score});
+ }
+ return choices.sort((a,b)=>b.score-a.score||a.total-b.total||a.set[1].id-b.set[1].id||a.set[2].id-b.set[2].id);
+}
+function pick(o,n=0){
+ const seen=new Set(),distinct=[];
+ for(const a of rank(o)){
+  const key=a.set.slice(1).map(w=>w.id).sort((a,b)=>a-b).join('/');
+  if(!seen.has(key)){seen.add(key);distinct.push(a)}
+ }
+ return {winner:distinct[n%distinct.length],size:distinct.length};
+}
+
+// SVG textile swatches. Each vector pattern is clipped to the selected product silhouette.
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function design(w){
+ const [paper,ink,mid,dark]=colors[w.t];
+ const C=(x,y,r,f=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',
+ P=(d,f=ink,stroke='none',sw=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',
+ L=(d,f=ink,sw=2)=>P(d,'none',f,sw),
+ petals=(x,y,r)=>'<g transform="translate('+x+' '+y+') scale('+r+')">'+repeat(8,i=>'<ellipse cy="-10" rx="4" ry="9" fill="'+ink+'" transform="rotate('+45*i+')"/>')+C(0,0,6,paper)+C(0,0,3,mid)+'</g>';
+ let d='<rect width="100" height="100" fill="'+paper+'"/>';
+ switch(w.id){
+ case 0:d+=C(65,32,20,mid)+P('M0 49Q30 18 61 54L100 67V100H0Z')+P('M0 74Q68 67 100 39V100H0Z',dark)+P('M0 83Q50 68 82 100H0Z',mid);break;
+ case 1:d+=C(37,34,21,mid)+repeat(13,i=>L('M-5 '+(42+i*5)+'q23 -16 53 1t62 -8',i%3?ink:dark,1.8));break;
+ case 2:d+=P('M0 33L33 17L69 56L100 28V100H0Z',mid)+P('M0 77L66 48L100 75V100H0Z')+P('M35 100L57 62L50 40L68 62L65 100',paper)+C(30,49,12,dark)+L('M30 50V76',dark,3);break;
+ case 3:d+=C(51,34,17)+repeat(16,i=>'<g transform="rotate('+i*22.5+' 51 34)">'+L('M51 12V5',mid,3)+'</g>')+P('M0 36Q35 53 65 100H0Z',mid)+P('M0 98Q55 56 100 38V100Z')+repeat(5,i=>L('M'+(15+i*19)+' 94v-12m-5 5l5 4 5-4',paper));break;
+ case 4:d+=L('M50 105V12',dark,3)+repeat(6,i=>'<g transform="translate(50 '+(39+i*11)+') scale('+(i%2?1:-1)+' 1)">'+P('M0 0Q42 1 43-25Q10-27 0 0',i%3?ink:mid)+'</g>')+C(50,14,10,mid);break;
+ case 5:d+=C(40,56,30,mid)+L('M32 105Q49 22 74 7',dark)+repeat(9,i=>'<g transform="translate('+(66-i*3.4)+' '+(20+i*8)+') scale('+(i%2?1:-1)+' 1)">'+L('M0 0Q20 4 22-18Q6-19 0 0Z',dark,1.45)+'</g>');break;
+ case 6:d+=P('M0 100Q0 43 48 59L52 100M39 100L93 36Q104 90 81 100',dark)+P('M5 10L32 29L54 5L72 33L91 12Q96 84 54 74Q11 69 5 10',mid)+P('M14 37L43 49L52 25L66 46L91 33Q59 107 14 37');break;
+ case 7:d+=repeat(9,i=>petals(15+35*(i%3),15+35*Math.floor(i/3),i===4?1.12:.72));break;
+ case 8:d+=C(35,34,28)+C(35,34,14,paper)+C(70,68,31,mid)+P('M7 86L87 6L94 13L14 93Z',dark);break;
+ case 9:d+=repeat(13,i=>'<ellipse cx="46" cy="50" rx="'+(7+i*4)+'" ry="'+(12+i*4)+'" transform="rotate(32 46 50)" fill="none" stroke="'+(i%4?ink:mid)+'" stroke-width="2.2"/>');break;
+ case 10:d+=P('M0 0H43V51H0M46 51H100V100H46Z')+C(72,29,25,mid)+P('M0 100A48 48 0 0 1 48 52V100',dark)+C(71,73,14,paper);break;
+ case 11:d+=repeat(16,i=>'<g transform="translate('+(i%4*25)+' '+Math.floor(i/4)*25+')">'+P('M12.5 0L25 12.5L12.5 25L0 12.5Z',i%3?ink:mid)+C(12.5,12.5,5,paper)+'</g>');break;
+ case 12:d+=P('M0 64H100V100H0Z',mid)+P('M20 20H39V39Q60 78 40 86H17Q4 74 20 39Z')+C(70,65,21,dark)+C(65,59,15,paper)+L('M71 48L77 30',ink,4);break;
+ case 13:d+=C(62,40,31,mid)+L('M12 86H90M30 86Q11 55 38 39L34 16H62L58 39Q84 50 66 86ZM64 45Q97 31 73 66M34 22H61M33 45H65M24 64H73',dark,2.4);break;
+ case 14:d+=P('M0 69L100 59V100H0Z',dark)+P('M22 30L41 40L56 64L43 88L15 79L11 55Z',mid)+P('M71 20L83 57L91 65L74 86L44 79L43 58Z')+P('M67 28Q33 28 41 6Q66 9 67 28M30 39L16 17L22 15Z',dark);break;
+ case 15:d+=P('M6 54H94Q90 93 50 93Q10 93 6 54')+repeat(5,i=>C(22+14*i,46-i%2*9,8,dark))+repeat(5,i=>C(22+i*14,66,4,paper))+L('M49 37L61 8',ink,3)+P('M54 23Q29 23 30 5Q48 4 54 23M57 16Q64 2 82 9Q72 26 57 16',mid);break;
+ }
+ return d;
+}
+function swatch(w){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+design(w)+'</svg>'}
+function object(w,k,id){
+ const box=(x,y,a,b,r)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+r+'"/>',
+ line=(d,stroke='#483c31',width=3)=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'"/>',
+ mug='<path d="M56 42H159L154 131Q153 146 139 146H77Q62 146 61 132Z"/>';
+ const shape=[box(56,15,118,144,0),'<path d="M46 18Q115 28 182 18Q173 81 183 153Q113 143 45 152Q56 88 46 18"/>',box(46,27,138,117,6),box(20,30,190,115,9),mug,box(54,24,122,122,22),box(64,15,102,142,6),box(12,35,206,106,12),'<path d="M50 48H180L172 157H58Z"/>',box(35,41,160,91,9),box(55,23,120,125,1),box(10,52,210,72,3)][k];
+ let under='',over='';
+ if(k===0)under='<rect x="46" y="5" width="138" height="164" fill="#523a2a"/><rect x="50" y="9" width="130" height="156" fill="white"/>';
+ if(k===1)over='<g fill="none" stroke="#483124" stroke-opacity=".22" stroke-width="4">'+shape+'</g>';
+ if(k===2||k===10)over=repeat(27,i=>line('M'+(k===2?50+5*i:56+4.5*i)+' '+(k===2?144:148)+'v9','#a38566',2));
+ if(k===3)under='<rect x="12" y="22" width="206" height="131" rx="15" fill="#9d7050"/>';
+ if(k===4){under=line('M150 63C214 32 213 130 150 117','#fffefa',14);over='<ellipse cx="107.5" cy="42" rx="51.5" ry="6" fill="#fff"/><ellipse cx="107.5" cy="42" rx="47" ry="4" fill="#c6b8a7"/>'}
+ if(k===5)under='<rect x="58" y="29" width="122" height="122" rx="22" fill="#a8886b"/>';
+ if(k===6)over=line('M76 15V157','#24211f66',4)+line('M151 15V157','#b48d61',4);
+ if(k===7)over='<rect x="151" y="62" width="24" height="38" rx="12" fill="#fff" transform="rotate(14 163 81)"/>';
+ if(k===8)under=line('M82 54C82-10 148-10 148 54','#b29374',9);
+ if(k===9)over=line('M38 45H193','#422d24',5)+line('M48 42L30 59','#af8949',5);
+ if(k===10)under=line('M46 21H184','#944c2d',6);
+ return '<svg viewBox="0 0 230 175" role="img" aria-label="'+w.name+' on a '+products[k]+'"><defs><clipPath id="'+id+'">'+shape+'</clipPath></defs>'+under+'<g clip-path="url(#'+id+')"><svg width="230" height="175" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">'+design(w)+'</svg><path d="M40 0L87 175H115L71 0Z" fill="white" opacity=".085"/></g>'+over+'</svg>';
+}
+
+function compare(){
+ const hit=(z,k)=>z.set.slice(1).filter(w=>w[k]===z.set[0][k]).length;
+ const cells=modes.map((_,m)=>pick({...state,m}).winner);
+ function report(z,m){
+  if(!z)return '<tr><th>'+modes[m]+'</th><td colspan="5">Over budget</td></tr>';
+  const links=hit(z,'s')+hit(z,'g')+hit(z,'t');
+  return '<tr><th><button data-view="'+m+'">'+modes[m]+'</button></th><td><div class="minis">'+z.set.map(w=>swatch(w)).join('')+'</div><small>'+summary(z)+'</small></td><td>'+links+' / 6</td><td>'+count(z,'s')+' styles · '+count(z,'g')+' genres</td><td>'+count(z,'a')+' artists · '+count(z,'b')+' brands</td><td>$'+z.total+'</td></tr>';
+ }
+ el('compare').innerHTML=cells.map(report).join('');
+ el('compare').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.m=+b.dataset.view;offset=0;paint();el('output').scrollIntoView()});
+ const a=pick(state,offset).winner;
+ el('mix').textContent=a?'Your selection uses '+count(a,'t')+' of 4 palettes and '+count(a,'s')+' of 4 styles. The companions share '+hit(a,'t')+' color, '+hit(a,'s')+' style and '+hit(a,'g')+' genre matches with the starting piece. '+(count(a,'a')===1?'One artist gets every placement.':'The set opens '+(count(a,'a')-1)+' additional artist spot'+(count(a,'a')===2?'':'s')+'.'):'Try a different group of objects or a larger budget.';
+ const others=rooms.map((r,i)=>({r,i,z:rank({...state,r:i})[0]})).filter(x=>x.i!==state.r&&x.z);
+ el('swap').innerHTML=others.map(({r,i,z})=>'<button data-idx="'+i+'"><strong>'+r[0]+' · $'+z.total+'</strong><span class="minis">'+z.set.map(w=>swatch(w)).join('')+'</span><small>'+r.slice(1).map(k=>products[k]).join(' + ')+'</small></button>').join('')||'No other group of objects fits the budget.';
+ el('swap').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.r=+b.dataset.idx;offset=0;paint();el('output').scrollIntoView()});
+}
+const stories=[
+ 'The last strip of sunlight above a desert pass.',
+ 'Seven ink tests for the rhythm of a rising tide.',
+ 'A childhood orchard redrawn from memory.',
+ 'A winter edition of 40 numbered prints.',
+ 'The first print in a four-season series.',
+ 'A stalk tucked inside the artist’s sketchbook.',
+ 'Petals cut from scraps of painted paper.',
+ 'Flowers along a path to the harbor.',
+ 'The old observatory above a hillside town.',
+ 'A small edition printed for a local book fair.',
+ 'A puzzle the artist made for a younger brother.',
+ 'Three offset proofs from a two-ink block.',
+ 'The final plate in a series of kitchen prints.',
+ 'A drawing of the first jug the artist threw.',
+ 'A torn-paper study of two pears in window light.',
+ 'A lunch under the olive trees at a family farm.'
+];
+const el=id=>document.getElementById(id);
+if(location.protocol==='file:')el('back').href='https://cgw-portfolio.vercel.app/';
+const opts={r:rooms.map(x=>x[0]),m:modes,d:budgets,c:cues,t:tones,s:styles,g:genres,b:labels};
+let state={...defaults},offset=0,pinned=null;
+function setup(){
+ for(const k in opts){
+  el(k).innerHTML=(defaults[k]===-1?'<option value="-1">Open to any</option>':'')+opts[k].map((v,i)=>'<option value="'+(k==='d'?v:i)+'">'+(k==='d'?'$':'')+v+'</option>').join('');
+  el(k).onchange=()=>{state[k]=+el(k).value;offset=0;paint()};
+ }
+ el('gallery').innerHTML=works.map(w=>'<button type="button" aria-label="'+w.name+'" title="'+w.name+' · '+tones[w.t]+' · '+styles[w.s]+'">'+swatch(w)+'</button>').join('');
+ Array.from(el('gallery').children).forEach((btn,i)=>btn.onclick=()=>{state.i=i;offset=0;paint()});
+ el('catalog').innerHTML=works.map(w=>'<tr><th>'+w.name+'</th><td>'+artists[w.a]+' · '+labels[w.b]+'</td><td>'+describe(w)+'</td><td>'+cues[w.c]+'</td><td>$'+w.p+'</td></tr>').join('');
+ el('costs').textContent='Prices start at '+products.map((p,i)=>p.toLowerCase()+' $'+prices[i]).join(', ')+'. Add the design premium to each object. Shipping and tax are excluded.';
+ el('edit').textContent='Each companion earns one editorial point for the suggested genre of that object. '+products.map((p,i)=>p+' • '+genres[editorial[i]]).join(', ')+'. Ties favor a lower price, then the earlier artwork in the gallery for the second object, then the third.';
+ el('next').onclick=()=>{offset++;paint()};
+ el('pin').onclick=()=>{pinned={o:{...state},offset};paint()};
+ el('reset').onclick=()=>{offset=0;state={...defaults};pinned=null;el('more').open=false;paint()};
+ el('head').innerHTML='<tr><th>Context</th>'+modes.map(m=>'<th>'+m+'</th>').join('')+'</tr>';
+}
+function describe(w){return [tones[w.t],styles[w.s],genres[w.g]].join(' · ')}
+function summary(a){return a.set.slice(1).map(w=>w.name).join(' + ')}
+function count(a,k){return new Set(a.set.map(x=>x[k])).size}
+function explain(o,a){
+ if(!a)return 'Keep the artwork and change the objects or budget. I leave a set empty when the three pieces cannot fit.';
+ if(o.m===0)return 'One design on all three pieces. Try “Find an echo” to see which other artists could join it. Your other preferences are saved for the mixed sets.';
+ const [h,x,y]=a.set;
+ const why=w=>{
+  let links=['t','s','g'].filter(k=>h[k]===w[k]).map(k=>opts[k][w[k]].toLowerCase());
+  let matches=['t','s','g','c','b'].filter(k=>o[k]===w[k]).map(k=>opts[k][w[k]]);
+  return w.name+(links.length?' echoes '+links.join(' and '):' changes the palette, style and genre')+(matches.length?' and matches your choice of '+matches.join(' and '):'')+'.';
+ };
+ const missed=['t','s','g','c','b'].filter(k=>o[k]>=0&&x[k]!==o[k]&&y[k]!==o[k]).map(k=>opts[k][o[k]]);
+ return (x.t===h.t&&y.t===h.t&&!['t','s','g','c','b'].some(k=>o[k]>=0)?'The '+tones[h.t].toLowerCase()+' palette holds the set together. The '+genres[x.g].toLowerCase()+' and '+genres[y.g].toLowerCase()+' pieces bring different subjects into the room.':why(x)+' '+why(y))+(missed.length?' Neither companion matches '+missed.join(' or ')+'.':'');
+}
+function card(w,k,i){
+ return '<article><div class="object">'+object(w,k,'product'+i)+'</div><div class="info"><div class="row"><strong>'+products[k]+'</strong><b>$'+cost(w,k)+'</b></div><h3>'+w.name+'</h3><span class="flag">'+artists[w.a]+' · '+labels[w.b]+'</span><small>'+describe(w)+'</small><small>'+cues[w.c]+' · '+stories[w.id]+'</small></div></article>'
+}
+function matrix(){
+ const seen=new Set(),brands=new Set();let filled=0;
+ el('matrix').innerHTML=['Any context',...cues].map((label,i)=>'<tr><th scope="row">'+label+'</th>'+modes.map((_,m)=>{
+  const a=rank({...state,m,c:i-1})[0];
+  if(!a)return '<td>Over budget</td>';
+  a.set.slice(1).forEach(w=>{seen.add(w.a);brands.add(w.b)});filled++;
+  return '<td class="'+(state.m===m&&state.c===i-1?'on':'')+'"><button data-m="'+m+'" data-c="'+(i-1)+'">'+summary(a)+'</button><small>$'+a.total+' · '+count(a,'a')+' artist'+(count(a,'a')===1?'':'s')+'</small></td>'
+ }).join('')+'</tr>').join('');
+ el('exposure').textContent='Across '+filled+' complete cells, the two companion slots feature '+seen.size+' of 8 artists and '+brands.size+' of 4 brands. Each cell starts from the same artwork. Repeated appearances count once per artist or brand here.';
+ el('matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.m=+b.dataset.m;state.c=+b.dataset.c;offset=0;paint();el('output').scrollIntoView({block:'start'});el('room').focus({preventScroll:true})});
+}
+function paint(){
+ const o=state,h=works[o.i],room=rooms[o.r],{winner:a,size}=pick(o,offset);
+ for(const k in opts){el(k).value=o[k];el(k).disabled=o.m===0&&defaults[k]===-1}
+ Array.from(el('gallery').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===o.i)));
+ el('caption').textContent=h.name+' by '+artists[h.a]+'  /  '+describe(h);
+ el('room').textContent=room[0];el('room').tabIndex=-1;
+ el('total').textContent=a?'$'+a.total+' of $'+o.d:'No set within $'+o.d;
+ if(a)el('cards').innerHTML=a.set.map((w,i)=>card(w,room[1+i],i)).join('');
+ else {
+  const low=Math.min(...rank({...o,d:1000}).map(x=>x.total)),budget=budgets.find(b=>b>=low);
+  el('cards').innerHTML='<div class="empty"><h3>These three start at $'+low+'</h3><p>'+room.slice(1).map(k=>products[k]).join(' + ')+'</p><button id="raise">Try the $'+budget+' budget →</button></div>';
+  el('raise').onclick=()=>{o.d=budget;offset=0;paint()};
+ }
+ el('reason').textContent=explain(o,a);
+ el('next').disabled=size<2;el('pin').disabled=!a;
+ el('position').textContent=size?'Set '+(offset%size+1)+' of '+size:'';
+ el('saved').innerHTML='';
+ if(pinned){
+  const q=pinned.o,z=pick(q,pinned.offset).winner;
+  el('saved').innerHTML='<hr><strong>Saved · '+rooms[q.r][0]+' · $'+z.total+'</strong><div style="display:flex;max-width:380px">'+z.set.map((w,i)=>'<div style="width:33%">'+object(w,rooms[q.r][i+1],'pin'+i)+'</div>').join('')+'</div><p class="note">'+z.set.map(w=>w.name).join(' + ')+'</p><button id="restore">Restore saved set</button> <button id="clear">Clear</button>';
+  el('restore').onclick=()=>{state={...q};offset=pinned.offset;paint()};
+  el('clear').onclick=()=>{pinned=null;paint()};
+ }
+ el('sides').textContent=a?'The current set shows '+count(a,'a')+' of 8 artists and '+count(a,'b')+' of 4 brands. The two companions give space to '+a.set.slice(1).map(w=>artists[w.a]+' at '+labels[w.b]).join(' and ')+'.':'The budget excludes every complete set. A retailer could offer a single item while leaving the collection available to revisit.';
+ compare();matrix();
+}
+setup();paint();
+
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+</body></html>
