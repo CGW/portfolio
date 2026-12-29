@@ -1,0 +1,29 @@
+{
+ "method": "10,000 conversation-level bootstrap resamples of the 1,342 test conversations (seed 11); permutation test shuffles group labels among the 1,369 suggestions in the 0 and 100+ bands",
+ "no_mentions_rate": {
+  "mean": 47.335,
+  "sd": 3.225,
+  "p2_5": 41.003,
+  "p97_5": 53.666
+ },
+ "mentions_100plus_rate": {
+  "mean": 22.681,
+  "sd": 1.391,
+  "p2_5": 19.981,
+  "p97_5": 25.453
+ },
+ "gap": {
+  "mean": 24.654,
+  "sd": 3.395,
+  "p2_5": 18.003,
+  "p97_5": 31.41
+ },
+ "observed_gap": 24.641,
+ "shuffled_gap": {
+  "mean": -0.012,
+  "sd": 2.832,
+  "p2_5": -5.403,
+  "p97_5": 5.626
+ },
+ "shuffled_max": 11.71
+}

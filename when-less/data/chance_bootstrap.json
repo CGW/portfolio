@@ -1,0 +1,37 @@
+{
+ "method": "10,000 binomial resamples of the published counts (broad rule, first suggestion turn; conversations treated as independent)",
+ "counts": {
+  "earlier": {
+   "one": [
+    6552,
+    313
+   ],
+   "several": [
+    3245,
+    128
+   ]
+  },
+  "later": {
+   "one": [
+    818,
+    64
+   ],
+   "several": [
+    479,
+    39
+   ]
+  }
+ },
+ "earlier_difference_pp": {
+  "mean": 0.837,
+  "sd": 0.435,
+  "p2_5": -0.012,
+  "p97_5": 1.69
+ },
+ "later_difference_pp": {
+  "mean": -0.323,
+  "sd": 1.553,
+  "p2_5": -3.414,
+  "p97_5": 2.676
+ }
+}

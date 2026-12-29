@@ -161,3 +161,7 @@ tr.hi .s-pc{color:var(--s-accent)}
  .ppd-axm{display:block;font:13px/1.4 var(--s-sans);color:var(--s-soft);margin:2px 0 0}
  .pp-sum th:nth-child(3),.pp-sum td:nth-child(3){display:none}
 }
+.sd-card{margin-top:16px}
+.sd-card .sd-chart{max-width:760px;margin:8px 0 2px}
+@media (max-width:560px){.sd-chart .sd-l,.sd-chart text{font-size:22px}.sd-chart .sd-ax{display:none}.sd-t th:first-child{min-width:7em}}
+.sd-chart{overflow:visible}
