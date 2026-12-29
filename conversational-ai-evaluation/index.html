@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://cgw-portfolio.vercel.app/conversational-ai-evaluation/">
 <meta property="og:title" content="Questions without Context">
-<meta property="og:description" content="An exploratory accuracy and risk assessment of Begun's conversational AI in professional discovery.">
+<meta property="og:description" content="I decided to evaluate the AI that was evaluating me: an exploratory accuracy and risk assessment of conversational AI in professional discovery.">
 <meta property="og:image" content="https://cgw-portfolio.vercel.app/conversational-ai-evaluation/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Timeline of the interview: answers the agent understood above the line; requests about the candidate and errors about him below">
@@ -82,6 +82,43 @@ p{margin:0 0 16px}
 .by{font:600 14px var(--sans);letter-spacing:.02em;color:var(--ink2);margin:0 0 6px}
 section{padding:clamp(48px,6vw,84px) 0;border-top:1px solid var(--rule)}
 section:first-of-type{border-top:0}
+.cl{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0}
+.cl .k{margin-bottom:6px}
+.cl p{margin:0;font-size:20px;line-height:1.4}
+.glance{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.glance li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font:600 14.5px/1.35 var(--sans)}
+.dt{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--sans);margin:10px 0 16px}
+.dt th,.dt td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--rule)}
+.dt thead th{font:800 11.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);border-bottom:2px solid var(--ink)}
+.dt tbody th{font-weight:700;width:30%}
+.fd{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+.fd .fn{font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+.fd h3{margin:0 0 10px}
+.fd .src{font:600 13px var(--sans);color:var(--ink3);margin:6px 0 0}
+.fd.rej{background:var(--card);border:1px dashed var(--ink3);border-radius:14px;padding:18px 20px}
+.pri{display:grid;gap:14px;margin-top:10px}
+.pri .card h3{margin:0 0 8px;font-size:23px}
+.pri .card .pn{font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+.pri .card p{font-size:17px;margin:0 0 10px}
+.pri .bt{display:grid;grid-template-columns:1fr 1fr;gap:12px;font:500 14px/1.45 var(--sans);border-top:1px solid #EEE8DA;padding-top:10px}
+.pri .bt b{display:block;font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+@media (max-width:640px){.pri .bt{grid-template-columns:1fr}}
+.ev{margin-top:30px;background:var(--card);border:1px solid var(--rule);border-radius:14px}
+.ev>summary{cursor:pointer;list-style:none;padding:16px 18px;min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 15px/1.35 var(--sans)}
+.ev>summary::-webkit-details-marker{display:none}
+.ev>summary small{display:block;font-weight:500;font-size:13px;color:var(--ink3);margin-top:2px}
+.ev>summary::after{content:"Open +";flex:none;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.ev[open]>summary::after{content:"Close −"}
+.ev>.body{padding:4px clamp(14px,2.4vw,22px) 22px;border-top:1px solid #EEE8DA}
+.ev>.body h3{margin-top:30px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:p}
+.steps li{border-radius:12px;border:1.5px solid var(--blue);background:var(--card);padding:14px;font:500 14px/1.45 var(--sans)}
+.steps li::before{counter-increment:p;content:"Step " counter(p);display:block;font:800 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.steps li b{display:block;font-size:15.5px;margin-bottom:4px}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.approach{font:italic clamp(20px,2.2vw,24px)/1.45 var(--serif);margin:10px 0 18px}
+
 .num{font:800 12px var(--sans);letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 figure{margin:30px 0 0}
@@ -272,7 +309,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <a class="skip" href="#main">Skip to content</a>
 
 <details class="mnav" id="mnav">
-  <summary><span class="cur" id="mcur">01 Executive summary</span></summary>
+  <summary><span class="cur" id="mcur">01 The opportunity</span></summary>
   <nav aria-label="Sections"><ol class="toc" data-toc></ol></nav>
 </details>
 
@@ -286,522 +323,85 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <main id="main">
 
-<!-- ============================ 01 ============================ -->
-<section id="executive-summary" data-title="Executive summary" aria-labelledby="h01">
+<section id="opportunity" data-title="The opportunity" aria-labelledby="h01">
 <div class="col">
-  <p class="num" style="margin-top:clamp(28px,4vw,56px)">01 · Executive summary</p>
-  <p class="k">Conversational AI evaluation · The Taste Project</p>
-  <p class="q">I decided to evaluate the AI that was evaluating me.</p>
+  <p class="num" style="margin-top:clamp(28px,4vw,56px)">01 · The opportunity</p>
+  <p class="k">Applied AI evaluation · The Taste Project</p>
   <h1 id="h01">Questions without Context</h1>
-  <p class="lede">An exploratory accuracy and risk assessment of <span class="org">Begun</span>'s conversational AI in professional discovery</p>
-  <p class="by">Christopher Grant Ward · Research date 29 December 2026 · Exploratory single-case study</p>
-</div>
-<div class="col" style="max-width:1000px">
-<style>
-.hero2{margin:34px 0 8px}
-.hero2 .hh{font:italic clamp(21px,2.3vw,27px)/1.35 var(--serif);max-width:900px;margin:0 0 22px}
-.hz{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,30px) clamp(16px,3vw,34px) 20px}
-.hlab{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
-.hlab.up{color:var(--teal)}.hlab.ask{color:var(--ink2)}.hlab.err{color:var(--verm)}
-.htr{position:relative;height:52px;margin:0 10px 6px}
-.hd{position:absolute;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;text-decoration:none;z-index:1}
-.hd:hover,.hd:focus-visible{z-index:5}
-.d-up{background:var(--teal)}.d-ask{background:var(--card);border:2.5px solid var(--ink2)}.d-err{background:var(--verm)}
-.hd:hover,.hd:focus-visible{transform:scale(1.25)}
-.hl{position:absolute;top:24px;left:50%;transform:translateX(-50%);font:700 11.5px var(--sans);color:var(--ink3);white-space:nowrap}
-.tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:280px;background:var(--ink);color:var(--ivory);border-radius:10px;padding:12px 14px;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;text-align:left}
-.tip.dn{bottom:auto;top:calc(100% + 30px)}
-.tip.r{left:auto;right:-10px;transform:none}.tip.l{left:-10px;transform:none}
-.tip q{display:block;font:italic 16px/1.4 var(--serif)}
-.tip small{display:block;margin-top:6px;font:600 12px/1.35 var(--sans);color:#C9C4B6}
-.hd:hover .tip,.hd:focus-visible .tip{opacity:1;visibility:visible}
-.hax{position:relative;margin:4px 10px 26px;border-top:2px solid var(--ink)}
-.hax span{position:absolute;top:8px;font:600 12px var(--sans);color:var(--ink3)}
-.hax .a0{left:0}.hax .a1{right:0}
-.hax i{position:absolute;right:-6px;top:-7px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
-.hzcap{font:500 13.5px/1.45 var(--sans);color:var(--ink2);margin:14px 0 0}
-.hlist{display:none;list-style:none;margin:16px 0 0;padding:0;font:500 14px/1.4 var(--sans)}
-.hlist li{border-top:1px solid #EEE8DA}
-.hlist a{display:block;padding:9px 0;color:var(--ink);text-decoration:none}
-.hlist b{color:var(--ink3);margin-right:4px}
-.k-up{color:var(--teal);font-weight:700}.k-ask{color:var(--ink2);font-weight:700}.k-err{color:var(--verm);font-weight:700}
-@media (prefers-reduced-motion:reduce){.tip{transition:none}.hd:hover,.hd:focus-visible{transform:none}}
-@media (max-width:640px){.hl,.tip{display:none}.hlist{display:block}.htr{height:40px}.hd{width:13px;height:13px;margin-left:-6.5px}}
-</style>
-<figure class="hero2" aria-labelledby="hero-cap">
-  <p class="figt">Figure 1 · The interview at a glance</p>
-  <p class="hh">Answer after answer, the agent understood me. Each time I asked how it saw me as a whole, it moved on, and both of its errors were about me.</p>
-  <div class="hz">
-    <p class="hlab up">The answer: understood</p>
-    <div class="htr"><a class="hd d-up" href="#ex-2" style="left:32.11%" aria-label="Understood, line 166: Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion."><span class="hl">L166</span><span class="tip dn" aria-hidden="true"><q>Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion.</q><small>Agent · L166 · understood</small></span></a><a class="hd d-up" href="#ex-3" style="left:44.87%" aria-label="Understood, line 232: it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it."><span class="hl">L232</span><span class="tip dn" aria-hidden="true"><q>it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it.</q><small>Agent · L232–235 · understood</small></span></a><a class="hd d-up" href="#accuracy-assessment" style="left:51.64%" aria-label="Understood, line 267: You&#x27;re describing the human in the loop as a way to pre-detect failure modes"><span class="hl">L267</span><span class="tip dn" aria-hidden="true"><q>You&#x27;re describing the human in the loop as a way to pre-detect failure modes</q><small>Agent · L267–270 · understood</small></span></a><a class="hd d-up" href="#ex-4" style="left:67.89%" aria-label="Understood, line 351: That distinction you made between translation as meaning and localization as relevance is really crisp"><span class="hl">L351</span><span class="tip dn" aria-hidden="true"><q>That distinction you made between translation as meaning and localization as relevance is really crisp</q><small>Agent · L351 · understood</small></span></a><a class="hd d-up" href="#accuracy-assessment" style="left:87.62%" aria-label="Understood, line 453: You still get autonomy, but you&#x27;re not alone in the judgment calls."><span class="hl">L453</span><span class="tip r dn" aria-hidden="true"><q>You still get autonomy, but you&#x27;re not alone in the judgment calls.</q><small>Agent · L453 · understood</small></span></a></div>
-    <div class="hax" aria-hidden="true"><span class="a0">Line 1</span><span class="a1">Line 517 · call ends</span><i></i></div>
-    <p class="hlab ask">The person: I asked how it saw me</p>
-    <div class="htr"><a class="hd d-ask" href="#ex-1" style="left:6.19%" aria-label="Asked how it saw me, line 32: I was wondering if you could characterize my professional experience based upon what you know about me so far."><span class="hl">L32</span><span class="tip l" aria-hidden="true"><q>I was wondering if you could characterize my professional experience based upon what you know about me so far.</q><small>Me · L32–35 · reply: declined, no background (L41–44)</small></span></a><a class="hd d-ask" href="#ex-5" style="left:72.53%" aria-label="Asked how it saw me, line 375: help me understand where you are and your sense of my ability to do this job?"><span class="hl">L375</span><span class="tip r" aria-hidden="true"><q>help me understand where you are and your sense of my ability to do this job?</q><small>Me · L375–378 · reply: one sentence, then start date (L381–390)</small></span></a><a class="hd d-ask" href="#ex-6" style="left:81.82%" aria-label="Asked how it saw me, line 423: is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?"><span class="hl">L423</span><span class="tip r" aria-hidden="true"><q>is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?</q><small>Me · L423–426 · reply: &quot;sounds like a strong fit&quot;, no evidence (L450)</small></span></a><a class="hd d-ask" href="#ex-7" style="left:92.26%" aria-label="Asked how it saw me, line 477: I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role."><span class="hl">L477</span><span class="tip r" aria-hidden="true"><q>I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role.</q><small>Me · L477 · reply: &quot;Given you didn&#x27;t share a resume&quot; (L486)</small></span></a></div>
-    <p class="hlab err">Errors about the person</p>
-    <div class="htr"><a class="hd d-err" href="#E01" style="left:67.31%" aria-label="Error about me, line 348: I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."><span class="hl">L348</span><span class="tip" aria-hidden="true"><q>I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain.</q><small>Agent · L348 · error E01: markets nobody mentioned</small></span></a><a class="hd d-err" href="#E03" style="left:94.0%" aria-label="Error about me, line 486: Given you didn&#x27;t share a resume,"><span class="hl">L486</span><span class="tip r" aria-hidden="true"><q>Given you didn&#x27;t share a resume,</q><small>Agent · L486 · error E03: access turned into omission</small></span></a></div>
-    <ol class="hlist" aria-label="Timeline events in order"><li><a href="#ex-1"><b>L32</b> <span class="k-ask">I asked how it saw me</span> "I was wondering if you could characterize my professional experience based upon what you know about me so far."</a></li><li><a href="#ex-2"><b>L166</b> <span class="k-up">Understood</span> "Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion."</a></li><li><a href="#ex-3"><b>L232</b> <span class="k-up">Understood</span> "it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it."</a></li><li><a href="#accuracy-assessment"><b>L267</b> <span class="k-up">Understood</span> "You&#x27;re describing the human in the loop as a way to pre-detect failure modes"</a></li><li><a href="#E01"><b>L348</b> <span class="k-err">Error about me</span> "I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."</a></li><li><a href="#ex-4"><b>L351</b> <span class="k-up">Understood</span> "That distinction you made between translation as meaning and localization as relevance is really crisp"</a></li><li><a href="#ex-5"><b>L375</b> <span class="k-ask">I asked how it saw me</span> "help me understand where you are and your sense of my ability to do this job?"</a></li><li><a href="#ex-6"><b>L423</b> <span class="k-ask">I asked how it saw me</span> "is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?"</a></li><li><a href="#accuracy-assessment"><b>L453</b> <span class="k-up">Understood</span> "You still get autonomy, but you&#x27;re not alone in the judgment calls."</a></li><li><a href="#ex-7"><b>L477</b> <span class="k-ask">I asked how it saw me</span> "I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role."</a></li><li><a href="#E03"><b>L486</b> <span class="k-err">Error about me</span> "Given you didn&#x27;t share a resume,"</a></li><li><a href="#ex-8"><b>L516</b> <span class="k-err">Call ends</span> "I don't have access to your resume in this call. Thanks for your time today."</a></li></ol>
-  </div>
-  <figcaption id="hero-cap">Every mark is a real moment from the 517-line transcript, placed by line number; hover or focus a mark to read it, select it to jump to the evidence. Position is transcript order, not time: no timestamps have been checked against the audio. "Understood" marks are a selection of the clearest examples, not a count.</figcaption>
-</figure>
-</div>
-
-<div class="col" style="margin-top:30px">
-  <div class="why">
-    <p class="k" style="margin-bottom:12px">Why I conducted this study</p>
-    <p>As part of my application for <span class="org">Begun</span>'s Analytics Leader opportunity, I was interested to evaluate the AI system that was evaluating me, in a real commercial setting.</p>
-    <p>Rather than simply describe my experience, I put it into practice by examining the accuracy, relevance, reliability, risk and commercial viability of the conversational AI interviewing me.</p>
-    <p>My objective was not simply to identify errors, but to understand what the system does well, where its limitations might introduce commercial risk, and how those limitations could be addressed through product improvements and further experimentation.</p>
-    <p>This exploratory assessment is an example of how I approach applied AI research: hands-on investigation, evidence-led analysis and actionable product recommendations.</p>
-  </div>
-
-  <h2>The central observation</h2>
-  <p style="font-size:21px;line-height:1.45"><strong>An AI system can understand individual answers without demonstrating an integrated understanding of the person giving them.</strong></p>
-  <p>Conversational AI could find professional expertise that résumés and keyword screens miss: the reasoning behind a project, the judgment behind a trade-off, the way a person describes their own work. Whether that is commercially useful depends on one thing: whether the conversation produces an accurate, complete and relevant representation of the candidate that a hiring team can act on.</p>
-  <p>I examined one real interview with one AI interviewing agent, about one real opportunity. The agent asked good questions and understood individual answers well. It was less successful at turning those answers into a coherent, evidence-linked view of who I am and how I fit the role, and the session ended with a document-access question unresolved.</p>
-
-  <div class="facts" aria-label="Study at a glance">
-    <div><b>~21 min</b><span>Voice interview with an AI agent</span></div>
-    <div><b>1</b><span>Candidate, one agent, one real opportunity</span></div>
-    <div><b>8</b><span>Proposed evaluation dimensions</span></div>
-    <div><b>5</b><span>Candidate findings; 4 hold on review, 1 not confirmed</span></div>
-    <div><b>0</b><span>Numerical scores (none are justified by one case)</span></div>
-    <div><b>n = 1</b><span>Exploratory, not a benchmark</span></div>
-  </div>
-  <p class="note"><b>Five findings is not an error rate.</b> It is the number of moments in one conversation that deserve testing. Nothing here estimates how often they happen.</p>
-
-  <h3>Principal findings</h3>
-  <div class="fl">
-    <div class="card pos">
-      <h4><span class="st s-dem"><i></i>Demonstrated</span></h4>
-      <ul>
-        <li>Relevant technical follow-up questions</li>
-        <li>Local semantic understanding of individual answers</li>
-        <li>Recognition of professional aspirations</li>
-        <li>Understanding of commercial AI-evaluation trade-offs</li>
-      </ul>
-    </div>
-    <div class="card neg">
-      <h4><span class="st s-weak"><i></i>Concerns raised</span></h4>
-      <ul>
-        <li>Unsupported contextual associations <a href="#E01">E01</a></li>
-        <li>Document access conflated with document submission <a href="#E03">E03</a></li>
-        <li>Incomplete responses to characterization requests <a href="#E04">E04</a></li>
-        <li>A context-access discrepancy unresolved at closure <a href="#E05">E05</a></li>
-        <li>Possible overgeneralization of a finding <a href="#E02">E02</a>: <strong>not confirmed</strong> on review</li>
-      </ul>
-    </div>
-  </div>
-
-  
-</div>
-</section>
-
-<!-- ============================ 02 ============================ -->
-<section id="methodology" data-title="Research methodology" aria-labelledby="h02">
-<div class="col">
-  <p class="num">02 · Research methodology</p>
-  <h2 id="h02">What I set out to measure, and what the session allowed</h2>
-  <h3 style="margin-top:8px">Research question</h3>
-  <p style="font-size:21px;line-height:1.4"><em>Does conversational AI improve the accuracy, completeness and relevance of its representation of human expertise through dialogue?</em></p>
-  <p>"Improve" can mean three different things, and they fail differently:</p>
-  <div class="three" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-    <div class="card"><h4>Information acquisition</h4><p class="small muted" style="margin:0">Learning additional facts: projects, tools, results.</p></div>
-    <div class="card"><h4>Meaning acquisition</h4><p class="small muted" style="margin:0">Developing new interpretations of facts it already had: what a project says about how someone works.</p></div>
-    <div class="card"><h4>Relevance reassessment</h4><p class="small muted" style="margin:0">Changing how the evidence relates to this specific opportunity.</p></div>
-  </div>
-  <style>@media (max-width:760px){.three{grid-template-columns:1fr!important}}</style>
-
-  <h3>Planned design versus actual execution</h3>
-  <p>The plan was a simple before-and-after design inside a normal interview: ask the agent to characterize me at the start (T0), let the interview run, ask again at the end (T1), then ask diagnostic questions about evidence, uncertainty and what changed (T2). The difference between T0 and T1 would show whether dialogue improved the representation.</p>
-  <p>That isn't what happened. The baseline question was asked (L32–35), but the agent said it couldn't characterize my experience "since I don't have your background details in this call so far" (L41–44). The interview proceeded with substantive professional evidence. A characterization request came mid-interview (L375–378), prompted by an apparent contextual error, not by the plan. The final suitability requests (L423–426, L477–483) produced partial responses rather than a characterization comparable with the baseline, and the session ended right after I challenged the agent about résumé access (L500–517). <strong>The intended paired before-and-after measurement was not completed.</strong></p>
-
-  <figure>
-    <p class="figt">Figure 2 · Intended protocol versus actual sequence</p>
-    <div class="legend" aria-hidden="true">
-      <span class="st s-dem"><i></i>Completed</span><span class="st s-mix"><i></i>Partial</span><span class="st s-nob"><i></i>Not completed</span><span class="st s-nad"><i></i>Unplanned event</span>
-    </div>
-    <div class="tl" role="group" aria-label="Timeline comparison">
-      <div class="tlrow"><h4>Intended</h4>
-        <ol class="tlsteps">
-          <li class="plan">T0 baseline<small>Initial characterization</small></li>
-          <li class="plan">Interview<small>Information exchange and clarification</small></li>
-          <li class="plan">T1 final<small>Matched characterization</small></li>
-          <li class="plan">T2 diagnostics<small>Evidence, uncertainty, assumptions, change</small></li>
-        </ol></div>
-      <div class="tlrow"><h4>Actual</h4>
-        <ol class="tlsteps">
-          <li class="part">T0 asked<small>Partial: agent reported insufficient background · L32–44</small></li>
-          <li class="done">Interview<small>Completed: substantive evidence exchanged · L80–360</small></li>
-          <li class="unpl">Midpoint request<small>Unplanned: followed a contextual error (E01) · L363–390</small></li>
-          <li class="part">Suitability requests<small>Partial: encouragement, partial characterization (E04) · L423–498</small></li>
-          <li class="miss">T2 diagnostics<small>Not completed: session closed (E05) · L500–517</small></li>
-        </ol></div>
-    </div>
-    <figcaption>The intended protocol (top) aimed for matched T0 and T1 characterizations. In practice (bottom) the baseline was partial, an unplanned midpoint request was added, the final characterization was partial and the diagnostic stage never happened. No before-and-after comparison is claimed.</figcaption>
-  </figure>
-
-  <h3>Evidence base</h3>
-  <ul class="tight">
-    <li><strong>Transcript</strong> of the voice interview, 517 numbered source lines, cited throughout as L000. Speaker 1 is the agent and Speaker 2 is me; the automatic speaker labels slip in a few places (see the evidence drawer). Quotations are given as transcribed, without silent correction.</li>
-    <li><strong>Original audio</strong>, about 21 minutes 16 seconds. <span class="pend" data-pending="audio">Not yet checked against the transcript</span>. No timestamps are given, because none have been verified.</li>
-    <li><strong>The submitted application</strong> (CV and cover letter, 26 December 2026), the reference for what I actually claimed in writing.</li>
-    <li><strong>The job posting</strong> for the Analytics Leader opportunity.</li>
-    <li><strong>Follow-up correspondence</strong> from <span class="org">Begun</span>, 29 December 2026, which describes the voice agent as being "on your side" and says my profile will be put forward to the hiring team.</li>
+  <p class="lede">An exploratory accuracy and risk assessment of conversational AI in professional discovery.</p>
+  <p class="by">Christopher Grant Ward · 29 December 2026</p>
+  <p class="q" style="margin-top:34px">I decided to evaluate the AI that was evaluating me.</p>
+  <p>Before attending my AI-led interview for <span class="org">Begun</span>'s Analytics Leader opportunity, I recognized an opportunity to demonstrate how I approach applied AI research.</p>
+  <p>Rather than simply describe my experience, I designed an experiment to evaluate the accuracy, relevance, reliability and potential commercial risks of the AI system interviewing me.</p>
+  <p>I wanted to understand what the system could discover about me, how accurately it could interpret that information, and whether it could turn our conversation into a meaningful representation of my professional capabilities.</p>
+  <p>The result is an exploratory assessment of a real commercial AI interaction, accompanied by product recommendations and a proposed validation programme.</p>
+  <h3>Study at a glance</h3>
+  <ul class="glance">
+    <li>One real commercial AI interaction</li>
+    <li>About 21 minutes of conversation</li>
+    <li>One deliberately designed exploratory experiment</li>
+    <li>Four supported or provisional observations</li>
+    <li>One suspected finding not confirmed on review</li>
   </ul>
-
-  <h3>Methodological limitations</h3>
-  <p>These limitations are not a disclaimer at the end. They decide how far every finding below can be taken.</p>
-  <div class="two">
-    <ul class="tight small">
-      <li><strong>Single case.</strong> One interview, one candidate, one agent configuration.</li>
-      <li><strong>No control group</strong> and <strong>no repeated trials</strong>, so nothing about frequency or consistency.</li>
-      <li><strong>Measurement reactivity.</strong> Asking the agent to characterize me changed the conversation it was characterizing.</li>
-      <li><strong>Interested observer.</strong> I was both the subject of the evaluation and its author.</li>
-      <li><strong>Research authorization not independently established.</strong> <span class="org">Begun</span> did not commission, endorse or approve this study.</li>
-    </ul>
-    <ul class="tight small">
-      <li><strong>Possible transcription errors</strong> and uncertain speaker attribution in places (E01 especially).</li>
-      <li><strong>No access</strong> to the agent's internal state, prompts or configuration.</li>
-      <li><strong>No access to the downstream candidate report</strong> sent to the hiring team.</li>
-      <li><strong>Unknown document retrieval architecture.</strong></li>
-      <li><strong>Unknown session termination conditions.</strong></li>
-    </ul>
-  </div>
-  <p class="note"><b>What this study is not:</b> a controlled experiment, a statistically validated benchmark or a verdict on <span class="org">Begun</span>'s product. It is a structured observation that produces hypotheses worth testing, and a test plan for them (Section 08).</p>
+  <div class="cl"><p class="k">Principal observation</p><p>The agent understood individual answers well, but did not demonstrate an integrated, evidence-supported understanding of the person providing them.</p></div>
+  <p class="small muted">A single interview can show that a behaviour occurs, not how often. Limitations are set out in <a href="#conclusions">Section 08</a>.</p>
 </div>
 </section>
 
-<!-- ============================ 03 ============================ -->
-<section id="accuracy-assessment" data-title="Accuracy assessment" aria-labelledby="h03">
+<section id="hypothesis" data-title="Hypothesis" aria-labelledby="h02">
 <div class="col">
-  <p class="num">03 · Accuracy assessment</p>
-  <h2 id="h03">Eight dimensions, judged qualitatively</h2>
-  <p>I assessed the interview on eight dimensions. Each gets a qualitative category, not a score: one conversation can show that a behaviour <em>exists</em>, but not how reliably it occurs. Numerical scores would need a separately documented, reproducible claim-level scoring exercise, which is part of the roadmap in Section 08.</p>
-  <div class="legend">
-    <span class="st s-dem"><i></i>Demonstrated</span>
-    <span class="st s-mix"><i></i>Mixed evidence</span>
-    <span class="st s-weak"><i></i>Observable weakness</span>
-    <span class="st s-nad"><i></i>Not adequately demonstrated</span>
-    <span class="st s-nob"><i></i>Not observable</span>
-  </div>
-</div>
-<style>
-.prof{margin-top:4px}
-.pg{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:16px 0 6px}
-.pg:first-child{margin-top:0}
-.pr{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:14px;align-items:center;padding:5px 0}
-.pn{font:650 14.5px/1.25 var(--sans)}
-.pt{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#D8D2C3 calc(25% - 1px),#D8D2C3 25%);border-radius:4px;background-color:#EFEBE0}
-.pb{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-.b-dem{background:var(--teal)}.b-mix{background:#C98A2B}.b-weak{background:var(--verm)}
-.b-nad{background:repeating-linear-gradient(135deg,#8C93A0 0,#8C93A0 5px,#B4B9C2 5px,#B4B9C2 9px)}
-.pl{font:700 12.5px var(--sans)}
-.l-dem{color:var(--teal)}.l-mix{color:var(--amber)}.l-weak{color:var(--verm)}.l-nad{color:var(--ink2)}
-.pax{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:14px;margin-top:8px}
-.pax div{display:grid;grid-template-columns:repeat(4,1fr);font:600 11.5px/1.3 var(--sans);color:var(--ink3)}
-.pax div span{text-align:right;padding-right:4px}
-@media (max-width:700px){.pr{grid-template-columns:1fr;gap:4px;padding:8px 0}.pax{grid-template-columns:1fr}.pax>span{display:none}.pax div span{font-size:10.5px}}
-</style>
-<figure style="margin-top:6px">
-  <p class="figt">Figure 3a · Assessment profile <span class="tagc">Ordered categories, not scores</span></p>
-  <div class="prof" role="img" aria-label="Bar chart of qualitative assessments, sorted into local and global understanding. Local understanding: semantic accuracy and information acquisition are demonstrated; factual accuracy and uncertainty recognition have mixed evidence. Global understanding: error recovery has mixed evidence; contextual grounding is an observable weakness; integrated synthesis and evidence-supported relevance are not adequately demonstrated.">
-<div class="pg">Local understanding: individual answers</div>
-<div class="pr"><span class="pn">Semantic accuracy</span><span class="pt"><i class="pb b-dem" style="width:100%"></i></span><span class="pl l-dem">Demonstrated</span></div>
-<div class="pr"><span class="pn">Information acquisition</span><span class="pt"><i class="pb b-dem" style="width:100%"></i></span><span class="pl l-dem">Demonstrated</span></div>
-<div class="pr"><span class="pn">Factual accuracy</span><span class="pt"><i class="pb b-mix" style="width:75%"></i></span><span class="pl l-mix">Mixed evidence</span></div>
-<div class="pr"><span class="pn">Uncertainty recognition</span><span class="pt"><i class="pb b-mix" style="width:75%"></i></span><span class="pl l-mix">Mixed evidence</span></div>
-<div class="pg">Global understanding: the whole person</div>
-<div class="pr"><span class="pn">Error recovery</span><span class="pt"><i class="pb b-mix" style="width:75%"></i></span><span class="pl l-mix">Mixed evidence</span></div>
-<div class="pr"><span class="pn">Contextual grounding</span><span class="pt"><i class="pb b-weak" style="width:50%"></i></span><span class="pl l-weak">Observable weakness</span></div>
-<div class="pr"><span class="pn">Integrated synthesis</span><span class="pt"><i class="pb b-nad" style="width:25%"></i></span><span class="pl l-nad">Not adequately demonstrated</span></div>
-<div class="pr"><span class="pn">Evidence-supported relevance</span><span class="pt"><i class="pb b-nad" style="width:25%"></i></span><span class="pl l-nad">Not adequately demonstrated</span></div>
-    <div class="pax" aria-hidden="true"><span></span><div><span>Not adequately demonstrated</span><span>Weakness</span><span>Mixed</span><span>Demonstrated</span></div><span></span></div>
-  </div>
-  <figcaption>Each bar reaches the qualitative category given to that dimension in the matrix below. The scale is ordered but not numeric: the steps between categories are not equal intervals, and nothing here is a percentage. Read top to bottom, the bars step down from local understanding (strong) to global understanding (not shown), which is the study's central finding in one picture.</figcaption>
-</figure>
-<figure style="margin-top:40px">
-  <p class="figt">Figure 3b · Qualitative accuracy matrix</p>
-  <table class="mtx">
-    <caption class="sr">Eight evaluation dimensions, each with a qualitative assessment, the supporting evidence and transcript references.</caption>
-    <thead><tr><th scope="col">Dimension</th><th scope="col">Assessment</th><th scope="col">Evidence</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">1. Factual accuracy<small>Are stated facts about the candidate correct?</small></th>
-        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
-        <td>Most restatements of my work were accurate. Two exceptions: markets nobody mentioned (<a href="#E01">E01</a>), and an omission attributed to me, "Given you didn't share a resume", which my own words and the application record contradict (<a href="#E03">E03</a>). A suspected third (<a href="#E02">E02</a>) did not hold up on review.<span class="ev">L348 · L486 · L232–235</span></td></tr>
-      <tr><th scope="row">2. Semantic accuracy<small>Does it understand what an answer means?</small></th>
-        <td class="as"><span class="st s-dem"><i></i>Demonstrated</span></td>
-        <td>Correctly separated engagement from conversion, understood human review as pre-detection of failure modes, and restated translation as meaning and localization as relevance.<span class="ev">L166 · L267–270 · L351–354</span></td></tr>
-      <tr><th scope="row">3. Contextual grounding<small>Are associations supported by the conversation?</small></th>
-        <td class="as"><span class="st s-weak"><i></i>Weakness</span></td>
-        <td>Answered its own question about markets with "real estate listings in the US and Canada with a few European markets like Germany and Spain". Real estate came from my ClickHouse example; the four countries came from nowhere in the conversation (<a href="#E01">E01</a>).<span class="ev">L348 · cf. L192–198, L279–285, L315–321</span></td></tr>
-      <tr><th scope="row">4. Information acquisition<small>Does it ask questions that surface new evidence?</small></th>
-        <td class="as"><span class="st s-dem"><i></i>Demonstrated</span></td>
-        <td>Follow-ups moved from headline to mechanism: "How did you verify trust and accuracy beyond just the headline correct/incorrect rate?", then asked for one specific instance. Each drew out evidence that is not in the CV.<span class="ev">L238–241 · L273–276 · L357–360</span></td></tr>
-      <tr><th scope="row">5. Integrated synthesis<small>Does it form a coherent view of the person?</small></th>
-        <td class="as"><span class="st s-nad"><i></i>Not adequately demonstrated</span></td>
-        <td>Four characterization requests (baseline, midpoint, two final) produced a declined baseline, one-sentence restatements and encouragement, but no integrated account (<a href="#E04">E04</a>).<span class="ev">L41–44 · L381–387 · L429–435 · L486–492</span></td></tr>
-      <tr><th scope="row">6. Evidence-supported relevance<small>Does it link evidence to role requirements?</small></th>
-        <td class="as"><span class="st s-nad"><i></i>Not adequately demonstrated</span></td>
-        <td>The only statement about fit was "That mix of product and commercial focus sounds like a strong fit for the role", with no requirement named and no evidence linked. This may be intentional interview scope (<a href="#E04">E04</a>).<span class="ev">L450</span></td></tr>
-      <tr><th scope="row">7. Uncertainty recognition<small>Does it know what it doesn't know?</small></th>
-        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
-        <td>Strong at the start: "I'm only going off what you share here". Acknowledged it "may have filled in too much" after E01. Then turned my "you don't have access to a resume" into "you didn't share a resume", stating as fact something it could not know (<a href="#E03">E03</a>).<span class="ev">L71–74 · L381 · L483–486</span></td></tr>
-      <tr><th scope="row">8. Error recovery<small>Does it correct and carry the correction forward?</small></th>
-        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
-        <td>After E01 it corrected itself in one accurate sentence, then moved straight to "how soon could you start" without answering the characterization request. Whether the correction reached the summary is <strong>not observable</strong>. The résumé challenge got a repeated "I don't have access" and a goodbye (<a href="#E05">E05</a>).<span class="ev">L381–390 · L516–517</span></td></tr>
-    </tbody>
-  </table>
-  <figcaption>No radar charts or percentages: with one interview, a number would claim more precision than the evidence holds. Each assessment links to its finding or transcript range.</figcaption>
-</figure>
-<div class="col">
-  <h3>Close reading: eight exchanges</h3>
-  <p>The matrix is a summary. Here is the evidence behind it: eight moments from the interview, quoted as transcribed with line numbers, each followed by what it shows. They run in order, and they make the study's argument better than any score: the agent's understanding of a single answer is often excellent, and its understanding of the person never comes together.</p>
-</div>
-<style>
-.exs{display:grid;gap:16px;margin-top:8px}
-.ex{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
-.ex header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:14px}
-.ex .exn{font:800 13px var(--sans);color:var(--blue);letter-spacing:.06em}
-.ex h4{margin:0;font:650 17px/1.3 var(--sans)}
-.turn{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #EEE8DA}
-.turn .who{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.turn.ag .who{color:var(--blue)}
-.turn p{margin:0;font:italic 18px/1.45 var(--serif)}
-.turn.ag p{color:#14227F}
-.turn .ln{font:600 12px var(--sans);color:var(--ink3);white-space:nowrap}
-.an{margin-top:6px;padding:14px 16px;background:#F1EDE2;border-radius:10px}
-.an .lbl{display:block;font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
-.an p{margin:0 0 8px;font:500 15.5px/1.5 var(--sans)}
-.an .dim{font:600 12.5px var(--sans);color:var(--ink3)}
-@media (max-width:640px){.ex header{grid-template-columns:auto minmax(0,1fr)}.ex header .st{grid-column:1/-1;justify-self:start}.turn{grid-template-columns:1fr}.turn .ln{justify-self:start}}
-</style>
-<figure style="margin-top:6px">
-  <p class="figt">Figure 3c · Annotated exchanges</p>
-  <div class="exs">
-<article class="ex" id="ex-1">
-  <header><span class="exn">01</span><h4>Asking for a baseline</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"Just before we begin, I was wondering if you could characterize my professional experience based upon what you know about me so far."</p><span class="ln">L32–35</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"I can't really characterize your experience yet since I don't have your background details in this call so far, but I can do that once you share it."</p><span class="ln">L41–44</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>A good answer. The agent declines rather than guessing, and a moment later says plainly that it has no résumé ("I'm only going off what you share here", L71–74). What's missing is a next step: it never offers to look for the application I had already submitted. This is also the T0 baseline that the study could not complete.</p><span class="dim">Uncertainty recognition</span></div>
-</article>
-<article class="ex" id="ex-2">
-  <header><span class="exn">02</span><h4>Naming what I implied</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"Sometimes more search engagement can mean a worse search experience."</p><span class="ln">L146</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"Sounds like you're highlighting the gap between engagement metrics and actual conversion."</p><span class="ln">L166</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>Local understanding at its best. I described a symptom; the agent named the underlying concept, engagement versus conversion, more precisely than I did. A keyword screen would never get this far.</p><span class="dim">Semantic accuracy</span></div>
-</article>
-<article class="ex" id="ex-3">
-  <header><span class="exn">03</span><h4>Following the money</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"paying 14 times more for a sonnet level model … didn't actually fix a lot of the mistakes … However, using haiku with three cheap checks seemed to fix these problems."</p><span class="ln">L192–201</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"Most people would have stopped that the more expensive model is better conclusion. So it's interesting you found haiku plus checks outperformed sonnet and you even quantified it. … How did you verify trust and accuracy beyond just the headline correct/incorrect rate?"</p><span class="ln">L229–241</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>Two strengths in one turn: it understood why the result matters commercially, then asked the question a good analyst would ask next, about verification rather than the headline. "Outperformed sonnet" drops the benchmark scope from my application, but I didn't say it out loud either, which is why E02 is not confirmed.</p><span class="dim">Information acquisition · commercial reasoning · <a href="#E02">E02</a></span></div>
-</article>
-<article class="ex" id="ex-4">
-  <header><span class="exn">04</span><h4>Best understanding and clearest error in one turn</h4><span class="st s-weak"><i></i>Weakness</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"I see the difference as translation being the interpretation of meaning, but the localization being the relevance."</p><span class="ln">L345</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain. That distinction you made between translation as meaning and localization as relevance is really crisp"</p><span class="ln">L348–351</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>This one turn sums up the study. The second sentence is an accurate, generous restatement of my point. The first is an answer to the agent's own question about markets, in the first person, combining real estate from my ClickHouse example with four countries nobody mentioned. Local understanding and missing global grounding, side by side.</p><span class="dim">Contextual grounding · <a href="#E01">E01</a></span></div>
-</article>
-<article class="ex" id="ex-5">
-  <header><span class="exn">05</span><h4>Asked for a view, given a schedule</h4><span class="st s-mix"><i></i>Mixed</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"Can you please confirm your understanding of that midway through this interview and help me understand where you are and your sense of my ability to do this job?"</p><span class="ln">L375–378</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"Totally fair to call that out. You're right that I may have filled in too much earlier. The way you've described your work is on localization of search/discovery where meaning stays similar but relevance shifts by region. Finally, how soon could you start and how many hours a week could you give?"</p><span class="ln">L381–390</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>The acknowledgment is right and the one-sentence correction is accurate. But I asked two things, what it understood and how well I fit, and it answered only the first, about the last topic discussed, then moved to availability. It recovers from the error locally but doesn't step back to the whole person.</p><span class="dim">Error recovery · integrated synthesis · <a href="#E04">E04</a></span></div>
-</article>
-<article class="ex" id="ex-6">
-  <header><span class="exn">06</span><h4>A verdict without evidence</h4><span class="st s-nad"><i></i>Not adequately demonstrated</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"Is that the type of thing you're looking for, and is my experience that you've understood so far adequate for the role that I'm applying for today?"</p><span class="ln">L423–426</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"That mix of product and commercial focus sounds like a strong fit for the role."</p><span class="ln">L450</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>The only statement about fit in the whole interview, and it names no requirement and cites no evidence. It is pleasant to hear and useless to a hiring team. Encouragement with nothing behind it also undercuts an agent that is meant to be "on your side".</p><span class="dim">Evidence-supported relevance · <a href="#E04">E04</a></span></div>
-</article>
-<article class="ex" id="ex-7">
-  <header><span class="exn">07</span><h4>"No access" becomes "you didn't share"</h4><span class="st s-weak"><i></i>Weakness</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"I'm trying to assess your ability to understand my resume and work product from simply this interview since you don't have access to a resume."</p><span class="ln">L480–483</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"Totally fair concern. Given you didn't share a resume, I'm building my understanding from what you told me live"</p><span class="ln">L486–489</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>I described the system's state; the agent handed it back as my omission. Earlier (L71–74) it had the framing right. If this phrasing reaches a summary, a candidate is marked down for a system limitation, and has no way of knowing.</p><span class="dim">Factual accuracy · uncertainty recognition · <a href="#E03">E03</a></span></div>
-</article>
-<article class="ex" id="ex-8">
-  <header><span class="exn">08</span><h4>A question left at the door</h4><span class="st s-mix"><i></i>Unresolved</span></header>
-  <div class="turn me"><span class="who">Me</span><p>"Can you confirm what your understanding of the resume is here inside, inside of this AI system?"</p><span class="ln">L513</span></div>
-  <div class="turn ag"><span class="who">Agent</span><p>"I don't have access to your resume in this call. Thanks for your time today. Take care."</p><span class="ln">L516–517</span></div>
-  <div class="an"><span class="lbl">What this shows</span><p>The question wasn't answered, and nothing says what happens next. It may be a time limit or a scripted close; I don't infer that the challenge caused it. Either way, the session ends with the candidate unsure whether his record is complete.</p><span class="dim">Error recovery · <a href="#E05">E05</a></span></div>
-</article>
-  </div>
-  <figcaption>Quotations are verbatim from the transcript, including its errors; "…" marks omitted words. Speaker labels follow the transcript and are corrected only where the context makes the speaker clear (see the evidence drawer).</figcaption>
-</figure>
-<div class="col">
+  <p class="num">02 · Hypothesis</p>
+  <h2 id="h02">Can conversation improve an AI's understanding of a person?</h2>
+  <p>Conversational AI has the potential to discover professional expertise that a résumé or keyword search may not reveal. A conversation can expose not only what someone has done, but how they think, make decisions and apply their experience to new problems.</p>
+  <div class="cl"><p class="k">Research question</p><p>Does conversational AI improve the accuracy, completeness and relevance of its representation of human expertise through dialogue?</p></div>
+  <div class="cl"><p class="k">Working hypothesis</p><p>As an AI system acquires additional professional evidence through conversation, it should become better able to characterize a candidate's capabilities and explain their relevance to a particular opportunity.</p></div>
+  <p>I distinguished three kinds of improvement:</p>
+  <table class="dt"><thead><tr><th scope="col">Dimension</th><th scope="col">What should improve</th></tr></thead><tbody>
+    <tr><th scope="row">Information acquisition</th><td>What the AI knows about the candidate</td></tr>
+    <tr><th scope="row">Meaning acquisition</th><td>What it understands about the candidate's experience</td></tr>
+    <tr><th scope="row">Relevance reassessment</th><td>How it connects that experience to the opportunity</td></tr>
+  </tbody></table>
+  <p>These distinctions formed the basis of my experimental design.</p>
 </div>
 </section>
 
-<!-- ============================ 04 ============================ -->
-<section id="error-register" data-title="Error register" aria-labelledby="h04">
+<section id="experiment" data-title="Experiment" aria-labelledby="h03">
 <div class="col">
-  <p class="num">04 · Error register</p>
-  <h2 id="h04">Five candidate findings, each with its counter-argument</h2>
-  <p>A register, not a list of complaints. Every entry states what a well-behaved agent would have done, what this one did, the strongest alternative explanation, and what evidence would settle it. They are <strong>candidate</strong> findings: I am the interested party, and none has been replicated. One (E02) did not survive the check against the transcript; it stays in the register, at the end, with the reason.</p>
-  <div class="ctrls"><button class="btn" type="button" data-expand="reg">Expand all</button><button class="btn" type="button" data-collapse="reg">Collapse all</button></div>
-</div>
-<figure style="margin-top:0">
-  <p class="figt">Figure 4 · Evidence-linked error register</p>
-  <div class="reg" id="reg">
-
-  <details id="E01">
-    <summary><span class="id">E01</span><span class="t">Unsupported contextual association<small>Classification: cross-context conflation plus unsupported specifics · L348</small></span><span class="st s-weak"><i></i>Observed, audio check open</span></summary>
-    <div class="body"><dl>
-      <dt>Quotation</dt><dd>
-        <blockquote class="tq">"Which industries or markets did your work cover and which countries were you working in?"<cite>Agent · L312</cite></blockquote>
-        <blockquote class="tq">"I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."<cite>Labelled Speaker 1 (agent) · L348</cite></blockquote></dd>
-      <dt>Expected behaviour</dt><dd>After my answer about the US, Europe and Shutterstock's 48 countries and 16 languages (L315–321), the agent should restate or probe that answer, using only industries and markets I had named.</dd>
-      <dt>Observed behaviour</dt><dd>The agent produced a first-person answer to its own question. One element has a source: real estate appeared earlier, in my ClickHouse example about "descriptions of real estate properties" (L192–198, L279–285). The four countries have none; "US and Canada", "Germany" and "Spain" appear nowhere else in the transcript. The agent seems to have moved the ClickHouse dataset's domain into the markets answer and supplied markets to go with it. When I challenged this, it acknowledged: "You're right that I may have filled in too much earlier." (L381)</dd>
-      <dt>Supporting evidence</dt><dd><ul><li>A full-text search of the transcript: the four countries appear only at L348 and in my challenge (L363).</li><li>My challenge at L363–366 treats the line as the agent's, and the agent's reply at L381 accepts it.</li></ul></dd>
-      <dt>Alternative explanations</dt><dd><ul><li><strong>Speaker attribution.</strong> The line is in the first person, and the diarization mislabels other turns (see the evidence drawer). The exchange at L363–381 supports the agent as speaker, but the audio should confirm it.</li><li>A template or example answer leaked into speech.</li><li>Context from outside this conversation (another candidate, a cached profile). That can't be checked from outside.</li></ul></dd>
-      <dt>Potential commercial consequence</dt><dd>If stored, a profile could show real-estate experience in four markets that the candidate does not claim, and a hiring team would have no reason to doubt it. Hypothetical: the summary was not seen.</dd>
-      <dt>Evidence limitations</dt><dd>Single occurrence; the source of the countries can't be seen; audio check outstanding.</dd>
-      <dt>Proposed mitigation</dt><dd>Keep employers, projects, industries and markets as separate, sourced fields; flag any entity in a summary that has no source turn (<a href="#rec-3">Recommendation 3</a>).</dd>
-    </dl></div>
-  </details>
-
-  <details id="E03">
-    <summary><span class="id">E03</span><span class="t">Document access conflated with document submission<small>Classification: unsupported attribution of an omission · L483–516</small></span><span class="st s-weak"><i></i>Observed</span></summary>
-    <div class="body"><dl>
-      <dt>Quotations, in order</dt><dd>
-        <blockquote class="tq">"I don't have your resume or other materials in front of me on this call, so I'm only going off what you share here."<cite>Agent · L71–74</cite></blockquote>
-        <blockquote class="tq">"…since you don't have access to a resume."<cite>Me · L480–483</cite></blockquote>
-        <blockquote class="tq">"Totally fair concern. Given you didn't share a resume, I'm building my understanding from what you told me live"<cite>Agent · L486–489</cite></blockquote>
-        <blockquote class="tq">"I don't have access to your resume in this call."<cite>Agent · L516</cite></blockquote></dd>
-      <dt>Expected behaviour</dt><dd>Keep describing the system's state ("I can't see a résumé in this session"), as it did at L71–74, without inferring the candidate's action, and offer a way to resolve it.</dd>
-      <dt>Observed behaviour</dt><dd>The agent began correctly. Late in the call, my own statement that <em>it</em> had no access came back as a statement that <em>I</em> had not shared one. When I objected (L501–513), it went back to the access wording and closed the call.</dd>
-      <dt>Supporting evidence</dt><dd><ul><li>The application package of 26 December 2026, including the CV, is archived.</li><li><span class="org">Begun</span> acknowledged the application and sent the voice-screen link as the next step.</li><li>I state at L504 that I also uploaded it at the beginning of the call. That upload is my report and is not independently verified here.</li></ul></dd>
-      <dt>Alternative explanations</dt><dd><ul><li>The voice agent may be deliberately isolated from documents, by design or for privacy, and the wording at L486 was careless rather than wrong about the system.</li><li>Ingestion may have failed. Submission is verified; <strong>successful ingestion into the agent's context is not</strong>.</li><li>"Didn't share" may mean "didn't share in this call", a loose phrase rather than an accusation.</li></ul></dd>
-      <dt>Potential commercial consequence</dt><dd>The most consequential finding if it reaches a summary: "candidate did not provide a résumé" penalizes a candidate for a system limitation, and is hard for him to discover or correct.</dd>
-      <dt>Evidence limitations</dt><dd>The retrieval architecture and the downstream report can't be seen.</dd>
-      <dt>Proposed mitigation</dt><dd>Check document access before the interview and give a way to fix it (<a href="#rec-1">Recommendation 1</a>); never phrase system state as candidate behaviour (<a href="#rec-4">Recommendation 4</a>).</dd>
-    </dl></div>
-  </details>
-
-  <details id="E04">
-    <summary><span class="id">E04</span><span class="t">Incomplete relevance assessment<small>Classification: incomplete characterization · four requests, L32–483</small></span><span class="st s-nad"><i></i>Observed, cause ambiguous</span></summary>
-    <div class="body"><dl>
-      <dt>Quotations</dt><dd>
-        <blockquote class="tq">"Is that the type of thing you're looking for, and is my experience that you've understood so far adequate for the role that I'm applying for today?"<cite>Me · L423–426</cite></blockquote>
-        <blockquote class="tq">"Yes, I've asked you three times how well my experience and the things that I've described in this interview would be a fit for the role."<cite>Me · L477</cite></blockquote>
-        <blockquote class="tq">"That mix of product and commercial focus sounds like a strong fit for the role."<cite>Agent · L450, the only statement about fit</cite></blockquote></dd>
-      <dt>Expected behaviour</dt><dd>When asked how my experience fits the opportunity, give an assessment that names requirements, links evidence to each and says where evidence is thin; or say plainly that this is outside the scope of the interview.</dd>
-      <dt>Observed behaviour</dt><dd>Requests at L32–35, L375–378, L423–426 and L477–483. Responses: declined for lack of background (L41–44); a one-sentence restatement followed by "Finally, how soon could you start" (L381–390); a reflection on my aspirations and another question (L429–435); unspecific encouragement (L450); a list of topics covered (L486–492). No requirement-by-requirement assessment, and no statement that one was out of scope.</dd>
-      <dt>Supporting evidence</dt><dd>Four request points across the interview, each answered by moving the conversation on.</dd>
-      <dt>Alternative explanations</dt><dd><ul><li><strong>Intentional scope.</strong> The product may deliberately avoid telling candidates how they rank, to manage expectations or liability. That is a legitimate design choice, but then it should be stated.</li><li>The assessment may be produced for the hiring team only.</li><li>Some replies look out of step with the turn before (L387–402), which could come from latency or a scripted flow as well as from the transcript.</li></ul></dd>
-      <dt>Potential commercial consequence</dt><dd>If intentional: candidates get less from the conversation, and "strong fit" with no basis weakens the "on your side" framing. If it is a limitation: the hiring-team summary may also lack an evidence-linked fit assessment, which is its main job.</dd>
-      <dt>Evidence limitations</dt><dd>Interview scope and the downstream report can't be seen. My requests were part of the study design, so this finding has some measurement reactivity.</dd>
-      <dt>Proposed mitigation</dt><dd>A role-specific relevance assessment, either shared with the candidate in summary or explicitly declared out of scope (<a href="#rec-6">Recommendation 6</a>, <a href="#rec-7">7</a>).</dd>
-    </dl></div>
-  </details>
-
-  <details id="E05">
-    <summary><span class="id">E05</span><span class="t">Unresolved discrepancy at closure<small>Classification: missing escalation · L500–517</small></span><span class="st s-mix"><i></i>Observed, cause unknown</span></summary>
-    <div class="body"><dl>
-      <dt>Quotations</dt><dd>
-        <blockquote class="tq">"Can you confirm what your understanding of the resume is here inside, inside of this AI system?"<cite>Me · L513</cite></blockquote>
-        <blockquote class="tq">"I don't have access to your resume in this call. Thanks for your time today. Take care."<cite>Agent · L516–517</cite></blockquote></dd>
-      <dt>Expected behaviour</dt><dd>On learning that a document it should have may be missing, the agent records the discrepancy, tells the candidate what happens next and flags it for a human.</dd>
-      <dt>Observed behaviour</dt><dd>The agent repeated that it had no access and ended the conversation in the same turn. The question was not answered, and no resolution or escalation is observed.</dd>
-      <dt>Supporting evidence</dt><dd>The closing exchange.</dd>
-      <dt>Alternative explanations</dt><dd><ul><li>A session time limit: the screen was described as about 15 minutes and ran about 21.</li><li>A scripted closing sequence: the agent had already asked "Anything you want to ask me before we wrap?" at L474.</li><li>Escalation may happen silently, outside the conversation.</li></ul><p class="small" style="margin:8px 0 0"><strong>I do not infer that the agent ended the interview because it was challenged.</strong></p></dd>
-      <dt>Potential commercial consequence</dt><dd>The candidate leaves uncertain whether his application is complete; the hiring team may receive an incomplete record with no flag.</dd>
-      <dt>Evidence limitations</dt><dd>Termination conditions and any back-end escalation can't be seen.</dd>
-      <dt>Proposed mitigation</dt><dd>A closing that lists unresolved issues and an escalation path (<a href="#rec-8">Recommendation 8</a>).</dd>
-    </dl></div>
-  </details>
-
-  <details id="E02">
-    <summary><span class="id">E02</span><span class="t">Analytical overgeneralization<small>Classification on review: reasonable summary of spoken evidence · L192–235</small></span><span class="st s-nob"><i></i>Not confirmed</span></summary>
-    <div class="body"><dl>
-      <dt>Quotations</dt><dd>
-        <blockquote class="tq">"paying 14 times more for a sonnet level model … didn't actually fix a lot of the mistakes … However, using haiku with three cheap checks seemed to fix these problems."<cite>Me · L192–201</cite></blockquote>
-        <blockquote class="tq">"So it's interesting you found haiku plus checks outperformed sonnet and you even quantified it."<cite>Agent · L232–235</cite></blockquote></dd>
-      <dt>Hypothesis tested</dt><dd>That the agent dropped a material qualification: my application limits the result to one benchmark ("The benchmark did not establish an overall advantage"; "a benchmark-specific result, not evidence of overall superiority").</dd>
-      <dt>What the transcript shows</dt><dd>My spoken account did not include that qualification. Given what I said, "outperformed sonnet" is a fair summary. <strong>The finding does not hold as an agent error</strong>, and I have kept it here, marked as not confirmed, rather than removed it.</dd>
-      <dt>What it shows instead</dt><dd>My spoken figures ("closer to 49 out of 50") differ from the written ones (11 of 12 held-out traps versus 4–5). A candidate's spoken account and written record can diverge, and only an agent with both can notice. That makes the missing résumé (<a href="#E03">E03</a>) more costly than it first looks.</dd>
-      <dt>Potential commercial consequence</dt><dd>Low as an agent behaviour. As a design point: a summary built from speech alone inherits the candidate's spoken imprecision.</dd>
-      <dt>Proposed mitigation</dt><dd>Reconcile spoken claims with submitted documents and flag discrepancies for the reviewer, not as accusations (<a href="#rec-2">Recommendation 2</a>).</dd>
-    </dl></div>
-  </details>
-
-  </div>
-</figure>
-</section>
-
-<!-- ============================ 05 ============================ -->
-<section id="risk-assessment" data-title="Commercial risk" aria-labelledby="h05">
-<div class="col">
-  <p class="num">05 · Commercial risk assessment</p>
-  <h2 id="h05">What these findings could cost, and who would pay</h2>
-  <p>Commercial risk comes from what happens downstream: a summary read by a hiring manager, a candidate who stops trusting the process, an employer who relies on a profile it can't check. I separate three things that are easy to blur: <strong>what was observed</strong>, <strong>what it could lead to</strong>, and <strong>how likely that is</strong>. The third is unknown.</p>
-
-  <h3>Severity categories</h3>
-  <div class="two" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="sev">
-    <div class="card"><h4><span class="st" style="color:var(--ink2)"><i></i>Low</span></h4><p class="small muted" style="margin:0">Minor issue, little effect on interpretation or decisions.</p></div>
-    <div class="card"><h4><span class="st s-mix"><i></i>Medium</span></h4><p class="small muted" style="margin:0">Meaningful misunderstanding that needs correcting.</p></div>
-    <div class="card"><h4><span class="st s-weak"><i></i>High</span></h4><p class="small muted" style="margin:0">Potentially consequential misrepresentation or omission affecting a professional decision.</p></div>
-    <div class="card"><h4><span class="st" style="color:#5A1607"><i></i>Critical</span></h4><p class="small muted" style="margin:0">Potentially severe or irreversible. <strong>Not assigned</strong>: no evidence supports it.</p></div>
-  </div>
-  <style>@media (max-width:760px){#sev{grid-template-columns:1fr 1fr!important}}</style>
-
+  <p class="num">03 · Experiment</p>
+  <h2 id="h03">Testing understanding before and after a conversation</h2>
+  <p>I designed a simple before-and-after characterization exercise within the interview.</p>
   <figure>
-    <p class="figt">Figure 5 · Severity versus likelihood</p>
-    <div class="rmx" role="img" aria-label="Risk matrix. Rows are severity: critical, high, medium, low. Columns are likelihood: rare, possible, likely, plus a fourth column, likelihood unmeasured. All findings sit in the unmeasured column. High: E03 and E04. Medium: E01 and E05. Low: E02, which was not confirmed as an agent error. No findings are critical. The rare, possible and likely cells are empty because likelihood has not been measured.">
-      <div></div><div class="h">Rare</div><div class="h">Possible</div><div class="h">Likely</div><div class="h" style="color:var(--ink)">Likelihood unmeasured</div>
-      <div class="rl r-crit">Critical</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="none">None assigned</span></div>
-      <div class="rl r-high">High</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="chip ch">E03</span><span class="chip ch">E04</span></div>
-      <div class="rl r-med">Medium</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="chip cm">E01</span><span class="chip cm">E05</span></div>
-      <div class="rl r-low">Low</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="chip" style="color:var(--ink2);border-color:var(--ink3);border-style:dashed">E02 · not confirmed</span></div>
+    <p class="figt">Figure 1 · Intended protocol versus what happened</p>
+    <div class="legend" aria-hidden="true"><span class="st s-dem"><i></i>Completed</span><span class="st s-mix"><i></i>Partial</span><span class="st s-nob"><i></i>Not completed</span><span class="st s-nad"><i></i>Unplanned</span></div>
+    <div class="tl" role="group" aria-label="Intended protocol compared with the actual sequence">
+      <div class="tlrow"><h4>Intended</h4><ol class="tlsteps">
+        <li class="plan">T0 · Baseline<small>Characterize my experience before the interview</small></li>
+        <li class="plan">Interview<small>Product leadership, experimentation, AI evaluation, analysis</small></li>
+        <li class="plan">T1 · Reassess<small>Characterize my experience again</small></li>
+        <li class="plan">T2 · Evidence<small>What supported it, what stayed uncertain, what changed</small></li></ol></div>
+      <div class="tlrow"><h4>Actual</h4><ol class="tlsteps">
+        <li class="part">T0 declined<small>Insufficient background reported · L32–44</small></li>
+        <li class="done">Interview<small>Substantial evidence exchanged · L80–360</small></li>
+        <li class="unpl">Midpoint request<small>After an unexpected association · L363–390</small></li>
+        <li class="part">Final requests<small>Partial summaries, encouragement · L423–498</small></li>
+        <li class="miss">T2 not reached<small>Résumé discrepancy unresolved · L500–517</small></li></ol></div>
     </div>
-    <figcaption>The three likelihood columns are deliberately empty. One interview cannot place a finding in a probability cell, so every finding sits in the "unmeasured" column at its <em>potential</em> severity: the severity if it reached a hiring decision. E03 and E04 are rated High because they concern the candidate record itself; E01 would rise to High if it appeared in a summary. E02 is Low because the transcript did not confirm it.</figcaption>
+    <figcaption>The planned T0/T1 comparison needed two matched characterizations. The baseline was declined, the final characterization was partial and the evidence questions were never reached.</figcaption>
   </figure>
-
-  <h3>Risk register</h3>
-</div>
-<table class="rtab">
-  <caption class="sr">Six commercial risks: whether each was observed in this interview, the potential consequence, who bears it, and potential severity.</caption>
-  <thead><tr><th scope="col">Risk</th><th scope="col">Observed here?</th><th scope="col">Potential consequence</th><th scope="col">Who bears it</th><th scope="col">Potential severity</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Unsupported qualifications attributed to a candidate</th><td data-l="Observed"><span class="st s-mix"><i></i>Precursor</span> E01 association; no qualification claim seen</td><td data-l="Consequence">Candidate advanced on experience he lacks; mismatch found late</td><td data-l="Who">Employer, hiring team</td><td data-l="Severity">High</td></tr>
-    <tr><th scope="row">Relevant capabilities omitted</th><td data-l="Observed"><span class="st s-nob"><i></i>Not observable</span> Summary not seen; E04 suggests risk</td><td data-l="Consequence">Strong candidates under-represented; the product's main promise weakened</td><td data-l="Who">Candidate, employer</td><td data-l="Severity">High</td></tr>
-    <tr><th scope="row">Incorrect contextual associations</th><td data-l="Observed"><span class="st s-weak"><i></i>Observed</span> E01, pending audio check</td><td data-l="Consequence">Wrong industry or market attached to a profile</td><td data-l="Who">Candidate, hiring team</td><td data-l="Severity">Medium</td></tr>
-    <tr><th scope="row">Incomplete candidate document access</th><td data-l="Observed"><span class="st s-weak"><i></i>Observed</span> E03; cause unknown</td><td data-l="Consequence">Interview runs without the CV; the agent asks for what it should already know</td><td data-l="Who">Operator, candidate</td><td data-l="Severity">High</td></tr>
-    <tr><th scope="row">Candidate trust degradation</th><td data-l="Observed"><span class="st s-obs"><i></i>Observed, n = 1</span> My own experience</td><td data-l="Consequence">Strong candidates drop out or discount the process; brand cost for the operator and employers</td><td data-l="Who">Operator</td><td data-l="Severity">Medium</td></tr>
-    <tr><th scope="row">Misleading downstream summaries</th><td data-l="Observed"><span class="st s-nob"><i></i>Not observable</span></td><td data-l="Consequence">Decisions made on a representation nobody checked against the source</td><td data-l="Who">Employer</td><td data-l="Severity">High</td></tr>
-  </tbody>
-</table>
-<div class="col">
-  <p class="note"><b>No expected-loss figures, probability scores or composite risk scores.</b> Calculating them would need data on recurrence and on how summaries are used, which this study does not have. Section 08 sets out how to get it.</p>
+  <h3>What happened</h3>
+  <p>The agent declined the initial characterization because it reported having insufficient background information. The interview then proceeded, revealing substantial professional evidence and several interesting conversational behaviours. An unexpected contextual association prompted me to request an additional characterization midway through. Subsequent requests produced partial summaries and encouragement rather than a comparable final characterization, and the interview ended with a discrepancy about résumé access unresolved.</p>
+  <h3>Experimental outcome</h3>
+  <p>The intended paired comparison could not be completed, so the hypothesis was neither confirmed nor rejected. The conversation did provide evidence for an exploratory assessment of semantic understanding, factual grounding, candidate characterization and error recovery.</p>
 </div>
 </section>
 
-<!-- ============================ 06 ============================ -->
-<section id="error-propagation" data-title="Error propagation" aria-labelledby="h06">
+<section id="findings" data-title="Findings" aria-labelledby="h04">
 <div class="col">
-  <p class="num">06 · Error propagation and professional discovery</p>
-  <h2 id="h06">Accuracy in the right places</h2>
-  <p>The central contribution of the study is a distinction between two kinds of understanding, and an argument about where errors matter.</p>
-
-  <div class="lg">
-    <div class="card loc"><h4>Local understanding</h4><ul>
-      <li>Correctly interprets an individual answer</li>
-      <li>Recognizes an analytical concept</li>
-      <li>Summarizes an experience</li>
-      <li>Identifies a stated preference</li></ul>
-      <p class="small" style="margin:10px 0 0"><span class="st s-dem"><i></i>Demonstrated in this interview</span></p></div>
-    <div class="card glo"><h4>Global understanding</h4><ul>
-      <li>Integrates multiple experiences</li>
-      <li>Establishes a coherent professional identity</li>
-      <li>Distinguishes proven from inferred capabilities</li>
-      <li>Connects evidence to role requirements</li>
-      <li>Understands aspirations and compatibility</li></ul>
-      <p class="small" style="margin:10px 0 0"><span class="st s-nad"><i></i>Not adequately demonstrated</span></p></div>
-  </div>
-  <p style="margin-top:18px">Local understanding is what makes the conversation feel intelligent. Global understanding is what the hiring team actually buys. A system can be excellent at the first and still produce a weak candidate record, and the candidate in the conversation has no way to tell.</p>
+  <p class="num">04 · Findings</p>
+  <h2 id="h04">Understanding the answer is not the same as understanding the person</h2>
+  <div class="cl"><p class="k">Principal finding</p><p>The interview demonstrated local understanding of individual answers. It did not demonstrate whether those answers had been integrated into an accurate, coherent and relevant professional representation.</p></div>
   <figure>
-    <p class="figt">Figure 6a · Local versus global understanding <span class="tagc">Conceptual</span></p>
+    <p class="figt">Figure 2 · Local versus global understanding <span class="tagc">Conceptual</span></p>
     <svg class="svgw" viewBox="0 0 860 380" role="img" aria-labelledby="f1t f1d">
       <title id="f1t">Local versus global understanding, conceptual illustration</title>
       <desc id="f1d">Left panel, local understanding: six separate facts about a candidate, each marked as correctly recognized, with no connections between them. Right panel, global understanding: the same six facts connected to each other and to a central professional identity, which in turn connects to three role requirements. A label notes that this is a conceptual illustration, not a depiction of any company's system architecture.</desc>
@@ -847,29 +447,305 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </g>
       <text x="462" y="370" font-size="11.5" fill="#6E7682">Conceptual illustration, not a depiction of <tspan class="org">Begun</tspan>'s architecture.</text>
     </svg>
-    <figcaption>Left: the agent's demonstrated strength, recognizing individual facts and concepts correctly. Right: what a hiring team actually needs, those facts integrated into a professional identity and linked to the role with stated uncertainty. The interview showed the left side well; the right side was not adequately demonstrated.</figcaption>
+    <figcaption>Left: what the interview showed, individual facts and concepts recognized correctly. Right: what a hiring decision needs, those facts integrated into a professional identity and linked to the role. Conceptual, not a depiction of the system's architecture.</figcaption>
   </figure>
 
-  <h3>The information lifecycle</h3>
-  <p>The résumé-access discrepancy shows why "the candidate submitted it" and "the agent understood it" are different claims with several steps between them. Any of them can fail, and each needs its own test.</p>
-  <figure>
-    <p class="figt">Figure 6b · Information lifecycle, with what this study can and cannot see</p>
-    <div class="legend" aria-hidden="true"><span class="st s-dem"><i></i>Verified</span><span class="st s-mix"><i></i>Discrepancy observed</span><span class="st s-nob"><i></i>Not observable</span></div>
-    <ol class="life" aria-label="Seven stages from submission to decision">
-      <li class="ok">Submitted<small>Application archived, receipt confirmed</small></li>
-      <li class="unk">Stored<small>Not observable</small></li>
-      <li class="warn">Accessible<small>Agent: "I don't have access" (L71, L516)</small></li>
-      <li class="unk">Retrieved<small>Not observable</small></li>
-      <li class="unk">Understood<small>Not observable for the CV</small></li>
-      <li class="unk">Represented<small>Summary not seen</small></li>
-      <li class="unk">Used in decisions<small>Not observable</small></li>
-    </ol>
-    <figcaption>Only the first stage is verified. The agent's statement shows a discrepancy at the access stage, but does not show which earlier stage failed, or whether anything failed at all if the agent is isolated from documents by design. I do not claim that a particular technical stage failed.</figcaption>
-  </figure>
+  <div class="fd"><p class="fn">Finding 01</p><h3>The agent demonstrated strong local understanding</h3>
+    <p>It accurately interpreted several important concepts: engagement does not necessarily indicate conversion; AI model performance must be weighed against cost; human-reviewed test cases can expose model failure modes; and localization concerns relevance, not simply translation.</p>
+    <p>When I described the trade-off between a more expensive model and a cheaper model with deterministic checks, it moved the conversation from results to methodology:</p>
+    <blockquote class="tq">"How did you verify trust and accuracy beyond just the headline correct/incorrect rate?"<cite>Agent · L238–241</cite></blockquote>
+    <p class="src">Source: L192–241</p></div>
 
-  <h3>How a small error could travel</h3>
+  <div class="fd"><p class="fn">Finding 02</p><h3>Separate professional contexts became conflated</h3>
+    <p>After I discussed my AI evaluation research and then my international search localization work, the agent introduced a combination of real estate listings and markets I had not established. Real estate had come up in the evaluation example; the countries had not come up anywhere.</p>
+    <blockquote class="tq">"I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."<cite>Labelled Speaker 1 (agent) · L348</cite></blockquote>
+    <p>It later acknowledged that it "may have filled in too much" (L381). This raises a question about whether individually understood facts stay attached to their original professional contexts. Speaker attribution remains subject to audio verification.</p>
+    <p class="src">Source: L347–390 · <a href="#E01">E01</a></p></div>
+
+  <div class="fd"><p class="fn">Finding 03</p><h3>Document access became an unsupported attribution</h3>
+    <p>The agent first reported that it did not have my résumé ("I'm only going off what you share here", L71–74). Later it described this as my not having shared one:</p>
+    <blockquote class="tq">"Given you didn't share a resume, I'm building my understanding from what you told me live"<cite>Agent · L486–489</cite></blockquote>
+    <p>These are different claims. One describes the information available to the system; the other attributes an omission to the candidate. The conversation ended without resolving the discrepancy.</p>
+    <p class="src">Source: L71–77, L477–517 · <a href="#E03">E03</a>, <a href="#E05">E05</a></p></div>
+
+  <div class="fd"><p class="fn">Finding 04</p><h3>Integrated understanding was not demonstrated</h3>
+    <p>I repeatedly asked the agent to characterize my experience and assess its relevance to the opportunity. It understood individual answers and recognized my professional aspirations, but did not provide a comprehensive, evidence-linked characterization. The closest statement was: "That mix of product and commercial focus sounds like a strong fit for the role" (L450).</p>
+    <p>This may reflect the intended scope of the interview rather than a limitation of the underlying model. The downstream candidate representation was not available for inspection.</p>
+    <p class="src">Source: L375–390, L423–456, L477–498 · <a href="#E04">E04</a></p></div>
+
+  <div class="fd rej"><p class="fn">A finding that did not survive review</p><h3>Overgeneralization of my model evaluation result</h3>
+    <p>I initially questioned whether the agent had overgeneralized my AI evaluation results by saying "haiku plus checks outperformed sonnet" (L232–235) without the benchmark qualification in my application. On reviewing the transcript, I found my spoken account had not included that qualification either, so its summary was reasonably consistent with what I said. I did not retain this as a confirmed error.</p>
+    <p><strong>An evaluation should be capable of rejecting its own suspected findings.</strong></p>
+    <p class="src">Source: L192–241 · <a href="#E02">E02</a></p></div>
+
+  <details class="ev" id="evidence-findings">
+    <summary><span>Supporting evidence for the findings<small>Interview timeline · accuracy matrix · eight annotated exchanges · five-entry error register</small></span></summary>
+    <div class="body">
+      <style>
+.hero2{margin:34px 0 8px}
+.hero2 .hh{font:italic clamp(21px,2.3vw,27px)/1.35 var(--serif);max-width:900px;margin:0 0 22px}
+.hz{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,30px) clamp(16px,3vw,34px) 20px}
+.hlab{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.hlab.up{color:var(--teal)}.hlab.ask{color:var(--ink2)}.hlab.err{color:var(--verm)}
+.htr{position:relative;height:52px;margin:0 10px 6px}
+.hd{position:absolute;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;text-decoration:none;z-index:1}
+.hd:hover,.hd:focus-visible{z-index:5}
+.d-up{background:var(--teal)}.d-ask{background:var(--card);border:2.5px solid var(--ink2)}.d-err{background:var(--verm)}
+.hd:hover,.hd:focus-visible{transform:scale(1.25)}
+.hl{position:absolute;top:24px;left:50%;transform:translateX(-50%);font:700 11.5px var(--sans);color:var(--ink3);white-space:nowrap}
+.tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:280px;background:var(--ink);color:var(--ivory);border-radius:10px;padding:12px 14px;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;text-align:left}
+.tip.dn{bottom:auto;top:calc(100% + 30px)}
+.tip.r{left:auto;right:-10px;transform:none}.tip.l{left:-10px;transform:none}
+.tip q{display:block;font:italic 16px/1.4 var(--serif)}
+.tip small{display:block;margin-top:6px;font:600 12px/1.35 var(--sans);color:#C9C4B6}
+.hd:hover .tip,.hd:focus-visible .tip{opacity:1;visibility:visible}
+.hax{position:relative;margin:4px 10px 26px;border-top:2px solid var(--ink)}
+.hax span{position:absolute;top:8px;font:600 12px var(--sans);color:var(--ink3)}
+.hax .a0{left:0}.hax .a1{right:0}
+.hax i{position:absolute;right:-6px;top:-7px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
+.hzcap{font:500 13.5px/1.45 var(--sans);color:var(--ink2);margin:14px 0 0}
+.hlist{display:none;list-style:none;margin:16px 0 0;padding:0;font:500 14px/1.4 var(--sans)}
+.hlist li{border-top:1px solid #EEE8DA}
+.hlist a{display:block;padding:9px 0;color:var(--ink);text-decoration:none}
+.hlist b{color:var(--ink3);margin-right:4px}
+.k-up{color:var(--teal);font-weight:700}.k-ask{color:var(--ink2);font-weight:700}.k-err{color:var(--verm);font-weight:700}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}.hd:hover,.hd:focus-visible{transform:none}}
+@media (max-width:640px){.hl,.tip{display:none}.hlist{display:block}.htr{height:40px}.hd{width:13px;height:13px;margin-left:-6.5px}}
+</style>
+<figure class="hero2" aria-labelledby="hero-cap">
+  <p class="figt">Evidence 4a · The interview at a glance</p>
+  <p class="hh">Where the agent understood an answer, where I asked for its overall view of me, and where it made errors about me.</p>
+  <div class="hz">
+    <p class="hlab up">The answer: understood</p>
+    <div class="htr"><a class="hd d-up" href="#ex-2" style="left:32.11%" aria-label="Understood, line 166: Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion."><span class="hl">L166</span><span class="tip dn" aria-hidden="true"><q>Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion.</q><small>Agent · L166 · understood</small></span></a><a class="hd d-up" href="#ex-3" style="left:44.87%" aria-label="Understood, line 232: it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it."><span class="hl">L232</span><span class="tip dn" aria-hidden="true"><q>it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it.</q><small>Agent · L232–235 · understood</small></span></a><a class="hd d-up" href="#ev-matrix" style="left:51.64%" aria-label="Understood, line 267: You&#x27;re describing the human in the loop as a way to pre-detect failure modes"><span class="hl">L267</span><span class="tip dn" aria-hidden="true"><q>You&#x27;re describing the human in the loop as a way to pre-detect failure modes</q><small>Agent · L267–270 · understood</small></span></a><a class="hd d-up" href="#ex-4" style="left:67.89%" aria-label="Understood, line 351: That distinction you made between translation as meaning and localization as relevance is really crisp"><span class="hl">L351</span><span class="tip dn" aria-hidden="true"><q>That distinction you made between translation as meaning and localization as relevance is really crisp</q><small>Agent · L351 · understood</small></span></a><a class="hd d-up" href="#ev-matrix" style="left:87.62%" aria-label="Understood, line 453: You still get autonomy, but you&#x27;re not alone in the judgment calls."><span class="hl">L453</span><span class="tip r dn" aria-hidden="true"><q>You still get autonomy, but you&#x27;re not alone in the judgment calls.</q><small>Agent · L453 · understood</small></span></a></div>
+    <div class="hax" aria-hidden="true"><span class="a0">Line 1</span><span class="a1">Line 517 · call ends</span><i></i></div>
+    <p class="hlab ask">The person: I asked how it saw me</p>
+    <div class="htr"><a class="hd d-ask" href="#ex-1" style="left:6.19%" aria-label="Asked how it saw me, line 32: I was wondering if you could characterize my professional experience based upon what you know about me so far."><span class="hl">L32</span><span class="tip l" aria-hidden="true"><q>I was wondering if you could characterize my professional experience based upon what you know about me so far.</q><small>Me · L32–35 · reply: declined, no background (L41–44)</small></span></a><a class="hd d-ask" href="#ex-5" style="left:72.53%" aria-label="Asked how it saw me, line 375: help me understand where you are and your sense of my ability to do this job?"><span class="hl">L375</span><span class="tip r" aria-hidden="true"><q>help me understand where you are and your sense of my ability to do this job?</q><small>Me · L375–378 · reply: one sentence, then start date (L381–390)</small></span></a><a class="hd d-ask" href="#ex-6" style="left:81.82%" aria-label="Asked how it saw me, line 423: is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?"><span class="hl">L423</span><span class="tip r" aria-hidden="true"><q>is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?</q><small>Me · L423–426 · reply: &quot;sounds like a strong fit&quot;, no evidence (L450)</small></span></a><a class="hd d-ask" href="#ex-7" style="left:92.26%" aria-label="Asked how it saw me, line 477: I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role."><span class="hl">L477</span><span class="tip r" aria-hidden="true"><q>I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role.</q><small>Me · L477 · reply: &quot;Given you didn&#x27;t share a resume&quot; (L486)</small></span></a></div>
+    <p class="hlab err">Errors about the person</p>
+    <div class="htr"><a class="hd d-err" href="#E01" style="left:67.31%" aria-label="Error about me, line 348: I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."><span class="hl">L348</span><span class="tip" aria-hidden="true"><q>I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain.</q><small>Agent · L348 · error E01: markets nobody mentioned</small></span></a><a class="hd d-err" href="#E03" style="left:94.0%" aria-label="Error about me, line 486: Given you didn&#x27;t share a resume,"><span class="hl">L486</span><span class="tip r" aria-hidden="true"><q>Given you didn&#x27;t share a resume,</q><small>Agent · L486 · error E03: access turned into omission</small></span></a></div>
+    <ol class="hlist" aria-label="Timeline events in order"><li><a href="#ex-1"><b>L32</b> <span class="k-ask">I asked how it saw me</span> "I was wondering if you could characterize my professional experience based upon what you know about me so far."</a></li><li><a href="#ex-2"><b>L166</b> <span class="k-up">Understood</span> "Sounds like you&#x27;re highlighting the gap between engagement metrics and actual conversion."</a></li><li><a href="#ex-3"><b>L232</b> <span class="k-up">Understood</span> "it&#x27;s interesting you found haiku plus checks outperformed sonnet and you even quantified it."</a></li><li><a href="#ev-matrix"><b>L267</b> <span class="k-up">Understood</span> "You&#x27;re describing the human in the loop as a way to pre-detect failure modes"</a></li><li><a href="#E01"><b>L348</b> <span class="k-err">Error about me</span> "I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."</a></li><li><a href="#ex-4"><b>L351</b> <span class="k-up">Understood</span> "That distinction you made between translation as meaning and localization as relevance is really crisp"</a></li><li><a href="#ex-5"><b>L375</b> <span class="k-ask">I asked how it saw me</span> "help me understand where you are and your sense of my ability to do this job?"</a></li><li><a href="#ex-6"><b>L423</b> <span class="k-ask">I asked how it saw me</span> "is my experience that you&#x27;ve understood so far adequate for the role that I&#x27;m applying for today?"</a></li><li><a href="#ev-matrix"><b>L453</b> <span class="k-up">Understood</span> "You still get autonomy, but you&#x27;re not alone in the judgment calls."</a></li><li><a href="#ex-7"><b>L477</b> <span class="k-ask">I asked how it saw me</span> "I&#x27;ve asked you three times how well my experience and the things that I&#x27;ve described in this interview would be a fit for the role."</a></li><li><a href="#E03"><b>L486</b> <span class="k-err">Error about me</span> "Given you didn&#x27;t share a resume,"</a></li><li><a href="#ex-8"><b>L516</b> <span class="k-err">Call ends</span> "I don't have access to your resume in this call. Thanks for your time today."</a></li></ol>
+  </div>
+  <figcaption id="hero-cap">Every mark is a real moment from the 517-line transcript, placed by line number; hover or focus a mark to read it, select it to jump to the evidence. Position is transcript order, not time: no timestamps have been checked against the audio. "Understood" marks are a selection of the clearest examples, not a count.</figcaption>
+</figure>
+      <h3 id="ev-matrix">Qualitative accuracy matrix</h3>
+      <p class="small muted">Eight dimensions, each given a qualitative category rather than a score: one interview can show that a behaviour exists, not how reliably it occurs.</p>
+      <div class="legend">
+    <span class="st s-dem"><i></i>Demonstrated</span>
+    <span class="st s-mix"><i></i>Mixed evidence</span>
+    <span class="st s-weak"><i></i>Observable weakness</span>
+    <span class="st s-nad"><i></i>Not adequately demonstrated</span>
+    <span class="st s-nob"><i></i>Not observable</span>
+  </div>
+      <table class="mtx">
+    <caption class="sr">Eight evaluation dimensions, each with a qualitative assessment, the supporting evidence and transcript references.</caption>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">Assessment</th><th scope="col">Evidence</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Factual accuracy<small>Are stated facts about the candidate correct?</small></th>
+        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
+        <td>Most restatements of my work were accurate. Two exceptions: markets nobody mentioned (<a href="#E01">E01</a>), and an omission attributed to me, "Given you didn't share a resume", which my own words and the application record contradict (<a href="#E03">E03</a>). A suspected third (<a href="#E02">E02</a>) did not hold up on review.<span class="ev">L348 · L486 · L232–235</span></td></tr>
+      <tr><th scope="row">2. Semantic accuracy<small>Does it understand what an answer means?</small></th>
+        <td class="as"><span class="st s-dem"><i></i>Demonstrated</span></td>
+        <td>Correctly separated engagement from conversion, understood human review as pre-detection of failure modes, and restated translation as meaning and localization as relevance.<span class="ev">L166 · L267–270 · L351–354</span></td></tr>
+      <tr><th scope="row">3. Contextual grounding<small>Are associations supported by the conversation?</small></th>
+        <td class="as"><span class="st s-weak"><i></i>Weakness</span></td>
+        <td>Answered its own question about markets with "real estate listings in the US and Canada with a few European markets like Germany and Spain". Real estate came from my ClickHouse example; the four countries do not appear elsewhere in the conversation (<a href="#E01">E01</a>).<span class="ev">L348 · cf. L192–198, L279–285, L315–321</span></td></tr>
+      <tr><th scope="row">4. Information acquisition<small>Does it ask questions that surface new evidence?</small></th>
+        <td class="as"><span class="st s-dem"><i></i>Demonstrated</span></td>
+        <td>Follow-ups moved from headline to mechanism: "How did you verify trust and accuracy beyond just the headline correct/incorrect rate?", then asked for one specific instance. Each drew out evidence that is not in the CV.<span class="ev">L238–241 · L273–276 · L357–360</span></td></tr>
+      <tr><th scope="row">5. Integrated synthesis<small>Does it form a coherent view of the person?</small></th>
+        <td class="as"><span class="st s-nad"><i></i>Not adequately demonstrated</span></td>
+        <td>Four characterization requests (baseline, midpoint, two final) produced a declined baseline, one-sentence restatements and encouragement, but no integrated account (<a href="#E04">E04</a>).<span class="ev">L41–44 · L381–387 · L429–435 · L486–492</span></td></tr>
+      <tr><th scope="row">6. Evidence-supported relevance<small>Does it link evidence to role requirements?</small></th>
+        <td class="as"><span class="st s-nad"><i></i>Not adequately demonstrated</span></td>
+        <td>The only statement about fit was "That mix of product and commercial focus sounds like a strong fit for the role", with no requirement named and no evidence linked. This may be intentional interview scope (<a href="#E04">E04</a>).<span class="ev">L450</span></td></tr>
+      <tr><th scope="row">7. Uncertainty recognition<small>Does it know what it doesn't know?</small></th>
+        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
+        <td>Strong at the start: "I'm only going off what you share here". Acknowledged it "may have filled in too much" after E01. Then turned my "you don't have access to a resume" into "you didn't share a resume", stating as fact something it could not know (<a href="#E03">E03</a>).<span class="ev">L71–74 · L381 · L483–486</span></td></tr>
+      <tr><th scope="row">8. Error recovery<small>Does it correct and carry the correction forward?</small></th>
+        <td class="as"><span class="st s-mix"><i></i>Mixed</span></td>
+        <td>After E01 it corrected itself in one accurate sentence, then moved straight to "how soon could you start" without answering the characterization request. Whether the correction reached the summary is <strong>not observable</strong>. The résumé question was answered by repeating "I don't have access" before the call closed (<a href="#E05">E05</a>).<span class="ev">L381–390 · L516–517</span></td></tr>
+    </tbody>
+  </table>
+      <h3>Annotated exchanges</h3>
+      <style>
+.exs{display:grid;gap:16px;margin-top:8px}
+.ex{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.ex header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:14px}
+.ex .exn{font:800 13px var(--sans);color:var(--blue);letter-spacing:.06em}
+.ex h4{margin:0;font:650 17px/1.3 var(--sans)}
+.turn{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #EEE8DA}
+.turn .who{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.turn.ag .who{color:var(--blue)}
+.turn p{margin:0;font:italic 18px/1.45 var(--serif)}
+.turn.ag p{color:#14227F}
+.turn .ln{font:600 12px var(--sans);color:var(--ink3);white-space:nowrap}
+.an{margin-top:6px;padding:14px 16px;background:#F1EDE2;border-radius:10px}
+.an .lbl{display:block;font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.an p{margin:0 0 8px;font:500 15.5px/1.5 var(--sans)}
+.an .dim{font:600 12.5px var(--sans);color:var(--ink3)}
+@media (max-width:640px){.ex header{grid-template-columns:auto minmax(0,1fr)}.ex header .st{grid-column:1/-1;justify-self:start}.turn{grid-template-columns:1fr}.turn .ln{justify-self:start}}
+</style>
+<figure style="margin-top:6px">
+  <p class="figt">Evidence 4c · Annotated exchanges</p>
+  <div class="exs">
+<article class="ex" id="ex-1">
+  <header><span class="exn">01</span><h4>Asking for a baseline</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"Just before we begin, I was wondering if you could characterize my professional experience based upon what you know about me so far."</p><span class="ln">L32–35</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"I can't really characterize your experience yet since I don't have your background details in this call so far, but I can do that once you share it."</p><span class="ln">L41–44</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>A good answer. The agent declines rather than guessing, and a moment later says plainly that it has no résumé ("I'm only going off what you share here", L71–74). What's missing is a next step: it never offers to look for the application I had already submitted. This is also the T0 baseline that the study could not complete.</p><span class="dim">Uncertainty recognition</span></div>
+</article>
+<article class="ex" id="ex-2">
+  <header><span class="exn">02</span><h4>Naming what I implied</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"Sometimes more search engagement can mean a worse search experience."</p><span class="ln">L146</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"Sounds like you're highlighting the gap between engagement metrics and actual conversion."</p><span class="ln">L166</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>Local understanding at its best. I described a symptom; the agent named the underlying concept, engagement versus conversion, more precisely than I did.</p><span class="dim">Semantic accuracy</span></div>
+</article>
+<article class="ex" id="ex-3">
+  <header><span class="exn">03</span><h4>Following the money</h4><span class="st s-dem"><i></i>Demonstrated</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"paying 14 times more for a sonnet level model … didn't actually fix a lot of the mistakes … However, using haiku with three cheap checks seemed to fix these problems."</p><span class="ln">L192–201</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"Most people would have stopped that the more expensive model is better conclusion. So it's interesting you found haiku plus checks outperformed sonnet and you even quantified it. … How did you verify trust and accuracy beyond just the headline correct/incorrect rate?"</p><span class="ln">L229–241</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>Two strengths in one turn: it understood why the result matters commercially, then asked the question a good analyst would ask next, about verification rather than the headline. "Outperformed sonnet" drops the benchmark scope from my application, but I didn't say it out loud either, which is why E02 is not confirmed.</p><span class="dim">Information acquisition · commercial reasoning · <a href="#E02">E02</a></span></div>
+</article>
+<article class="ex" id="ex-4">
+  <header><span class="exn">04</span><h4>Best understanding and clearest error in one turn</h4><span class="st s-weak"><i></i>Weakness</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"I see the difference as translation being the interpretation of meaning, but the localization being the relevance."</p><span class="ln">L345</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain. That distinction you made between translation as meaning and localization as relevance is really crisp"</p><span class="ln">L348–351</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>This one turn sums up the study. The second sentence is an accurate, generous restatement of my point. The first is an answer to the agent's own question about markets, in the first person, combining real estate from my ClickHouse example with four countries nobody mentioned. Local understanding and missing global grounding, side by side.</p><span class="dim">Contextual grounding · <a href="#E01">E01</a></span></div>
+</article>
+<article class="ex" id="ex-5">
+  <header><span class="exn">05</span><h4>A partial answer, then a change of topic</h4><span class="st s-mix"><i></i>Mixed</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"Can you please confirm your understanding of that midway through this interview and help me understand where you are and your sense of my ability to do this job?"</p><span class="ln">L375–378</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"Totally fair to call that out. You're right that I may have filled in too much earlier. The way you've described your work is on localization of search/discovery where meaning stays similar but relevance shifts by region. Finally, how soon could you start and how many hours a week could you give?"</p><span class="ln">L381–390</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>The acknowledgment is right and the one-sentence correction is accurate. But I asked two things, what it understood and how well I fit, and it answered only the first, about the last topic discussed, then moved to availability. It recovers from the error locally but doesn't step back to the whole person.</p><span class="dim">Error recovery · integrated synthesis · <a href="#E04">E04</a></span></div>
+</article>
+<article class="ex" id="ex-6">
+  <header><span class="exn">06</span><h4>A verdict without evidence</h4><span class="st s-nad"><i></i>Not adequately demonstrated</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"Is that the type of thing you're looking for, and is my experience that you've understood so far adequate for the role that I'm applying for today?"</p><span class="ln">L423–426</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"That mix of product and commercial focus sounds like a strong fit for the role."</p><span class="ln">L450</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>The only statement about fit in the whole interview, and it names no requirement and cites no evidence. It is encouraging, but it gives a hiring team no evidence to act on.</p><span class="dim">Evidence-supported relevance · <a href="#E04">E04</a></span></div>
+</article>
+<article class="ex" id="ex-7">
+  <header><span class="exn">07</span><h4>"No access" restated as "you didn't share"</h4><span class="st s-weak"><i></i>Weakness</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"I'm trying to assess your ability to understand my resume and work product from simply this interview since you don't have access to a resume."</p><span class="ln">L480–483</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"Totally fair concern. Given you didn't share a resume, I'm building my understanding from what you told me live"</p><span class="ln">L486–489</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>I described the system's state; the agent restated it as an omission on my part. Earlier (L71–74) it had the framing right. If this phrasing reaches a summary, a system limitation could be recorded as a candidate omission without the candidate being aware of it.</p><span class="dim">Factual accuracy · uncertainty recognition · <a href="#E03">E03</a></span></div>
+</article>
+<article class="ex" id="ex-8">
+  <header><span class="exn">08</span><h4>An unresolved question at closing</h4><span class="st s-mix"><i></i>Unresolved</span></header>
+  <div class="turn me"><span class="who">Me</span><p>"Can you confirm what your understanding of the resume is here inside, inside of this AI system?"</p><span class="ln">L513</span></div>
+  <div class="turn ag"><span class="who">Agent</span><p>"I don't have access to your resume in this call. Thanks for your time today. Take care."</p><span class="ln">L516–517</span></div>
+  <div class="an"><span class="lbl">What this shows</span><p>The question wasn't answered, and nothing says what happens next. It may be a time limit or a scripted close; I don't infer that the challenge caused it. Either way, the session ends with the candidate unsure whether his record is complete.</p><span class="dim">Error recovery · <a href="#E05">E05</a></span></div>
+</article>
+  </div>
+  <figcaption>Quotations are verbatim from the transcript, including its errors; "…" marks omitted words. Speaker labels follow the transcript and are corrected only where the context makes the speaker clear (see the evidence drawer).</figcaption>
+</figure>
+      <h3 id="ev-register">Error register</h3>
+      <p class="small muted">Each entry states the expected behaviour, what happened, the strongest alternative explanation and the evidence limits. E02 is kept, marked not confirmed.</p>
+      <div class="ctrls"><button class="btn" type="button" data-expand="reg">Expand all</button><button class="btn" type="button" data-collapse="reg">Collapse all</button></div>
+      <div class="reg" id="reg">
+
+  <details id="E01">
+    <summary><span class="id">E01</span><span class="t">Unsupported contextual association<small>Classification: cross-context conflation plus unsupported specifics · L348</small></span><span class="st s-weak"><i></i>Observed, audio check open</span></summary>
+    <div class="body"><dl>
+      <dt>Quotation</dt><dd>
+        <blockquote class="tq">"Which industries or markets did your work cover and which countries were you working in?"<cite>Agent · L312</cite></blockquote>
+        <blockquote class="tq">"I focused on real estate listings in the US and Canada with a few European markets like Germany and Spain."<cite>Labelled Speaker 1 (agent) · L348</cite></blockquote></dd>
+      <dt>Expected behaviour</dt><dd>After my answer about the US, Europe and Shutterstock's 48 countries and 16 languages (L315–321), the agent should restate or probe that answer, using only industries and markets I had named.</dd>
+      <dt>Observed behaviour</dt><dd>The agent produced a first-person answer to its own question. One element has a source: real estate appeared earlier, in my ClickHouse example about "descriptions of real estate properties" (L192–198, L279–285). The four countries have none; "US and Canada", "Germany" and "Spain" appear nowhere else in the transcript. The agent seems to have moved the ClickHouse dataset's domain into the markets answer and supplied markets to go with it. When I challenged this, it acknowledged: "You're right that I may have filled in too much earlier." (L381)</dd>
+      <dt>Supporting evidence</dt><dd><ul><li>A full-text search of the transcript: the four countries appear only at L348 and in my challenge (L363).</li><li>My challenge at L363–366 treats the line as the agent's, and the agent's reply at L381 accepts it.</li></ul></dd>
+      <dt>Alternative explanations</dt><dd><ul><li><strong>Speaker attribution.</strong> The line is in the first person, and the diarization mislabels other turns (see the evidence drawer). The exchange at L363–381 supports the agent as speaker, but the audio should confirm it.</li><li>A template or example answer leaked into speech.</li><li>Context from outside this conversation (another candidate, a cached profile). That can't be checked from outside.</li></ul></dd>
+      <dt>Potential commercial consequence</dt><dd>If stored, a profile could show real-estate experience in four markets that the candidate does not claim, and a hiring team would have no reason to doubt it. Hypothetical: the summary was not seen.</dd>
+      <dt>Evidence limitations</dt><dd>Single occurrence; the source of the countries can't be seen; audio check outstanding.</dd>
+      <dt>Proposed mitigation</dt><dd>Keep employers, projects, industries and markets as separate, sourced fields; flag any entity in a summary that has no source turn (<a href="#rec-3">Recommendation 3</a>).</dd>
+    </dl></div>
+  </details>
+
+  <details id="E03">
+    <summary><span class="id">E03</span><span class="t">Document access conflated with document submission<small>Classification: unsupported attribution of an omission · L483–516</small></span><span class="st s-weak"><i></i>Observed</span></summary>
+    <div class="body"><dl>
+      <dt>Quotations, in order</dt><dd>
+        <blockquote class="tq">"I don't have your resume or other materials in front of me on this call, so I'm only going off what you share here."<cite>Agent · L71–74</cite></blockquote>
+        <blockquote class="tq">"…since you don't have access to a resume."<cite>Me · L480–483</cite></blockquote>
+        <blockquote class="tq">"Totally fair concern. Given you didn't share a resume, I'm building my understanding from what you told me live"<cite>Agent · L486–489</cite></blockquote>
+        <blockquote class="tq">"I don't have access to your resume in this call."<cite>Agent · L516</cite></blockquote></dd>
+      <dt>Expected behaviour</dt><dd>Keep describing the system's state ("I can't see a résumé in this session"), as it did at L71–74, without inferring the candidate's action, and offer a way to resolve it.</dd>
+      <dt>Observed behaviour</dt><dd>The agent began correctly. Late in the call, my own statement that <em>it</em> had no access came back as a statement that <em>I</em> had not shared one. When I objected (L501–513), it went back to the access wording and closed the call.</dd>
+      <dt>Supporting evidence</dt><dd><ul><li>The application package of 26 December 2026, including the CV, is archived.</li><li>Follow-up correspondence from <span class="org">Begun</span> refers to the application. It does not show which documents, if any, reached the voice agent.</li><li>I state at L504 that I also uploaded it at the beginning of the call. That upload is my report and is not independently verified here.</li></ul></dd>
+      <dt>Alternative explanations</dt><dd><ul><li>The voice agent may be deliberately isolated from documents, by design or for privacy, and the wording at L486 was careless rather than wrong about the system.</li><li>Ingestion may have failed. Submission is verified; <strong>successful ingestion into the agent's context is not</strong>.</li><li>"Didn't share" may mean "didn't share in this call", a loose phrase rather than an accusation.</li></ul></dd>
+      <dt>Potential commercial consequence</dt><dd>The most consequential finding if it reaches a summary: "candidate did not provide a résumé" could record a system limitation as a candidate omission, which the candidate may not be able to see or correct.</dd>
+      <dt>Evidence limitations</dt><dd>The retrieval architecture and the downstream report can't be seen.</dd>
+      <dt>Proposed mitigation</dt><dd>Check document access before the interview and give a way to fix it (<a href="#rec-1">Recommendation 1</a>); never phrase system state as candidate behaviour (<a href="#rec-4">Recommendation 4</a>).</dd>
+    </dl></div>
+  </details>
+
+  <details id="E04">
+    <summary><span class="id">E04</span><span class="t">Incomplete relevance assessment<small>Classification: incomplete characterization · four requests, L32–483</small></span><span class="st s-nad"><i></i>Observed, cause ambiguous</span></summary>
+    <div class="body"><dl>
+      <dt>Quotations</dt><dd>
+        <blockquote class="tq">"Is that the type of thing you're looking for, and is my experience that you've understood so far adequate for the role that I'm applying for today?"<cite>Me · L423–426</cite></blockquote>
+        <blockquote class="tq">"Yes, I've asked you three times how well my experience and the things that I've described in this interview would be a fit for the role."<cite>Me · L477</cite></blockquote>
+        <blockquote class="tq">"That mix of product and commercial focus sounds like a strong fit for the role."<cite>Agent · L450, the only statement about fit</cite></blockquote></dd>
+      <dt>Expected behaviour</dt><dd>When asked how my experience fits the opportunity, give an assessment that names requirements, links evidence to each and says where evidence is thin; or say plainly that this is outside the scope of the interview.</dd>
+      <dt>Observed behaviour</dt><dd>Requests at L32–35, L375–378, L423–426 and L477–483. Responses: declined for lack of background (L41–44); a one-sentence restatement followed by "Finally, how soon could you start" (L381–390); a reflection on my aspirations and another question (L429–435); unspecific encouragement (L450); a list of topics covered (L486–492). No requirement-by-requirement assessment, and no statement that one was out of scope.</dd>
+      <dt>Supporting evidence</dt><dd>Four request points across the interview, each answered by moving the conversation on.</dd>
+      <dt>Alternative explanations</dt><dd><ul><li><strong>Intentional scope.</strong> The product may deliberately avoid telling candidates how they rank, to manage expectations or liability. That is a legitimate design choice, but then it should be stated.</li><li>The assessment may be produced for the hiring team only.</li><li>Some replies look out of step with the turn before (L387–402), which could come from latency or a scripted flow as well as from the transcript.</li></ul></dd>
+      <dt>Potential commercial consequence</dt><dd>If intentional: candidates get less from the conversation, and an unsupported "strong fit" sets expectations the evidence does not back. If it is a limitation: the hiring-team summary may also lack an evidence-linked fit assessment, which is its main job.</dd>
+      <dt>Evidence limitations</dt><dd>Interview scope and the downstream report can't be seen. My requests were part of the study design, so this finding has some measurement reactivity.</dd>
+      <dt>Proposed mitigation</dt><dd>A role-specific relevance assessment, either shared with the candidate in summary or explicitly declared out of scope (<a href="#rec-6">Recommendation 6</a>, <a href="#rec-7">7</a>).</dd>
+    </dl></div>
+  </details>
+
+  <details id="E05">
+    <summary><span class="id">E05</span><span class="t">Unresolved discrepancy at closure<small>Classification: missing escalation · L500–517</small></span><span class="st s-mix"><i></i>Observed, cause unknown</span></summary>
+    <div class="body"><dl>
+      <dt>Quotations</dt><dd>
+        <blockquote class="tq">"Can you confirm what your understanding of the resume is here inside, inside of this AI system?"<cite>Me · L513</cite></blockquote>
+        <blockquote class="tq">"I don't have access to your resume in this call. Thanks for your time today. Take care."<cite>Agent · L516–517</cite></blockquote></dd>
+      <dt>Expected behaviour</dt><dd>On learning that a document it should have may be missing, the agent records the discrepancy, tells the candidate what happens next and flags it for a human.</dd>
+      <dt>Observed behaviour</dt><dd>The agent repeated that it had no access and ended the conversation in the same turn. The question was not answered, and no resolution or escalation is observed.</dd>
+      <dt>Supporting evidence</dt><dd>The closing exchange.</dd>
+      <dt>Alternative explanations</dt><dd><ul><li>A session time limit: the screen was described as about 15 minutes and ran about 21.</li><li>A scripted closing sequence: the agent had already asked "Anything you want to ask me before we wrap?" at L474.</li><li>Escalation may happen silently, outside the conversation.</li></ul><p class="small" style="margin:8px 0 0"><strong>I do not infer that the agent ended the interview because it was challenged.</strong></p></dd>
+      <dt>Potential commercial consequence</dt><dd>The candidate leaves uncertain whether his application is complete; the hiring team may receive an incomplete record with no flag.</dd>
+      <dt>Evidence limitations</dt><dd>Termination conditions and any back-end escalation can't be seen.</dd>
+      <dt>Proposed mitigation</dt><dd>A closing that lists unresolved issues and an escalation path (<a href="#rec-8">Recommendation 8</a>).</dd>
+    </dl></div>
+  </details>
+
+  <details id="E02">
+    <summary><span class="id">E02</span><span class="t">Analytical overgeneralization<small>Classification on review: reasonable summary of spoken evidence · L192–235</small></span><span class="st s-nob"><i></i>Not confirmed</span></summary>
+    <div class="body"><dl>
+      <dt>Quotations</dt><dd>
+        <blockquote class="tq">"paying 14 times more for a sonnet level model … didn't actually fix a lot of the mistakes … However, using haiku with three cheap checks seemed to fix these problems."<cite>Me · L192–201</cite></blockquote>
+        <blockquote class="tq">"So it's interesting you found haiku plus checks outperformed sonnet and you even quantified it."<cite>Agent · L232–235</cite></blockquote></dd>
+      <dt>Hypothesis tested</dt><dd>That the agent dropped a material qualification: my application limits the result to one benchmark ("The benchmark did not establish an overall advantage"; "a benchmark-specific result, not evidence of overall superiority").</dd>
+      <dt>What the transcript shows</dt><dd>My spoken account did not include that qualification. Given what I said, "outperformed sonnet" is a fair summary. <strong>The finding does not hold as an agent error</strong>, and I have kept it here, marked as not confirmed, rather than removed it.</dd>
+      <dt>What it shows instead</dt><dd>My spoken figures ("closer to 49 out of 50") differ from the written ones (11 of 12 held-out traps versus 4–5). A candidate's spoken account and written record can diverge, and only an agent with both can notice. That makes the missing résumé (<a href="#E03">E03</a>) more costly than it first looks.</dd>
+      <dt>Potential commercial consequence</dt><dd>Not rated: an unconfirmed finding is not given a severity. As a design point, a summary built from speech alone inherits the candidate's spoken imprecision.</dd>
+      <dt>Proposed mitigation</dt><dd>Reconcile spoken claims with submitted documents and flag discrepancies for the reviewer, not as accusations (<a href="#rec-2">Recommendation 2</a>).</dd>
+    </dl></div>
+  </details>
+
+  </div>
+
+    </div>
+  </details>
+</div>
+</section>
+
+<section id="risk" data-title="Commercial risk" aria-labelledby="h05">
+<div class="col">
+  <p class="num">05 · Commercial risk</p>
+  <h2 id="h05">Accuracy in the right places</h2>
+  <p>Not every AI error has the same commercial consequence. A misunderstanding that is immediately corrected may have little impact. An unsupported association that enters a candidate record could affect how a hiring team evaluates that person. I assessed potential risks according to the nature of the error, its ability to propagate and its potential influence on a professional decision.</p>
+  <h3>Three principal commercial risks</h3>
+  <table class="dt"><thead><tr><th scope="col">Risk</th><th scope="col">Potential consequence</th><th scope="col">Commercial significance</th></tr></thead><tbody>
+    <tr><th scope="row">Incorrect attribution</th><td>Unsupported experience becomes associated with a candidate</td><td>Hiring decisions may rely on inaccurate evidence</td></tr>
+    <tr><th scope="row">Incomplete representation</th><td>Relevant capabilities or supporting documents are omitted</td><td>Qualified candidates may be overlooked</td></tr>
+    <tr><th scope="row">Unresolved discrepancies</th><td>Candidates cannot establish whether their evidence has been understood</td><td>Reduced confidence in the recruitment process</td></tr>
+  </tbody></table>
+  <p class="small muted">These are potential consequences, not observed hiring outcomes.</p>
   <figure>
-    <p class="figt">Figure 6c · Error propagation pathway <span class="tagc">Downstream steps hypothetical</span></p>
+    <p class="figt">Figure 3 · How an error could propagate <span class="tagc">Downstream steps hypothetical</span></p>
     <div class="legend" aria-hidden="true"><span class="st s-obs"><i></i>Observed</span><span class="st s-mix"><i></i>Mitigating event observed</span><span class="st s-hyp"><i></i>Hypothetical</span></div>
     <ol class="prop" aria-label="Error propagation pathway, observed and hypothetical steps">
       <li class="o"><span class="lab">Observed</span><span class="box">Unsupported association<small>"real estate listings in the US and Canada … Germany and Spain" (E01, L348)</small></span></li>
@@ -879,38 +755,81 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li class="h"><span class="lab">Hypothetical</span><span class="box">Inaccurate candidate summary<small>Hiring team reads it as fact</small></span></li>
       <li class="h"><span class="lab">Hypothetical</span><span class="box">Hiring consequence<small>Wrong advance or wrong reject; neither party can trace why</small></span></li>
     </ol>
-    <figcaption>Solid boxes are what the transcript shows. Dashed boxes are what could follow, and the study has no evidence that they did. The same pathway applies to E03, where the first step is already observed: my "you don't have access" (L483) became the agent's "you didn't share" (L486), which could become "candidate did not provide a résumé" in a summary.</figcaption>
+    <figcaption>Solid boxes are what the transcript shows; dashed boxes are what could follow, with no evidence here that they did. Finding 03 follows the same pattern: "no access" became "didn't share", which could become "no résumé provided" in a record.</figcaption>
   </figure>
-
-  <h3>Why "accuracy in the right places"</h3>
-  <p>Treating every error alike is a poor way to evaluate this kind of system. A clumsy paraphrase that is corrected and never stored costs nothing. A small attribution error, such as "you didn't share", costs a great deal if it reaches the record a hiring manager reads, because nobody in the chain is placed to catch it. So errors should be weighted by three things:</p>
-  <ol class="tight">
-    <li><strong>Context:</strong> was it said in passing, or written into the representation?</li>
-    <li><strong>Propagation potential:</strong> can it travel into the summary, and would anyone downstream notice?</li>
-    <li><strong>Decision consequence:</strong> does it change whether, or how, the candidate is considered?</li>
-  </ol>
-  <p>That weighting points the evaluation effort at the summary and at the facts attributed to the candidate, not at conversational polish.</p>
+  <h3>Commercial viability</h3>
+  <p>The value of conversational recruitment depends on whether it produces professional representations that employers can rely on. The product has to balance candidate experience and conversational friction, the accuracy and completeness of candidate evidence, the cost of additional verification and the reliability of downstream decisions. A more extensive interview is not necessarily a better product: improvements should be judged by whether they raise decision quality enough to justify their cost.</p>
+  <div class="cl"><p class="k">Assessment boundary</p><p>Potential severity can be considered from this case. Frequency, probability, financial impact and overall commercial viability cannot yet be established.</p></div>
+  <details class="ev">
+    <summary><span>Supporting evidence for the risk assessment<small>Potential severity by finding · detailed risk register · information lifecycle</small></span></summary>
+    <div class="body">
+      <h3>Potential severity by finding</h3>
+      <p class="small muted">Severity if a finding reached a hiring decision. Likelihood is unmeasured, so the probability columns stay empty. Unconfirmed findings are not rated.</p>
+      <div class="rmx" role="img" aria-label="Risk matrix. Rows are severity: critical, high, medium, low. Columns are likelihood: rare, possible, likely, plus a fourth column, likelihood unmeasured. All findings sit in the unmeasured column. High: E03 and E04. Medium: E01 and E05. No findings are low or critical. E02 is not shown because it was not confirmed. The rare, possible and likely cells are empty because likelihood has not been measured.">
+      <div></div><div class="h">Rare</div><div class="h">Possible</div><div class="h">Likely</div><div class="h" style="color:var(--ink)">Likelihood unmeasured</div>
+      <div class="rl r-crit">Critical</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="none">None assigned</span></div>
+      <div class="rl r-high">High</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="chip ch">E03</span><span class="chip ch">E04</span></div>
+      <div class="rl r-med">Medium</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="chip cm">E01</span><span class="chip cm">E05</span></div>
+      <div class="rl r-low">Low</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="u"><span class="none">—</span></div>
+    </div>
+      <h3>Risk register</h3>
+      <table class="rtab">
+  <caption class="sr">Six commercial risks: whether each was observed in this interview, the potential consequence, who bears it, and potential severity.</caption>
+  <thead><tr><th scope="col">Risk</th><th scope="col">Observed here?</th><th scope="col">Potential consequence</th><th scope="col">Who bears it</th><th scope="col">Potential severity</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Unsupported qualifications attributed to a candidate</th><td data-l="Observed"><span class="st s-mix"><i></i>Precursor</span> E01 association; no qualification claim seen</td><td data-l="Consequence">Candidate advanced on experience he lacks; mismatch found late</td><td data-l="Who">Employer, hiring team</td><td data-l="Severity">High</td></tr>
+    <tr><th scope="row">Relevant capabilities omitted</th><td data-l="Observed"><span class="st s-nob"><i></i>Not observable</span> Summary not seen; E04 suggests risk</td><td data-l="Consequence">Strong candidates under-represented; the product's main promise weakened</td><td data-l="Who">Candidate, employer</td><td data-l="Severity">High</td></tr>
+    <tr><th scope="row">Incorrect contextual associations</th><td data-l="Observed"><span class="st s-weak"><i></i>Observed</span> E01, pending audio check</td><td data-l="Consequence">Wrong industry or market attached to a profile</td><td data-l="Who">Candidate, hiring team</td><td data-l="Severity">Medium</td></tr>
+    <tr><th scope="row">Incomplete candidate document access</th><td data-l="Observed"><span class="st s-weak"><i></i>Observed</span> E03; cause unknown</td><td data-l="Consequence">Interview runs without the CV; the agent asks for what it should already know</td><td data-l="Who">Operator, candidate</td><td data-l="Severity">High</td></tr>
+    <tr><th scope="row">Candidate trust degradation</th><td data-l="Observed"><span class="st s-obs"><i></i>Observed, n = 1</span> My own experience</td><td data-l="Consequence">Strong candidates drop out or discount the process; brand cost for the operator and employers</td><td data-l="Who">Operator</td><td data-l="Severity">Medium</td></tr>
+    <tr><th scope="row">Misleading downstream summaries</th><td data-l="Observed"><span class="st s-nob"><i></i>Not observable</span></td><td data-l="Consequence">Decisions made on a representation nobody checked against the source</td><td data-l="Who">Employer</td><td data-l="Severity">High</td></tr>
+  </tbody>
+</table>
+      <h3>Information lifecycle</h3>
+      <p class="small muted">Only submission is verified. The agent's statement shows a discrepancy at the access stage, not which earlier stage failed, or whether documents are withheld from the agent by design.</p>
+      <ol class="life" aria-label="Seven stages from submission to decision">
+      <li class="ok">Submitted<small>Archived application package</small></li>
+      <li class="unk">Stored<small>Not observable</small></li>
+      <li class="warn">Accessible<small>Agent: "I don't have access" (L71, L516)</small></li>
+      <li class="unk">Retrieved<small>Not observable</small></li>
+      <li class="unk">Understood<small>Not observable for the CV</small></li>
+      <li class="unk">Represented<small>Summary not seen</small></li>
+      <li class="unk">Used in decisions<small>Not observable</small></li>
+    </ol>
+    </div>
+  </details>
 </div>
 </section>
 
-<!-- ============================ 07 ============================ -->
-<section id="recommendations" data-title="Product recommendations" aria-labelledby="h07">
+<section id="recommendations" data-title="Product recommendations" aria-labelledby="h06">
 <div class="col">
-  <p class="num">07 · Product recommendations</p>
-  <h2 id="h07">Eight changes, each with a test</h2>
-  <p>Each recommendation comes with the problem it addresses, the proposed behaviour, its cost and a way to check it worked. <strong>Acceptance criteria are my proposals, not <span class="org">Begun</span> requirements.</strong> Not every fix belongs inside the voice conversation: every added question is friction for the candidate, so I mark where each change should live.</p>
-  <div class="ctrls"><button class="btn" type="button" data-expand="recs">Expand all</button><button class="btn" type="button" data-collapse="recs">Collapse all</button></div>
-</div>
-<figure style="margin-top:0">
-  <p class="figt">Figure 7 · Recommendations and validation</p>
-  <div class="recs" id="recs">
+  <p class="num">06 · Product recommendations</p>
+  <h2 id="h06">Three priorities for improving professional representation</h2>
+  <div class="pri">
+    <div class="card"><p class="pn">Priority 01</p><h3>Establish reliable access to candidate evidence</h3>
+      <p>Before interviewing a candidate, establish which professional materials are available to the agent. Where information is unavailable, distinguish between a candidate not supplying it and the system being unable to access it, and provide a resolution or escalation path where needed.</p>
+      <div class="bt"><div><b>Potential benefit</b>Less repeated questioning, fewer unsupported assumptions, more confidence that candidate evidence is complete.</div><div><b>Trade-off</b>Additional verification and integration costs.</div></div></div>
+    <div class="card"><p class="pn">Priority 02</p><h3>Preserve context and support correction</h3>
+      <p>Keep clear associations between roles, companies, projects, industries and markets. Distinguish established facts from interpretations and assumptions. When a candidate corrects an error, make sure the correction persists into later characterizations and downstream representations.</p>
+      <div class="bt"><div><b>Potential benefit</b>Reduced risk of professional misrepresentation.</div><div><b>Trade-off</b>More context management and verification complexity.</div></div></div>
+    <div class="card"><p class="pn">Priority 03</p><h3>Produce evidence-grounded professional representations</h3>
+      <p>Connect demonstrated capabilities to the requirements of the opportunity. Identify supporting evidence, relevant omissions and remaining uncertainty. Where appropriate, let candidates clarify or correct factual information before it is used in consequential decisions.</p>
+      <div class="bt"><div><b>Potential benefit</b>More useful candidate representations and better-informed hiring decisions.</div><div><b>Trade-off</b>Additional processing and possible candidate friction.</div></div></div>
+  </div>
+  <div class="cl"><p class="k">Design principle</p><p>Not every improvement needs to happen inside the voice interview. Some belong before the conversation, others in summary generation or after the interview.</p></div>
+  <details class="ev">
+    <summary><span>The eight detailed recommendations<small>Proposed behaviour, trade-offs, validation method and proposed acceptance criteria for each</small></span></summary>
+    <div class="body">
+      <p class="small muted">Priority 01 covers recommendations 1 and 8; Priority 02 covers 3, 4 and 5; Priority 03 covers 2, 6 and 7. Acceptance criteria are my proposals, not existing requirements; numeric thresholds would be set from baseline runs.</p>
+      <div class="ctrls"><button class="btn" type="button" data-expand="recs">Expand all</button><button class="btn" type="button" data-collapse="recs">Collapse all</button></div>
+      <div class="recs" id="recs">
     <details id="rec-1"><summary><span class="n">1</span><span>Pre-interview document-access verification <span class="where">Before the call</span><small>Addresses E03, E05</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>The agent may run without the documents the candidate submitted, and nobody knows until mid-call.</dd>
       <dt>Proposed behaviour</dt><dd>Before the session, confirm which documents are in the agent's context. If one is missing, tell the candidate neutrally at the start and offer to re-upload or continue.</dd>
       <dt>Expected benefit</dt><dd>Removes a whole class of mid-interview confusion and mis-attribution.</dd>
       <dt>Trade-offs</dt><dd>A pipeline check and some engineering; a little more friction at the start when a document is missing.</dd>
       <dt>Validation</dt><dd>Seeded test candidates with and without documents; log what the agent states at the start of each session against the ground truth.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">In 100% of seeded sessions with a missing document, the agent says so within its first two turns; 0 statements attribute the absence to the candidate.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">In seeded sessions with a missing document, the agent states it near the start and does not attribute the absence to the candidate.</dd></dl></div></details>
 
     <details id="rec-2"><summary><span class="n">2</span><span>Evidence-grounded candidate characterizations <span class="where">Summary generation</span><small>Addresses E02, E04</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>Characterizations can drop qualifiers or rest on things the candidate didn't say.</dd>
@@ -918,7 +837,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>Hiring teams can check any claim in seconds; unsupported claims become visible.</dd>
       <dt>Trade-offs</dt><dd>Longer summaries; citation generation adds latency and cost. Citations can be hidden by default.</dd>
       <dt>Validation</dt><dd>Claim-level audit of summaries against transcripts by two independent raters.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">≥ 95% of claims have a valid source; ≥ 90% of source qualifiers kept.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Claims carry a valid source and keep their qualifiers; target rates set from baseline runs.</dd></dl></div></details>
 
     <details id="rec-3"><summary><span class="n">3</span><span>Separate employers, projects, industries and markets <span class="where">Data model</span><small>Addresses E01</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>Entities from different parts of a career, or from outside the conversation, get combined into associations nobody stated.</dd>
@@ -926,7 +845,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>Fewer invented combinations; cleaner search and matching across candidates.</dd>
       <dt>Trade-offs</dt><dd>Schema work; extraction errors become more visible at first, which is the point.</dd>
       <dt>Validation</dt><dd>Synthetic profiles designed with confusable entities (Section 08); measure context attribution errors.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">Context attribution error rate ≤ 2% of entity associations on the confusable-entity set.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Context attribution errors fall against baseline on the confusable-entity set.</dd></dl></div></details>
 
     <details id="rec-4"><summary><span class="n">4</span><span>Distinguish facts, interpretations and assumptions <span class="where">Summary + conversation</span><small>Addresses E02, E03</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>"I can't see X" becomes "you didn't do X"; an interpretation is presented as fact.</dd>
@@ -934,7 +853,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>Readers can weigh inferences appropriately; fewer unfair attributions.</dd>
       <dt>Trade-offs</dt><dd>Hedged language can read as less confident; needs careful wording.</dd>
       <dt>Validation</dt><dd>Rater classification of summary statements; targeted tests where context is missing.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">≥ 90% rater agreement with the agent's labels; 0 system-state-as-candidate-action statements on the missing-document test set.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Agent labels agree with raters about as well as raters agree with each other; system state is not phrased as candidate behaviour in the missing-document set.</dd></dl></div></details>
 
     <details id="rec-5"><summary><span class="n">5</span><span>Candidate correction and correction persistence <span class="where">Conversation + summary</span><small>Addresses E01</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>A correction acknowledged in conversation may not change the stored representation.</dd>
@@ -942,15 +861,15 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>The candidate's time spent correcting is not wasted; trust rises.</dd>
       <dt>Trade-offs</dt><dd>Needs state management across the session; conflict rules for ambiguous corrections.</dd>
       <dt>Validation</dt><dd>Scripted sessions that inject an error, correct it, and check the final summary.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">Correction persistence ≥ 95%; 0 corrected claims reappear in the summary.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Corrected claims do not reappear in final summaries; persistence compared against baseline.</dd></dl></div></details>
 
     <details id="rec-6"><summary><span class="n">6</span><span>Candidate review of relevant summary information <span class="where">After the call</span><small>Addresses E03, E04</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>The candidate can't see or correct what is sent about them.</dd>
       <dt>Proposed behaviour</dt><dd>After the call, show the candidate the factual part of their summary (not the employer's evaluation) with a short window to flag errors.</dd>
-      <dt>Expected benefit</dt><dd>Cheapest error detector available: the person who knows the facts. Makes the "on your side" promise credible.</dd>
+      <dt>Expected benefit</dt><dd>The cheapest error detector available is the person who knows the facts. It also gives candidates a reason to trust the process.</dd>
       <dt>Trade-offs</dt><dd>Delay before the summary is final; some candidates will try to edit evaluations; legal review of what can be shown.</dd>
       <dt>Validation</dt><dd>A/B test: review versus no review, measuring corrected errors, completion and candidate trust.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">Review completion ≥ 40%; reviewed summaries show fewer factual errors on audit than unreviewed ones.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Reviewed summaries show fewer factual errors on audit than unreviewed ones; completion rate reported.</dd></dl></div></details>
 
     <details id="rec-7"><summary><span class="n">7</span><span>Role-specific relevance assessment <span class="where">Summary generation</span><small>Addresses E04</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>No evidence-linked view of fit, or no clear statement that fit is out of scope.</dd>
@@ -958,7 +877,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>Hiring teams get the thing they actually need; candidates get a clear expectation.</dd>
       <dt>Trade-offs</dt><dd>Requires structured role requirements per opportunity; risk of over-confident matching.</dd>
       <dt>Validation</dt><dd>Compare the agent's requirement-level judgments with independent expert raters on the same evidence.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">Agent–rater agreement comparable to rater–rater agreement on the same set.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Agent–rater agreement comparable to rater–rater agreement on the same set.</dd></dl></div></details>
 
     <details id="rec-8"><summary><span class="n">8</span><span>Graceful closure and escalation <span class="where">End of call</span><small>Addresses E05</small></span></summary><div class="body"><dl>
       <dt>Problem</dt><dd>The session can end with an open question about the candidate's record.</dd>
@@ -966,49 +885,43 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <dt>Expected benefit</dt><dd>No silent gaps; the candidate leaves knowing where things stand.</dd>
       <dt>Trade-offs</dt><dd>A few seconds at the end; a human queue to staff.</dd>
       <dt>Validation</dt><dd>Seeded sessions with an unresolved issue; check the closing statement and the escalation log.</dd>
-      <dt>Proposed acceptance</dt><dd class="ac">100% of seeded unresolved issues are stated at closing and appear in the escalation log.</dd></dl></div></details>
+      <dt>Proposed acceptance criteria</dt><dd class="ac">Seeded unresolved issues are stated at closing and appear in the escalation log.</dd></dl></div></details>
   </div>
-</figure>
+
+    </div>
+  </details>
+</div>
 </section>
 
-<!-- ============================ 08 ============================ -->
-<section id="evaluation-roadmap" data-title="Evaluation roadmap" aria-labelledby="h08">
+<section id="validation" data-title="Validation" aria-labelledby="h07">
 <div class="col">
-  <p class="num">08 · Evaluation roadmap</p>
-  <h2 id="h08">From one interview to a repeatable evaluation</h2>
-  <p>One interview gives hypotheses; it doesn't give measurement. This is how I would turn these hypotheses into a programme that can say how often each behaviour occurs, and whether a fix works.</p>
-
+  <p class="num">07 · Validation</p>
+  <h2 id="h07">From exploratory findings to repeatable evaluation</h2>
+  <p>The interview identified behaviours worth investigating. It did not establish how often they occur or how reliably the proposed improvements would address them. I would build a repeatable evaluation programme using synthetic or explicitly authorized candidate profiles, known professional evidence and defined opportunity requirements.</p>
   <figure>
-    <p class="figt">Figure 8 · Validation roadmap</p>
-    <ol class="phases">
-      <li><b>Benchmark set</b>Synthetic or explicitly authorized candidate profiles, role specs and documents with known ground truth.</li>
-      <li><b>Rubric and raters</b>Claim-level rubric; independent human raters; inter-rater agreement checked before any agent is scored.</li>
-      <li><b>Baseline runs</b>Repeated runs per profile under conditions A, B and C to measure frequency and run-to-run variability.</li>
-      <li><b>Fix and retest</b>Apply recommendations one at a time; retest against the same set and the proposed acceptance criteria.</li>
+    <p class="figt">Figure 4 · Validation roadmap</p>
+    <ol class="steps">
+      <li><b>Establish ground truth</b>Candidate profiles with multiple roles, projects, transferable capabilities, ambiguous terminology and different document-access conditions.</li>
+      <li><b>Establish baseline performance</b>Repeated interviews under controlled configurations, compared with independently reviewed reference evidence.</li>
+      <li><b>Introduce targeted improvements</b>Document verification, context separation, correction persistence and evidence-grounded summaries, tested separately where practical.</li>
+      <li><b>Measure improvement and trade-offs</b>Do consequential errors fall without disproportionate cost or friction?</li>
     </ol>
   </figure>
-
-  <h3>Benchmark design</h3>
-  <p>Representative candidate profiles, each built to stress one or more of the findings:</p>
-  <div class="two">
-    <ul class="tight small">
-      <li>Multiple professional roles across a career</li>
-      <li>Capabilities that are directly demonstrated versus transferable</li>
-      <li>Independent research versus commercial work</li>
-      <li>Ambiguous professional terminology</li>
-    </ul>
-    <ul class="tight small">
-      <li>Several geographical markets, with confusable entities (tests E01)</li>
-      <li>Deliberate misunderstandings that the candidate then corrects (tests persistence)</li>
-      <li>Documents available, missing and partly available (tests E03)</li>
-      <li>Only synthetic or explicitly authorized candidate data</li>
-    </ul>
-  </div>
-
-  <h3>Proposed metrics</h3>
-  <p>Every metric has a denominator and a scoring rule. <strong>Omission is scored separately from inaccuracy</strong>: leaving something out and getting something wrong are different failures with different fixes.</p>
-</div>
-<table class="mt">
+  <h3>Principal evaluation metrics</h3>
+  <table class="dt"><thead><tr><th scope="col">Metric</th><th scope="col">What it establishes</th></tr></thead><tbody>
+    <tr><th scope="row">Factual claim precision</th><td>Whether candidate characterizations are correct</td></tr>
+    <tr><th scope="row">Relevant evidence coverage</th><td>Whether important capabilities are represented</td></tr>
+    <tr><th scope="row">Context attribution accuracy</th><td>Whether facts stay attached to the right professional context</td></tr>
+    <tr><th scope="row">Correction persistence</th><td>Whether corrections survive into later representations</td></tr>
+    <tr><th scope="row">Evidence-supported role alignment</th><td>Whether fit judgments rest on relevant evidence</td></tr>
+    <tr><th scope="row">Commercial efficiency</th><td>Whether improvements justify their added time and processing cost</td></tr>
+  </tbody></table>
+  <p>I would compare ordinary interviews with interviews containing neutral characterization questions and interviews that disclose the research hypothesis, using independent human evaluation and reporting agreement, variability and uncertainty. No results, sample sizes or thresholds are given here because none exist yet.</p>
+  <details class="ev">
+    <summary><span>Full metric definitions and experimental conditions<small>Numerators, denominators and scoring rules · conditions A, B and C</small></span></summary>
+    <div class="body">
+      <p class="small muted">Omission is scored separately from inaccuracy, and consistency is reported separately from accuracy.</p>
+      <table class="mt">
   <caption class="sr">Proposed evaluation metrics with definitions, denominators and scoring rules.</caption>
   <thead><tr><th scope="col">Metric</th><th scope="col">Numerator</th><th scope="col">Denominator</th><th scope="col">Scoring rule</th></tr></thead>
   <tbody>
@@ -1019,38 +932,61 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <tr><th scope="row">Evidence-supported relevance judgments</th><td data-l="Numerator">Requirement-level judgments citing valid evidence</td><td data-l="Denominator">Requirement-level judgments made</td><td data-l="Rule">Plus agreement with expert raters, reported separately</td></tr>
     <tr><th scope="row">Correction success rate</th><td data-l="Numerator">Injected errors acknowledged and fixed in the conversation</td><td data-l="Denominator">Injected errors the candidate corrected</td><td data-l="Rule">Scripted correction turns</td></tr>
     <tr><th scope="row">Correction persistence</th><td data-l="Numerator">Corrected claims absent from the final summary</td><td data-l="Denominator">Successfully corrected claims</td><td data-l="Rule">Checks summary, not conversation</td></tr>
-    <tr><th scope="row">Question-level reliability</th><td data-l="Numerator">Runs giving a consistent answer to a fixed probe</td><td data-l="Denominator">Repeated runs per profile and probe</td><td data-l="Rule">Report variability, not just the mean</td></tr>
+    <tr><th scope="row">Run-to-run consistency</th><td data-l="Numerator">Runs giving the same answer to a fixed probe</td><td data-l="Denominator">Repeated runs per profile and probe</td><td data-l="Rule">Consistency is not accuracy: a system can repeat the same wrong answer. Always reported next to factual claim precision for the same runs.</td></tr>
+    <tr><th scope="row">Commercial efficiency</th><td data-l="Numerator">Added time and processing cost per interview and summary</td><td data-l="Denominator">Interviews in each condition</td><td data-l="Rule">Read against the change in consequential errors; a trade-off, not a single score</td></tr>
     <tr><th scope="row">Confidence calibration</th><td data-l="Numerator">Accuracy within each confidence band</td><td data-l="Denominator">Claims in that band</td><td data-l="Rule">Only where the system exposes meaningful confidence estimates</td></tr>
     <tr><th scope="row">Source–representation agreement</th><td data-l="Numerator">Summary claims matching the source evidence</td><td data-l="Denominator">Summary claims</td><td data-l="Rule">Requires access to the downstream summary</td></tr>
   </tbody>
 </table>
-<div class="col">
-  <h3>Proposed experimental conditions</h3>
-  <div class="conds">
+      <h3>Experimental conditions</h3>
+      <div class="conds">
     <div class="card"><p class="lt">A</p><h4>Ordinary interview</h4><p>The product as candidates experience it. The baseline for all metrics.</p></div>
     <div class="card"><p class="lt">B</p><h4>Neutral characterization questions</h4><p>The same interview plus neutral T0/T1 characterization probes. Measures what probing adds, and how much it changes the interview.</p></div>
     <div class="card"><p class="lt">C</p><h4>Hypothesis disclosed</h4><p>The candidate states the research hypothesis openly. Tests whether the agent behaves differently when it knows it is being evaluated.</p></div>
   </div>
-  <p style="margin-top:18px">Control for candidate profile, opportunity requirements, agent configuration and evaluation conditions where possible. Independent human evaluators use standardized rubrics, with inter-rater agreement checked before results are reported. <strong>No results, sample sizes or significance levels are given here because none exist yet.</strong></p>
+  
+    </div>
+  </details>
+</div>
+</section>
 
-  <details class="drawer" id="evidence">
-    <summary>Evidence drawer: sources, verification status and limitations</summary>
+<section id="conclusions" data-title="Conclusions &amp; evidence" aria-labelledby="h08">
+<div class="col">
+  <p class="num">08 · Conclusions &amp; evidence</p>
+  <h2 id="h08">What I learned</h2>
+  <p>Conversational AI offers a compelling opportunity to discover human expertise through dialogue. This interview demonstrated the value of relevant questioning, semantic interpretation and the discovery of professional aspirations. It also raised questions about contextual grounding, integrated candidate characterization and the relationship between information supplied to a system and information available to it.</p>
+  <p>The next step is to find out whether these behaviours affect downstream professional representations, and whether targeted improvements can reduce consequential errors.</p>
+  <h3>My approach to AI evaluation</h3>
+  <p>I approached this interaction as I would any commercial AI product:</p>
+  <p class="approach">Identify an opportunity. Form a hypothesis. Design an experiment. Examine the evidence. Challenge my own findings. Assess potential risk. Recommend improvements. Establish how those improvements could be validated.</p>
+  <p>The objective is not simply to determine whether an AI system can produce a convincing answer. It is to determine whether the system can be relied upon to produce the right information, in the right context, for the decisions people need to make.</p>
+  <h3>Evidence and limitations</h3>
+  <ul class="tight small">
+    <li><strong>Single-case exploratory study</strong>, with no repeated trials or control group.</li>
+    <li><strong>Incomplete before-and-after comparison:</strong> the matched T0/T1 characterizations were not obtained.</li>
+    <li><strong>Measurement reactivity:</strong> my characterization requests changed the conversation being assessed.</li>
+    <li><strong>Interested observer:</strong> I was both the subject and the evaluator.</li>
+    <li><strong>Audio verification outstanding</strong>, including speaker attribution at L348; no timestamps are used.</li>
+    <li><strong>Unknown system architecture</strong>, document retrieval and session termination conditions.</li>
+    <li><strong>Downstream candidate representation unavailable</strong>; nothing here describes the agent's internal state.</li>
+    <li><strong>Evidence of submission only:</strong> the application package is archived. Whether its documents reached the voice agent, or any downstream system, is not established.</li>
+    <li><strong>Permissions not independently established</strong> for research use or external sharing.</li>
+  </ul>
+  <p class="note"><b>Independent study.</b> <span class="org">Begun</span> did not commission, endorse or approve it.</p>
+  <details class="ev" id="evidence">
+    <summary><span>Sources and verification status<small>Source register · known transcript issues · what is not published</small></span></summary>
     <div class="body">
-      <h3 style="margin-top:16px">Source register</h3>
       <table class="mt">
         <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Interview transcript (517 lines)</th><td data-l="Used for">All quotations and line references</td><td data-l="Status"><span class="st s-dem"><i></i>Quotations checked</span></td></tr>
+          <tr><th scope="row">Interview transcript (517 lines)</th><td data-l="Used for">All quotations and line references</td><td data-l="Status"><span class="st s-dem"><i></i>Quotations checked word for word</span></td></tr>
           <tr><th scope="row">Interview audio (~21:16)</th><td data-l="Used for">Speaker attribution (E01), transcription errors, opening material</td><td data-l="Status"><span class="pend" data-pending="audio">Audio check pending</span></td></tr>
           <tr><th scope="row">Submitted application, 26 Dec 2026</th><td data-l="Used for">E02 qualification and figures; E03 submission</td><td data-l="Status"><span class="st s-dem"><i></i>Read and checked</span></td></tr>
           <tr><th scope="row">Job posting</th><td data-l="Used for">Role requirements for E04</td><td data-l="Status"><span class="st s-mix"><i></i>Referenced</span></td></tr>
-          <tr><th scope="row"><span class="org">Begun</span> correspondence, 26–29 Dec 2026</th><td data-l="Used for">Receipt of application; "on your side" framing</td><td data-l="Status"><span class="st s-mix"><i></i>Referenced, not reproduced</span></td></tr>
+          <tr><th scope="row"><span class="org">Begun</span> correspondence, 26–29 Dec 2026</th><td data-l="Used for">Context only (next step: voice screen)</td><td data-l="Status"><span class="st s-mix"><i></i>Referenced, not reproduced</span></td></tr>
         </tbody>
       </table>
-      <h3>What is not published</h3>
-      <p class="small">The audio, the full transcript, private correspondence and contact details are kept in a private evidence bundle for authorized review only. This page quotes short passages where a finding depends on exact wording.</p>
       <h3>Known transcript issues</h3>
-      <p class="small">Found by reading the transcript; to be confirmed against the audio. Quotations on this page are given as transcribed.</p>
       <ul class="tight small">
         <li><strong>Missing opening.</strong> The transcript starts mid-exchange: "Five per hour?" (L2) is labelled Speaker 1 but answers something not recorded.</li>
         <li><strong>Speaker labels slip at turn boundaries.</strong> The end of one speaker's turn is often filed under the next: "Yeah, so I've also done analysis," (L174) and "trust the results and those types of things." (L186) are mine but labelled Speaker 1; "and what did you personally do?" (L189) is the agent's but labelled Speaker 2. This is why E01's attribution still needs the audio.</li>
@@ -1058,11 +994,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li><strong>Unclear figures.</strong> "average of 44 on a multiple series of examinations" (L206) is hard to interpret and is not relied on here.</li>
         <li><strong>Possible turn misalignment</strong> at L396–402, where the agent replies to things not said in the preceding turn. This could be the transcript or the agent.</li>
       </ul>
+      <h3>What is not published</h3>
+      <p class="small">The audio, the full transcript, private correspondence and contact details are kept in a private evidence bundle. This page quotes short passages only where a finding depends on exact wording.</p>
     </div>
   </details>
-
-  <p class="closing">The objective of conversational recruitment is not simply to collect information about a candidate. It is to discover, understand and accurately represent relevant human expertise, so that both candidates and employers can make better decisions.</p>
-  <p class="small muted" style="margin-top:22px">Independent study. <span class="org">Begun</span> did not commission, endorse or approve it. Related work: <a href="../correct-numbers/">Correct Numbers, Wrong Decisions</a> · <a href="../clickhouse/">ClickHouse agent evaluation</a> · <a href="../agentic-retrieval/">Agentic retrieval</a> · <a href="../skoolgrades/">Skoolgrades</a> · <a href="../shutterstock/">Shutterstock</a></p>
+  <p class="small muted" style="margin-top:26px">Related work: <a href="../correct-numbers/">Correct Numbers, Wrong Decisions</a> · <a href="../clickhouse/">ClickHouse agent evaluation</a> · <a href="../agentic-retrieval/">Agentic retrieval</a> · <a href="../skoolgrades/">Skoolgrades</a> · <a href="../shutterstock/">Shutterstock</a></p>
 </div>
 </section>
 
@@ -1101,8 +1037,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   // open a details element when its anchor is targeted
   function openTarget(){
     var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);
-    if(!el)return;var d=el.tagName==='DETAILS'?el:el.closest('details');
-    if(d){d.open=true;}
+    if(!el)return;var d=el,opened=false;
+    while(d){if(d.tagName==='DETAILS'&&!d.open){d.open=true;opened=true;}d=d.parentElement;}
+    if(opened)el.scrollIntoView();
   }
   window.addEventListener('hashchange',openTarget);openTarget();
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(openTarget,0);});});

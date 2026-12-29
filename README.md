@@ -31,6 +31,7 @@ Standing rule: every page keeps its tracking scripts (Vercel Web Analytics and `
 ## Changelog
 | Date | Change |
 |---|---|
+| 29 Dec 2026 | Editorial revision of `/conversational-ai-evaluation/`: initiative-led narrative (Opportunity → Hypothesis → Experiment → Findings → Risk → Recommendations → Validation → Conclusions), visible text cut from ~5,400 to ~2,600 words, detail moved into expandable evidence drawers, bar chart removed, eight recommendations consolidated into three priorities, E02 kept as a rejected finding. |
 | 29 Dec 2026 | Added `/conversational-ai-evaluation/` (Questions without Context) with og.jpg and a home card (`shots/questions-without-context.jpg`) after Correct Numbers. |
 | 29 Dec 2026 | Books featured in a sticky left column: How Do We Find Things? (Amazon B0HY4TT989) on `/search-and-discovery/`; What Else Might I Like? (no link yet) on `/film-studies/`. Covers in `shots/`. |
 | 29 Dec 2026 | Added `/search-and-discovery/`: one grid ordered Boundaries of Taste, Shutterstock, the three film studies, ClassPass, Subtxt, Wholesale, Retail, Agentic RAG, Beyond Persuasion, stock-images paper. Not linked from the homepage yet. |
