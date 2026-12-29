@@ -31,6 +31,7 @@ Standing rule: every page keeps its tracking scripts (Vercel Web Analytics and `
 ## Changelog
 | Date | Change |
 |---|---|
+| 29 Dec 2026 | Amazon "available at" badges (`shots/amazon-available.png`) replace the text links for both books: How Do We Find Things? (B0HY4TT989) on the homepage and /search-and-discovery/; What Else Might I Like? (B0HY76GDFB) on the homepage and /film-studies/. Placed after the PDF link. |
 | 29 Dec 2026 | `track.js` now tracks every click on every page: internal links and buttons (Click), PDF and file downloads (Download), off-site links (Outbound click), mailto/tel (Contact click, scheme only), expandable sections, middle and Ctrl/Cmd clicks. Each event keeps at most two properties. |
 | 29 Dec 2026 | Editorial revision of `/conversational-ai-evaluation/`: initiative-led narrative (Opportunity → Hypothesis → Experiment → Findings → Risk → Recommendations → Validation → Conclusions), visible text cut from ~5,400 to ~2,600 words, detail moved into expandable evidence drawers, bar chart removed, eight recommendations consolidated into three priorities, E02 kept as a rejected finding. |
 | 29 Dec 2026 | Added `/conversational-ai-evaluation/` (Questions without Context) with og.jpg and a home card (`shots/questions-without-context.jpg`) after Correct Numbers. |
