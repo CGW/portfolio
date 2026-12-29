@@ -30,6 +30,7 @@ Standing rule: every page keeps its tracking scripts (Vercel Web Analytics and `
 ## Changelog
 | Date | Change |
 |---|---|
+| 29 Dec 2026 | Added `/film-studies/` overview: the three studies plus related search and discovery work (Shutterstock, ClassPass, Subtxt, Boundaries of Taste, Wholesale, Retail, Agentic RAG, Beyond Persuasion, the stock-images paper). Homepage Film studies heading links to it; study thumbnails refreshed from the revised openings. |
 | 29 Dec 2026 | Film studies editorial revision: one central claim, decisive visual, hypothesis and decision per page; supporting material moved into disclosures; shared `/assets/study.css`; series thread nav. Homepage cards unchanged. |
 | 29 Dec 2026 | Added the Film studies set: `/first-audience/`, `/when-less/`, `/poster-promise/`, with a homepage group and three card images. `track.js` now ignores clicks inside `[data-no-track]`. |
 | 24 Dec 2026 | Added `/correct-numbers/` (Correct Numbers, Wrong Decisions) and its cards on `/taste/` and the home page. |
