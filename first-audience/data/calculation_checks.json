@@ -1,0 +1,23 @@
+{
+  "conversations_train": 10006,
+  "conversations_test": 1342,
+  "suggestions": 4518,
+  "positive": 3438,
+  "positive_seen": 1954,
+  "positive_unseen": 1439,
+  "positive_unspecified": 45,
+  "matched_conversations": 105,
+  "excluded_no_year": 212,
+  "excluded_2018_plus": 477,
+  "breakdown_conversations": 250,
+  "respondent_view_suggestions": 4483,
+  "respondent_view_positive": 3271,
+  "respondent_view_positive_seen": 2088,
+  "list_language_messages_all": 473,
+  "list_language_conversations_all": 451,
+  "list_language_workers_all": 115,
+  "list_language_messages_test": 55,
+  "list_language_conversations_test": 54,
+  "list_language_workers_test": 20,
+  "list_language_pattern": "\\b(add|put)\\b[^.?!]{0,40}\\b(my|the)\\s+(watch\\s?)?list\\b"
+}

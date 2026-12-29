@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a First Audience — Independent Product Discovery Research</title>
+<meta name="description" content="Do recommendation systems reward familiarity at the expense of discovery? An archival analysis of 11,348 human movie-recommendation conversations (ReDial, NeurIPS 2018).">
+<style>
+:root{
+  --bg:#faf9f6;--ink:#1d1d1b;--muted:#5f5e58;--line:#e3e0d8;--card:#fff;
+  --old:#8a8f98;--new:#c2410c;--seen:#9aa3ae;--unseen:#c2410c;--other:#e7e4dc;
+  --accent:#c2410c;--note:#fff6d6;--noteline:#e9cf73;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+.review{background:var(--note);border-bottom:1px solid var(--noteline);font-size:14px}
+.review .wrap{padding-top:12px;padding-bottom:12px}
+.review summary{cursor:pointer;font-weight:600}
+.review ul{margin:.4em 0 0;padding-left:1.2em}
+header.hero{padding:64px 0 28px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font:600 clamp(34px,6vw,54px)/1.08 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
+.dek{font-size:clamp(18px,2.4vw,21px);color:#3a3934;max-width:40em;margin:0}
+.byline{margin-top:18px;font-size:14px;color:var(--muted)}
+h2{font:600 clamp(25px,3.6vw,32px)/1.2 var(--serif);margin:0 0 14px}
+h3{font-size:18px;margin:28px 0 8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi b{display:block;font:600 34px/1.1 var(--serif)}
+.kpi span{font-size:14px;color:var(--muted)}
+.kpi.hl b{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+/* toggle */
+.toggle{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:4px;background:#f1efe9;gap:4px}
+.toggle button{font:600 14px var(--sans);border:0;background:transparent;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chart{margin-top:18px}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:300px;border-bottom:1px solid #bdb9ae;padding-top:10px}
+.bar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar .fill{background:var(--old);border-radius:6px 6px 0 0;transition:height .55s cubic-bezier(.2,.7,.2,1),background .3s}
+.bar.zero .fill{background:var(--accent)}
+.bar .val{font:600 18px var(--serif);text-align:center;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.xl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;text-align:center;font-size:13px;color:var(--muted)}
+.xl b{display:block;color:var(--ink);font-size:14px}
+.caption{margin-top:14px;font-size:15px;min-height:3.2em}
+.reversal{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:14px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+/* stacked */
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:14px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right}
+.tablewrap{overflow-x:auto}
+/* matched */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meter{height:12px;background:var(--other);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--old)}
+.meter.new i{background:var(--accent)}
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:16px 0}
+.waffle span{aspect-ratio:1;border-radius:2px;background:var(--other)}
+.waffle .only_unmentioned{background:var(--accent)}
+.waffle .only_mentioned{background:var(--old)}
+.waffle .both{background:#e8a27f}
+/* quotes */
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ex .card h3{margin:0 0 4px;font:600 18px var(--serif)}
+.ex .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fde8dc;color:#9a3412;margin-right:4px}
+.tag.grey{background:#eceae4;color:#4b4a45}
+/* mock search */
+.mock{background:#16161a;color:#f2f2f2;border-radius:14px;padding:18px;font-size:15px}
+.mock .q{background:#2a2a31;border-radius:8px;padding:10px 12px;color:#ddd;margin-bottom:14px}
+.mock .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border-radius:8px;min-height:120px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:600}
+.t1{background:linear-gradient(160deg,#3b3b44,#1f1f25)}
+.t2{background:linear-gradient(160deg,#44403a,#24221f)}
+.t3{background:linear-gradient(160deg,#363f45,#1d2327)}
+.tnew{background:linear-gradient(160deg,#7c2d12,#2a120a);outline:2px solid #fb923c}
+.tile small{font-weight:400;color:#c9c9c9;font-size:12px}
+.bridge{margin-top:12px;background:#24242b;border-left:3px solid #fb923c;border-radius:6px;padding:10px 12px}
+.bridge b{color:#fdba74}
+.mocknote{font-size:13px;color:var(--muted);margin-top:8px}
+.surfaces td:first-child{font-weight:600;white-space:nowrap}
+/* decomposition */
+.decomp{display:grid;gap:10px;margin:16px 0}
+.drow{display:grid;grid-template-columns:1.3fr 1fr auto 1fr auto 1.1fr;gap:8px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dlab{display:flex;align-items:center;font-size:15px}
+.dterm{display:flex;flex-direction:column;justify-content:center;background:#f5f3ee;border-radius:8px;padding:8px 10px}
+.dterm.res{background:#1d1d1b;color:#f3f1ec}
+.dk{font-size:12px;color:var(--muted)}
+.dterm.res .dk{color:#a9a59b}
+.dv{font:600 24px/1.15 var(--serif);font-variant-numeric:tabular-nums}
+.dv.new{color:var(--accent)}
+.dterm.res .dv.new{color:#fb923c}
+.dop{display:flex;align-items:center;font:600 20px var(--serif);color:var(--muted)}
+@media (max-width:680px){
+  .drow{grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;padding:10px}
+  .dlab{grid-column:1/-1}
+  .dv{font-size:19px}
+  .dk{font-size:11px}
+}
+/* recommendations */
+.thesis{font-size:19px;border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin:26px 0}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;display:flex;flex-direction:column}
+.rcard p{margin:12px 0 0}
+.rt{font:600 18px/1.25 var(--serif);margin:8px 0 12px}
+.conf{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.conf i{width:18px;height:6px;border-radius:3px;background:var(--other)}
+.conf i.on{background:var(--accent)}
+.conf span{margin-left:6px}
+.rviz{min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.rbar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600;color:#fff}
+.rbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.rbar.one span{flex:1;background:#6b6f76}
+.rbar .k{background:var(--seen)}
+.rbar .n{background:var(--accent)}
+.rsplit svg{display:block;width:100%;height:18px}
+.bridge2{flex-direction:row;align-items:center;gap:6px}
+.ftile{flex:0 0 31%;border-radius:8px;padding:10px 8px;font-size:13px;font-weight:600;color:#fff;min-height:72px;display:flex;flex-direction:column;justify-content:flex-end}
+.ftile small{font-weight:400;font-size:11px;opacity:.85}
+.ftile.known{background:linear-gradient(160deg,#5b5f66,#2b2d31)}
+.ftile.unk{background:linear-gradient(160deg,#c2410c,#5a1d07);outline:2px solid #fb923c}
+.arrow{flex:1;text-align:center;font-size:11px;color:var(--accent);line-height:1.25}
+.arrow svg{display:block;width:100%;height:10px;margin-top:4px}
+.ledger{gap:8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;border:1px dashed #bdb9ae;border-radius:8px;padding:9px 12px;font-size:13px}
+.lrow .q{font:600 20px var(--serif);color:var(--accent)}
+@media (max-width:680px){.recs{grid-template-columns:1fr}.thesis{font-size:17px}}
+/* tour guides */
+.guides{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin:18px 0 18px}
+.gcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;color:var(--ink)}
+.gcard svg{width:100%;max-width:120px;height:64px;display:block;margin:0 0 8px;color:#6b6f76}
+.bubble{display:inline-block;margin:10px 0 0;background:#f1efe9;border-radius:12px 12px 12px 3px;padding:6px 10px;font-size:14px}
+.bubble.new{background:#fde8dc;color:#9a3412}
+.gcard.score{background:#1d1d1b;color:#f3f1ec;border-color:#1d1d1b}
+.gcard.score .small{color:#a9a59b}
+.srow{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #3a3a42;padding:9px 0;font-size:14px}
+.srow em{font-style:normal;font-weight:600;white-space:nowrap;color:#c9ccd1}
+.srow em.new{color:#fb923c}
+@media (max-width:680px){.guides{grid-template-columns:1fr}.gcard svg{height:52px}}
+/* hero duel */
+.duelwrap{padding:0 0 46px}
+.duel-card{background:#141417;color:#f3f1ec;border-radius:18px;padding:26px 26px 20px}
+.duel-card .eyebrow{color:#a9a59b}
+.duel-card .small{color:#a9a59b}
+.duel-h{font:600 clamp(21px,2.9vw,29px)/1.22 var(--serif);margin:0 0 22px;max-width:30em}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.side{margin:0}
+.side figcaption b{display:block;font-size:16px}
+.side figcaption span{font-size:13px;color:#a9a59b}
+.count{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}
+.count .num{font:600 clamp(44px,7vw,64px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#e9e6df;transition:color .4s}
+.count .num.new{color:#e9e6df}
+.duel-card.s2 .count .num.new{color:#fb923c}
+.duel-card.s2 #cKnown{color:#8f96a0}
+.count .unit{font-size:15px;color:#a9a59b}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:330px}
+.grid i{aspect-ratio:2/3;border-radius:3px;border:1px solid #3a3a42;background:transparent;transition:background .35s,border-color .35s,transform .35s,opacity .35s}
+.grid i.on{background:#e9e6df;border-color:#e9e6df}
+.duel-card.s2 .grid i.on.seen{background:#5d636c;border-color:#5d636c;transform:scale(.86)}
+.duel-card.s2 .grid i.on.dk{background:#4a4740;border-color:#4a4740;transform:scale(.86)}
+.duel-card.s2 .grid i.on.unseen{background:#f97316;border-color:#fb923c;box-shadow:0 0 10px rgba(251,146,60,.55)}
+.duel-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:600 14px var(--sans);border:1px solid #3a3a42;background:#1f1f24;color:#e9e6df;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.steps button[aria-pressed="true"]{background:#f3f1ec;color:#141417;border-color:#f3f1ec}
+.duel-card .legend{color:#a9a59b;font-size:13px;opacity:0;transition:opacity .4s}
+.duel-card.s2 .legend{opacity:1}
+.sw-o{border:1px solid #6b6b74;background:transparent!important}
+@media (max-width:680px){
+  .duel-card{padding:20px 16px 16px;border-radius:14px}
+  .duel{gap:14px}
+  .grid{gap:2px}
+  .side figcaption span{font-size:12px;display:block;min-height:3em;line-height:1.5}
+}
+footer{padding:40px 0 70px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+details.method summary{cursor:pointer;font-weight:600}
+code{font-size:13px;background:#f0eee8;padding:1px 5px;border-radius:4px;word-break:break-all}
+@media (max-width:680px){
+  body{font-size:16px}
+  .kpis{grid-template-columns:1fr}
+  .duo,.ex{grid-template-columns:1fr}
+  .bars{height:230px;gap:6px}
+  .xl{gap:6px;font-size:12px}
+  .bar .val{font-size:15px}
+  .mock .row{grid-template-columns:repeat(2,1fr)}
+  .waffle{grid-template-columns:repeat(20,1fr)}
+  table{font-size:13px}
+  th,td{padding:8px 6px}
+  th{font-size:11px;letter-spacing:.02em}
+  .surfaces td:first-child{white-space:normal;width:34%}
+}
+</style>
+</head>
+<body>
+
+
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/" style="color:inherit;text-decoration:none">Christopher Ward</a> · Film study 1 of 3</p>
+    <h1>Finding a First Audience</h1>
+    <p class="dek">Do recommendation systems reward familiarity at the expense of discovery? A reanalysis of 11,348 human movie-recommendation conversations, with no new participants, no model and no simulated results.</p>
+  </div>
+</header>
+
+<div class="duelwrap" aria-labelledby="duelh">
+  <div class="wrap">
+    <div class="duel-card">
+      <p class="eyebrow" style="margin-bottom:6px">For every 100 films suggested</p>
+      <h2 id="duelh" class="duel-h">When recognition counts as success, discovery becomes invisible, and a system trained on that score has no reason to show people anything new.</h2>
+      <div class="duel">
+        <figure class="side">
+          <figcaption><b>Famous films</b><span>mentioned 100+ times before</span></figcaption>
+          <div class="count"><span class="num" id="cKnown">0</span><span class="unit" id="uKnown">liked it</span></div>
+          <div class="grid" id="gKnown" role="img"></div>
+        </figure>
+        <figure class="side">
+          <figcaption><b>Unknown films</b><span>never mentioned before</span></figcaption>
+          <div class="count"><span class="num new" id="cNew">0</span><span class="unit" id="uNew">liked it</span></div>
+          <div class="grid" id="gNew" role="img"></div>
+        </figure>
+      </div>
+      <div class="duel-foot">
+        <div class="steps" role="group" aria-label="Animation step">
+          <button type="button" data-step="1" aria-pressed="true">1 · Did they like it?</button>
+          <button type="button" data-step="2" aria-pressed="false">2 · Was it new to them?</button>
+          <button type="button" class="replay" aria-label="Replay animation">↻ Replay</button>
+        </div>
+        <div class="legend" id="duelLegend">
+          <span><i class="sw" style="background:var(--accent)"></i>Liked, new to them</span>
+          <span><i class="sw" style="background:#a7adb6"></i>Liked, already seen</span>
+          <span><i class="sw" style="background:#cfcabf"></i>Liked, didn’t say</span>
+          <span><i class="sw sw-o"></i>Not liked</span>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 0">Seeker-reported reactions to 1,014 and 355 suggestions in 1,342 held-out ReDial conversations, scaled to 100 and rounded. The study required each recommender to include at least one film the person had already seen and liked, which raises the "already seen" counts on both sides.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section aria-labelledby="s1">
+  <div class="wrap">
+    <h2 id="s1">A positive reaction isn't always a discovery</h2>
+    <p class="lead">Why do famous films look like the better picks? Picture two tour guides.</p>
+    <div class="guides" role="group" aria-label="Story: two tour guides and two ways of scoring them">
+      <figure class="gcard">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 8 L50 70 M60 8 L70 70 M53 50 L67 50 M56 30 L64 30 M44 70 L76 70" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="8" r="2.5" fill="currentColor"/></svg>
+        <figcaption><b>Guide A</b> points at the landmark everyone knows.</figcaption>
+        <p class="bubble">“Yes, I know that place!”</p>
+      </figure>
+      <figure class="gcard">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M22 70 L22 34 L46 34 L46 70 M74 70 L74 26 L98 26 L98 70 M50 70 L70 70" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="54" y="44" width="12" height="26" rx="6" fill="var(--accent)"/><circle cx="60" cy="38" r="3" fill="var(--accent)"/></svg>
+        <figcaption><b>Guide B</b> takes you down a side street to a place you've never heard of.</figcaption>
+        <p class="bubble new">“I had no idea this was here.”</p>
+      </figure>
+      <figure class="gcard score">
+        <figcaption><b>Now score them.</b></figcaption>
+        <div class="srow"><span>Count “I know that place”</span><em>Guide A wins</em></div>
+        <div class="srow"><span>Count “I saw something new”</span><em class="new">Guide B wins</em></div>
+        <p class="small" style="margin:10px 0 0">Recommenders are usually scored the first way.</p>
+      </figure>
+    </div>
+    <p>In these conversations, famous films are Guide A. People often greet them with “loved that one,” which counts as a success even when nothing new was found.</p>
+    <p class="lead">In ReDial, crowdworkers held real conversations about movies. For each film mentioned, the person asking for recommendations recorded whether it was suggested to them, whether they had seen it, and whether they liked it.</p>
+    <p>Across the 1,342 held-out conversations, 4,518 films were suggested and 3,438 were received positively. More than half of those positive reactions were to films the person had already seen.</p>
+    <div class="card">
+      <div class="stack" role="img" aria-label="Of 3,438 positive responses: 1,954 already seen (56.8%), 1,439 not seen (41.9%), 45 unspecified (1.3%).">
+        <div style="flex:1954;background:var(--seen)">Already seen · 1,954</div>
+        <div style="flex:1439;background:var(--unseen)">New to them · 1,439</div>
+        <div style="flex:45;background:#d6d2c8" title="Unspecified · 45"></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--seen)"></i>Already seen 56.8%</span>
+        <span><i class="sw" style="background:var(--unseen)"></i>Hadn't seen 41.9%</span>
+        <span><i class="sw" style="background:#d6d2c8"></i>Didn't say 1.3%</span>
+      </div>
+      <p class="small" style="margin:10px 0 0"><b>Read this share with care.</b> The study's instructions required recommenders to include at least one film the person had already seen and liked, so this share is inflated by design. It describes this task, not how people are recommended films elsewhere. Setting aside one seen-and-liked suggestion in each conversation that has one brings it to 39.2%, an illustrative bound rather than a corrected estimate.</p>
+    </div>
+    <p class="thesis">A recommender that's judged mainly on positive reactions could look successful while introducing comparatively little that's new. <b>When recognition counts as success, discovery becomes invisible, and a system trained on that score has no reason to show people anything new.</b></p>
+
+    <h3 id="rec">What we recommend, in order of confidence</h3>
+    <div class="recs">
+      <article class="rcard">
+        <div class="conf" aria-label="Confidence: high"><i class="on"></i><i class="on"></i><i class="on"></i><span>High confidence</span></div>
+        <h4 class="rt">1 · Measure discovery separately</h4>
+        <div class="rviz" role="img" aria-label="One 'liked it' number of 3,438 splits into 1,954 'liked, already knew it' and 1,439 'liked, new to me'.">
+          <div class="rbar one"><span>Liked it · 3,438</span></div>
+          <div class="rsplit"><svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 L50 6 M50 6 L28 18 M50 6 L78 18" stroke="#bdb9ae" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="rbar two"><span class="k" style="flex:1954">Knew it · 1,954</span><span class="n" style="flex:1439">New · 1,439</span></div>
+        </div>
+        <p>Stop treating “liked it” as one number. Split it into “liked, already knew it” and “liked, new to me,” and track the second as its own goal. This follows directly from the data and costs almost nothing.</p>
+      </article>
+      <article class="rcard">
+        <div class="conf" aria-label="Confidence: medium"><i class="on"></i><i class="on"></i><i></i><span>Supported by the conversations</span></div>
+        <h4 class="rt">2 · Give unknown titles a familiar way in</h4>
+        <div class="rviz bridge2" role="img" aria-label="A film the person loves, Goodfellas, links to an unknown film, The Freshman, through one reason: a lighter take on the mob.">
+          <div class="ftile known">Goodfellas<small>loved it</small></div>
+          <div class="arrow"><span>“a lighter take on the mob”</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 L94 5 M88 1 L95 5 L88 9" stroke="var(--accent)" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="ftile unk">The Freshman<small>never heard of it</small></div>
+        </div>
+        <p>Link the unknown film to something the person already loves, with one specific reason, as the recommender in conversation 22134 did. In search and onboarding, include one unfamiliar title alongside the known ones.</p>
+      </article>
+      <article class="rcard">
+        <div class="conf" aria-label="Confidence: still to be proven"><i class="on"></i><i></i><i></i><span>Still to be proven</span></div>
+        <h4 class="rt">3 · Prove it pays before scaling it</h4>
+        <div class="rviz ledger" role="img" aria-label="An open question: does a discovery add new viewing, or move views from other titles? Not yet measured.">
+          <div class="lrow"><span>New viewing added</span><b class="q">?</b></div>
+          <div class="lrow"><span>Views moved from other titles</span><b class="q">?</b></div>
+        </div>
+        <p>Check historical viewing records to confirm that these discoveries add real viewing, rather than just taking views from other titles (see <a href="#s8">the measurement framework</a>). Until then, steps 1 and 2 are a well-supported hypothesis, not a proven win.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <div class="wrap">
+    <h2 id="s2">Same data, different winner</h2>
+    <p>I used the first 10,006 conversations to count how often each film had already come up, then looked at what happened when films were suggested in the next 1,342 conversations, which involve different people. The denominator in every bar is the same: all suggestions in that group.</p>
+
+    <div class="toggle" role="group" aria-label="Choose the success measure">
+      <button type="button" data-mode="pos" aria-pressed="true">Positive response</button>
+      <button type="button" data-mode="seen" aria-pressed="false">Positive, already seen</button>
+      <button type="button" data-mode="unseen" aria-pressed="false">Positive and unseen</button>
+    </div>
+
+    <div class="chart" id="chart" role="img" aria-live="polite" aria-label=""></div>
+    <div class="xl" aria-hidden="true">
+      <div><b>0</b>355 suggestions</div><div><b>1–4</b>479</div><div><b>5–19</b>1,032</div><div><b>20–99</b>1,638</div><div><b>100+</b>1,014</div>
+    </div>
+    <p class="small" style="text-align:center;margin:4px 0 0">Earlier conversations that mentioned the film</p>
+    <p class="caption" id="caption"></p>
+
+    <div class="tablewrap">
+      <table>
+        <caption class="small" style="text-align:left;caption-side:bottom;padding-top:8px">First four columns: share of all suggestions in each group (<code>data/by_history_bin.csv</code>). Last column: share liked among suggestions the person had explicitly not seen (<code>data/liked_among_unseen.csv</code>).</caption>
+        <thead><tr><th>Earlier mentions</th><th class="n">Suggestions</th><th class="n">Positive</th><th class="n">Positive, seen</th><th class="n">Positive, unseen</th><th class="n">Liked, of those unseen</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td class="n">355</td><td class="n">74.4%</td><td class="n">24.8%</td><td class="n"><b>47.3%</b></td><td class="n"><b>78.9%</b></td></tr>
+          <tr><td>1–4</td><td class="n">479</td><td class="n">73.7%</td><td class="n">30.3%</td><td class="n">42.6%</td><td class="n">76.1%</td></tr>
+          <tr><td>5–19</td><td class="n">1,032</td><td class="n">74.5%</td><td class="n">38.6%</td><td class="n">35.0%</td><td class="n">73.5%</td></tr>
+          <tr><td>20–99</td><td class="n">1,638</td><td class="n">77.1%</td><td class="n">47.1%</td><td class="n">29.1%</td><td class="n">77.7%</td></tr>
+          <tr><td>100+</td><td class="n">1,014</td><td class="n">77.8%</td><td class="n">54.3%</td><td class="n"><b>22.7%</b></td><td class="n"><b>70.6%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Two reasons the gap is so large</h3>
+    <p>A suggestion becomes a new film someone likes only if two things happen: it has to be new to them, and they have to like it. Never-mentioned films come out ahead on both.</p>
+    <div class="decomp" role="img" aria-label="Never-mentioned films: 60% of suggestions were new to the person, and 78.9% of those were liked, giving 47.3%. Films with 100+ earlier mentions: 32.2% were new and 70.6% of those were liked, giving 22.7%.">
+      <div class="drow">
+        <div class="dlab"><b>Never mentioned</b></div>
+        <div class="dterm"><span class="dk">New to them</span><span class="dv new">60.0%</span></div>
+        <div class="dop">×</div>
+        <div class="dterm"><span class="dk">Liked, if new</span><span class="dv new">78.9%</span></div>
+        <div class="dop">=</div>
+        <div class="dterm res"><span class="dk">New films they liked</span><span class="dv new">47.3%</span></div>
+      </div>
+      <div class="drow">
+        <div class="dlab"><b>Mentioned 100+ times</b></div>
+        <div class="dterm"><span class="dk">New to them</span><span class="dv">32.2%</span></div>
+        <div class="dop">×</div>
+        <div class="dterm"><span class="dk">Liked, if new</span><span class="dv">70.6%</span></div>
+        <div class="dop">=</div>
+        <div class="dterm res"><span class="dk">New films they liked</span><span class="dv">22.7%</span></div>
+      </div>
+    </div>
+    <p><b>Opportunity:</b> a never-mentioned film is almost twice as likely to be new to the person. <b>Landing:</b> when it is new, it's no riskier. People liked 78.9% of the unfamiliar never-mentioned suggestions, compared with 70.6% for the unfamiliar famous ones. The middle groups fall between 73.5% and 77.7%, so this second gap isn't a smooth trend. Most of the difference comes from opportunity.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s3">
+  <div class="wrap">
+    <h2 id="s3">It holds inside the same conversation</h2>
+    <p>Different films reach different people, so I compared like with like. In 105 conversations, the same person was offered both a film that had never come up before and one that had come up 100 or more times.</p>
+    <div class="duo">
+      <div class="card">
+        <b>Never mentioned before</b>
+        <div class="meter new"><i style="width:45.56%"></i></div>
+        <div style="font:600 28px var(--serif);color:var(--accent)">45.6%</div>
+        <div class="small">positive and unseen, averaged per conversation · 43.9% pooled across 132 suggestions</div>
+      </div>
+      <div class="card">
+        <b>Mentioned 100+ times</b>
+        <div class="meter"><i style="width:26.27%"></i></div>
+        <div style="font:600 28px var(--serif)">26.3%</div>
+        <div class="small">positive and unseen, averaged per conversation · 25.7% pooled across 144 suggestions</div>
+      </div>
+    </div>
+    <p>The pattern also survives a release-date check. With films titled 2018 or later removed (and the 212 suggestions whose titles carry no year), the gap runs from 48.2% for never-mentioned films to 21.5% for the most-mentioned.</p>
+    <p class="small">These are descriptive findings about human recommendations. A film with no earlier mentions may simply be older or less widely known. Nothing here shows that changing a ranking would double viewing.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s4">
+  <div class="wrap">
+    <h2 id="s4">Sometimes the only discovery is the unfamiliar one</h2>
+    <p>In 250 conversations, people were offered both films with earlier mentions and films with none. Where did the positive, previously unseen picks come from?</p>
+    <div class="card">
+      <div class="waffle" id="waffle" role="img" aria-label="250 conversations: 37 only from never-mentioned films, 53 only from mentioned films, 90 from both, 70 from neither."></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--accent)"></i>Only never-mentioned films · 37</span>
+        <span><i class="sw" style="background:var(--old)"></i>Only mentioned films · 53</span>
+        <span><i class="sw" style="background:#e8a27f"></i>Both · 90</span>
+        <span><i class="sw" style="background:var(--other)"></i>Neither · 70</span>
+      </div>
+    </div>
+    <p>In 37 of those conversations (14.8%), <b>every</b> positively received new film came from a title with no earlier history in the archive. A system that leaned only on accumulated evidence would have had nothing to say about those films.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s5">
+  <div class="wrap">
+    <h2 id="s5">What it sounds like</h2>
+    <p>Paraphrased from four held-out conversations. "Earlier mentions" counts the 10,006 earlier conversations.</p>
+    <div class="ex">
+      <article class="card">
+        <h3 class="h4">A comedy nobody had brought up</h3>
+        <div class="meta">Conversation 20737 · <span class="tag">Down to Earth (2001) · 0 earlier mentions</span></div>
+        <p>Asked for comedies, the recommender offered a Chris Rock film. The seeker had never heard of it, said it was going on their list, and hoped to watch it that weekend.</p>
+      </article>
+      <article class="card">
+        <h3 class="h4">From Dunkirk to the 1950s</h3>
+        <div class="meta">Conversation 22594 · <span class="tag">Ice Cold in Alex (1958) · 0</span><span class="tag">Escape to Victory (1981) · 0</span></div>
+        <p>A war-film fan who loved <i>Dunkirk</i> was offered two older titles. They had seen neither and said both were going on their list.</p>
+      </article>
+      <article class="card">
+        <h3 class="h4">Saving a film for someone else</h3>
+        <div class="meta">Conversation 22216 · <span class="tag grey">The Lord of the Rings · 70</span><span class="tag grey">The Golden Compass (2007) · 11</span></div>
+        <p>A parent looking for a fantasy film to share with their 11-year-old had already seen <i>The Lord of the Rings</i>, but called it a good one for their list because their son hadn't. They recalled seeing <i>The Golden Compass</i> listed on a streaming service but never watching it.</p>
+      </article>
+      <article class="card">
+        <h3 class="h4">A lighter take on the mob</h3>
+        <div class="meta">Conversation 22134 · <span class="tag">The Freshman (1990) · 0</span></div>
+        <p>Fresh from <i>Goodfellas</i>, the seeker heard about a gangster film with a lighter touch, with Marlon Brando and Matthew Broderick. They'd never seen it and said they would check it out.</p>
+      </article>
+    </div>
+    <p class="small">These are expressed intentions inside a conversation. There's no record of a later save or a play.</p>
+    <p>Language like this is common. A simple search for "add" or "put" followed by "my list" or "the list" finds 55 messages in 54 of the held-out conversations, and 473 messages across all 11,348.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s6">
+  <div class="wrap">
+    <h2 id="s6">One Save button, several behaviors</h2>
+    <p>Research on bookmarking, watchlists and planned consumption suggests that saving covers several different intentions.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Behavior</th><th>Evidence</th><th>Product implication</th></tr></thead>
+        <tbody>
+          <tr><td>Remembering</td><td>Jones, Bruce &amp; Dumais found people keeping links together with reminders and context about why they mattered.</td><td>Keep what originally made a title interesting.</td></tr>
+          <tr><td>Aspirational viewing</td><td>Milkman, Rogers &amp; Bazerman found that the films people plan to watch differ from the ones they actually watch soon after renting.</td><td>What I want to watch someday may not be what I want tonight.</td></tr>
+          <tr><td>Collecting possibilities</td><td>A streaming survey study by Benedict et al. (2,632 responses) separated adding to a watchlist from browsing one.</td><td>A save can be the successful end of a discovery session.</td></tr>
+          <tr><td>Keeping a history</td><td>In a small interview study of streaming users, five of six watchlist users rarely tidied their lists and kept titles they had already watched.</td><td>Being on a list says little about what someone still means to watch.</td></tr>
+          <tr><td>Reducing decision effort</td><td>Hauser &amp; Wernerfelt's consideration-set theory explains how the cost of evaluating options shapes which ones people consider at all.</td><td>Help a viewer size up an unfamiliar title quickly.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Four ideas behind the opportunity</h3>
+    <p><b>Consideration sets.</b> People choose from the few options they bother to evaluate. An unfamiliar title has to earn a place in that set before it can be chosen.</p>
+    <p><b>The cold-start problem.</b> A new title has no behavioral history. Streaming services already address the technical side with metadata-based representations of new titles. The product side is helping a person see why that title is worth considering.</p>
+    <p><b>Discovery vs consumption.</b> A first watch of something new and another watch of something familiar can look the same in engagement metrics. They mean different things for a catalogue.</p>
+    <p><b>Saving as an outcome.</b> A save can mean "later", "for someone else" or "keep this possibility open". Treating every save as unwatched demand flattens those intentions.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s7">
+  <div class="wrap">
+    <h2 id="s7">Using familiarity to introduce the unfamiliar</h2>
+    <p>The <i>Freshman</i> exchange worked because the recommender linked something the person already loved to something they had never heard of, with one specific reason. Here's that move as a search experience, illustrated with invented titles.</p>
+    <div class="mock" role="group" aria-label="Illustrative search mock-up with fictional titles">
+      <div class="q">🔍 gangster films</div>
+      <div class="row">
+        <div class="tile t1">The Long Count<small>Crime drama · 1994</small></div>
+        <div class="tile t2">Night Ledger<small>Crime saga · 2003</small></div>
+        <div class="tile t3">Brick &amp; Mortar<small>Heist thriller · 2011</small></div>
+        <div class="tile tnew">Sunday Sauce<small>New · no viewing history yet</small></div>
+      </div>
+      <div class="bridge"><b>A lighter take on the mob.</b> A retired fixer agrees to cater his granddaughter's wedding, and old business keeps showing up at the kitchen door. Crime comedy, if you liked <i>The Long Count</i> but want to laugh.</div>
+    </div>
+    <p class="mocknote">Fictional titles and design. This illustrates a pattern and isn't any service's interface.</p>
+    <div class="tablewrap">
+      <table class="surfaces">
+        <thead><tr><th>Surface</th><th>Proposed behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Search</td><td>Show one relevant, unfamiliar title alongside established results, linked by one specific shared trait.</td></tr>
+          <tr><td>New-member onboarding</td><td>Use favorites and preferences the member picks to introduce new releases that have no viewing history yet.</td></tr>
+          <tr><td>Watchlist</td><td>Keep the context in which a title was saved, and use it to help people reconsider saved titles or find related ones.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For a brand-new member with no history, an explicit search or stated preference gives the starting point. There's no need to invent a personal motivation.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s8">
+  <div class="wrap">
+    <h2 id="s8">The commercial question</h2>
+    <p>A field experiment on MovieLens (Aridor and colleagues) found that recommendations changed what people watched, but cautioned that some of the effect may shift viewing between titles rather than add to it. A service should care whether introducing unfamiliar titles creates additional valuable viewing.</p>
+    <p>A retrospective measurement framework, using historical impression, save and playback records where they exist:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Measure</th><th>Business question</th></tr></thead>
+        <tbody>
+          <tr><td>First meaningful watch</td><td>Did the viewer actually start something new to them?</td></tr>
+          <tr><td>New-release discovery</td><td>Did titles without a behavioral history find viewers?</td></tr>
+          <tr><td>Save-to-watch conversion</td><td>Did deferred interest turn into viewing?</td></tr>
+          <tr><td>Total qualified watches per profile</td><td>Did overall consumption grow?</td></tr>
+          <tr><td>Early abandonment</td><td>Did unfamiliar recommendations disappoint?</td></tr>
+          <tr><td>Viewing displacement</td><td>Did featured titles simply take views from others?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Existing randomized historical cohorts give the cleanest answers. Without them, the honest result is an observational analysis of recorded behavior, and the question of who would otherwise never have watched remains open.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s9">
+  <div class="wrap">
+    <h2 id="s9">Method, checks and limits</h2>
+    <details class="method" open>
+      <summary>How the numbers were made</summary>
+      <ul>
+        <li><b>Data.</b> ReDial's original release (<code>train_data.jsonl</code>, 10,006 conversations; <code>test_data.jsonl</code>, 1,342), unmodified.</li>
+        <li><b>History.</b> For each film, the number of the 10,006 earlier conversations that mention it.</li>
+        <li><b>Suggestions.</b> Films in the 1,342 later conversations that the seeker marked as suggested to them, using the seeker's own seen and liked answers. Positive = liked; unseen = not seen; "didn't say" is kept in the denominator.</li>
+        <li><b>Matched comparison.</b> Conversations containing suggestions with 0 and with 100+ earlier mentions. Reported both as the average of per-conversation rates (45.6% vs 26.3%) and pooled over suggestions (43.9% vs 25.7%).</li>
+        <li><b>Release-date check.</b> Suggestions whose title year is 2018 or later (477), or has no year (212), were removed.</li>
+        <li><b>Robustness.</b> Using the recommender's annotations instead of the seeker's gives 4,483 suggestions and 3,271 positive responses, of which 2,088 (63.8%) were to films already seen, so the headline doesn't depend on whose answers are used.</li>
+        <li><b>List language.</b> The regular expression <code>\b(add|put)\b[^.?!]{0,40}\b(my|the)\s+(watch\s?)?list\b</code>, case-insensitive, over every message.</li>
+        <li><b>Reproduce.</b> <code>python -I analysis/discovery_audit.py &lt;redial-folder&gt; data/</code> rewrites every CSV and <code>data/calculation_checks.json</code>. There's no modelling, sampling or randomness.</li>
+      </ul>
+    </details>
+    <h3>Limitations</h3>
+    <ul>
+      <li>ReDial conversations are crowdsourced and goal-directed, between people paid to talk about movies. They aren't streaming behavior.</li>
+      <li>"Earlier mentions" measure popularity within this archive, not on any service. A film with no mentions may simply be older or more obscure.</li>
+      <li>Liking and having seen a film are self-reported at the end of a chat. A positive reaction isn't a watch.</li>
+      <li>ReDial's data-collection screen (Li et al., 2018, Figure 4) told recommenders to suggest at least one film the person had already seen and liked. Shares of "already seen" suggestions are therefore partly set by the task. The comparisons between groups of films are less affected, but not immune: the rule may have pushed recommenders toward familiar titles.</li>
+      <li>The findings are descriptive. They don't estimate what a change to any production ranking would do.</li>
+    </ul>
+    <h3>Attribution</h3>
+    <p class="small">Raymond Li, Samira Kahou, Hannes Schulz, Vincent Michalski, Laurent Charlin and Chris Pal. "Towards Deep Conversational Recommendations." NeurIPS 2018. Dataset: <a href="https://redialdata.github.io/website/">redialdata.github.io</a>, licensed CC BY 4.0. Analysis and page by Christopher Grant Ward. No customer data from any company was used. This is independent research and isn't affiliated with or endorsed by the ReDial authors or any streaming service.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Finding a First Audience · Film study 1 of 3 · Christopher Grant Ward<br>Companion studies: <a href="/when-less/">When Does Less Become More Difficult?</a> · <a href="/poster-promise/">What Does a Poster Promise?</a> · <a href="/">Portfolio</a><br>Data: ReDial (Li et al., NeurIPS 2018), CC BY 4.0.</div>
+</footer>
+
+<script>
+(function(){
+  var D=[ // share of ALL suggestions in each group; data/by_history_bin.csv
+    {b:'0',     n:355,  pos:74.37,seen:24.79,unseen:47.32},
+    {b:'1–4',   n:479,  pos:73.70,seen:30.27,unseen:42.59},
+    {b:'5–19',  n:1032, pos:74.52,seen:38.57,unseen:34.98},
+    {b:'20–99', n:1638, pos:77.11,seen:47.13,unseen:29.06},
+    {b:'100+',  n:1014, pos:77.81,seen:54.34,unseen:22.68}
+  ];
+  var CAP={
+    pos:'Measured by positive response, the most-discussed films look best: 77.8% for films with 100+ earlier mentions against 74.4% for films with none.',
+    seen:'Much of that advantage is familiarity. More than half of suggestions with 100+ earlier mentions went to someone who had already seen the film, compared with about a quarter for films with none.',
+    unseen:'Count only positive reactions to films the person hadn\u2019t seen, and the order reverses: 47.3% for films with no earlier mentions against 22.7% for those with 100+.'
+  };
+  var chart=document.getElementById('chart'),cap=document.getElementById('caption');
+  chart.innerHTML='<div class="bars">'+D.map(function(d,i){
+    return '<div class="bar'+(i===0?' zero':'')+'"><div class="val"></div><div class="fill"></div></div>';
+  }).join('')+'</div>';
+  var bars=chart.querySelectorAll('.bar');
+  function render(mode){
+    var max=80;
+    D.forEach(function(d,i){
+      bars[i].querySelector('.fill').style.height=(d[mode]/max*100*0.9)+'%';
+      bars[i].querySelector('.val').textContent=d[mode].toFixed(1)+'%';
+    });
+    cap.textContent=CAP[mode];
+    var label={pos:'positive response',seen:'positive and already seen',unseen:'positive and unseen'}[mode];
+    chart.setAttribute('aria-label','Bar chart, share of suggestions with '+label+' by earlier mentions: '+
+      D.map(function(d){return d.b+': '+d[mode].toFixed(1)+'%';}).join(', ')+'.');
+  }
+  document.querySelectorAll('.toggle button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.toggle button').forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');render(btn.dataset.mode);
+    });
+  });
+  render('pos');
+
+  // ---- hero duel: per 100 suggestions (data/by_history_bin.csv, rounded) ----
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SIDES={
+    Known:{liked:78,seen:54,unseen:23,dk:1,seed:7},
+    New:{liked:74,seen:25,unseen:47,dk:2,seed:19}
+  };
+  var card=document.querySelector('.duel-card'),head=document.getElementById('duelh');
+  function rng(s){return function(){s=(s*9301+49297)%233280;return s/233280;};}
+  Object.keys(SIDES).forEach(function(k){
+    var S=SIDES[k],g=document.getElementById('g'+k),r=rng(S.seed),cls=[],i;
+    for(i=0;i<S.unseen;i++)cls.push('unseen');
+    for(i=0;i<S.seen;i++)cls.push('seen');
+    for(i=0;i<S.dk;i++)cls.push('dk');
+    while(cls.length<100)cls.push('no');
+    for(i=cls.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=cls[i];cls[i]=cls[j];cls[j]=t;}
+    g.innerHTML=cls.map(function(c){return '<i class="'+c+'"></i>';}).join('');
+    S.tiles=[].slice.call(g.children);
+    S.order=S.tiles.map(function(_,i){return i;}).sort(function(){return r()-.5;});
+  });
+  var timers=[];
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function tween(el,from,to,ms){
+    if(RM){el.textContent=to;return;}
+    var t0=performance.now();
+    (function f(t){var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(t0);
+  }
+  function label(step){
+    var a=SIDES.Known,b=SIDES.New;
+    document.getElementById('gKnown').setAttribute('aria-label',step===1?
+      'Famous films: 78 of 100 suggestions liked.':'Famous films: 78 liked, but 54 of those were already seen; only 23 were new films they liked.');
+    document.getElementById('gNew').setAttribute('aria-label',step===1?
+      'Unknown films: 74 of 100 suggestions liked.':'Unknown films: 74 liked, 25 already seen; 47 were new films they liked.');
+  }
+  function setStep(step,animate){
+    clear();
+    document.querySelectorAll('.steps button[data-step]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.step===step));});
+    label(step);
+    if(step===1){
+      card.classList.remove('s2');
+      document.getElementById('uKnown').textContent='liked it';document.getElementById('uNew').textContent='liked it';
+      Object.keys(SIDES).forEach(function(k){
+        var S=SIDES[k];
+        S.tiles.forEach(function(t){t.classList.remove('on');});
+        S.order.forEach(function(idx,n){
+          var t=S.tiles[idx];if(t.classList.contains('no'))return;
+          if(!animate||RM){t.classList.add('on');return;}
+          timers.push(setTimeout(function(){t.classList.add('on');},n*14));
+        });
+        tween(document.getElementById('c'+k),animate?0:S.liked,S.liked,1300);
+      });
+    }else{
+      Object.keys(SIDES).forEach(function(k){SIDES[k].tiles.forEach(function(t){if(!t.classList.contains('no'))t.classList.add('on');});});
+      card.classList.add('s2');
+      document.getElementById('uKnown').textContent='new films they liked';document.getElementById('uNew').textContent='new films they liked';
+      tween(document.getElementById('cKnown'),78,23,1000);
+      tween(document.getElementById('cNew'),74,47,1000);
+    }
+  }
+  function play(){
+    setStep(1,true);
+    timers.push(setTimeout(function(){setStep(2,true);},RM?2200:3000));
+  }
+  document.querySelectorAll('.steps button[data-step]').forEach(function(b){
+    b.addEventListener('click',function(){setStep(+b.dataset.step,true);});
+  });
+  document.querySelector('.steps .replay').addEventListener('click',play);
+  setStep(1,false);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();play();}},{threshold:.4});
+    io.observe(card);
+  }else{play();}
+  // waffle: 250 conversations
+  var w=document.getElementById('waffle'),cells=[];
+  [['only_unmentioned',37],['both',90],['only_mentioned',53],['neither',70]].forEach(function(p){for(var k=0;k<p[1];k++)cells.push('<span class="'+p[0]+'"></span>');});
+  w.innerHTML=cells.join('');
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+</body>
+</html>
