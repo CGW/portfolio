@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When Does Less Become More Difficult?</title>
+<title>When Does Less Become More Difficult? · Film study 2 of 3 · Christopher Ward</title>
 <meta name="claude:search" content="An interactive research essay comparing how people choose a film to watch and a photograph for a campaign, and whether fewer options make choosing easier. Readers try two finding exercises with separate controls for number of options, information and ways of choosing, step through a real recommendation dialogue, explore charts from a public movie-dialogue dataset, and read a research review. White pages, ink drawings, serif text and blue accents, like a long-form magazine explainer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#11151B,#ECEAE4);--soft:light-dark(#5A5F68,#A7ABB3);--rule:light-dark(#E3E0D8,#2A2F37);--tint:light-dark(#F5F6FB,#171C26);--blue:light-dark(#1F35C7,#8FA0FF);--blue2:light-dark(#DCE1FB,#253067);--pink:light-dark(#D0186F,#FF6FB0);--serif:'Newsreader','Iowan Old Style',Georgia,serif;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif}
+:root{color-scheme:light;--bg:#ffffff;--ink:#11151B;--soft:#5A5F68;--rule:#E3E0D8;--tint:#F5F6FB;--blue:#1F35C7;--blue2:#DCE1FB;--pink:#D0186F;--serif:'Newsreader','Iowan Old Style',Georgia,serif;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip}
@@ -24,8 +24,9 @@ button[aria-pressed=true],button.on{background:var(--ink);color:var(--bg);border
 .scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="/assets/study.css">
 </head>
-<body data-no-track>
+<body class="s" data-no-track>
 <style>
 header{padding:44px 0 36px}
 h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.02em;margin:.25em 0 .3em}
@@ -56,42 +57,85 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
 #riverSvg .band{animation:grow .8s ease both}
 @media(max-width:760px){.qq{grid-template-columns:1fr}.qq figure{grid-template-columns:72px minmax(0,1fr)}.qq svg{width:72px;height:54px}}
 </style>
-<header>
- <div class="wrap">
-  <a class="priv" href="/" style="text-decoration:none">Christopher Ward · Film study 2 of 3</a>
-  <h1>When Does Less Become More Difficult?</h1>
-  <p class="dek">An investigation into choosing movies and creative material.</p>
-  <p class="by">Christopher Grant Ward · independent research with Alex · December 2026<br>Companion studies: <a href="/first-audience/">Finding a First Audience</a> · <a href="/poster-promise/">What Does a Poster Promise?</a></p>
-  <figure class="river" aria-labelledby="riverH">
-   <h2 id="riverH">38,921 film suggestions. Fewer new choices than it looks.</h2>
-   <p class="sub">Every suggestion made in the 11,097 ReDial conversations that contain one, by what the person said about it afterwards.</p>
-   <svg id="riverSvg" role="img" aria-label="River diagram. 38,921 film suggestions split into 18,552 the person had already seen, 17,328 they had not seen, and 3,041 where they didn't say. The 17,328 unseen split into 12,571 they liked the sound of, 1,021 they didn't, and 3,736 with no answer."></svg>
-   <figcaption class="cap">Observed, from the dataset's own annotations. The task required each recommender to include at least one film the person had already seen and liked, which pushes the "already seen" stream up (see <a href="#q2">Question 2</a>). "Liked" records a positive reaction to the suggestion, not a viewing. Data: ReDial, Li et al. (2018), CC BY 4.0.</figcaption>
-  </figure>
-  <div class="qq">
-   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="100" height="58" rx="4"/><path d="M48 76h24M60 68v8M52 28l20 11-20 11z"/></svg><figcaption>What would you like to watch tonight?</figcaption></figure>
-   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="100" height="62" rx="4"/><path d="M10 64l28-22 18 14 18-20 36 28M84 30a6 6 0 1 0 .1 0M44 16l6-8h20l6 8"/></svg><figcaption>What photograph would you like to use for this campaign?</figcaption></figure>
+<div class="s-lead">
+<header class="s-head"><div class="s-w">
+  <p class="s-eyebrow"><a href="/">Christopher Ward</a><span aria-hidden="true">·</span><span>Film study 2 of 3</span><span aria-hidden="true">·</span><span class="s-name">When Does Less Become More Difficult?</span></p>
+  <h1 class="s-q">What if reducing the number of choices makes choosing more difficult?</h1>
+  <p class="s-prop">I investigated how many new options a viewer actually gets when we offer three recommendations.</p>
+</div></header>
+
+<section class="s-viz" aria-labelledby="wl-take"><div class="s-w">
+ <div class="s-card">
+  <p class="s-take" id="wl-take">Three recommendations. <em>Often one new option, or none.</em></p>
+  <div class="s-vgrid">
+   <div class="s-vmain">
+    <div class="wl-bar"><span class="s-chip sk-ill">Illustration</span><span class="wl-lab">One person, three suggestions</span>
+     <button type="button" class="s-btn" id="wlToggle" aria-pressed="false" aria-controls="wlCards">Show only unseen films</button></div>
+    <ul class="wl-cards" id="wlCards">
+     <li class="wl-c" data-seen="1"><div class="wl-img"><img src="/poster-promise/img/c-harbor-lights.jpg" alt="" width="720" height="960"></div><span class="wl-t">Harbor Lights</span><span class="wl-g">Romantic comedy</span><span class="wl-s">Seen it</span></li>
+     <li class="wl-c" data-seen="1"><div class="wl-img"><img src="/poster-promise/img/c-kite-maker.jpg" alt="" width="720" height="960"></div><span class="wl-t">The Kite Maker</span><span class="wl-g">Family adventure</span><span class="wl-s">Seen it</span></li>
+     <li class="wl-c" data-seen="0"><div class="wl-img"><img src="/poster-promise/img/c-meridian.jpg" alt="" width="720" height="960"></div><span class="wl-t">Meridian</span><span class="wl-g">Science fiction</span><span class="wl-s new">New to them</span></li>
+    </ul>
+    <p class="wl-count" id="wlCount" aria-live="polite">Three recommendations on screen.</p>
+    <p class="s-cap">Fictional films and AI-generated images, used only to show the idea. In the data, the three suggestions came one after another in a conversation, not side by side.</p>
+   </div>
+   <div class="s-vside">
+    <p class="wl-rt">How many of the three were new to the person?</p>
+    <div class="wl-dist" role="img" aria-label="Earlier sample, 3,004 conversations: 0 unseen 17.8%, 1 unseen 35.9%, 2 unseen 32.3%, 3 unseen 14.0%. Later sample, 313 conversations: 16.6%, 34.5%, 35.5%, 13.4%.">
+     <div class="wl-row"><span>Earlier</span><div class="wl-st"><i class="lo" style="flex:534">18%</i><i class="lo" style="flex:1079">36%</i><i style="flex:971">32%</i><i style="flex:420">14%</i></div></div>
+     <div class="wl-row"><span>Later</span><div class="wl-st"><i class="lo" style="flex:52">17%</i><i class="lo" style="flex:108">35%</i><i style="flex:111">36%</i><i style="flex:42">13%</i></div></div>
+     <div class="wl-key"><span><b class="lo"></b>0 or 1 unseen</span><span><b></b>2 or 3 unseen</span><span class="wl-ax">Segments left to right: 0, 1, 2, 3 unseen</span></div>
+    </div>
+    <table class="s-tbl">
+     <thead><tr><th scope="col">Qualifying sample</th><th scope="col" class="n">0 or 1 unseen among three</th></tr></thead>
+     <tbody>
+      <tr class="hi"><th scope="row">Earlier conversations</th><td class="n"><span class="s-pc">53.7%</span><span class="s-ct">1,613 of 3,004</span></td></tr>
+      <tr class="hi"><th scope="row">Later conversations</th><td class="n"><span class="s-pc">51.1%</span><span class="s-ct">160 of 313</span></td></tr>
+     </tbody>
+    </table>
+    <p class="s-cap"><span class="s-chip sk-obs">Observational</span> ReDial, 11,348 public movie-recommendation conversations. 3,738 had exactly one new suggestion on each of the first three recommendation turns; 3,317 of those recorded whether the person had seen all three. The task encouraged familiar suggestions, which limits how far this generalizes, and rewatching can still be valuable.</p>
+   </div>
   </div>
-  <div class="col">
-   <p>Both questions assume that the person being asked already knows what they want.</p>
-   <p class="dont">What happens when they don't?</p>
-   <p>I've spent much of my career helping people find things they have difficulty describing. Sometimes they know precisely what they're looking for. Sometimes they recognize it when they see it. And sometimes, in the process of looking, they discover that they want something else entirely.</p>
-   <p>I've often wondered what happens when we try to simplify that experience by removing choices.</p>
-  </div>
-  <div class="short">
-   <h2>The short version</h2>
-   <ol>
-    <li>"Simpler" can mean three different things: fewer options, less information about each, or fewer ways to say what you want. They are easy to confuse and they don't behave the same way.</li>
-    <li>The research says choice overload is real but conditional. It depends on how hard options are to compare and how clear a person's preferences are, not on the count alone. Sometimes fewer options really is easier.</li>
-    <li>In 11,348 recommendation dialogues, three suggestions often held one or no unseen films. A familiar film often came before the first unseen one that someone responded to. The study design encouraged that pattern, so it's a lead, not a finding about streaming behaviour.</li>
-    <li>For a stock-image marketplace and a streaming service alike, the question worth measuring is: when choosing is hard, have we given people <em>too much to choose from</em>, or <em>too little to choose with</em>?</li>
-   </ol>
-  </div>
-  <nav class="toc" aria-label="Sections">
-   <a href="#parallels">Two kinds of choosing</a><a href="#exercises">Try it yourself</a><a href="#evidence">The evidence</a><a href="#commercial">What it's worth</a><a href="#research">The research</a><a href="#optimize">What to measure</a><a href="#strategy">Acting on it</a>
-  </nav>
  </div>
-</header>
+</div></section>
+
+<section class="s-read" aria-labelledby="wl-read"><div class="s-w s-nw">
+ <h2 id="wl-read">How I worked it through</h2>
+ <ol class="s-steps">
+  <li><b>What I noticed</b><div><p>When I was responsible for search and discovery at Shutterstock, one of the questions we encountered was how many options we should give someone. A row of three recommendations looks like three choices. But a film you've already seen may be a fine suggestion without widening what you could try tonight.</p></div></li>
+  <li><b>What I suspected</b><div><p>That three suggestions often hold far fewer than three new options, and that people left with one or none would need more to choose from.</p></div></li>
+  <li><b>How I checked</b><div><p>I took the ReDial conversations where each of the first three recommendation turns offered exactly one new film and the person said whether they'd seen it, and counted the unseen films. Then I looked for a sign of need: after a single suggestion, did the next reply ask for alternatives more often than after several?</p></div></li>
+  <li><b>What I found</b><div><p>The first part held. In just over half of qualifying conversations, three successive recommendations contained at most one film the person hadn't seen: 53.7% earlier and 51.1% later.</p></div></li>
+  <li class="turn"><b>What limits it</b><div><p>The second part didn't. In the earlier conversations, 4.8% of replies after a single suggestion asked for alternatives, against 3.9% after several. In the later ones the direction flipped, 7.8% against 8.1%, and that estimate was imprecise. Recommenders chose how many films to offer, and asking for more can be curiosity. I could count how many films were new to someone. I couldn't reliably tell how hard they found the decision.</p></div></li>
+  <li><b>What I'd do</b><div><p>So the archive gives no basis for making every list shorter, or longer. I'd look only at lists that hold few unseen options, and test whether adding new ones there keeps people from leaving.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="s-decide" aria-labelledby="wl-dec" id="decision"><div class="s-w">
+ <h2 id="wl-dec">The decision</h2>
+ <p style="font:600 19px/1.4 var(--s-sans);margin:0 0 8px">Should the service expand a short list selectively for viewers with few unseen options?</p>
+ <div class="s-dgrid">
+  <div class="now"><b>What I'd do today</b>Count, for every short list shown, how many titles the viewer has never played, and report how often it's one or none. No change to what members see.</div>
+  <div><b>Still uncertain</b>Whether a list with few new options makes people leave, or simply lets them rewatch something they're happy with.</div>
+  <div><b>What would change my mind</b>If adding unseen titles to those lists didn't reduce sessions that end with nothing started, or raised very short plays beyond the agreed margin, I'd drop selective expansion.</div>
+ </div>
+ <p class="s-hyp">When a short list contains few unseen options, expanding it with additional unseen candidates will reduce abandonment.</p>
+ <div class="s-test">
+  <span class="s-chip sk-prop">Proposed · no results yet</span>
+  <h3>A randomized test of selective expansion</h3>
+  <dl>
+   <dt>Who</dt><dd>Before assignment, identify members whose first three titles include at most one they've never played, and who have enough eligible additional titles. Randomize once, keep assignment stable, analyze as assigned.</dd>
+   <dt>Compare</dt><dd>The same three titles, against those three plus the next three eligible titles they've never played. Artwork, the order of the first three and placement stay constant.</dd>
+   <dt>Primary measure</dt><dd>Share of eligible sessions that end without starting a title.</dd>
+   <dt>Guardrail</dt><dd>Very short plays must not rise by more than a margin agreed in advance.</dd>
+   <dt>Readout</dt><dd>Difference in percentage points with a 95% confidence interval. Sample size planned from the observed baseline and the smallest worthwhile effect, at 80% power and two-sided 5% significance.</dd>
+   <dt>Inputs still needed</dt><dd>Baseline abandonment for eligible sessions, smallest worthwhile effect, guardrail margin and a stopping rule.</dd>
+  </dl>
+  <p class="s-cap">This tests the expansion policy. It changes both length and composition, so it can't isolate a pure effect of list length.</p>
+ </div>
+</div></section>
+</div>
+
 
 <style>
 .par{display:grid;gap:6px;margin-top:16px}
@@ -107,23 +151,6 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
 .breaks b{display:block;font-family:var(--sans);margin-bottom:4px}
 @media(max-width:760px){.breaks{grid-template-columns:1fr}}
 </style>
-<section id="parallels">
- <div class="wrap">
-  <h2>Two kinds of choosing, more alike than they look</h2>
-  <div class="col">
-   <p>At Shutterstock, people searched for images and video to use in their work. A streaming service helps people choose something to watch. The vocabulary differs, but the structure of the problem is surprisingly close. Tap any row to see where the parallel holds and where it strains.</p>
-  </div>
-  <div class="phead" aria-hidden="true"><span>Creative selection</span><span></span><span>Movie selection</span></div>
-  <div class="par" id="par"></div>
-  <h3>Where the parallel breaks down</h3>
-  <div class="breaks">
-   <div><b>Whose purpose?</b>A creative selection usually has to satisfy an external brief: a client, a brand, an audience. Choosing a film is usually about personal enjoyment, and often someone else's too.</div>
-   <div><b>Who's choosing?</b>Entertainment is often a social negotiation: two people, one screen, different moods. A campaign image is often chosen alone and then defended to others.</div>
-   <div><b>Is the want fixed?</b>A brief stays put. A mood can shift while you browse, and what you wanted ten minutes ago may no longer be what you want now.</div>
-  </div>
- </div>
-</section>
-
 <style>
 #exercises{background:var(--tint)}
 .ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
@@ -165,37 +192,7 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
 .ill{font:13px/1.4 var(--sans);color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;display:inline-block;margin-bottom:10px}
 @media(max-width:860px){.dims{grid-template-columns:1fr}}
 @media(max-width:420px){.shelf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item .t{font-size:15px}}
-</style>
-<section id="exercises">
- <div class="wrap">
-  <h2>Try it yourself: three different ways to simplify</h2>
-  <div class="col">
-   <p>Each exercise uses one fixed, invented catalog. You control three things separately: <strong>how many</strong> possibilities you see, <strong>how much you can learn</strong> about each, and <strong>which ways of choosing</strong> you have. Try a brief, then take things away one at a time. Some briefs are genuinely easier with fewer options. That's deliberate.</p>
-  </div>
-  <span class="ill">Illustrative thought experiment · invented catalogs · nothing you do is recorded or scored</span>
-  <div class="ex-tabs" id="exTabs" role="group" aria-label="Exercise"></div>
-  <div class="panel">
-   <h3 id="briefH">The brief</h3>
-   <div class="briefs" id="briefs" role="group" aria-labelledby="briefH"></div>
-   <div class="fit" id="fit" aria-live="polite"></div>
-  </div>
-  <div class="panel">
-   <h3>Simplify along one dimension at a time</h3>
-   <div class="dims">
-    <div class="dim"><span class="lbl">Number of choices</span><span class="qn">How many things can I consider?</span><span class="seg" id="dN"></span></div>
-    <div class="dim"><span class="lbl">Information about choices</span><span class="qn">What can I learn about each possibility?</span><span class="seg" id="dI"></span></div>
-    <div class="dim"><span class="lbl">Ways of choosing</span><span class="qn">How can I express, refine and compare what I want?</span><div class="caps" id="dW"></div></div>
-   </div>
-   <div class="presets" id="presets" aria-label="Presets"></div>
-  </div>
-  <p class="state" id="state" aria-live="polite"></p>
-  <div id="tools"></div>
-  <div class="cmp" id="cmp" hidden></div>
-  <div class="shelf" id="shelf"></div>
-  <p class="note" style="margin-top:16px" id="exNote"></p>
- </div>
-</section>
-<style>
+</style><style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .recall{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin:0 0 1.2em}
 .kind{display:inline-block;width:max-content;max-width:100%;font:12px/1 var(--sans);border-radius:999px;padding:6px 10px;margin:0 6px 10px 0;border:1px solid currentColor}
@@ -257,10 +254,69 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
 .strip .arr{display:grid;place-items:center;color:var(--blue);font:13px/1.2 var(--sans);text-align:center}
 @media(max-width:760px){.two,.story{grid-template-columns:1fr}.grid24{grid-template-columns:repeat(6,minmax(0,1fr))}.strip{grid-template-columns:1fr}.strip .arr{height:44px}}
 @media(max-width:600px){.prow,.axis{grid-template-columns:96px minmax(0,1fr) 84px}.cbar{grid-template-columns:120px minmax(0,1fr) 80px}.srow{grid-template-columns:70px minmax(0,1fr)}}
+</style><style>
+.met{display:grid;gap:8px;margin-top:16px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.mrow div{padding:12px 16px;font-size:16px}
+.mrow div+div{border-left:1px solid var(--rule)}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font:600 14px var(--sans);color:var(--soft);padding:0 16px}
+.prop{display:inline-block;font:12px/1 var(--sans);border:1px dashed var(--soft);color:var(--soft);border-radius:999px;padding:6px 10px;margin-top:10px}
+.big{border-radius:16px;background:var(--tint);padding:22px 24px;margin-top:30px}
+.big h3{margin-top:0}
+</style><style>
+.lit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.card h4{font:600 17px/1.25 var(--sans);margin:0 0 4px}
+.card .cite{font:13px/1.4 var(--sans);color:var(--soft);margin-bottom:8px}
+.card .stance{display:inline-block;font:12px/1 var(--sans);border-radius:999px;padding:5px 9px;margin-bottom:8px;border:1px solid currentColor}
+.card dl{margin:8px 0 0;font-size:15px;line-height:1.45}
+.card dt{font:600 13px var(--sans);color:var(--soft);margin-top:8px}
+.card dd{margin:2px 0 0}
+.card summary{cursor:pointer;font:14px var(--sans);color:var(--blue);min-height:36px;display:flex;align-items:center}
+</style><style>
+.ladder{display:grid;gap:8px;margin-top:16px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.rung button{border:0;border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg)}
+.rung button span{color:var(--soft);font-size:14px}
+.rung .body{padding:4px 16px 14px;font-size:16px;line-height:1.5}
+.rung .body b{font-family:var(--sans);font-size:14px}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.time div{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
+.time b{display:block;font-family:var(--sans);font-size:16px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font:600 14px var(--sans);color:var(--soft)}
+.obs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.obs div{border-radius:12px;padding:16px 18px;background:var(--tint)}
+.obs b{font-family:var(--sans)}
+@media(max-width:760px){.time{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.obs{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 12px var(--sans);color:var(--soft)}}
+</style><style>
+.road{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:0;align-items:stretch;margin-top:16px}
+.road .box{border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.road .arrow{display:grid;place-items:center;color:var(--blue)}
+.road h4{font:600 13px var(--sans);color:var(--soft);margin:0 0 4px}
+.road h3{margin:0 0 .4em}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.qs div{border-top:2px solid var(--ink);padding-top:10px;font-size:16px;line-height:1.45}
+.qs b{display:block;font-family:var(--sans);font-size:17px;margin-bottom:6px}
+@media(max-width:860px){.road{grid-template-columns:1fr}.road .arrow{height:40px;transform:rotate(90deg)}.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.qs{grid-template-columns:1fr}}
+</style><style>
+.refl{padding:72px 0 20px}
+.close{padding:20px 0 80px;text-align:center}
+.close p{font-size:clamp(26px,3.6vw,38px);line-height:1.25;max-width:880px;margin:0 auto;font-style:italic}
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;font:14px/1.6 var(--sans);color:var(--soft)}
+footer h3{font-size:16px;color:var(--ink);margin:1.4em 0 .4em}
+footer ol{padding-left:1.2em}
 </style>
-<section id="evidence">
+<section class="s-more" aria-labelledby="wl-more"><div class="s-w">
+<h2 id="wl-more">Supporting material</h2>
+<p class="s-intro">The full analyses, sensitivity checks, research review and method. Every figure above comes from here.</p>
+<p class="s-group">The evidence in more detail</p>
+<details class="s-d" id="more-evidence"><summary>The three checks behind the result <span class="s-chip sk-obs">Observational</span><small>Requests for alternatives after one versus several suggestions, with intervals; the unseen-count chart with its sensitivity controls; and how common the familiar-first pattern is.</small></summary><div class="s-body"><section id="evidence">
  <div class="wrap">
-  <h2>What the evidence says, in three questions</h2>
+  <h2 class="s-dup">What the evidence says, in three questions</h2>
   <div class="col">
    <p>The exercises show an idea. They don't test it. For evidence I have two sources of very different kinds: my own work on search at Shutterstock, and an independent analysis of a public dataset of movie-recommendation conversations. Each finding below is labelled: <span class="kind kobs">Observed</span> means it comes from data, <span class="kind rec">Recollection</span> means my own memory of past work, and <span class="kind ill2">Illustrative</span> means something made for this page.</p>
   </div>
@@ -384,52 +440,70 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
    <div class="strip" id="strip"></div>
   </div>
  </div>
-</section>
-
-<style>
-.met{display:grid;gap:8px;margin-top:16px}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.mrow div{padding:12px 16px;font-size:16px}
-.mrow div+div{border-left:1px solid var(--rule)}
-.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font:600 14px var(--sans);color:var(--soft);padding:0 16px}
-.prop{display:inline-block;font:12px/1 var(--sans);border:1px dashed var(--soft);color:var(--soft);border-radius:999px;padding:6px 10px;margin-top:10px}
-.big{border-radius:16px;background:var(--tint);padding:22px 24px;margin-top:30px}
-.big h3{margin-top:0}
-</style>
-<section id="commercial">
+</section></div></details>
+<details class="s-d" id="more-river"><summary>All 38,921 film suggestions, by what people said <span class="s-chip sk-obs">Observational</span><small>A flow diagram of every suggestion in the 11,097 conversations that contain one: seen, unseen, and how people reacted.</small></summary><div class="s-body"><section id="river-flow"><div class="wrap"><figure class="river" aria-labelledby="riverH">
+   <h2 class="s-dup" id="riverH">38,921 film suggestions. Fewer new choices than it looks.</h2>
+   <p class="sub">Every suggestion made in the 11,097 ReDial conversations that contain one, by what the person said about it afterwards.</p>
+   <svg id="riverSvg" role="img" aria-label="River diagram. 38,921 film suggestions split into 18,552 the person had already seen, 17,328 they had not seen, and 3,041 where they didn't say. The 17,328 unseen split into 12,571 they liked the sound of, 1,021 they didn't, and 3,736 with no answer."></svg>
+   <figcaption class="cap">Observed, from the dataset's own annotations. The task required each recommender to include at least one film the person had already seen and liked, which pushes the "already seen" stream up (see <a href="#q2">Question 2</a>). "Liked" records a positive reaction to the suggestion, not a viewing. Data: ReDial, Li et al. (2018), CC BY 4.0.</figcaption>
+  </figure></div></section></div></details>
+<p class="s-group">Further explorations</p>
+<details class="s-d" id="more-origin"><summary>Two kinds of choosing: movies and stock photography<small>Why I questioned simplification, and where choosing a film and choosing a campaign photograph are alike and not.</small></summary><div class="s-body"><section id="origin"><div class="wrap"><h2 class="s-dup">Where this question came from</h2><div class="qq">
+   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="100" height="58" rx="4"/><path d="M48 76h24M60 68v8M52 28l20 11-20 11z"/></svg><figcaption>What would you like to watch tonight?</figcaption></figure>
+   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="100" height="62" rx="4"/><path d="M10 64l28-22 18 14 18-20 36 28M84 30a6 6 0 1 0 .1 0M44 16l6-8h20l6 8"/></svg><figcaption>What photograph would you like to use for this campaign?</figcaption></figure>
+  </div><div class="col">
+   <p>Both questions assume that the person being asked already knows what they want.</p>
+   <p class="dont">What happens when they don't?</p>
+   <p>I've spent much of my career helping people find things they have difficulty describing. Sometimes they know precisely what they're looking for. Sometimes they recognize it when they see it. And sometimes, in the process of looking, they discover that they want something else entirely.</p>
+   <p>I've often wondered what happens when we try to simplify that experience by removing choices.</p>
+  </div></div></section><section id="parallels">
  <div class="wrap">
-  <h2>What the difference could be worth</h2>
+  <h2 class="s-dup">Two kinds of choosing, more alike than they look</h2>
   <div class="col">
-   <p>Both businesses can show people a great many possibilities. The commercial question is whether they help people decide. Here is how I'd line the two up. These are <strong>proposed</strong> metrics, a way to frame the question. None of them is a measured outcome.</p>
+   <p>At Shutterstock, people searched for images and video to use in their work. A streaming service helps people choose something to watch. The vocabulary differs, but the structure of the problem is surprisingly close. Tap any row to see where the parallel holds and where it strains.</p>
   </div>
-  <div class="mhead" aria-hidden="true"><span>Stock-image marketplace</span><span>Entertainment streaming</span></div>
-  <div class="met" id="met"></div>
-  <span class="prop">Proposed metrics · not measured outcomes</span>
-  <h3>Overlooked content</h3>
-  <div class="col">
-   <p>Every large catalog has titles and images that are good but rarely chosen, often because nothing in the experience helps anyone see why they'd fit. A system that helps people recognise relevance ("this has the atmosphere you liked", "this composition, without the cliché") could raise the value of what's already been paid for. Catalog utilization and first-time licensing or viewing are where that would show. Whether it does is an empirical question. It would need randomized records to answer, because overlooked items might be overlooked for good reasons.</p>
-  </div>
-  <div class="big">
-   <h3>An open question: can a recommendation have value even when no one consumes it?</h3>
-   <p>A photograph someone never downloads might help them recognise the one they eventually license. A film they've already seen might help them see what they want tonight. If that happens, judging each result or recommendation only by whether it was chosen undervalues some of them. It also makes those items look removable.</p>
-   <p style="margin:0">I want to be careful here. The ReDial analysis above doesn't show familiar suggestions doing this work, so the question is open. A test would look, in existing randomized records, for whether showing an item that's rarely chosen changes what is chosen next. That is an attribution question as much as a recommendation question. It's one I first ran into at Shutterstock, and it's just as live in streaming.</p>
+  <div class="phead" aria-hidden="true"><span>Creative selection</span><span></span><span>Movie selection</span></div>
+  <div class="par" id="par"></div>
+  <h3>Where the parallel breaks down</h3>
+  <div class="breaks">
+   <div><b>Whose purpose?</b>A creative selection usually has to satisfy an external brief: a client, a brand, an audience. Choosing a film is usually about personal enjoyment, and often someone else's too.</div>
+   <div><b>Who's choosing?</b>Entertainment is often a social negotiation: two people, one screen, different moods. A campaign image is often chosen alone and then defended to others.</div>
+   <div><b>Is the want fixed?</b>A brief stays put. A mood can shift while you browse, and what you wanted ten minutes ago may no longer be what you want now.</div>
   </div>
  </div>
-</section>
-<style>
-.lit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
-.card{border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
-.card h4{font:600 17px/1.25 var(--sans);margin:0 0 4px}
-.card .cite{font:13px/1.4 var(--sans);color:var(--soft);margin-bottom:8px}
-.card .stance{display:inline-block;font:12px/1 var(--sans);border-radius:999px;padding:5px 9px;margin-bottom:8px;border:1px solid currentColor}
-.card dl{margin:8px 0 0;font-size:15px;line-height:1.45}
-.card dt{font:600 13px var(--sans);color:var(--soft);margin-top:8px}
-.card dd{margin:2px 0 0}
-.card summary{cursor:pointer;font:14px var(--sans);color:var(--blue);min-height:36px;display:flex;align-items:center}
-</style>
-<section id="research">
+</section></div></details>
+<details class="s-d" id="more-exercises"><summary>Try it yourself: three different ways to simplify <span class="s-chip sk-ill">Illustration</span><small>Fewer options, less information, or fewer ways to say what you want. Two short exercises; fictional catalog, tests nothing.</small></summary><div class="s-body"><section id="exercises">
  <div class="wrap">
-  <h2>What the research says, including where it disagrees</h2>
+  <h2 class="s-dup">Try it yourself: three different ways to simplify</h2>
+  <div class="col">
+   <p>Each exercise uses one fixed, invented catalog. You control three things separately: <strong>how many</strong> possibilities you see, <strong>how much you can learn</strong> about each, and <strong>which ways of choosing</strong> you have. Try a brief, then take things away one at a time. Some briefs are genuinely easier with fewer options. That's deliberate.</p>
+  </div>
+  <span class="ill">Illustrative thought experiment · invented catalogs · nothing you do is recorded or scored</span>
+  <div class="ex-tabs" id="exTabs" role="group" aria-label="Exercise"></div>
+  <div class="panel">
+   <h3 id="briefH">The brief</h3>
+   <div class="briefs" id="briefs" role="group" aria-labelledby="briefH"></div>
+   <div class="fit" id="fit" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <h3>Simplify along one dimension at a time</h3>
+   <div class="dims">
+    <div class="dim"><span class="lbl">Number of choices</span><span class="qn">How many things can I consider?</span><span class="seg" id="dN"></span></div>
+    <div class="dim"><span class="lbl">Information about choices</span><span class="qn">What can I learn about each possibility?</span><span class="seg" id="dI"></span></div>
+    <div class="dim"><span class="lbl">Ways of choosing</span><span class="qn">How can I express, refine and compare what I want?</span><div class="caps" id="dW"></div></div>
+   </div>
+   <div class="presets" id="presets" aria-label="Presets"></div>
+  </div>
+  <p class="state" id="state" aria-live="polite"></p>
+  <div id="tools"></div>
+  <div class="cmp" id="cmp" hidden></div>
+  <div class="shelf" id="shelf"></div>
+  <p class="note" style="margin-top:16px" id="exNote"></p>
+ </div>
+</section></div></details>
+<details class="s-d" id="more-research"><summary>What the research says, including where it disagrees<small>Fourteen studies on choice overload and assortment, labelled by whether they support, complicate or challenge the idea.</small></summary><div class="s-body"><section id="research">
+ <div class="wrap">
+  <h2 class="s-dup">What the research says, including where it disagrees</h2>
   <div class="col">
    <p>The proposition being tested here is that <em>the number of choices is a poor measure of how difficult it is to choose</em>. Each study below is labelled by how it bears on that.</p><p>Choice overload is not a law, but it isn't a myth either. The famous jam study found a dramatic effect. A meta-analysis of 50 experiments then found an average effect of about zero, with wide variation. A second meta-analysis found a significant overall effect once four moderators were taken into account. Overload became more likely when options were hard to compare, the task was difficult, preferences were unclear, or the person wanted to minimise effort. Three of those four are things a discovery design can plausibly affect.</p>
   </div>
@@ -437,30 +511,23 @@ h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spac
   <div class="lit" id="lit"></div>
   <p class="note" style="margin-top:14px">Every citation was checked against Crossref and the publisher record. Findings are summarised from abstracts and publisher records; "Background" marks studies that explain a mechanism but don't test set size. The memory figures for Shepard (1967) come from a later paper's report of the study (Memory &amp; Cognition, 2019).</p>
  </div>
-</section>
-
-<style>
-.ladder{display:grid;gap:8px;margin-top:16px}
-.rung{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.rung button{border:0;border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg)}
-.rung button span{color:var(--soft);font-size:14px}
-.rung .body{padding:4px 16px 14px;font-size:16px;line-height:1.5}
-.rung .body b{font-family:var(--sans);font-size:14px}
-.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
-.time div{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
-.time b{display:block;font-family:var(--sans);font-size:16px;margin-bottom:4px}
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
-th{font:600 14px var(--sans);color:var(--soft)}
-.obs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
-.obs div{border-radius:12px;padding:16px 18px;background:var(--tint)}
-.obs b{font-family:var(--sans)}
-@media(max-width:760px){.time{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.obs{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 12px var(--sans);color:var(--soft)}}
-</style>
-<section id="optimize">
+</section></div></details>
+<details class="s-d" id="more-reflection"><summary>A different question<small>Which options are helping people choose, even when nobody picks them?</small></summary><div class="s-body"><section class="refl" id="reflection">
+ <div class="wrap col">
+  <h2 class="s-dup">A different question</h2>
+  <p>When I was responsible for search and discovery at Shutterstock, one of the questions we encountered was how many options we should give someone.</p>
+  <p>I've become increasingly interested in a different question.</p>
+  <p style="font:600 24px/1.3 var(--sans)">Which options are helping them choose?</p>
+  <p>A photograph that someone never downloads might help them recognize the photograph they eventually license. A movie that someone has already seen might help them discover a movie they would never have considered. In the one dataset I could examine, that second idea didn't hold up as a general pattern. I still think it's worth testing properly, because if it is true, we're undervaluing some of what we show people.</p>
+  <p>What would we lose if we removed those things from the experience?</p>
+ </div>
+</section><section class="close" style="border-top:0">
+ <div class="wrap"><p>Have we given people too much to choose from, or too little to choose with?</p></div>
+</section></div></details>
+<p class="s-group">Measurement and strategy</p>
+<details class="s-d" id="more-optimize"><summary>What should a discovery system optimize? <span class="s-chip sk-prop">Proposed</span><small>Why time spent choosing is ambiguous, and a retrospective measurement framework.</small></summary><div class="s-body"><section id="optimize">
  <div class="wrap">
-  <h2>What should a discovery system optimize?</h2>
+  <h2 class="s-dup">What should a discovery system optimize?</h2>
   <div class="col">
    <p>"Number of results" is the easiest thing to count and the least informative. Each measure below captures something the one before it misses. Open any of them to see what it tells you and what it hides.</p>
   </div>
@@ -486,23 +553,30 @@ th{font:600 14px var(--sans);color:var(--soft)}
    <div><b>What needs randomized records</b><p style="margin:.4em 0 0">Any claim that showing fewer titles, or offering a way to choose, <em>caused</em> a change. That requires existing records of randomized treatment, such as past A/B tests that varied row length or controls independently. With those, the two can be separated: number of titles shown and decision support available.</p></div>
   </div>
  </div>
-</section>
-
-<style>
-.road{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:0;align-items:stretch;margin-top:16px}
-.road .box{border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
-.road .arrow{display:grid;place-items:center;color:var(--blue)}
-.road h4{font:600 13px var(--sans);color:var(--soft);margin:0 0 4px}
-.road h3{margin:0 0 .4em}
-.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
-.qs div{border-top:2px solid var(--ink);padding-top:10px;font-size:16px;line-height:1.45}
-.qs b{display:block;font-family:var(--sans);font-size:17px;margin-bottom:6px}
-@media(max-width:860px){.road{grid-template-columns:1fr}.road .arrow{height:40px;transform:rotate(90deg)}.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:480px){.qs{grid-template-columns:1fr}}
-</style>
-<section id="strategy">
+</section></div></details>
+<details class="s-d" id="more-commercial"><summary>What the difference could be worth <span class="s-chip sk-prop">Proposed</span><small>Proposed metrics for a stock-image marketplace and a streaming service. None is a measured outcome.</small></summary><div class="s-body"><section id="commercial">
  <div class="wrap">
-  <h2>How I would act on this</h2>
+  <h2 class="s-dup">What the difference could be worth</h2>
+  <div class="col">
+   <p>Both businesses can show people a great many possibilities. The commercial question is whether they help people decide. Here is how I'd line the two up. These are <strong>proposed</strong> metrics, a way to frame the question. None of them is a measured outcome.</p>
+  </div>
+  <div class="mhead" aria-hidden="true"><span>Stock-image marketplace</span><span>Entertainment streaming</span></div>
+  <div class="met" id="met"></div>
+  <span class="prop">Proposed metrics · not measured outcomes</span>
+  <h3>Overlooked content</h3>
+  <div class="col">
+   <p>Every large catalog has titles and images that are good but rarely chosen, often because nothing in the experience helps anyone see why they'd fit. A system that helps people recognise relevance ("this has the atmosphere you liked", "this composition, without the cliché") could raise the value of what's already been paid for. Catalog utilization and first-time licensing or viewing are where that would show. Whether it does is an empirical question. It would need randomized records to answer, because overlooked items might be overlooked for good reasons.</p>
+  </div>
+  <div class="big">
+   <h3>An open question: can a recommendation have value even when no one consumes it?</h3>
+   <p>A photograph someone never downloads might help them recognise the one they eventually license. A film they've already seen might help them see what they want tonight. If that happens, judging each result or recommendation only by whether it was chosen undervalues some of them. It also makes those items look removable.</p>
+   <p style="margin:0">I want to be careful here. The ReDial analysis above doesn't show familiar suggestions doing this work, so the question is open. A test would look, in existing randomized records, for whether showing an item that's rarely chosen changes what is chosen next. That is an attribution question as much as a recommendation question. It's one I first ran into at Shutterstock, and it's just as live in streaming.</p>
+  </div>
+ </div>
+</section></div></details>
+<details class="s-d" id="more-strategy"><summary>How I would act on this, beyond one test <span class="s-chip sk-prop">Proposed</span><small>One surface and one number first, then a shared preference service.</small></summary><div class="s-body"><section id="strategy">
+ <div class="wrap">
+  <h2 class="s-dup">How I would act on this</h2>
   <div class="col">
    <p>At Shutterstock, I invested in shared services (search, ranking, recommendations and visual similarity) that several customer-facing products and integrations could use, rather than single features. That experience shapes how I'd approach this question: start with one surface and one number, and build the evidence for something reusable.</p>
   </div>
@@ -519,29 +593,16 @@ th{font:600 14px var(--sans);color:var(--soft)}
    <div><b>Is it worth it compared with our other opportunities?</b>A shared service has to beat improvements to a single surface. The case gets stronger with every surface that can reuse it, and weaker if attribute quality can't be sustained.</div>
   </div>
  </div>
-</section>
-
-<style>
-.refl{padding:72px 0 20px}
-.close{padding:20px 0 80px;text-align:center}
-.close p{font-size:clamp(26px,3.6vw,38px);line-height:1.25;max-width:880px;margin:0 auto;font-style:italic}
-footer{border-top:1px solid var(--rule);padding:40px 0 60px;font:14px/1.6 var(--sans);color:var(--soft)}
-footer h3{font-size:16px;color:var(--ink);margin:1.4em 0 .4em}
-footer ol{padding-left:1.2em}
-</style>
-<section class="refl" id="reflection">
- <div class="wrap col">
-  <h2>A different question</h2>
-  <p>When I was responsible for search and discovery at Shutterstock, one of the questions we encountered was how many options we should give someone.</p>
-  <p>I've become increasingly interested in a different question.</p>
-  <p style="font:600 24px/1.3 var(--sans)">Which options are helping them choose?</p>
-  <p>A photograph that someone never downloads might help them recognize the photograph they eventually license. A movie that someone has already seen might help them discover a movie they would never have considered. In the one dataset I could examine, that second idea didn't hold up as a general pattern. I still think it's worth testing properly, because if it is true, we're undervaluing some of what we show people.</p>
-  <p>What would we lose if we removed those things from the experience?</p>
- </div>
-</section>
-<section class="close" style="border-top:0">
- <div class="wrap"><p>Have we given people too much to choose from, or too little to choose with?</p></div>
-</section>
+</section></div></details>
+</div></section>
+<nav class="s-series" aria-label="Film studies"><div class="s-w">
+ <b>Three questions about choosing a film</b>
+ <ol>
+  <li><a href="/first-audience/"><b>1 · What should we reward?</b><span>Finding a First Audience</span></a></li>
+  <li><a href="/when-less/" aria-current="page"><b>2 · How much choice should we offer?</b><span>When Does Less Become More Difficult?</span></a></li>
+  <li><a href="/poster-promise/"><b>3 · How should we present it?</b><span>What Does a Poster Promise?</span></a></li>
+ </ol>
+</div></nav>
 
 <footer>
  <div class="wrap">
@@ -961,6 +1022,12 @@ const FR=[
 $('frame').innerHTML=FR.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Signal','Could indicate','Could also indicate','Read it with'][i]}">${i===0?'<b class="sans">'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('');
 }
 </script>
+<script>
+(function(){var b=document.getElementById('wlToggle'),c=document.getElementById('wlCards'),n=document.getElementById('wlCount');
+b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);c.classList.toggle('wl-on',on);
+b.textContent=on?'Show all three':'Show only unseen films';n.textContent=on?'One new option. The other two were films they had already seen.':'Three recommendations on screen.';});})();
+</script>
+<script src="/assets/study.js"></script>
 <script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
 </body>
 </html>

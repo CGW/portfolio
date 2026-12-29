@@ -7,7 +7,7 @@ const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.se
 /* ---------- hero mosaic ---------- */
 {
   const picks = ['a-harbor-lights','b-long-quiet','c-paper-crowns','a-nightjar','b-understudy','c-meridian','b-kite-maker','a-second-shift','c-small-hours','b-salt-iron','a-meridian','c-winter-ledger'];
-  $('heroGrid').innerHTML = picks.map(p => `<img src="img/${p}.jpg" alt="" loading="eager" width="720" height="960">`).join('');
+  if ($('heroGrid')) $('heroGrid').innerHTML = picks.map(p => `<img src="img/${p}.jpg" alt="" loading="eager" width="720" height="960">`).join('');
 }
 
 /* ---------- 1. wine shop ---------- */
@@ -144,7 +144,10 @@ const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.se
     $('sysDesc').textContent = DESC[sys];
   };
   const tally = () => $('tally').textContent = ['a','b','c'].map(s => `${s.toUpperCase()}: ${opens[s]} detail${opens[s]===1?'':'s'} opened, ${misses[s]} wrong pick${misses[s]===1?'':'s'}, ${solved[s]} solved`).join(' · ');
-  $('taskBtns').innerHTML = TASKS.map((t,i) => `<button aria-pressed="false" data-t="${i}">${esc(t.q)}</button>`).join('');
+  $('taskBtns').innerHTML = TASKS.map((t,i) => `<button aria-pressed="${i===0}" data-t="${i}">${esc(t.q)}</button>`).join('');
+  task = 0;
+  const reveal = $('ppReveal');
+  if (reveal) reveal.addEventListener('click', () => { if (task !== 0) { task = 0; press($('taskBtns'), $('taskBtns').querySelector('[data-t="0"]')); } const t = grid.querySelector('[data-id="second-shift"]'); grid.querySelectorAll('.tile').forEach(x => x.classList.remove('right','wrong')); t.classList.add('right'); $('ppAns').hidden = false; $('taskMsg').className='taskmsg ok'; $('taskMsg').textContent='Second Shift. Now switch between A and B and compare how easy it is to spot.'; });
   $('taskBtns').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; task = +b.dataset.t; press($('taskBtns'), b);
     grid.querySelectorAll('.tile').forEach(x => x.classList.remove('right','wrong'));
@@ -166,6 +169,7 @@ const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.se
   });
   document.querySelector('#twelve .seg').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; sys = b.dataset.sys; press(b.parentNode, b); render();
+    if (!$('ppAns').hidden) grid.querySelector('[data-id="second-shift"]').classList.add('right');
     $('detail12').hidden = true; if (task >= 0) { $('taskMsg').className='taskmsg'; $('taskMsg').textContent = TASKS[task].q + '. Click a poster.'; }
   });
   render(); tally();

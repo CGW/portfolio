@@ -3,182 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Does a Poster Promise?</title>
+<title>What Does a Poster Promise? · Film study 3 of 3 · Christopher Ward</title>
 <meta name="claude:search" content="An interactive research essay about film artwork, personalization and choice. Visitors personalize a shelf of fictional wine labels, guess the genre of four posters for one film, and search a catalogue of twelve fictional films under three artwork systems. Includes charts of a published poster survey and a reanalysis of Upworthy headline-and-image tests, on an ivory editorial layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/assets/study.css">
 </head>
-<body>
+<body class="s">
 <a class="skip" href="#main">Skip to content</a>
-<div class="w"><header class="top"><a class="mk" href="/">Christopher Ward</a>
-<nav aria-label="Portfolio"><a href="/">Overview</a><a href="/papers/">Papers</a><a aria-current="page" href="#top">Poster promise</a></nav></header>
-<p class="staging">All films, actors, wines and posters on this page are fictional, and every photograph is AI-generated. The site counts visits; your choices in the demonstrations aren't recorded.</p></div>
-
 <main id="main">
-<div class="w hero" id="top">
- <p class="eyebrow">Film study · 3 of 3</p>
- <h1>What does a poster promise?</h1>
- <p class="lede">When personalizing every choice makes choosing more difficult.</p>
- <div class="herogrid" aria-hidden="true" id="heroGrid"></div>
- <p>I've spent much of my career helping people find things that are relevant to them. This piece asks a narrower question about the pictures that stand in for those things. Making each recommendation more attractive is one optimization problem. Making the whole set of recommendations easier to choose from is another. I want to know when they pull in different directions.</p>
- <p>I look at three things a picture can do:</p>
- <div class="three">
-  <div><b>Attraction</b><span>Does it make someone interested?</span></div>
-  <div><b>Differentiation</b><span>Does it show how this choice differs from the ones beside it?</span></div>
-  <div><b>Expectation</b><span>Does it tell the truth about what the experience will feel like?</span></div>
+<div class="s-lead">
+<header class="s-head"><div class="s-w">
+  <p class="s-eyebrow"><a href="/">Christopher Ward</a><span aria-hidden="true">·</span><span>Film study 3 of 3</span><span aria-hidden="true">·</span><span class="s-name">What Does a Poster Promise?</span></p>
+  <h1 class="s-q">What if making every movie more appealing makes choosing a movie more difficult?</h1>
+  <p class="s-prop">I investigated whether generative AI could improve movie discovery by optimizing artwork across an entire collection, accounting for both individual appeal and the choices surrounding it.</p>
+</div></header>
+
+<section id="twelve" data-no-track class="s-viz" aria-labelledby="pp-take"><div class="s-w">
+ <div class="s-card">
+  <p class="s-take" id="pp-take">Every poster confirms the actor. <em>Few help you tell the films apart.</em></p>
+  <p class="pp-task"><span class="s-chip sk-ill">Illustration</span> A search for the actor Teo Varga returns twelve of his films. <b>Find the one where he plays a reluctant detective.</b></p>
+  <div class="sysbar">
+   <div class="searchbox" aria-hidden="true"><span>⌕</span> Teo Varga</div>
+   <div class="seg" role="group" aria-label="Artwork system">
+    <button data-sys="a" aria-pressed="true">A · Preference matching</button><button data-sys="b" aria-pressed="false">B · Differentiation</button><button data-sys="c" aria-pressed="false" class="pp-opt">C · Experience</button>
+   </div>
+   <button type="button" class="s-btn pp-reveal" id="ppReveal">Show the answer</button>
+  </div>
+  <p class="sysdesc" id="sysDesc" aria-live="polite"></p>
+  <p class="taskmsg" id="taskMsg" aria-live="polite">Click the poster you think it is. Each title's ⓘ shows its details.</p>
+  <div class="grid12" id="grid12"></div>
+  <div class="detail12" id="detail12" aria-live="polite" hidden></div>
+  <p class="s-cap pp-ans" id="ppAns" hidden>The answer is <i>Second Shift</i>. Under A it is one more close-up, with only a blur of police lights behind him. Under B it is the only poster with police tape and a night street. Same twelve titles, same positions, same sizes; only the artwork changed.</p>
+  <p class="s-cap">Same twelve films, same order, same titles and tile sizes in every version. All films, the actor and every image are fictional and AI-generated. Nothing you click here is recorded or sent. The site counts page visits only.</p>
+  <details class="pp-inner"><summary>More tasks, a sameness measure, and how the three systems were built</summary>
+   <div class="tasks">
+    <p class="ctl" id="taskLbl">Other tasks</p>
+    <div class="taskrow" role="group" aria-labelledby="taskLbl" id="taskBtns"></div>
+   </div>
+   <div class="two">
+    <div class="panel"><h4>Ask yourself, for each system</h4><ul><li>Which looked most attractive?</li><li>Which was easiest to navigate?</li><li>Which helped you decide most confidently, for each task?</li></ul><p class="note">This page counts your detail opens and wrong picks on screen so you can compare systems; it stores and sends none of it.</p>
+     <p class="tally" id="tally"></p></div>
+    <div class="panel"><h4>One way to measure "sameness"</h4>
+     <p>I measured how different the twelve images in each system are from one another, using colour distribution and rough layout. Higher means more distinct.</p>
+     <div class="bars" id="distinctBars"></div>
+     <p class="note">Computed on these AI images, which I prompted to differ in exactly this way, so the result is partly built in. It shows the kind of set-level metric I'd want a real system to track, not a finding.</p></div>
+   </div>
+   <p><b>A · Preference matching.</b> A tight close-up of the actor in character, looking at the camera, every time. Each tile confirms the search.</p>
+   <p><b>B · Differentiation.</b> Whatever most separates this film from the other eleven: a lighthouse, a salt flat, a ballroom, a chorus line. The actor appears only where his relationship to someone else is the point.</p>
+   <p><b>C · Experience.</b> A moment that conveys tone and story. In <i>The Kite Maker</i> and <i>The Winter Ledger</i> he is a supporting character, and in <i>The Understudy</i> a one-song cameo, so he's small or absent.</p>
+   <p>All 36 film images were generated in Canva from written prompts, using one AI portrait as the actor's reference so his face stays consistent. Titles are set in type on the page, not in the images.</p>
+  </details>
  </div>
- <p>Whether optimizing one compromises another is a hypothesis. Nothing below proves it, and I've tried to mark plainly which parts are evidence, which are demonstrations and which are proposals.</p>
- <div class="key" aria-label="Evidence labels">
-  <span><i class="chip P">Published</i> peer-reviewed or company-published finding</span>
-  <span><i class="chip A">Archival</i> my reanalysis of open data</span>
-  <span><i class="chip C">Content analysis</i> my 2007 study</span>
-  <span><i class="chip N">Illustration</i> fictional demo, tests nothing</span>
-  <span><i class="chip R">Proposal</i> what I'd measure next</span>
+ <div class="s-card pp-ev" aria-labelledby="pp-ev">
+  <h2 class="pp-evh" id="pp-ev">What randomized image tests can tell us</h2>
+  <p class="s-cap" style="margin-top:0">There's no public randomized data on film artwork and viewing. The closest open evidence is the Upworthy Research Archive: experiments Upworthy ran on its own headlines and images. My work is an independent reanalysis of the editorial clicks.</p>
+  <table class="s-tbl">
+   <thead><tr><th scope="col">What</th><th scope="col" class="n">Result</th><th scope="col">Kind of evidence</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Tests where only the image varied (four images; headline, excerpt and lede fixed)</th><td class="n"><span class="s-pc">349 tests</span><span class="s-ct">4,754,340 impressions</span></td><td><span class="s-chip sk-rct">Randomized</span></td></tr>
+    <tr class="hi"><th scope="row">Observed gap between the best and worst image, median</th><td class="n"><span class="s-pc">0.59 points</span><span class="s-ct">of click-through rate</span></td><td><span class="s-chip sk-rct">Randomized</span></td></tr>
+    <tr><th scope="row">Gap expected if all four images were equally good, median (noise benchmark)</th><td class="n"><span class="s-pc">about 0.39 points</span><span class="s-ct">simulated, same test sizes</span></td><td><span class="s-chip sk-sim">Simulation</span></td></tr>
+   </tbody>
+  </table>
+  <p class="s-cap">Picking the best and worst of four always finds a gap, so chance alone accounts for a large part of the observed one. The difference between the two medians is not an estimate of any viewing lift: these are clicks on news stories, not films. Tests with any package created 25 June 2013 to 10 January 2014 are excluded, following the archive's randomization warning. Simulation method and uncertainty: <a href="#more-words">text–image interactions and the full reanalysis</a>.</p>
  </div>
- <p class="series">Companion studies: <a href="/first-audience/">Finding a First Audience</a> (how unfamiliar content enters consideration) and <a href="/when-less/">When Does Less Become More Difficult?</a> (how the number of choices and decision support shape selection).</p>
+</div></section>
+
+<section class="s-read" aria-labelledby="pp-read"><div class="s-w s-nw">
+ <h2 id="pp-read">How I worked it through</h2>
+ <ol class="s-steps">
+  <li><b>What I noticed</b><div><p>Search for one actor and every poster gives the right answer. Then try to find the detective film. A poster chosen to appeal to one person is judged on its own, but nobody sees it on its own: it sits in a row of posters chosen the same way.</p></div></li>
+  <li><b>What I suspected</b><div><p>That artwork optimized film by film can earn the click while making the row harder to choose from, and that choosing images with the whole collection in view would help people pick a film they stay with.</p></div></li>
+  <li><b>How I checked</b><div><p>I built the demonstration above, with twelve fictional films and three ways of choosing their artwork. Then I reanalysed the closest public randomized evidence, Upworthy's image tests, to see how much the image alone moves clicks.</p></div></li>
+  <li><b>What I found</b><div><p>Images matter, modestly. The best of four beat the worst by a median 0.59 points of click-through, but identical images would have produced about 0.39 points by chance, because selecting extremes exaggerates the advantage.</p></div></li>
+  <li class="turn"><b>What limits it</b><div><p>That evidence is about clicks on news stories, not viewing. In 18 tests that crossed two headlines with two images, the better image flipped with the headline in 10, more than the six or so chance predicts, but a joint test gives p = 0.10 and no single test survives correction for multiple comparisons. The demonstration shows the trade-off; it can't measure it. Whether collection-level artwork helps people choose a film they stay with is still open.</p></div></li>
+  <li><b>What I'd do</b><div><p>So I wouldn't fund a full generative artwork system yet. I'd make a small, well-designed test the next investment.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="s-decide" aria-labelledby="pp-dec" id="decision"><div class="s-w">
+ <h2 id="pp-dec">The decision</h2>
+ <p style="font:600 19px/1.4 var(--s-sans);margin:0 0 8px">Should we invest in collection-level artwork selection?</p>
+ <div class="s-dgrid">
+  <div class="now"><b>What I'd do today</b>Fund the test below, using approved AI-generated candidate images, and nothing beyond it.</div>
+  <div><b>Still uncertain</b>Whether easier-to-tell-apart artwork changes what people start and keep watching, and whether any gain covers the cost of producing, reviewing and delivering more images.</div>
+  <div><b>What would change my mind</b>If collection-level selection didn't beat per-film selection on sustained viewing by enough to justify the extra production, review and delivery costs, I'd stop at per-film selection.</div>
+ </div>
+ <p class="s-hyp">Optimizing AI-generated artwork across a collection increases sustained viewing compared with selecting AI-generated artwork for each film independently.</p>
+ <div class="s-test">
+  <span class="s-chip sk-prop">Proposed · no results yet</span>
+  <h3>A randomized test of collection-level selection</h3>
+  <dl>
+   <dt>Compare</dt><dd>B, per-film selection, against C, collection-level selection, using the same approved AI-generated candidate images, titles, positions and audience rules. B against C is the primary comparison. Existing standard artwork can be added as a separate benchmark where genuine assets exist.</dd>
+   <dt>Who</dt><dd>Eligible members, randomized once, kept in their group and analyzed as assigned. Eligibility and the window are fixed before launch.</dd>
+   <dt>Primary measure</dt><dd>Share of assigned members who start a displayed film in the session and watch it for at least ten minutes.</dd>
+   <dt>Guardrails</dt><dd>Early exits and total viewing, with margins agreed in advance.</dd>
+   <dt>Readout</dt><dd>Difference in percentage points with a 95% confidence interval. Sample size planned from the observed baseline and the smallest commercially worthwhile effect, at 80% power and two-sided 5% significance.</dd>
+   <dt>Inputs still needed</dt><dd>Baseline rate, smallest worthwhile effect, guardrail margins, cost per approved image and a stopping rule.</dd>
+  </dl>
+  <p class="s-cap">This tests the selection strategy. Isolating the value of generating the art needs a separate comparison.</p>
+ </div>
+</div></section>
 </div>
 
-<nav class="toc" aria-label="Sections"><div class="w">
-<a href="#wine">Wine shop</a><a href="#promises">Four promises</a><a href="#intent">Search intent</a><a href="#twelve">Twelve movies</a><a href="#survey">Poster study</a><a href="#words">Words change pictures</a><a href="#since2007">Since 2007</a><a href="#published">Published findings</a><a href="#measure">Measurement</a><a href="#product">Product</a><a href="#close">Closing</a><a href="#methods">Methods</a>
-</div></nav>
 
 <!-- 1 WINE -->
-<section id="wine" data-no-track><div class="w">
- <p class="step">1 · A thought experiment</p>
- <h2>The wine shop that redesigned itself for you</h2>
- <p>Twelve fictional wines, each with its own label. Pick the one whose label you like best. Then let an imaginary personalization system redesign every label toward your taste. <i class="chip N">Illustration</i></p>
- <div class="shelfwrap">
-  <div class="shelf" id="shelf" role="radiogroup" aria-label="Choose the label you like best"></div>
- </div>
- <div class="wctl">
-  <label for="pers" class="ctl">Personalization <output id="persOut">0%</output></label>
-  <div class="range"><span>None</span><input type="range" id="pers" min="0" max="100" value="0" step="1" disabled aria-describedby="persHint"><span>Highly personalized</span></div>
-  <p class="note" id="persHint">Choose a label first.</p>
-  <div class="seg" role="group" aria-label="Compare collections"><button id="wOrig" aria-pressed="false" disabled>Show original labels</button><button id="wPers" aria-pressed="true" disabled>Show personalized labels</button></div>
- </div>
- <div class="detailbox" id="wineDetail" aria-live="polite"></div>
- <div class="two">
-  <div class="panel"><h4>Three questions</h4>
-   <ol class="qs"><li>Do you like these labels more?</li><li>Is it easier to choose a wine?</li><li>What information did we lose when we made everything more appealing to you?</li></ol>
-   <p class="note">Your answers aren't collected. They're for you.</p></div>
-  <div class="panel"><h4>The case for sameness</h4>
-   <p>Consistency isn't always a loss. When every label shares a layout, the differences that remain, grape, region, price, stand out more, because nothing irrelevant competes with them. Supermarket own-brand ranges work this way. The question is which differences survive: here the wine facts never change, but the cues that used to signal them (a château, a hand-drawn bird, a stark modern block) are gone.</p></div>
- </div>
- <details><summary>What the research on wine labels does and doesn't say</summary>
-  <p><b>Jaud and Melnyk (2020)</b> found that labels pairing text with a matching image beat text-only labels and mismatched ones on liking, taste expectation and purchase intention, through what they call affective fluency. A field study then manipulated that fluency in a real tasting. <i class="chip P">Published</i></p>
-  <p><b>Plassmann, O'Doherty, Shiv and Rangel (2008)</b> told 20 people they were tasting wines at different prices. The same wine labelled $90 was rated more pleasant than when labelled $10, and activity in medial orbitofrontal cortex rose with it. Marketing can change the experience, not just the choice. <i class="chip P">Published</i></p>
-  <p>Neither study tests what happens to a <em>shelf</em> when every label is tuned to one person. That is the gap this demonstration points at, not something it measures.</p>
- </details>
-</div></section>
-
-<!-- 2 FOUR PROMISES -->
-<section id="promises" data-no-track class="dark"><div class="w">
- <p class="step">2 · The same movie, four different promises</p>
- <h2>Which of these would you watch tonight?</h2>
- <p>Four films. For each one, say what kind of film you think it is. <i class="chip N">Illustration</i></p>
- <div class="four" id="four"></div>
- <div class="next"><button class="btn light" id="revealFour">Reveal</button></div>
- <div id="fourReveal" hidden>
-  <h3>They're all <em>Calder Road</em>.</h3>
-  <p class="big">Two estranged sisters, Nora and Bea, come back to their childhood farmhouse after their father's death. They have one week to empty it. It's a drama with a lot of laughter in it and one mystery: a stranger who keeps coming to the back door. It's not a thriller.</p>
-  <p>Every scene on those posters happens in the film. The sisters do laugh until they cry over dinner on the first night. The house is isolated at dusk when they arrive. Nora does find the photograph. Someone does stand in the doorway. Each poster is accurate. Only one of them, the drama, describes what watching the film feels like, and arguably even that one leaves out the comedy.</p>
-  <blockquote class="pull">A representation can be factually accurate and interpretively misleading.</blockquote>
-  <p>That is the distinction this whole piece rests on: representing <em>something that appears</em> in a film is different from representing <em>what watching it is like</em>. A personalization system that picks the frame most likely to appeal to a thriller fan, from a set of truthful frames, can still sell the thriller fan a film they won't enjoy. The click succeeds; the promise fails.</p>
-  <p class="note" id="fourYou"></p>
- </div>
-</div></section>
-
-<!-- 3 SEARCH INTENT -->
-<section id="intent"><div class="w">
- <p class="step">3 · Challenge the assumption that search intent is explicit</p>
- <h2>Two words, six different requests</h2>
- <p>In August 2026 a streaming company published a description of its multimodal artwork personalization system. One part makes artwork <em>query-aware</em> in search: the ranker blends its usual personalization score with how closely each image matches the words typed, using CLIP's shared text-and-image space. The published example is a search for an actor, where every result then shows artwork featuring that actor. The post reports gains for the artwork and video-preview models; for this query-aware feature it gives an illustration but no numbers. <i class="chip P">Published</i></p>
- <p>Now imagine someone types <b>Robin Williams</b>. What do they want to see?</p>
- <div class="tablewrap"><table class="intent">
-  <thead><tr><th>Possible intention</th><th>Picture that would help</th></tr></thead>
-  <tbody>
-   <tr><td>I want to watch Robin Williams.</td><td>His face</td></tr>
-   <tr><td>I want something funny.</td><td>A comedic situation</td></tr>
-   <tr><td>I want something emotionally moving.</td><td>A dramatic, intimate scene</td></tr>
-   <tr><td>I'm trying to remember a particular film.</td><td>A recognizable setting or costume</td></tr>
-   <tr><td>I want something different from his usual work.</td><td>An unexpected dramatic role</td></tr>
-   <tr><td>I want something my children will enjoy.</td><td>The film's world and characters</td></tr>
-  </tbody></table></div>
- <p class="note">These rows are my hypotheses about intent, not data.</p>
- <p>Real conversations show several of these. In ReDial, a public set of 11,348 crowd-sourced movie-recommendation conversations, 119 mention Robin Williams. Three of them, paraphrased: <i class="chip A">Archival</i></p>
- <div class="convos">
-  <article><p class="meta">Conversation 3650</p><h3>"Find me a Robin Williams film"</h3><p>The seeker asks directly for a good film with him, calls him one of their favourite actors, and talks through <i>Dead Poets Society</i>, <i>Hook</i> and a late film they loved for being heartfelt and funny at once. The recommender suggests his last film, which the seeker hasn't seen.</p><p class="intentlabel">Intent: the actor himself</p></article>
-  <article><p class="meta">Conversation 17805</p><h3>"Will Ferrell or Robin Williams style"</h3><p>The seeker wants a comedy and uses the two actors to describe a <em>kind</em> of comedy. They're offered <i>Mrs. Doubtfire</i> and <i>Good Morning, Vietnam</i>, and have seen the second.</p><p class="intentlabel">Intent: a style of humour</p></article>
-  <article><p class="meta">Conversation 1785</p><h3>"Is that the one with Robin Williams?"</h3><p>The seeker wants a thriller like <i>Gone Girl</i>. Offered <i>One Hour Photo</i>, they use the actor to check which film is meant, confirm they've seen it, and move on.</p><p class="intentlabel">Intent: identifying a film, inside a genre search</p></article>
- </div>
- <p class="note">These three conversations illustrate different intentions. They don't tell us how often each intention occurs in commercial search, and they say nothing about which artwork would perform better.</p>
- <div class="callout"><b>A published example</b>In 2017 one streaming company explained artwork personalization with <i>Good Will Hunting</i>: someone who watches many romances might see Matt Damon and Minnie Driver; someone who watches comedies might see Robin Williams. That example personalizes by viewing history. Query-aware search adds a second signal, the words typed, and the table above is my case that those words carry more than one meaning. <i class="chip P">Published</i></div>
-</div></section>
-
-<!-- 4 TWELVE -->
-<section id="twelve" data-no-track class="wide"><div class="w">
- <p class="step">4 · The principal demonstration</p>
- <h2>Twelve movies, one actor</h2>
- <p>A fictional streaming search for the fictional actor <b>Teo Varga</b>. Same twelve films, same order, same titles and same tile sizes in every version. Only the artwork changes. <i class="chip N">Illustration</i></p>
- <div class="sysbar">
-  <div class="searchbox" aria-hidden="true"><span>⌕</span> Teo Varga</div>
-  <div class="seg" role="group" aria-label="Artwork system">
-   <button data-sys="a" aria-pressed="true">A · Preference matching</button><button data-sys="b" aria-pressed="false">B · Differentiation</button><button data-sys="c" aria-pressed="false">C · Experience</button>
-  </div>
- </div>
- <p class="sysdesc" id="sysDesc" aria-live="polite"></p>
- <div class="tasks">
-  <p class="ctl" id="taskLbl">Try a task</p>
-  <div class="taskrow" role="group" aria-labelledby="taskLbl" id="taskBtns"></div>
-  <p class="taskmsg" id="taskMsg" aria-live="polite">Pick a task, then click the poster you think answers it. Click a title's ⓘ to read its details.</p>
- </div>
- <div class="grid12" id="grid12"></div>
- <div class="detail12" id="detail12" aria-live="polite" hidden></div>
- <div class="two">
-  <div class="panel"><h4>Ask yourself, for each system</h4><ul><li>Which looked most attractive?</li><li>Which was easiest to navigate?</li><li>Which helped you decide most confidently, for each task?</li></ul><p class="note">This page counts your detail opens and wrong picks on screen so you can compare systems; it stores and sends none of it.</p>
-   <p class="tally" id="tally"></p></div>
-  <div class="panel"><h4>One way to measure "sameness"</h4>
-   <p>I measured how different the twelve images in each system are from one another, using colour distribution and rough layout. Higher means more distinct.</p>
-   <div class="bars" id="distinctBars"></div>
-   <p class="note">Computed on these AI images, which I prompted to differ in exactly this way, so the result is partly built in. It shows the kind of set-level metric I'd want a real system to track, not a finding.</p></div>
- </div>
- <details><summary>How the three systems were built</summary>
-  <p><b>A · Preference matching.</b> A tight close-up of the actor in character, looking at the camera, every time. Each tile confirms the search.</p>
-  <p><b>B · Differentiation.</b> Whatever most separates this film from the other eleven: a lighthouse, a salt flat, a ballroom, a chorus line. The actor appears only where his relationship to someone else is the point.</p>
-  <p><b>C · Experience.</b> A moment that conveys tone and story. In <i>The Kite Maker</i> and <i>The Winter Ledger</i> he is a supporting character, and in <i>The Understudy</i> a one-song cameo, so he's small or absent.</p>
-  <p>All 36 film images were generated in Canva from written prompts, using one AI portrait as the actor's reference so his face stays consistent. Titles are set in type on the page, not in the images.</p>
- </details>
-</div></section>
-
-<!-- 5 SURVEY -->
-<section id="survey" data-no-track><div class="w">
- <p class="step">5 · What one study found</p>
- <h2>The cameo that cost a point</h2>
- <p>Kim and Lee (2021) showed 152 adults four artworks each for two films and asked how much each made them want to watch, on a four-point scale. <i>Parasite</i> was familiar; almost everyone had seen its main poster. <i>The Devil All the Time</i> was not. <i class="chip P">Published</i></p>
- <div class="seg" role="group" aria-label="Film"><button data-film="0" aria-pressed="true">Parasite</button><button data-film="1" aria-pressed="false">The Devil All the Time</button></div>
- <figure><div id="surveyChart" class="hbars"></div>
-  <figcaption id="surveyCap"></figcaption></figure>
- <p>The most striking treatment features Park Seo-joon, who appears in <i>Parasite</i> only as a cameo. The photograph is real and he's genuinely in the film, but putting him front and centre misdescribes what the film is about. Viewing intention fell from 3.43 for the main poster to 2.13, the lowest of the four, although with familiarity this lopsided we can't say how much of the drop is about representativeness and how much is about leaving the poster everyone knows.</p>
- <details><summary>The numbers, and what they can't tell us</summary>
-  <div class="tablewrap"><table>
-   <thead><tr><th>Artwork</th><th>Parasite</th><th>The Devil All the Time</th></tr></thead>
-   <tbody><tr><td>Main poster</td><td>3.43</td><td>2.54</td></tr><tr><td>Leading actor</td><td>2.61</td><td>2.33</td></tr><tr><td>Supporting actor</td><td>2.13 (cameo)</td><td>2.23 (not famous)</td></tr><tr><td>Scene or atmosphere</td><td>2.20 (sensual scene)</td><td>2.50 (atmosphere)</td></tr><tr><td>Had seen the main poster</td><td>98.7%</td><td>21.7%</td></tr></tbody></table></div>
-  <ul class="limits">
-   <li>Stated intention isn't viewing behaviour.</li>
-   <li>Two films, which differ in far more than familiarity.</li>
-   <li>The three alternative <i>Parasite</i> images were made by the researchers; the <i>Devil</i> alternatives were collected from streaming subscribers. They aren't matched treatments.</li>
-   <li>The fourth images are different concepts: a sensual scene for <i>Parasite</i>, the setting's atmosphere for <i>Devil</i>.</li>
-   <li>For <i>Devil</i>, the main poster differed significantly only from the supporting-actor image (Scheffé test), so its ordering is mostly noise.</li>
-   <li>None of this is a universal artwork strategy.</li>
-  </ul>
- </details>
-</div></section>
-
-<!-- 6 WORDS -->
-<section id="words" data-no-track><div class="w">
+<section class="s-more" aria-labelledby="pp-more"><div class="s-w">
+<h2 id="pp-more">Supporting material</h2>
+<p class="s-intro">The full reanalysis, a published poster study, my earlier research, the measurement framework and sources. Open any of them.</p>
+<p class="s-group">The evidence in more detail</p>
+<details class="s-d" id="more-words"><summary>Text–image interactions and the full Upworthy reanalysis <span class="s-chip sk-rct">Randomized</span><small>Ten reversals in 18 headline-by-image tests, the joint test and multiple-comparison correction, and the four-image noise benchmark with its simulation method. Exploratory.</small></summary><div class="s-body"><section id="words" data-no-track><div class="w">
  <p class="step">6 · Original archival analysis, with Alex</p>
- <h2>When the words change the picture</h2>
+ <h2 class="s-dup">When the words change the picture</h2>
  <p>If a picture's appeal depends on the words beside it, then optimizing images one at a time will mislead. The Upworthy Research Archive lets us look. Upworthy randomly showed readers different headline-and-image packages for the same story and logged clicks. These are editorial stories, not films, and the archive keeps image IDs but not the images. <i class="chip A">Archival</i></p>
  <div class="stats">
   <div><b>4,873</b><span>exploratory tests</span></div>
@@ -216,12 +154,100 @@
    <li>Impressions are aggregate counts; we can't model readers, timing or repeat exposure. The tests were chosen by Upworthy's editors, not at random.</li>
   </ul>
  </details>
-</div></section>
-
-<!-- 7 2007 -->
-<section id="since2007" data-no-track><div class="w">
+</div></section></div></details>
+<details class="s-d" id="more-survey"><summary>The cameo that cost a point <span class="s-chip sk-obs">Published survey</span><small>A published survey on alternative posters for familiar films, and why familiarity swamps everything else.</small></summary><div class="s-body"><section id="survey" data-no-track><div class="w">
+ <p class="step">5 · What one study found</p>
+ <h2 class="s-dup">The cameo that cost a point</h2>
+ <p>Kim and Lee (2021) showed 152 adults four artworks each for two films and asked how much each made them want to watch, on a four-point scale. <i>Parasite</i> was familiar; almost everyone had seen its main poster. <i>The Devil All the Time</i> was not. <i class="chip P">Published</i></p>
+ <div class="seg" role="group" aria-label="Film"><button data-film="0" aria-pressed="true">Parasite</button><button data-film="1" aria-pressed="false">The Devil All the Time</button></div>
+ <figure><div id="surveyChart" class="hbars"></div>
+  <figcaption id="surveyCap"></figcaption></figure>
+ <p>The most striking treatment features Park Seo-joon, who appears in <i>Parasite</i> only as a cameo. The photograph is real and he's genuinely in the film, but putting him front and centre misdescribes what the film is about. Viewing intention fell from 3.43 for the main poster to 2.13, the lowest of the four, although with familiarity this lopsided we can't say how much of the drop is about representativeness and how much is about leaving the poster everyone knows.</p>
+ <details><summary>The numbers, and what they can't tell us</summary>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Artwork</th><th>Parasite</th><th>The Devil All the Time</th></tr></thead>
+   <tbody><tr><td>Main poster</td><td>3.43</td><td>2.54</td></tr><tr><td>Leading actor</td><td>2.61</td><td>2.33</td></tr><tr><td>Supporting actor</td><td>2.13 (cameo)</td><td>2.23 (not famous)</td></tr><tr><td>Scene or atmosphere</td><td>2.20 (sensual scene)</td><td>2.50 (atmosphere)</td></tr><tr><td>Had seen the main poster</td><td>98.7%</td><td>21.7%</td></tr></tbody></table></div>
+  <ul class="limits">
+   <li>Stated intention isn't viewing behaviour.</li>
+   <li>Two films, which differ in far more than familiarity.</li>
+   <li>The three alternative <i>Parasite</i> images were made by the researchers; the <i>Devil</i> alternatives were collected from streaming subscribers. They aren't matched treatments.</li>
+   <li>The fourth images are different concepts: a sensual scene for <i>Parasite</i>, the setting's atmosphere for <i>Devil</i>.</li>
+   <li>For <i>Devil</i>, the main poster differed significantly only from the supporting-actor image (Scheffé test), so its ordering is mostly noise.</li>
+   <li>None of this is a universal artwork strategy.</li>
+  </ul>
+ </details>
+</div></section></div></details>
+<p class="s-group">Further explorations</p>
+<details class="s-d" id="more-wine"><summary>The wine shop that redesigned itself for you <span class="s-chip sk-ill">Illustration</span><small>A thought experiment: personalize every label in a shop and watch the shelf become harder to choose from.</small></summary><div class="s-body"><section id="wine" data-no-track><div class="w">
+ <p class="step">1 · A thought experiment</p>
+ <h2 class="s-dup">The wine shop that redesigned itself for you</h2>
+ <p>Twelve fictional wines, each with its own label. Pick the one whose label you like best. Then let an imaginary personalization system redesign every label toward your taste. <i class="chip N">Illustration</i></p>
+ <div class="shelfwrap">
+  <div class="shelf" id="shelf" role="radiogroup" aria-label="Choose the label you like best"></div>
+ </div>
+ <div class="wctl">
+  <label for="pers" class="ctl">Personalization <output id="persOut">0%</output></label>
+  <div class="range"><span>None</span><input type="range" id="pers" min="0" max="100" value="0" step="1" disabled aria-describedby="persHint"><span>Highly personalized</span></div>
+  <p class="note" id="persHint">Choose a label first.</p>
+  <div class="seg" role="group" aria-label="Compare collections"><button id="wOrig" aria-pressed="false" disabled>Show original labels</button><button id="wPers" aria-pressed="true" disabled>Show personalized labels</button></div>
+ </div>
+ <div class="detailbox" id="wineDetail" aria-live="polite"></div>
+ <div class="two">
+  <div class="panel"><h4>Three questions</h4>
+   <ol class="qs"><li>Do you like these labels more?</li><li>Is it easier to choose a wine?</li><li>What information did we lose when we made everything more appealing to you?</li></ol>
+   <p class="note">Your answers aren't collected. They're for you.</p></div>
+  <div class="panel"><h4>The case for sameness</h4>
+   <p>Consistency isn't always a loss. When every label shares a layout, the differences that remain, grape, region, price, stand out more, because nothing irrelevant competes with them. Supermarket own-brand ranges work this way. The question is which differences survive: here the wine facts never change, but the cues that used to signal them (a château, a hand-drawn bird, a stark modern block) are gone.</p></div>
+ </div>
+ <details><summary>What the research on wine labels does and doesn't say</summary>
+  <p><b>Jaud and Melnyk (2020)</b> found that labels pairing text with a matching image beat text-only labels and mismatched ones on liking, taste expectation and purchase intention, through what they call affective fluency. A field study then manipulated that fluency in a real tasting. <i class="chip P">Published</i></p>
+  <p><b>Plassmann, O'Doherty, Shiv and Rangel (2008)</b> told 20 people they were tasting wines at different prices. The same wine labelled $90 was rated more pleasant than when labelled $10, and activity in medial orbitofrontal cortex rose with it. Marketing can change the experience, not just the choice. <i class="chip P">Published</i></p>
+  <p>Neither study tests what happens to a <em>shelf</em> when every label is tuned to one person. That is the gap this demonstration points at, not something it measures.</p>
+ </details>
+</div></section></div></details>
+<details class="s-d" id="more-promises"><summary>Which of these would you watch tonight? <span class="s-chip sk-ill">Illustration</span><small>Four promises for one fictional film, Calder Road, and what each poster sets up.</small></summary><div class="s-body"><section id="promises" data-no-track class="dark"><div class="w">
+ <p class="step">2 · The same movie, four different promises</p>
+ <h2 class="s-dup">Which of these would you watch tonight?</h2>
+ <p>Four films. For each one, say what kind of film you think it is. <i class="chip N">Illustration</i></p>
+ <div class="four" id="four"></div>
+ <div class="next"><button class="btn light" id="revealFour">Reveal</button></div>
+ <div id="fourReveal" hidden>
+  <h3>They're all <em>Calder Road</em>.</h3>
+  <p class="big">Two estranged sisters, Nora and Bea, come back to their childhood farmhouse after their father's death. They have one week to empty it. It's a drama with a lot of laughter in it and one mystery: a stranger who keeps coming to the back door. It's not a thriller.</p>
+  <p>Every scene on those posters happens in the film. The sisters do laugh until they cry over dinner on the first night. The house is isolated at dusk when they arrive. Nora does find the photograph. Someone does stand in the doorway. Each poster is accurate. Only one of them, the drama, describes what watching the film feels like, and arguably even that one leaves out the comedy.</p>
+  <blockquote class="pull">A representation can be factually accurate and interpretively misleading.</blockquote>
+  <p>That is the distinction this whole piece rests on: representing <em>something that appears</em> in a film is different from representing <em>what watching it is like</em>. A personalization system that picks the frame most likely to appeal to a thriller fan, from a set of truthful frames, can still sell the thriller fan a film they won't enjoy. The click succeeds; the promise fails.</p>
+  <p class="note" id="fourYou"></p>
+ </div>
+</div></section></div></details>
+<details class="s-d" id="more-intent"><summary>Two words, six different requests <span class="s-chip sk-obs">Observational</span><small>What people meant when they named an actor in public movie-recommendation conversations.</small></summary><div class="s-body"><section id="intent"><div class="w">
+ <p class="step">3 · Challenge the assumption that search intent is explicit</p>
+ <h2 class="s-dup">Two words, six different requests</h2>
+ <p>In August 2026 a streaming company published a description of its multimodal artwork personalization system. One part makes artwork <em>query-aware</em> in search: the ranker blends its usual personalization score with how closely each image matches the words typed, using CLIP's shared text-and-image space. The published example is a search for an actor, where every result then shows artwork featuring that actor. The post reports gains for the artwork and video-preview models; for this query-aware feature it gives an illustration but no numbers. <i class="chip P">Published</i></p>
+ <p>Now imagine someone types <b>Robin Williams</b>. What do they want to see?</p>
+ <div class="tablewrap"><table class="intent">
+  <thead><tr><th>Possible intention</th><th>Picture that would help</th></tr></thead>
+  <tbody>
+   <tr><td>I want to watch Robin Williams.</td><td>His face</td></tr>
+   <tr><td>I want something funny.</td><td>A comedic situation</td></tr>
+   <tr><td>I want something emotionally moving.</td><td>A dramatic, intimate scene</td></tr>
+   <tr><td>I'm trying to remember a particular film.</td><td>A recognizable setting or costume</td></tr>
+   <tr><td>I want something different from his usual work.</td><td>An unexpected dramatic role</td></tr>
+   <tr><td>I want something my children will enjoy.</td><td>The film's world and characters</td></tr>
+  </tbody></table></div>
+ <p class="note">These rows are my hypotheses about intent, not data.</p>
+ <p>Real conversations show several of these. In ReDial, a public set of 11,348 crowd-sourced movie-recommendation conversations, 119 mention Robin Williams. Three of them, paraphrased: <i class="chip A">Archival</i></p>
+ <div class="convos">
+  <article><p class="meta">Conversation 3650</p><h3>"Find me a Robin Williams film"</h3><p>The seeker asks directly for a good film with him, calls him one of their favourite actors, and talks through <i>Dead Poets Society</i>, <i>Hook</i> and a late film they loved for being heartfelt and funny at once. The recommender suggests his last film, which the seeker hasn't seen.</p><p class="intentlabel">Intent: the actor himself</p></article>
+  <article><p class="meta">Conversation 17805</p><h3>"Will Ferrell or Robin Williams style"</h3><p>The seeker wants a comedy and uses the two actors to describe a <em>kind</em> of comedy. They're offered <i>Mrs. Doubtfire</i> and <i>Good Morning, Vietnam</i>, and have seen the second.</p><p class="intentlabel">Intent: a style of humour</p></article>
+  <article><p class="meta">Conversation 1785</p><h3>"Is that the one with Robin Williams?"</h3><p>The seeker wants a thriller like <i>Gone Girl</i>. Offered <i>One Hour Photo</i>, they use the actor to check which film is meant, confirm they've seen it, and move on.</p><p class="intentlabel">Intent: identifying a film, inside a genre search</p></article>
+ </div>
+ <p class="note">These three conversations illustrate different intentions. They don't tell us how often each intention occurs in commercial search, and they say nothing about which artwork would perform better.</p>
+ <div class="callout"><b>A published example</b>In 2017 one streaming company explained artwork personalization with <i>Good Will Hunting</i>: someone who watches many romances might see Matt Damon and Minnie Driver; someone who watches comedies might see Robin Williams. That example personalizes by viewing history. Query-aware search adds a second signal, the words typed, and the table above is my case that those words carry more than one meaning. <i class="chip P">Published</i></div>
+</div></section></div></details>
+<details class="s-d" id="more-since2007"><summary>I’ve been asking this question since 2007<small>My Carnegie Mellon content analysis of words and images in advertising, and a synopsis swap.</small></summary><div class="s-body"><section id="since2007" data-no-track><div class="w">
  <p class="step">7 · Return to the beginning</p>
- <h2>I've been asking this question since 2007</h2>
+ <h2 class="s-dup">I've been asking this question since 2007</h2>
  <p>At Carnegie Mellon I coded 45 magazine ads from <i>Dwell</i>, <i>The Economist</i>, <i>Food &amp; Wine</i>, <i>InStyle</i>, <i>Runner's World</i> and <i>WIRED</i>, each with first-person copy and at least one person pictured. Two patterns stood out. When the person looks at the camera ("I/at"), the copy reads as a statement to you, and the words <em>anchor</em> the image, telling you how to read it. When the person looks away ("I/away"), you overhear a thought, and words and picture <em>relay</em> a story together. Swapping copy between ads showed that anchored lines travelled between pictures; relayed ones broke. <i class="chip C">Content analysis</i></p>
  <p>The thread to today is simple. Meaning lives in the combination of picture and words, and in context. A system that scores images one at a time, or reads a query as one intention, treats as fixed something that changes with what surrounds it. The paper described patterns; it didn't test persuasion, attention or sales, and its swap test was my own informal check. <a href="/papers/images-and-words/">The full study is here.</a></p>
  <h3>Try it: hold one, change the other <i class="chip N">Illustration</i></h3>
@@ -238,12 +264,18 @@
    <p class="note" id="pairNote">Your reading stays on this page.</p>
   </div>
  </div>
-</div></section>
-
-<!-- 8 NETFLIX -->
-<section id="published"><div class="w">
+</div></section></div></details>
+<details class="s-d" id="more-close"><summary>A closing reflection<small>If everything looks like something I would like, how do I discover something different?</small></summary><div class="s-body"><section id="close" class="dark closing"><div class="w narrow">
+ <p class="big">Imagine walking into a wine shop where every bottle had been designed especially for you. Every label uses your favourite colours. Every illustration appeals to your sensibilities. Every description uses words you associate with things you enjoy.</p>
+ <p class="big">You like every bottle in the shop. How do you choose one?</p>
+ <p>I've spent much of my career helping people find things that are relevant to them. Increasingly, I find myself thinking about the differences between those things. We need to recognize what makes something appealing. We also need to recognize what makes it different.</p>
+ <p class="last">If everything looks like something I would like, how do I discover something different?</p>
+ <p class="note">Christopher Ward</p>
+</div></section></div></details>
+<p class="s-group">Measurement and proposals</p>
+<details class="s-d" id="more-published"><summary>What I’d ask about the published findings on artwork<small>Questions that published industry research on artwork leaves open.</small></summary><div class="s-body"><section id="published"><div class="w">
  <p class="step">8 · Extending a published conversation</p>
- <h2>What I'd ask about the published findings on artwork</h2>
+ <h2 class="s-dup">What I'd ask about the published findings on artwork</h2>
  <p>Netflix has published more about artwork than almost any company, and much of what I'm raising it raised first. In 2017 it wrote that a bold close-up may work because it stands out on a page, but that if every title had a similar image the page as a whole might not seem as compelling, and that it aims to choose a diverse set of images across a page and a session. The same post worries that changing artwork could make a title harder to recognize, and treats an image that draws a click but leads to poor engagement as clickbait. Its 2016 testing work listed avoiding misrepresenting titles as one of three goals. These studies are my own independent research. They extend that published conversation, not correct it, and I know nothing about any company's internal systems beyond what's published. <i class="chip P">Published</i></p>
  <div class="tablewrap"><table class="stack">
   <thead><tr><th>What has been published</th><th>The question I'd add</th></tr></thead>
@@ -255,12 +287,10 @@
    <tr><td>Winning images varied by country (<i>Sense8</i>).</td><td>How much do preferences vary within a country compared with between countries?</td></tr>
    <tr><td>Better artwork increased engagement; a later multi-title test showed gains in aggregate streaming hours.</td><td>How does optimization affect breadth: first-time viewing, new titles, long-term audience development?</td></tr>
   </tbody></table></div>
-</div></section>
-
-<!-- 9 MEASURE -->
-<section id="measure"><div class="w">
+</div></section></div></details>
+<details class="s-d" id="more-measure"><summary>Measure all three objectives, not just the click <span class="s-chip sk-prop">Proposed</span><small>Attraction, differentiation and expectation, with a measure for each.</small></summary><div class="s-body"><section id="measure"><div class="w">
  <p class="step">9 · The commercial opportunity</p>
- <h2>Measure all three objectives, not just the click</h2>
+ <h2 class="s-dup">Measure all three objectives, not just the click</h2>
  <p>Here is the retrospective framework I'd propose to a streaming team. Everything in this section is a proposal; none of it has been run, and it's separate from the archival results above. <i class="chip R">Proposal</i></p>
  <div class="tablewrap"><table class="stack">
   <thead><tr><th>Objective</th><th>Candidate measures</th></tr></thead>
@@ -275,12 +305,10 @@
  <p>A team that already randomizes artwork can answer much of this without new experiments. Keep the denominator fixed at eligible assigned exposures. Report detail opens, first qualified plays and sustained first plays separately, then check early exits and total viewing for displacement. Where synopses were randomized too, a difference-in-differences across image × synopsis tests whether an image's advantage depends on the words, the question the Upworthy data could only hint at.</p>
  <h3>Separating one image from the set it appeared in</h3>
  <p>To tell an image's own effect from the effect of what surrounded it, you need the full page each member saw: every title, its position and its assigned image, logged at impression time. With that, you can describe each page's visual diversity and estimate how one title's performance changes with its neighbours. The cleanest test randomizes the <em>page policy</em> (pick each image alone, or pick images jointly for diversity) at the member level and compares whole-session outcomes. Recommendations logged without their assignments can't identify any of this.</p>
-</div></section>
-
-<!-- 10 PRODUCT -->
-<section id="product"><div class="w">
+</div></section></div></details>
+<details class="s-d" id="more-product"><summary>A shared artwork intelligence service <span class="s-chip sk-prop">Proposed</span><small>A proposed technical service that any surface could call.</small></summary><div class="s-body"><section id="product"><div class="w">
  <p class="step">10 · Product strategy</p>
- <h2>A shared artwork intelligence service</h2>
+ <h2 class="s-dup">A shared artwork intelligence service</h2>
  <p>One service that chooses images for search results, recommendations, the home screen, saved lists, new-release promotion, and mobile and TV layouts, and that can choose for a whole set of images together as well as one image at a time. <i class="chip R">Proposal</i></p>
  <div class="fourq">
   <div><b>Do customers want it?</b><p>Probably, though it has to be shown. Members want to decide faster without regretting the choice, and wrong-expectation plays and abandoned searches are the cost when it fails. The research needed: do reformulation and early abandonment fall when pages are more varied?</p></div>
@@ -294,21 +322,10 @@
   <li><b>One surface.</b> In search only, add a diversity term to the query-aware ranker for results that share a person, and randomize it.</li>
   <li><b>Shared service.</b> If search shows sustained gains, move set-level selection into a service the home screen and new-release rows can call.</li>
  </ol>
-</div></section>
-
-<!-- 11 CLOSE -->
-<section id="close" class="dark closing"><div class="w narrow">
- <p class="big">Imagine walking into a wine shop where every bottle had been designed especially for you. Every label uses your favourite colours. Every illustration appeals to your sensibilities. Every description uses words you associate with things you enjoy.</p>
- <p class="big">You like every bottle in the shop. How do you choose one?</p>
- <p>I've spent much of my career helping people find things that are relevant to them. Increasingly, I find myself thinking about the differences between those things. We need to recognize what makes something appealing. We also need to recognize what makes it different.</p>
- <p class="last">If everything looks like something I would like, how do I discover something different?</p>
- <p class="note">Christopher Ward</p>
-</div></section>
-
-<!-- METHODS -->
-<section id="methods"><div class="w">
+</div></section></div></details>
+<details class="s-d" id="more-methods"><summary>How this was made<small>Methods, corrections made during review, sources and image credits.</small></summary><div class="s-body"><section id="methods"><div class="w">
  <p class="step">Methods, sources and corrections</p>
- <h2>How this was made</h2>
+ <h2 class="s-dup">How this was made</h2>
  <p>Research and archival analysis by Christopher Ward and Alex, independently checked and extended by Claude. All interactive demonstrations are fictional and collect nothing.</p>
  <details open><summary>Corrections made during review</summary>
   <ul class="limits">
@@ -332,11 +349,21 @@
    <li>Ward, C. G. (2007), Some Visual-Verbal Patterns in Advertising, Carnegie Mellon University (<a href="/papers/images-and-words/">summary</a>).</li>
   </ul></details>
  <details><summary>Images</summary><p>Every photograph on this page is AI-generated in Canva (December 2026) from written prompts: 36 film images across three systems, four for <i>Calder Road</i>, and two casting references. Teo Varga, the sisters and every film are fictional. Wine labels are drawn in code. Nothing imitates a real streaming service's interface.</p></details>
+</div></section></div></details>
 </div></section>
+<nav class="s-series" aria-label="Film studies"><div class="s-w">
+ <b>Three questions about choosing a film</b>
+ <ol>
+  <li><a href="/first-audience/"><b>1 · What should we reward?</b><span>Finding a First Audience</span></a></li>
+  <li><a href="/when-less/"><b>2 · How much choice should we offer?</b><span>When Does Less Become More Difficult?</span></a></li>
+  <li><a href="/poster-promise/" aria-current="page"><b>3 · How should we present it?</b><span>What Does a Poster Promise?</span></a></li>
+ </ol>
+</div></nav>
 </main>
 <footer class="w foot"><p>© 2026 Christopher Ward · <a href="/">Portfolio</a> · <a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a></p></footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="/assets/study.js"></script>
 <script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
 </body>
 </html>
