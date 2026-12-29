@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does Less Become More Difficult?</title>
+<meta name="claude:search" content="An interactive research essay comparing how people choose a film to watch and a photograph for a campaign, and whether fewer options make choosing easier. Readers try two finding exercises with separate controls for number of options, information and ways of choosing, step through a real recommendation dialogue, explore charts from a public movie-dialogue dataset, and read a research review. White pages, ink drawings, serif text and blue accents, like a long-form magazine explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#11151B,#ECEAE4);--soft:light-dark(#5A5F68,#A7ABB3);--rule:light-dark(#E3E0D8,#2A2F37);--tint:light-dark(#F5F6FB,#171C26);--blue:light-dark(#1F35C7,#8FA0FF);--blue2:light-dark(#DCE1FB,#253067);--pink:light-dark(#D0186F,#FF6FB0);--serif:'Newsreader','Iowan Old Style',Georgia,serif;--sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3,h4,.sans,button,label,select,.lbl{font-family:var(--sans)}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.08;font-weight:600;margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-size:21px;line-height:1.2;font-weight:600;margin:1.6em 0 .4em}
+p{margin:0 0 1em}a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}.col{max-width:680px}
+section{padding:64px 0;border-top:1px solid var(--rule)}
+.note{font:14px/1.5 var(--sans);color:var(--soft)}
+button,select{font-size:16px;min-height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-no-track>
+<style>
+header{padding:44px 0 36px}
+h1{font-size:clamp(40px,6.4vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.02em;margin:.25em 0 .3em}
+.dek{font-size:clamp(20px,2.4vw,24px);line-height:1.4;color:var(--soft);font-style:italic;margin:0 0 .6em}
+.by{font:15px/1.4 var(--sans);color:var(--soft)}
+.priv{display:inline-block;font:13px/1 var(--sans);border:1px solid var(--rule);border-radius:999px;padding:7px 12px;color:var(--soft)}
+.qq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:34px 0 10px}
+.qq figure{margin:0;border:1px solid var(--rule);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.qq svg{width:96px;height:72px;color:var(--ink)}
+.qq figcaption{font:600 clamp(20px,2.6vw,26px)/1.2 var(--sans)}
+.dont{font:600 clamp(22px,3vw,30px)/1.2 var(--sans);margin:22px 0 10px}
+.short{margin-top:30px;background:var(--tint);padding:24px 26px;border-radius:14px}
+.short h2{font-size:22px;margin-bottom:.6em}
+.short ol{margin:0;padding-left:1.2em}.short li{margin:.35em 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.toc a{font:14px/1 var(--sans);text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:10px 14px;min-height:40px;display:inline-flex;align-items:center}
+.river{margin:30px 0 6px}
+.river h2{font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.river .sub{font:15px/1.45 var(--sans);color:var(--soft);margin:0 0 10px;max-width:760px}
+#riverSvg{width:100%;display:block;overflow:visible}
+#riverSvg .band{transition:opacity .2s}
+#riverSvg text{font-family:var(--sans);fill:var(--ink)}
+#riverSvg .num{font-weight:600}
+#riverSvg .lab{fill:var(--soft)}
+.river .cap{font:13px/1.5 var(--sans);color:var(--soft);margin:8px 0 0;max-width:760px}
+.river .cap a{color:var(--blue)}
+@keyframes grow{from{opacity:0}}
+#riverSvg .band{animation:grow .8s ease both}
+@media(max-width:760px){.qq{grid-template-columns:1fr}.qq figure{grid-template-columns:72px minmax(0,1fr)}.qq svg{width:72px;height:54px}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="priv" href="/" style="text-decoration:none">Christopher Ward · Film study 2 of 3</a>
+  <h1>When Does Less Become More Difficult?</h1>
+  <p class="dek">An investigation into choosing movies and creative material.</p>
+  <p class="by">Christopher Grant Ward · independent research with Alex · December 2026<br>Companion studies: <a href="/first-audience/">Finding a First Audience</a> · <a href="/poster-promise/">What Does a Poster Promise?</a></p>
+  <figure class="river" aria-labelledby="riverH">
+   <h2 id="riverH">38,921 film suggestions. Fewer new choices than it looks.</h2>
+   <p class="sub">Every suggestion made in the 11,097 ReDial conversations that contain one, by what the person said about it afterwards.</p>
+   <svg id="riverSvg" role="img" aria-label="River diagram. 38,921 film suggestions split into 18,552 the person had already seen, 17,328 they had not seen, and 3,041 where they didn't say. The 17,328 unseen split into 12,571 they liked the sound of, 1,021 they didn't, and 3,736 with no answer."></svg>
+   <figcaption class="cap">Observed, from the dataset's own annotations. The task required each recommender to include at least one film the person had already seen and liked, which pushes the "already seen" stream up (see <a href="#q2">Question 2</a>). "Liked" records a positive reaction to the suggestion, not a viewing. Data: ReDial, Li et al. (2018), CC BY 4.0.</figcaption>
+  </figure>
+  <div class="qq">
+   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="100" height="58" rx="4"/><path d="M48 76h24M60 68v8M52 28l20 11-20 11z"/></svg><figcaption>What would you like to watch tonight?</figcaption></figure>
+   <figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="100" height="62" rx="4"/><path d="M10 64l28-22 18 14 18-20 36 28M84 30a6 6 0 1 0 .1 0M44 16l6-8h20l6 8"/></svg><figcaption>What photograph would you like to use for this campaign?</figcaption></figure>
+  </div>
+  <div class="col">
+   <p>Both questions assume that the person being asked already knows what they want.</p>
+   <p class="dont">What happens when they don't?</p>
+   <p>I've spent much of my career helping people find things they have difficulty describing. Sometimes they know precisely what they're looking for. Sometimes they recognize it when they see it. And sometimes, in the process of looking, they discover that they want something else entirely.</p>
+   <p>I've often wondered what happens when we try to simplify that experience by removing choices.</p>
+  </div>
+  <div class="short">
+   <h2>The short version</h2>
+   <ol>
+    <li>"Simpler" can mean three different things: fewer options, less information about each, or fewer ways to say what you want. They are easy to confuse and they don't behave the same way.</li>
+    <li>The research says choice overload is real but conditional. It depends on how hard options are to compare and how clear a person's preferences are, not on the count alone. Sometimes fewer options really is easier.</li>
+    <li>In 11,348 recommendation dialogues, three suggestions often held one or no unseen films. A familiar film often came before the first unseen one that someone responded to. The study design encouraged that pattern, so it's a lead, not a finding about streaming behaviour.</li>
+    <li>For a stock-image marketplace and a streaming service alike, the question worth measuring is: when choosing is hard, have we given people <em>too much to choose from</em>, or <em>too little to choose with</em>?</li>
+   </ol>
+  </div>
+  <nav class="toc" aria-label="Sections">
+   <a href="#parallels">Two kinds of choosing</a><a href="#exercises">Try it yourself</a><a href="#evidence">The evidence</a><a href="#commercial">What it's worth</a><a href="#research">The research</a><a href="#optimize">What to measure</a><a href="#strategy">Acting on it</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.par{display:grid;gap:6px;margin-top:16px}
+.prw{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:0}
+.prw button{border-radius:10px;text-align:left;font-size:16px;line-height:1.3;padding:10px 14px}
+.prw .eq{display:grid;place-items:center;color:var(--soft);font:16px var(--sans)}
+.prw.open button{border-color:var(--blue)}
+.pnote{grid-column:1/-1;font-size:16px;line-height:1.5;padding:8px 6px 14px;color:var(--ink)}
+.pnote b{font-family:var(--sans);font-size:14px;color:var(--blue)}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);font:600 14px var(--sans);color:var(--soft);padding:0 14px}
+.breaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.breaks div{border-top:2px solid var(--pink);padding-top:10px;font-size:16px;line-height:1.45}
+.breaks b{display:block;font-family:var(--sans);margin-bottom:4px}
+@media(max-width:760px){.breaks{grid-template-columns:1fr}}
+</style>
+<section id="parallels">
+ <div class="wrap">
+  <h2>Two kinds of choosing, more alike than they look</h2>
+  <div class="col">
+   <p>At Shutterstock, people searched for images and video to use in their work. A streaming service helps people choose something to watch. The vocabulary differs, but the structure of the problem is surprisingly close. Tap any row to see where the parallel holds and where it strains.</p>
+  </div>
+  <div class="phead" aria-hidden="true"><span>Creative selection</span><span></span><span>Movie selection</span></div>
+  <div class="par" id="par"></div>
+  <h3>Where the parallel breaks down</h3>
+  <div class="breaks">
+   <div><b>Whose purpose?</b>A creative selection usually has to satisfy an external brief: a client, a brand, an audience. Choosing a film is usually about personal enjoyment, and often someone else's too.</div>
+   <div><b>Who's choosing?</b>Entertainment is often a social negotiation: two people, one screen, different moods. A campaign image is often chosen alone and then defended to others.</div>
+   <div><b>Is the want fixed?</b>A brief stays put. A mood can shift while you browse, and what you wanted ten minutes ago may no longer be what you want now.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+#exercises{background:var(--tint)}
+.ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.ex-tabs button{font-size:17px;padding:10px 18px}
+.panel{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:18px}
+.brief{font-size:17px;line-height:1.5;margin:6px 0 0}
+.briefs{display:flex;flex-direction:column;gap:8px}
+.briefs button{border-radius:10px;text-align:left;font-size:15px;line-height:1.35}
+.briefs small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dim .lbl{display:block;font-size:15px;font-weight:600}
+.dim .qn{display:block;font:13px/1.35 var(--sans);color:var(--soft);margin:2px 0 8px}
+.dim .seg button{font-size:14px;padding:6px 12px;min-height:40px}
+.caps{display:flex;flex-wrap:wrap;gap:8px}
+.caps label{font:14px/1.2 var(--sans);display:flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.caps input{width:18px;height:18px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{font-size:14px;min-height:40px;padding:6px 12px;border-style:dashed}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tools select,.tools button{font-size:15px;min-height:40px;padding:6px 12px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{background:var(--bg);border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.item.sel{outline:3px solid var(--blue)}
+.item .art{display:grid;place-items:center;border-bottom:1px solid var(--rule);color:var(--ink);padding:8px}
+.item .art svg{width:100%;height:auto;max-height:150px}
+.item .t{font:600 16px/1.2 var(--sans);padding:10px 12px 0}
+.item .m{font:13px/1.4 var(--sans);color:var(--soft);padding:4px 12px}
+.item .d{font-size:15px;line-height:1.4;padding:2px 12px 6px;margin:0}
+.item .row{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 12px;margin-top:auto}
+.item .row button{font-size:13px;min-height:36px;padding:4px 10px}
+.seen{font:12px var(--sans);background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:2px}
+.cmp{background:var(--bg);border:1px dashed var(--blue);border-radius:12px;padding:12px 14px;margin-bottom:14px;font:15px/1.45 var(--sans)}
+.cmp table{font-size:14px}
+.fit{font:15px/1.5 var(--sans);margin-top:10px}
+.fit .y{color:var(--blue)}.fit .n{color:var(--pink)}
+.state{font:14px/1.45 var(--sans);color:var(--soft);margin:4px 0 12px}
+.empty{font:15px var(--sans);color:var(--soft);padding:20px 0}
+.ill{font:13px/1.4 var(--sans);color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;display:inline-block;margin-bottom:10px}
+@media(max-width:860px){.dims{grid-template-columns:1fr}}
+@media(max-width:420px){.shelf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item .t{font-size:15px}}
+</style>
+<section id="exercises">
+ <div class="wrap">
+  <h2>Try it yourself: three different ways to simplify</h2>
+  <div class="col">
+   <p>Each exercise uses one fixed, invented catalog. You control three things separately: <strong>how many</strong> possibilities you see, <strong>how much you can learn</strong> about each, and <strong>which ways of choosing</strong> you have. Try a brief, then take things away one at a time. Some briefs are genuinely easier with fewer options. That's deliberate.</p>
+  </div>
+  <span class="ill">Illustrative thought experiment · invented catalogs · nothing you do is recorded or scored</span>
+  <div class="ex-tabs" id="exTabs" role="group" aria-label="Exercise"></div>
+  <div class="panel">
+   <h3 id="briefH">The brief</h3>
+   <div class="briefs" id="briefs" role="group" aria-labelledby="briefH"></div>
+   <div class="fit" id="fit" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <h3>Simplify along one dimension at a time</h3>
+   <div class="dims">
+    <div class="dim"><span class="lbl">Number of choices</span><span class="qn">How many things can I consider?</span><span class="seg" id="dN"></span></div>
+    <div class="dim"><span class="lbl">Information about choices</span><span class="qn">What can I learn about each possibility?</span><span class="seg" id="dI"></span></div>
+    <div class="dim"><span class="lbl">Ways of choosing</span><span class="qn">How can I express, refine and compare what I want?</span><div class="caps" id="dW"></div></div>
+   </div>
+   <div class="presets" id="presets" aria-label="Presets"></div>
+  </div>
+  <p class="state" id="state" aria-live="polite"></p>
+  <div id="tools"></div>
+  <div class="cmp" id="cmp" hidden></div>
+  <div class="shelf" id="shelf"></div>
+  <p class="note" style="margin-top:16px" id="exNote"></p>
+ </div>
+</section>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.recall{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin:0 0 1.2em}
+.kind{display:inline-block;width:max-content;max-width:100%;font:12px/1 var(--sans);border-radius:999px;padding:6px 10px;margin:0 6px 10px 0;border:1px solid currentColor}
+.kind.kobs{color:var(--blue)}.kind.ill2{color:var(--soft)}.kind.rec{color:var(--pink)}
+.qhead{font:600 13px var(--sans);color:var(--soft);margin:0 0 6px}
+.qblock{padding-top:40px;margin-top:40px;border-top:1px dashed var(--rule)}
+.qblock h3{font-size:clamp(22px,3vw,28px);margin-top:0}
+.esb{border:1px solid var(--rule);border-radius:16px;padding:18px;margin-top:20px}
+.q{font:16px/1 var(--sans);border:1px solid var(--rule);border-radius:999px;padding:12px 16px;display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{font-size:15px;padding:6px 12px;min-height:40px}
+.chips .ill{border-style:dashed}
+.grid24{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
+.tile{padding:0;min-height:0;background:none;aspect-ratio:3/4;border:1px solid var(--rule);border-radius:4px;display:grid;place-items:center;color:var(--ink);transition:opacity .25s}
+.tile.dim{opacity:.12}.tile.hit{border-color:var(--blue);border-width:2px}
+.tile svg{width:80%;height:80%}
+.tasks{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px;font-family:var(--sans)}
+.stat div{font-size:14px;color:var(--soft)}.stat b{display:block;font-size:30px;color:var(--ink);font-weight:600}
+.legend{font:13px/1.4 var(--sans);color:var(--soft);margin-top:10px}
+.warn{background:var(--tint);border-radius:14px;padding:20px 22px;margin:0 0 30px;border-left:4px solid var(--pink)}
+.warn h4{font:600 18px/1.3 var(--sans);margin:0 0 .5em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ctrl .lbl{font-size:14px;color:var(--soft);margin-right:4px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:15px;padding:6px 14px;min-height:40px}
+.pairs{display:grid;gap:14px;margin-top:10px}
+.prow{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-family:var(--sans);font-size:15px}
+.track{position:relative;height:30px;background:var(--tint);border-radius:6px}
+.bar{position:absolute;left:0;top:6px;height:18px;background:var(--blue);border-radius:4px;transition:width .4s}
+.ci{position:absolute;top:2px;height:26px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.ci::after{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px solid var(--ink)}
+.prow .v{text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;font:12px var(--sans);color:var(--soft)}
+.axis span{display:flex;justify-content:space-between}
+.stack3{display:flex;height:44px;border-radius:6px;overflow:hidden;font:13px/1 var(--sans)}
+.stack3 div{display:grid;place-items:center;color:#fff;transition:flex .4s;white-space:nowrap;overflow:hidden}
+.srow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;font:15px var(--sans)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font:13px var(--sans);color:var(--soft);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cbar{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;gap:12px;align-items:center;margin:8px 0;font:15px var(--sans)}
+.cbar .track{height:24px}.cbar .track div{height:100%;background:var(--blue);border-radius:4px;transition:width .4s}
+.cbar.alt .track div{background:var(--soft)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.chat{display:flex;flex-direction:column;gap:10px;font:16px/1.45 var(--sans)}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;border:1px solid var(--rule)}
+.msg b{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.msg.r{align-self:flex-start}.msg.s{align-self:flex-end;background:var(--tint)}
+.msg.new{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.tag{display:inline-block;font:12px/1 var(--sans);padding:5px 8px;border-radius:6px;margin:6px 6px 0 0;background:var(--blue2);color:var(--ink)}
+.guess{border:1px dashed var(--blue);border-radius:14px;padding:16px;margin-top:6px}
+.guess p{font:600 17px/1.3 var(--sans);margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{border-radius:10px;text-align:left}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);gap:0;align-items:center;margin-top:16px}
+.strip figure{margin:0;border:1px solid var(--rule);border-radius:12px;padding:10px;color:var(--ink)}
+.strip figcaption{font:14px/1.35 var(--sans);margin-top:6px}
+.strip .arr{display:grid;place-items:center;color:var(--blue);font:13px/1.2 var(--sans);text-align:center}
+@media(max-width:760px){.two,.story{grid-template-columns:1fr}.grid24{grid-template-columns:repeat(6,minmax(0,1fr))}.strip{grid-template-columns:1fr}.strip .arr{height:44px}}
+@media(max-width:600px){.prow,.axis{grid-template-columns:96px minmax(0,1fr) 84px}.cbar{grid-template-columns:120px minmax(0,1fr) 80px}.srow{grid-template-columns:70px minmax(0,1fr)}}
+</style>
+<section id="evidence">
+ <div class="wrap">
+  <h2>What the evidence says, in three questions</h2>
+  <div class="col">
+   <p>The exercises show an idea. They don't test it. For evidence I have two sources of very different kinds: my own work on search at Shutterstock, and an independent analysis of a public dataset of movie-recommendation conversations. Each finding below is labelled: <span class="kind kobs">Observed</span> means it comes from data, <span class="kind rec">Recollection</span> means my own memory of past work, and <span class="kind ill2">Illustrative</span> means something made for this page.</p>
+  </div>
+
+  <div class="qblock" id="q1">
+   <p class="qhead">Question 1</p>
+   <h3>Does reducing the number of refinements simplify search?</h3>
+   <div class="two">
+    <div>
+     <span class="kind rec">Recollection</span>
+     <div class="recall">
+      <p class="note" style="margin-bottom:.4em">The analysis behind this hasn't been recovered</p>
+      <p>At Shutterstock, a design discussion turned on how many search facets should appear in a fixed area of the results page. The design wanted a set number of options to fill that space. When I looked at the search data, the number of facets on offer wasn't predictably related to how long searches took. More facets didn't reliably make searches longer or shorter.</p>
+      <p style="margin:0">I judged that the design space alone couldn't justify a number, and that a redesign was called for.</p>
+     </div>
+     <p class="note">I can't give the sample, the statistics or what was finally built, so none are shown here.</p>
+    </div>
+    <div>
+     <span class="kind kobs">Documented</span>
+     <p>Our 2015–16 review of the search work used one query again and again: <em>Empire State Building</em>. It showed the query reworded several times ("street level", "below", "looking up") as someone tried to find the picture they had in mind. It argued for directional paths (Landmarks, Art Deco Architecture, Famous Skyscrapers) and for visual refinement ("more like this", "none like this") over guessing the right words. It also argued that discovery should be measured as effort per step, not as one event.</p>
+     <p>Below is a new illustration built on that example.</p>
+    </div>
+   </div>
+   <div class="esb" aria-labelledby="esb-h">
+    <span class="kind ill2">Illustrative</span>
+    <h4 id="esb-h" style="font:600 18px var(--sans);margin:4px 0 10px">One query, several intentions</h4>
+    <div class="q" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>Empire State Building</div>
+    <p class="lbl" style="font-size:14px;margin:14px 0 6px">What is this person really looking for?</p>
+    <div class="tasks" id="esbTasks"></div>
+    <div class="chips" id="esbChips" aria-label="Refinements"></div>
+    <label class="sans" style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="esbOff" style="width:22px;height:22px"> Remove the refinement this task needs (a simpler-looking page)</label>
+    <div class="stat" aria-live="polite"><div><b id="esbChipsN">–</b>refinements shown</div><div><b id="esbScan">–</b>images to look through</div><div><b id="esbMatch">–</b>that fit the task</div></div>
+    <div class="grid24" id="esbGrid" aria-label="Twenty-four drawn images. Outlined ones fit the task."></div>
+    <p class="legend">Solid outlines: refinements from the 2015–16 review. Dashed: extensions added for this page (photographic composition, a symbol of ambition). The images are drawings. The counts are arithmetic on this invented set and are true by construction. They show the mechanism; they're not a result. For "just the building itself", the refinement barely matters, because most images already fit.</p>
+   </div>
+  </div>
+
+  <div class="qblock" id="q2">
+   <p class="qhead">Question 2</p>
+   <h3>Does reducing the number of recommendations simplify consideration?</h3>
+   <div class="col">
+    <p>ReDial is a public dataset of text conversations in which one crowd worker asks for film suggestions and another gives them. After each conversation, both say for every film mentioned whether the seeker had seen it and whether they liked it. It's the closest public record I know of people reacting to recommendations one at a time, in their own words.</p>
+   </div>
+   <div class="warn" role="note">
+    <h4>Read this first: the task required familiar suggestions</h4>
+    <p>The published data-collection screen (Li et al., 2018, Figure 4) told recommenders that they <strong>must suggest at least one film the other person had already seen and liked</strong>, as well as one the person considered a good suggestion. It also asked for at least four films and ten messages per conversation. That screenshot is from December 2017. I haven't been able to confirm that the later collection used the same screen.</p>
+    <p style="margin:0">So familiar suggestions here are partly an instruction, not a natural choice, and nothing below measures what people do on a streaming service. Each chart has a sensitivity check that restarts counting after the first seen-and-liked suggestion. That removes that one suggestion, not the incentive.</p>
+   </div>
+   <span class="kind kobs">Observed</span>
+   <h4 style="font:600 18px var(--sans);margin:4px 0 8px">A. Do fewer suggestions lead to more requests for alternatives?</h4>
+   <div class="col">
+    <p>If one suggestion is too little to go on, you might expect the seeker's next reply to ask for something else more often ("what else?", "any others?"). We looked at the seeker's reply to the first turn in which the recommender introduced new, tagged suggestions, and compared turns with one new film against turns with two or more.</p>
+   </div>
+   <div class="ctrl"><span class="lbl">Sample</span><span class="seg" id="aSplit"></span></div>
+   <div class="ctrl"><span class="lbl">Phrase rule</span><span class="seg" id="aRule"></span></div>
+   <div class="ctrl"><span class="lbl">Starting point</span><span class="seg" id="aScope"></span></div>
+   <div class="pairs" id="aChart" role="img" aria-live="polite"></div>
+   <div class="axis" aria-hidden="true"><span></span><span id="aAxis"></span><span></span></div>
+   <p class="note" id="aNote" style="margin-top:12px"></p>
+   <div class="col">
+    <p>The earlier sample leans towards more requests after a single suggestion, clearly so only under the narrow rule: a difference of 1.3 percentage points, with a seeker-clustered 95% interval of 0.6 to 1.9. The later sample is too small to confirm or contradict it: its interval runs from about −6 to +4 points. Batch size was chosen by the recommender, not assigned, so neither sample is evidence of an effect.</p>
+    <p>Asking for alternatives is also a weak stand-in for difficulty. People ask for more out of curiosity, politeness, or because the task required at least four films. Someone having a hard time may simply stop. The phrase rules catch wording, not intent.</p>
+   </div>
+
+   <span class="kind kobs">Observed</span>
+   <h4 style="font:600 18px var(--sans);margin:4px 0 8px">B. How many choices are there in three recommendations?</h4>
+   <div class="col">
+    <p>Take the 3,738 conversations (of 11,348) whose first three recommendation turns each offered exactly one new film, then keep the 3,317 where the seeker said for all three whether they'd seen it. Three recommendations sounds like three options. Count only the films the person hadn't seen and the picture changes.</p>
+   </div>
+   <div class="ctrl"><span class="lbl">Count</span><span class="seg" id="bMode"></span></div>
+   <div class="ctrl"><span class="lbl">Check</span><span class="seg" id="bScope"></span></div>
+   <div id="bChart"></div>
+   <div class="key" id="bKey"></div>
+   <p class="note" id="bNote" style="margin-top:12px"></p>
+   <div class="col">
+    <p>In the main samples, 53.7% of the earlier conversations and 51.1% of the later ones held at most one unseen film among their first three suggestions. That's roughly what you'd expect if each suggestion independently had about a 50% chance of being already seen: about 52.5% of these films were. And the task instruction pushes that rate up. So the finding is about the seen rate, not about how the three were arranged.</p>
+    <p>These suggestions also came one after another in a conversation, not side by side on a screen, so this isn't a picture of a results page. The three-suggestion rule keeps about a third of conversations, and they run longer than average. And an unseen film isn't necessarily unfamiliar: people know of many films they haven't watched, and rewatching can be worth it.</p>
+   </div>
+  <details class="note" style="margin-top:18px"><summary style="cursor:pointer;min-height:44px">How these numbers were checked</summary>
+   <p style="margin-top:10px">Original release, 11,348 conversations (10,006 in the earlier file and 1,342 in the later one), SHA-256 b48756681ec6…f69b verified. "Earlier" and "later" are the dataset's train and test files. According to the datasheet, the test file was collected later (May to June 2018) by a different set of workers. Turns are consecutive messages from one person. A suggestion counts if the recommender tagged the film first in the conversation and the seeker marked it as suggested; each film counts once. Alex's script and a second implementation written separately from the written rules agree on every figure in both result tables. The whiskers in chart A are 95% Wilson intervals, which treat conversations as independent. Workers repeat: 667 seekers made the 10,006 earlier conversations (one made 124), 97 made the 1,342 later ones (one made 108), and recommenders repeat too. The intervals quoted in the text are seeker-clustered bootstrap intervals, which are wider. Full method, code and aggregate tables are in the research package.</p>
+  </details>
+ </div>
+
+ <div class="qblock" id="q3">
+   <p class="qhead">Question 3</p>
+   <h3>Can something familiar help someone discover something unfamiliar?</h3>
+   <div class="story">
+    <div>
+     <span class="kind kobs">Observed, one conversation</span>
+     <div class="col">
+      <p>Someone is watching a baseball game and wants a comedy for when it ends. A stranger is trying to help. This is a real exchange from ReDial, paraphrased, and the task rule above applies to it too. Step through it.</p>
+      <p class="note">ReDial conversation 21583 (Li et al., 2018, CC BY 4.0), paraphrased. Participants are anonymous crowd workers.</p>
+     </div>
+     <div id="after" hidden>
+      <p>Someone went looking for a comedy and came away considering a musical.</p>
+      <p>The first two suggestions were films the viewer already knew and loved. On a scorecard of new options, they count for nothing. But after them the viewer named what they enjoyed, and it wasn't "comedy." It was two particular actors working together. The recommender followed the actor rather than the genre, and the unfamiliar film came next.</p>
+      <p>Would leaving out the familiar suggestions have improved the experience? Would limiting suggestions to comedies have prevented the discovery? This conversation can't say. The viewer said they should add the film to a watchlist; nothing records whether they did, or ever watched it.</p>
+     </div>
+    </div>
+    <div>
+     <div class="chat" id="chat" aria-live="polite"></div>
+     <div style="margin-top:14px"><button id="next" type="button">Show the first message</button> <button id="restart" type="button" hidden>Start over</button></div>
+    </div>
+   </div>
+
+   <span class="kind kobs" style="margin-top:30px">Observed</span>
+   <h4 style="font:600 18px var(--sans);margin:4px 0 8px">C. Is that pattern common?</h4>
+   <div class="col">
+    <p>In the same three-suggestion conversations, we can ask whether a familiar opening made a liked unseen suggestion more likely to follow. ("Liked" here records a positive reaction to the suggestion: not a decision, a save or a viewing.)</p>
+   </div>
+   <div class="ctrl"><span class="lbl">Sample</span><span class="seg" id="cSplit"></span></div>
+   <div id="cChart" aria-live="polite"></div>
+   <div class="col">
+    <p id="cText"></p>
+    <p><strong>The data don't support the idea that familiar openers help.</strong> If anything, conversations that opened with an appealing unseen film went on to another one more often. That could be because some seekers are simply more open to new films, or some recommenders better at finding them. These annotations can't separate those explanations. Conversation 21583 shows that a familiar film <em>can</em> lead somewhere new. It doesn't show that this is typical. The idea remains a hypothesis, and this dataset leans against it.</p>
+   </div>
+
+   <span class="kind ill2" style="margin-top:24px">Illustrative</span>
+   <h4 style="font:600 18px var(--sans);margin:4px 0 8px">A creative version of the same idea</h4>
+   <div class="col"><p>A designer briefed to show "ambition" starts with the picture everyone recognises: an executive on a rooftop. It's not what they want, but it is something to push against. "More like this: the city at first light. Less like this: suits and posing." Two steps later they're looking at something nobody would have searched for by name. This is a made-up sequence, not an observed one.</p></div>
+   <div class="strip" id="strip"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.met{display:grid;gap:8px;margin-top:16px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.mrow div{padding:12px 16px;font-size:16px}
+.mrow div+div{border-left:1px solid var(--rule)}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font:600 14px var(--sans);color:var(--soft);padding:0 16px}
+.prop{display:inline-block;font:12px/1 var(--sans);border:1px dashed var(--soft);color:var(--soft);border-radius:999px;padding:6px 10px;margin-top:10px}
+.big{border-radius:16px;background:var(--tint);padding:22px 24px;margin-top:30px}
+.big h3{margin-top:0}
+</style>
+<section id="commercial">
+ <div class="wrap">
+  <h2>What the difference could be worth</h2>
+  <div class="col">
+   <p>Both businesses can show people a great many possibilities. The commercial question is whether they help people decide. Here is how I'd line the two up. These are <strong>proposed</strong> metrics, a way to frame the question. None of them is a measured outcome.</p>
+  </div>
+  <div class="mhead" aria-hidden="true"><span>Stock-image marketplace</span><span>Entertainment streaming</span></div>
+  <div class="met" id="met"></div>
+  <span class="prop">Proposed metrics · not measured outcomes</span>
+  <h3>Overlooked content</h3>
+  <div class="col">
+   <p>Every large catalog has titles and images that are good but rarely chosen, often because nothing in the experience helps anyone see why they'd fit. A system that helps people recognise relevance ("this has the atmosphere you liked", "this composition, without the cliché") could raise the value of what's already been paid for. Catalog utilization and first-time licensing or viewing are where that would show. Whether it does is an empirical question. It would need randomized records to answer, because overlooked items might be overlooked for good reasons.</p>
+  </div>
+  <div class="big">
+   <h3>An open question: can a recommendation have value even when no one consumes it?</h3>
+   <p>A photograph someone never downloads might help them recognise the one they eventually license. A film they've already seen might help them see what they want tonight. If that happens, judging each result or recommendation only by whether it was chosen undervalues some of them. It also makes those items look removable.</p>
+   <p style="margin:0">I want to be careful here. The ReDial analysis above doesn't show familiar suggestions doing this work, so the question is open. A test would look, in existing randomized records, for whether showing an item that's rarely chosen changes what is chosen next. That is an attribution question as much as a recommendation question. It's one I first ran into at Shutterstock, and it's just as live in streaming.</p>
+  </div>
+ </div>
+</section>
+<style>
+.lit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.card h4{font:600 17px/1.25 var(--sans);margin:0 0 4px}
+.card .cite{font:13px/1.4 var(--sans);color:var(--soft);margin-bottom:8px}
+.card .stance{display:inline-block;font:12px/1 var(--sans);border-radius:999px;padding:5px 9px;margin-bottom:8px;border:1px solid currentColor}
+.card dl{margin:8px 0 0;font-size:15px;line-height:1.45}
+.card dt{font:600 13px var(--sans);color:var(--soft);margin-top:8px}
+.card dd{margin:2px 0 0}
+.card summary{cursor:pointer;font:14px var(--sans);color:var(--blue);min-height:36px;display:flex;align-items:center}
+</style>
+<section id="research">
+ <div class="wrap">
+  <h2>What the research says, including where it disagrees</h2>
+  <div class="col">
+   <p>The proposition being tested here is that <em>the number of choices is a poor measure of how difficult it is to choose</em>. Each study below is labelled by how it bears on that.</p><p>Choice overload is not a law, but it isn't a myth either. The famous jam study found a dramatic effect. A meta-analysis of 50 experiments then found an average effect of about zero, with wide variation. A second meta-analysis found a significant overall effect once four moderators were taken into account. Overload became more likely when options were hard to compare, the task was difficult, preferences were unclear, or the person wanted to minimise effort. Three of those four are things a discovery design can plausibly affect.</p>
+  </div>
+  <div class="ctrl"><span class="lbl">Show</span><span class="seg" id="litF"></span></div>
+  <div class="lit" id="lit"></div>
+  <p class="note" style="margin-top:14px">Every citation was checked against Crossref and the publisher record. Findings are summarised from abstracts and publisher records; "Background" marks studies that explain a mechanism but don't test set size. The memory figures for Shepard (1967) come from a later paper's report of the study (Memory &amp; Cognition, 2019).</p>
+ </div>
+</section>
+
+<style>
+.ladder{display:grid;gap:8px;margin-top:16px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.rung button{border:0;border-radius:0;text-align:left;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg)}
+.rung button span{color:var(--soft);font-size:14px}
+.rung .body{padding:4px 16px 14px;font-size:16px;line-height:1.5}
+.rung .body b{font-family:var(--sans);font-size:14px}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.time div{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
+.time b{display:block;font-family:var(--sans);font-size:16px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font:600 14px var(--sans);color:var(--soft)}
+.obs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.obs div{border-radius:12px;padding:16px 18px;background:var(--tint)}
+.obs b{font-family:var(--sans)}
+@media(max-width:760px){.time{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.obs{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 12px var(--sans);color:var(--soft)}}
+</style>
+<section id="optimize">
+ <div class="wrap">
+  <h2>What should a discovery system optimize?</h2>
+  <div class="col">
+   <p>"Number of results" is the easiest thing to count and the least informative. Each measure below captures something the one before it misses. Open any of them to see what it tells you and what it hides.</p>
+  </div>
+  <div class="ladder" id="ladder"></div>
+
+  <h3>Time spent choosing can mean four different things</h3>
+  <div class="time">
+   <div><b>Frustration</b>Reworded searches, filters added and removed, the same rows scrolled again, then leaving with nothing.</div>
+   <div><b>Curiosity</b>Opening several title pages in an unfamiliar area, then starting something new.</div>
+   <div><b>Enjoyment</b>Browsing as an activity in itself. Long, relaxed, and maybe ending in a save rather than a play.</div>
+   <div><b>Deliberation</b>A short list of serious candidates, compared and returned to. Slow, but ending in confidence.</div>
+  </div>
+  <p class="col">The same minutes can belong to any of them. So time is only interpretable alongside what came before and after it.</p>
+
+  <h3>A retrospective measurement framework</h3>
+  <p class="col">If I had access to existing product records (searches and downloads, or browsing and viewing), without running anything new, this is how I would read them. Each signal is ambiguous alone, so the framework reads signals together, per session and per person.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Signal</th><th>Could indicate</th><th>Could also indicate</th><th>Read it with</th></tr></thead>
+   <tbody id="frame"></tbody>
+  </table></div>
+  <div class="obs">
+   <div><b>What observational records can show</b><p style="margin:.4em 0 0">Patterns and associations. For example, whether sessions in which someone used a refinement more often end in a first-time viewing that lasts. Selection is the problem: people who refine may already be more motivated. Matching on history and intent narrows that gap but doesn't close it.</p></div>
+   <div><b>What needs randomized records</b><p style="margin:.4em 0 0">Any claim that showing fewer titles, or offering a way to choose, <em>caused</em> a change. That requires existing records of randomized treatment, such as past A/B tests that varied row length or controls independently. With those, the two can be separated: number of titles shown and decision support available.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.road{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:0;align-items:stretch;margin-top:16px}
+.road .box{border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.road .arrow{display:grid;place-items:center;color:var(--blue)}
+.road h4{font:600 13px var(--sans);color:var(--soft);margin:0 0 4px}
+.road h3{margin:0 0 .4em}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.qs div{border-top:2px solid var(--ink);padding-top:10px;font-size:16px;line-height:1.45}
+.qs b{display:block;font-family:var(--sans);font-size:17px;margin-bottom:6px}
+@media(max-width:860px){.road{grid-template-columns:1fr}.road .arrow{height:40px;transform:rotate(90deg)}.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.qs{grid-template-columns:1fr}}
+</style>
+<section id="strategy">
+ <div class="wrap">
+  <h2>How I would act on this</h2>
+  <div class="col">
+   <p>At Shutterstock, I invested in shared services (search, ranking, recommendations and visual similarity) that several customer-facing products and integrations could use, rather than single features. That experience shapes how I'd approach this question: start with one surface and one number, and build the evidence for something reusable.</p>
+  </div>
+  <div class="road">
+   <div class="box"><h4>Short term</h4><h3>Improve one discovery surface against one commercial number</h3><p>Add one way to express a preference ("like this, but…", "same atmosphere", "I've seen this") to an existing row or search page, as a randomized test that varies the number of titles shown and the decision support independently. Judge it on first-time viewing that lasts, and on retention, read alongside abandonment and repeated searching.</p></div>
+   <div class="arrow" aria-hidden="true"><svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10h26M20 3l8 7-8 7"/></svg></div>
+   <div class="box"><h4>Long term</h4><h3>Build reusable intelligence that any surface can call</h3><p>A shared service that represents what titles have in common (people, atmosphere, pace, intensity) and takes a person's expressed preference as input, so search, rows, title pages and other devices or channels can all offer "more ways to choose" without rebuilding it.</p></div>
+  </div>
+  <p class="col" style="margin-top:20px">The short-term launch is also an instrument. Which preferences people express, where, and whether those sessions end in a first viewing tell us which attributes deserve investment in the shared service, and which surfaces should get it next.</p>
+  <div class="qs">
+   <div><b>Do customers want this?</b>Existing records first: how often people reword searches, add and remove filters, or open a title and back out. These may be signs of a preference with nowhere to go, or of ordinary exploring.</div>
+   <div><b>Can we build it?</b>The hard part isn't the control. It's attribute data good enough that "same atmosphere" feels right, and fast enough to re-rank in the moment.</div>
+   <div><b>Is it commercially worth building?</b>Only if it moves first-time viewing that leads to retention. If it just shifts viewing between titles people would have found anyway, it isn't worth it.</div>
+   <div><b>Is it worth it compared with our other opportunities?</b>A shared service has to beat improvements to a single surface. The case gets stronger with every surface that can reuse it, and weaker if attribute quality can't be sustained.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.refl{padding:72px 0 20px}
+.close{padding:20px 0 80px;text-align:center}
+.close p{font-size:clamp(26px,3.6vw,38px);line-height:1.25;max-width:880px;margin:0 auto;font-style:italic}
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;font:14px/1.6 var(--sans);color:var(--soft)}
+footer h3{font-size:16px;color:var(--ink);margin:1.4em 0 .4em}
+footer ol{padding-left:1.2em}
+</style>
+<section class="refl" id="reflection">
+ <div class="wrap col">
+  <h2>A different question</h2>
+  <p>When I was responsible for search and discovery at Shutterstock, one of the questions we encountered was how many options we should give someone.</p>
+  <p>I've become increasingly interested in a different question.</p>
+  <p style="font:600 24px/1.3 var(--sans)">Which options are helping them choose?</p>
+  <p>A photograph that someone never downloads might help them recognize the photograph they eventually license. A movie that someone has already seen might help them discover a movie they would never have considered. In the one dataset I could examine, that second idea didn't hold up as a general pattern. I still think it's worth testing properly, because if it is true, we're undervaluing some of what we show people.</p>
+  <p>What would we lose if we removed those things from the experience?</p>
+ </div>
+</section>
+<section class="close" style="border-top:0">
+ <div class="wrap"><p>Have we given people too much to choose from, or too little to choose with?</p></div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <h3>Data and credit</h3>
+  <p>ReDial dataset by Raymond Li, Samira Kahou, Hannes Schulz, Vincent Michalski, Laurent Charlin and Chris Pal (2018), <a href="https://redialdata.github.io/website/">redialdata.github.io</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Paper: <a href="https://arxiv.org/abs/1812.07617">Towards Deep Conversational Recommendations</a> (NeurIPS 2018); see the <a href="https://redialdata.github.io/website/datasheet">datasheet</a>. The figures here are new aggregations computed for this page and are not endorsed by the dataset's authors. No raw messages or worker identifiers are published; conversation 21583 is paraphrased.</p>
+  <p>Shutterstock material is described from Christopher's own 2015–16 work review and recollection. No confidential figures or interface designs are reproduced, and the search illustration is original. The photographs and films in the exercises are invented and drawn for this page.</p>
+  <h3>References</h3>
+  <ol id="refs"></ol>
+  <p>Independent research. Not affiliated with, commissioned by or describing any streaming service.</p>
+ </div>
+</footer>
+
+<script>
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const seg=(el,opts,cur,on)=>{el.innerHTML=opts.map(([v,l])=>`<button type="button" aria-pressed="${v===cur}" data-v="${v}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(b.dataset.v)}};
+
+/* ---------- Story ---------- */
+const lines=[
+ ['r','Recommender','Asks what they are up to.'],
+ ['s','Seeker','Watching a baseball game, and would like a good comedy for when it ends.'],
+ ['r','Recommender','Old-school or new-school comedy?'],
+ ['s','Seeker','A couple of each.'],
+ ['r','Recommender','Suggests Step Brothers, one of their own favourites, with Will Ferrell. Have they seen it?',['Step Brothers: seen, liked']],
+ ['s','Seeker','It is one of their all-time favourites. Very funny.'],
+ ['r','Recommender','What about Talladega Nights?',['Talladega Nights: seen, liked']],
+ ['s','Seeker','Also excellent. John C. Reilly and Will Ferrell are a great comedy pair.'],
+ ['pause'],
+ ['r','Recommender','Agrees that John C. Reilly is brilliant. Not sure whether they like musicals, but he was great in Chicago.',['Chicago: not seen, liked the suggestion']],
+ ['s','Seeker','Has never seen it, and says they should add it to their watchlist.'],
+ ['note','','The conversation moved on to a heist film and ended a few messages later.']
+];
+let li=0;
+const chat=$('chat'),next=$('next'),restart=$('restart');
+const add=l=>{const d=document.createElement('div');
+ if(l[0]==='note'){d.className='note';d.textContent=l[2];}
+ else{d.className='msg new '+l[0];d.innerHTML=`<b>${esc(l[1])}</b>${esc(l[2])}${(l[3]||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}`;}
+ chat.appendChild(d);};
+const guess=()=>{const g=document.createElement('div');g.className='guess';g.innerHTML=`<p>What would you recommend next?</p><div class="opts">${['Another Will Ferrell comedy','A well-reviewed comedy they probably haven\'t seen','Something else with John C. Reilly','Something completely different, to widen the search'].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div class="reveal note" aria-live="polite"></div>`;
+ chat.appendChild(g);next.hidden=true;
+ g.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;x.classList.toggle('on',x===b)});
+  g.querySelector('.reveal').textContent=b.dataset.i==='2'?'That is the direction the recommender took. Note that it stayed with an actor, not with comedy.':'A reasonable choice. The recommender went another way: it followed one of the two actors rather than the genre.';
+  next.hidden=false;next.textContent='See what they suggested';next.focus();}};
+next.onclick=()=>{const l=lines[li++];if(!l)return;
+ if(l[0]==='pause'){guess();return;}
+ add(l);
+ if(li>=lines.length){next.hidden=true;restart.hidden=false;$('after').hidden=false;}
+ else next.textContent=lines[li][0]==='pause'?'Continue':'Next message';};
+restart.onclick=()=>{li=0;chat.innerHTML='';restart.hidden=true;next.hidden=false;next.textContent='Show the first message';$('after').hidden=true;next.focus();};
+
+/* ---------- Empire State Building ---------- */
+const kinds={
+ front:['The building, straight on','M50 8v84M40 30h20M36 48h28M32 92V48h36v44M44 18h12'],
+ street:['Street level, looking up','M20 92L46 10h8l26 82M34 60h32M40 38h20'],
+ skyline:['In the skyline','M4 92V60h12v32M18 92V40h10v52M46 92V8h8v84M60 92V50h14v42M78 92V64h16v28'],
+ deco:['Art Deco detail','M30 92V40l20-30 20 30v52M38 46h24M42 58h16M30 40h40M50 10v-4'],
+ night:['At night','M50 8v84M36 92V44h28v48M14 20a8 8 0 1 0 12 10a10 10 0 0 1-12-10M42 54h4M54 54h4M42 66h4M54 70h4'],
+ other:['Another tower','M28 92V22h44v70M28 36h44M28 52h44M28 68h44M50 22V8'],
+ ambition:['A climber reaching the top','M50 8v30M40 92V38h20v54M58 26l12 8M70 34l-2 10M64 22a4 4 0 1 0 0.1 0'],
+ landmark:['A New York landmark','M50 8v10M40 92V30l10-12 10 12v62M20 92h60M66 92V60l6-8 6 8v32']
+};
+const tiles=['front','street','skyline','deco','night','front','other','street','landmark','deco','skyline','front','ambition','other','night','street','landmark','skyline','deco','front','other','street','ambition','landmark'];
+const refs=[
+ {id:'landmark',l:'Landmarks',k:['landmark','front','skyline'],doc:1},
+ {id:'deco',l:'Art Deco architecture',k:['deco'],doc:1},
+ {id:'sky',l:'Famous skyscrapers',k:['other','skyline','front'],doc:1},
+ {id:'more',l:'More like this (tap an image)',k:[],doc:1},
+ {id:'comp',l:'Composition: looking up',k:['street'],doc:0},
+ {id:'amb',l:'Symbol: ambition',k:['ambition'],doc:0}
+];
+const etasks=[
+ {l:'A dramatic view from the street, looking up',need:'comp',k:['street']},
+ {l:'Other Art Deco buildings for a design brief',need:'deco',k:['deco']},
+ {l:'An image that says "ambition" for a pitch deck',need:'amb',k:['ambition']},
+ {l:'Just the building itself',need:'landmark',k:['front']}
+];
+let et=0,eRef=null,simK=null;
+const drawTiles=()=>{const off=$('esbOff').checked,t=etasks[et];
+ const avail=refs.filter(r=>!(off&&r.id===t.need));
+ $('esbChips').innerHTML=avail.map(r=>`<button type="button" class="${r.doc?'':'ill'}" aria-pressed="${eRef===r.id}" data-r="${r.id}">${r.l}</button>`).join('');
+ if(eRef&&!avail.some(r=>r.id===eRef))eRef=null;
+ const r=refs.find(x=>x.id===eRef);
+ let shown=tiles.map((k,i)=>({k,i}));
+ if(r&&r.k.length)shown=shown.filter(x=>r.k.includes(x.k));
+ if(eRef==='more'&&simK)shown=shown.filter(x=>x.k===simK);
+ const fits=x=>t.k.includes(x.k);
+ $('esbGrid').innerHTML=tiles.map((k,i)=>{const s=shown.some(x=>x.i===i);return `<button type="button" class="tile ${s?'':'dim'} ${s&&fits({k})?'hit':''}" data-k="${k}" aria-label="${kinds[k][0]}" title="${kinds[k][0]}" ${eRef==='more'?'':'tabindex="-1"'}><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${kinds[k][1]}"/></svg></button>`}).join('');
+ $('esbChipsN').textContent=avail.length;$('esbScan').textContent=shown.length;$('esbMatch').textContent=shown.filter(fits).length;};
+$('esbTasks').innerHTML=etasks.map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${t.l}</button>`).join('');
+$('esbTasks').onclick=e=>{const b=e.target.closest('button');if(!b)return;et=+b.dataset.i;eRef=null;$('esbTasks').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTiles();};
+$('esbChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='more'){simK=null;eRef=eRef==='more'?null:'more';}else eRef=eRef===b.dataset.r?null:b.dataset.r;drawTiles();};
+$('esbGrid').onclick=e=>{const b=e.target.closest('button');if(!b||eRef!=='more')return;simK=b.dataset.k;drawTiles();};
+$('esbOff').onchange=drawTiles;drawTiles();
+
+/* ---------- Analysis A ---------- */
+const A={earlier:{initial:{'1':[6552,313,198],'2':[3245,128,57]},asl:{'1':[4966,110,56],'2':[1122,19,8]}},
+ later:{initial:{'1':[818,64,45],'2':[479,39,28]},asl:{'1':[577,24,19],'2':[139,2,1]}}};
+const wil=(k,n)=>{const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-h)/d,(c+h)/d]};
+let aS='earlier',aR='broad',aC='initial';
+const drawA=()=>{const d=A[aS][aC],ri=aR==='broad'?1:2,max=0.12;
+ $('aChart').innerHTML=[['1','One new film'],['2','Two or more']].map(([k,l])=>{const v=d[k],p=v[ri]/v[0],[lo,hi]=wil(v[ri],v[0]);
+  return `<div class="prow"><span>${l}</span><div class="track"><div class="bar" style="width:${p/max*100}%"></div><div class="ci" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></div></div><span class="v">${(p*100).toFixed(1)}% <span class="note">${fmt(v[ri])}/${fmt(v[0])}</span></span></div>`}).join('');
+ $('aChart').setAttribute('aria-label',`Share of next seeker replies asking for alternatives, ${aS} sample, ${aR} rule: one new film ${(d['1'][ri]/d['1'][0]*100).toFixed(1)} percent, two or more ${(d['2'][ri]/d['2'][0]*100).toFixed(1)} percent.`);
+ $('aAxis').innerHTML='<span>0%</span><span>4%</span><span>8%</span><span>12%</span>';
+ $('aNote').textContent=(aC==='asl'?'Counting restarts after the first turn that contained a seen-and-liked suggestion. ':'')+'Bars: share of next replies matching the phrase rule. Whiskers: 95% Wilson intervals, which treat conversations as independent. Seekers and recommenders repeat, so the clustered intervals in the text are wider. '+(aR==='broad'?'Broad rule: "what else", "any others", "something different" and similar.':'Narrow rule: direct requests only, such as "what else" or "recommend another one".');};
+seg($('aSplit'),[['earlier','Earlier (10,006 conversations)'],['later','Later (1,342)']],aS,v=>{aS=v;drawA()});
+seg($('aRule'),[['broad','Broad'],['narrow','Narrow']],aR,v=>{aR=v;drawA()});
+seg($('aScope'),[['initial','First suggestion turn'],['asl','After a seen-and-liked suggestion']],aC,v=>{aC=v;drawA()});
+drawA();
+
+/* ---------- Analysis B ---------- */
+const B={initial:{earlier:[534,1079,971,420],later:[52,108,111,42]},agree:{earlier:[280,438,370,116],later:[26,36,37,7]},
+ asl:{earlier:[194,264,218,98],later:[27,21,18,10]},aslagree:{earlier:[79,93,85,32],later:[13,7,7,2]}};
+const shades=['#9AA3B5','#7C8BE0','#3E52D4','#1F2A8A'];
+let bM='unseen',bC='initial';
+const drawB=()=>{const d=B[bC];
+ $('bChart').innerHTML=['earlier','later'].map(s=>{const v=d[s],n=v.reduce((a,b)=>a+b,0);
+  const inner=bM==='all'?`<div style="flex:1;background:${shades[3]}">3 recommendations in every conversation</div>`:v.map((x,i)=>`<div style="flex:${x};background:${shades[i]}" title="${i} unseen: ${fmt(x)}">${x/n>.1?Math.round(x/n*100)+'%':''}</div>`).join('');
+  return `<div class="srow"><span>${s==='earlier'?'Earlier':'Later'}<br><span class="note">${fmt(n)} conv.</span></span><div class="stack3" role="img" aria-label="${s} sample: ${bM==='all'?'three recommendations each':v.map((x,i)=>i+' unseen '+x).join(', ')}">${inner}</div></div>`}).join('');
+ $('bKey').innerHTML=bM==='all'?'':['0 unseen','1 unseen','2 unseen','3 unseen'].map((l,i)=>`<span><i style="background:${shades[i]}"></i>${l}</span>`).join('');
+ const pe=d.earlier,pl=d.later,te=pe.reduce((a,b)=>a+b),tl=pl.reduce((a,b)=>a+b);
+ $('bNote').textContent=bM==='all'?'Every bar is "three recommendations". Switch to unseen to see how many of those three were new to the person.':`At most one unseen: earlier ${fmt(pe[0]+pe[1])} of ${fmt(te)} (${((pe[0]+pe[1])/te*100).toFixed(1)}%), later ${fmt(pl[0]+pl[1])} of ${fmt(tl)} (${((pl[0]+pl[1])/tl*100).toFixed(1)}%). `+({initial:'Main sample.',agree:'Only conversations where both people gave the same seen and liked answers for all three films.',asl:'Sequence restarted after a seen-and-liked suggestion.',aslagree:'Restarted, and both people agree. Small samples.'})[bC];};
+seg($('bMode'),[['all','All recommendations'],['unseen','Unseen recommendations']],bM,v=>{bM=v;drawB()});
+seg($('bScope'),[['initial','Main'],['agree','Both agree'],['asl','After seen-and-liked'],['aslagree','Both checks']],bC,v=>{bC=v;drawB()});
+drawB();
+
+/* ---------- Analysis C ---------- */
+const C={later:{n:362,who:57,late:132,lateSeen:108,notLU:257,notLUseen:193,lu:[74,105],so:[108,193]},earlier:{n:3376,who:422,late:1138,lateSeen:954,notLU:2397,notLUseen:1825,lu:[643,979],so:[954,1825]}};
+let cS='later';
+const drawC=()=>{const d=C[cS];
+ const rows=[['Opened with a liked unseen film',d.lu,''],['Opened with a film already seen',d.so,'alt']];
+ $('cChart').innerHTML='<p class="note" style="margin:6px 0">Share of conversations in which a liked unseen film followed in the second or third suggestion</p>'+rows.map(([l,[k,n],c])=>`<div class="cbar ${c}"><span>${l}</span><div class="track"><div style="width:${k/n*100}%"></div></div><span style="text-align:right">${(k/n*100).toFixed(1)}% <span class="note">${fmt(k)}/${fmt(n)}</span></span></div>`).join('');
+ $('cText').innerHTML=`In the ${fmt(d.n)} ${cS} conversations (${fmt(d.who)} seekers), the first liked unseen film came second or third in ${fmt(d.late)}, and ${fmt(d.lateSeen)} of those (${(d.lateSeen/d.late*100).toFixed(0)}%) opened with a film the seeker had already seen. That sounds like familiar films leading the way, but it's close to automatic: of all ${fmt(d.notLU)} conversations whose first suggestion wasn't a liked unseen film, ${fmt(d.notLUseen)} (${(d.notLUseen/d.notLU*100).toFixed(0)}%) opened with a seen film anyway.`;};
+seg($('cSplit'),[['later','Later (362)'],['earlier','Earlier (3,376)']],cS,v=>{cS=v;drawC()});
+drawC();
+
+/* ---------- Hero river ---------- */
+{const svg=$('riverSvg');
+ const R={total:38921,seen:18552,unseen:17328,unk:3041,liked:12571,dis:1021,noans:3736};
+ const draw=()=>{const W=Math.max(320,svg.clientWidth||svg.parentNode.clientWidth),narrow=W<640;
+  const H=narrow?300:340,labW=narrow?Math.min(160,W*0.44):230,gap=narrow?10:14,nw=narrow?10:14;
+  const x0=0,x1=(W-labW)*0.42,x2=W-labW-nw;const top=narrow?4:6,usable=H-top*2-gap*3;
+  const k=usable/R.total;
+  const c0={y:top+(gap*1.5),h:R.total*k};
+  const c1=[["seen",R.seen],["unseen",R.unseen],["unk",R.unk]];let y=top;const n1={};
+  c1.forEach(([id,v])=>{n1[id]={y,h:v*k};y+=v*k+gap;});
+  const c2=[["liked",R.liked],["dis",R.dis],["noans",R.noans]];
+  y=n1.unseen.y-gap*0.5;const n2={};c2.forEach(([id,v])=>{n2[id]={y,h:v*k};y+=v*k+gap*0.6;});
+  n2.seenEnd={y:n1.seen.y,h:n1.seen.h};
+  const band=(xa,ya,ha,xb,yb,hb,cls,fill,op)=>{const m=(xa+xb)/2;return `<path class="band ${cls}" fill="${fill}" fill-opacity="${op}" d="M${xa},${ya}C${m},${ya} ${m},${yb} ${xb},${yb}L${xb},${yb+hb}C${m},${yb+hb} ${m},${ya+ha} ${xa},${ya+ha}Z"/>`;};
+  let o='',acc=c0.y;
+  const col={seen:'var(--soft)',unseen:'var(--blue)',unk:'var(--soft)'},op={seen:.28,unseen:.38,unk:.14};
+  c1.forEach(([id])=>{const h=n1[id].h;o+=band(x0+nw,acc,h,x1,n1[id].y,h,id,col[id],op[id]);acc+=h;});
+  acc=n1.unseen.y;const c2c={liked:['var(--blue)',.75],dis:['var(--pink)',.35],noans:['var(--soft)',.25]};
+  c2.forEach(([id])=>{const h=n2[id].h;o+=band(x1+nw,acc,h,x2,n2[id].y,h,id,c2c[id][0],c2c[id][1]);acc+=h;});
+  o+=band(x1+nw,n1.seen.y,n1.seen.h,x2,n2.seenEnd.y,n2.seenEnd.h,'seen','var(--soft)',.18);
+  const rect=(x,n,f)=>`<rect x="${x}" y="${n.y}" width="${nw}" height="${Math.max(n.h,1.5)}" fill="${f}" rx="2"/>`;
+  o+=rect(x0,c0,'var(--ink)');o+=rect(x1,n1.seen,'var(--soft)')+rect(x1,n1.unseen,'var(--blue)')+rect(x1,n1.unk,'var(--soft)');
+  o+=rect(x2,n2.seenEnd,'var(--soft)')+rect(x2,n2.liked,'var(--blue)')+rect(x2,n2.dis,'var(--pink)')+rect(x2,n2.noans,'var(--soft)');
+  const fs=narrow?12:14,fb=narrow?15:19;
+  const pct=v=>Math.round(v/R.total*100)+'%';
+  const lab=(x,yc,num,t,cls='',anchor='start')=>`<text x="${x}" y="${yc-2}" font-size="${fb}" class="num ${cls}" text-anchor="${anchor}">${num}</text><text x="${x}" y="${yc+fs+1}" font-size="${fs}" class="lab" text-anchor="${anchor}">${t}</text>`;
+  const L=x2+nw+8,mid=n=>n.y+n.h/2;
+  o+=lab(L,mid(n2.seenEnd),fmt(R.seen)+' · '+pct(R.seen),'already seen');
+  o+=`<text x="${L}" y="${mid(n2.liked)-2}" font-size="${fb}" class="num" style="fill:var(--blue)">${fmt(R.liked)} · ${pct(R.liked)}</text><text x="${L}" y="${mid(n2.liked)+fs+1}" font-size="${fs}" class="lab">${narrow?'new, and liked':'new and liked the sound of'}</text>`;
+  const sm=(n,t)=>`<text x="${L}" y="${mid(n)+4}" font-size="${fs}" class="lab">${t}</text>`;
+  o+=sm(n2.dis,fmt(R.dis)+' new, not liked');
+  o+=sm(n2.noans,fmt(R.noans)+' new, no answer');
+  const ml=x1+nw+6;
+  o+=`<text x="${ml}" y="${n1.unk.y+n1.unk.h/2+4}" font-size="${fs}" class="lab">${fmt(R.unk)} didn’t say if seen</text>`;
+  if(!narrow)o+=`<text x="${ml}" y="${n1.unseen.y+18}" font-size="${fs}" style="fill:var(--ink);font-weight:600">${fmt(R.unseen)} not yet seen</text>`;
+  if(!narrow)o+=`<text x="${x0+nw+6}" y="${c0.y+18}" font-size="${fs}" style="fill:var(--ink);font-weight:600">${fmt(R.total)} suggestions</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;};
+ const riverRO=new ResizeObserver(draw);riverRO.observe(svg.parentNode);draw();}
+
+/* ---------- Parallels ---------- */
+const PAR=[
+ ["Subject matter","Genre","Both are the first filter people reach for, and both are too coarse on their own: \u201cbusiness\u201d and \u201ccomedy\u201d each cover thousands of moods."],
+ ["Visual composition","Cinematography","How it\u2019s shot matters in both, and in neither do people usually have words for it. They recognise it before they can name it."],
+ ["Color palette","Visual atmosphere","Colour is easy to filter by in an image. Atmosphere in a film is harder to tag, and tags for it are less reliable."],
+ ["Emotional expression","Emotional tone","The quality people care about most and agree on least."],
+ ["Photographer","Director","A name a few customers follow closely and most never notice."],
+ ["Models and subjects","Actors and characters","A strong way into a catalog. In film it\u2019s often the first thing people mention, as in the conversation in Question 3."],
+ ["Similar images","Similar titles","Visual similarity can be computed from the pixels. A \u201csimilar\u201d film depends on which quality you mean."],
+ ["Previous downloads","Viewing history","Both record what someone chose, not why, and not what they nearly chose."],
+ ["Collections and lightboxes","Watchlists","Saved for later in both, and often never revisited. A save shows intent, not a decision."],
+ ["Licensing or downloading","Watching","For an image, licensing is the paid moment. For a film, pressing play is where value starts; whether the viewing continues is what counts."],
+ ["Suitability for a campaign","Suitability for an occasion","Where the two differ most. A brief comes from outside; an occasion comes from the moment and the people in the room."]
+];
+$('par').innerHTML=PAR.map((r,i)=>`<div class="prw" data-i="${i}"><button type="button" aria-expanded="false" data-i="${i}">${esc(r[0])}</button><span class="eq" aria-hidden="true">\u2194</span><button type="button" aria-expanded="false" data-i="${i}">${esc(r[1])}</button><div class="pnote" hidden><b>${esc(r[0])} \u2194 ${esc(r[1])}.</b> ${esc(r[2])}</div></div>`).join('');
+$('par').onclick=e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.prw'),n=row.querySelector('.pnote'),o=!n.hidden;n.hidden=o;row.classList.toggle('open',!o);row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded',!o));};
+
+/* ---------- Exercise art ---------- */
+const PART={
+ hand:'M8 58h34l10-8h16l8 8h36M112 66H78l-8 6H54l-8-8M52 50l4 10M60 50l4 10M68 50l4 10M8 82h104',
+ roof:'M6 86V60h10v26M20 86V48h12v38M88 86V52h12v34M104 86V64h10v22M60 30a6 6 0 1 0 .1 0M52 44h16l4 30H48zM50 52h20M56 74v12M64 74v12',
+ summit:'M4 86l40-50 14 14 18-30 40 66M76 20v-8M68 4l8 8 8-8M76 20l-6 10M76 20l6 10M76 8a3 3 0 1 0 .1 0',
+ coins:'M24 82h28M24 76h28M24 70h28M24 64h28M24 58h28M24 82V58M52 82V58M66 82h28M66 76h28M66 70h28M66 82V70M94 82V70M70 30l14-10 14 6 14-14M104 12h8v8',
+ team:'M30 34a6 6 0 1 0 .1 0M90 34a6 6 0 1 0 .1 0M24 44h12v28H24zM84 44h12v28H84zM36 48l18-24M84 48L66 24M54 24l6-6 6 6M6 8h108v78M6 28h108',
+ bulb:'M60 18a20 20 0 0 1 12 36v10H48V54a20 20 0 0 1 12-36zM50 70h20M52 76h16M60 8V2M34 18l-6-4M86 18l6-4M10 86h100',
+ baker:'M10 86V32h66v54M10 32l6-10h54l6 10M10 32c6 6 12 6 18 0 6 6 12 6 18 0 6 6 12 6 18 0 6 6 10 6 12 0M22 86V52h18v34M54 52h14v14H54zM96 46a5 5 0 1 0 .1 0M92 54h8v18h-8zM92 72v14M100 72v14M92 60l-10 4M104 16a7 7 0 1 0 .1 0M96 16h-6M104 8v-4',
+ engineer:'M8 86h104M18 86V16h4v70M22 18h40M58 18v12M42 52a6 6 0 1 0 .1 0M36 60h12v26H36zM48 64l16-6 6 10-16 6zM80 86V54h26v32M80 64h26M93 54v32',
+ escape:'M8 86V8M44 86V8M8 28h36M8 54h36M8 80h36M12 28l8 26M28 54l8 26M60 86V60h8v26M72 86V40h10v46M86 86V26h12v60M102 86V50h10v36M28 14a5 5 0 1 0 .1 0M24 20h8v8h-8zM32 22h6M14 10h-8',
+ car:'M10 74h100M16 74l8-14h40l16 8h16v6M30 74a7 7 0 1 0 .1 0M84 74a7 7 0 1 0 .1 0M58 16h46v38H58zM81 16v38',
+ door:'M44 86V22h30v64M48 54h3M20 86V56h10v30M25 48a5 5 0 1 0 .1 0M88 86V56h10v30M93 48a5 5 0 1 0 .1 0M30 62l12-8M88 62l-12-8M76 54l-3-6M8 86h104',
+ student:'M8 66h104M18 66v20M102 66v20M40 52h30l4 14H36zM56 34a7 7 0 1 0 .1 0M48 44h16l4 8M82 58h16v8H82zM86 54h8M22 12v18M14 30h16l-8-18z',
+ dawn:'M6 86V54h12v32M22 86V36h10v50M36 86V46h14v40M56 86V28h8v58M68 86V48h14v38M86 86V58h12v28M2 86h116M90 26a10 10 0 0 1 20 0'
+};
+const PH=[
+ {id:1,t:"Handshake across a desk",subj:"People at work",comp:"Close-up",emo:"Neutral",col:"Neutral greys",con:["Partnership","Trust"],ph:"Studio Kestrel",cl:1,conf:1,arr:0,wl:0,amb:0,rank:1,d:"Two hands meet over a tidy desk.",art:"hand"},
+ {id:2,t:"Executive on a rooftop",subj:"City",comp:"From below",emo:"Triumphant",col:"Cool blue",con:["Leadership","Success","Ambition"],ph:"M. Okonjo",cl:1,conf:2,arr:2,wl:1,amb:2,rank:2,d:"A suited man, arms folded, above the skyline.",art:"roof"},
+ {id:3,t:"Arms raised on a summit",subj:"Landscape",comp:"Wide",emo:"Triumphant",col:"Warm dawn",con:["Achievement","Ambition"],ph:"Alta Images",cl:1,conf:2,arr:1,wl:0,amb:2,rank:3,d:"A climber celebrates at the top at sunrise.",art:"summit"},
+ {id:4,t:"Stacks of coins",subj:"Objects and symbols",comp:"Close-up",emo:"Neutral",col:"Gold and black",con:["Wealth","Growth","Savings"],ph:"Studio Kestrel",cl:1,conf:0,arr:0,wl:2,amb:1,rank:4,d:"Rising piles of coins beside a rising line.",art:"coins"},
+ {id:5,t:"High-five in a glass office",subj:"People at work",comp:"Eye level",emo:"Joyful",col:"Cool blue",con:["Teamwork","Success"],ph:"M. Okonjo",cl:1,conf:2,arr:1,wl:1,amb:1,rank:5,d:"Colleagues celebrate a win in a meeting room.",art:"team"},
+ {id:6,t:"Lightbulb on a chalkboard",subj:"Objects and symbols",comp:"Close-up",emo:"Neutral",col:"High contrast",con:["Ideas","Innovation"],ph:"Lumen Stock",cl:1,conf:0,arr:0,wl:0,amb:1,rank:6,d:"A chalk bulb with lines of light.",art:"bulb"},
+ {id:7,t:"Baker opening her shop at dawn",subj:"People at work",comp:"Eye level",emo:"Calm",col:"Warm dawn",con:["Everyday ambition","Earned success","Independence"],ph:"Ines Varga",cl:0,conf:2,arr:0,wl:0,amb:2,rank:7,d:"She unlocks the door of her own bakery as the street wakes up.",art:"baker"},
+ {id:8,t:"Engineer checking plans on site",subj:"People at work",comp:"Eye level",emo:"Focused",col:"Neutral daylight",con:["Competence","Earned success","Building"],ph:"Lumen Stock",cl:0,conf:2,arr:0,wl:0,amb:1,rank:8,d:"A site engineer reads drawings, cranes behind her.",art:"engineer"},
+ {id:9,t:"First light from a fire escape",subj:"City",comp:"Wide",emo:"Calm",col:"Warm dawn",con:["Everyday ambition","New beginnings","Independence"],ph:"Ines Varga",cl:0,conf:1,arr:0,wl:0,amb:2,rank:9,d:"Someone with a coffee watches the city start its day.",art:"escape"},
+ {id:10,t:"Sports car by a glass house",subj:"Objects and symbols",comp:"Wide",emo:"Neutral",col:"Cool blue",con:["Wealth","Success","Luxury"],ph:"Alta Images",cl:0,conf:1,arr:1,wl:2,amb:1,rank:10,d:"A low car parked outside a modernist house.",art:"car"},
+ {id:11,t:"Couple repainting their front door",subj:"People at home",comp:"Eye level",emo:"Joyful",col:"Warm afternoon",con:["Home","Security","Partnership"],ph:"Ines Varga",cl:0,conf:1,arr:0,wl:0,amb:0,rank:11,d:"An older couple paint the door of the house they own.",art:"door"},
+ {id:12,t:"Studying at the kitchen table",subj:"People at home",comp:"Close-up",emo:"Focused",col:"Lamp-lit",con:["Everyday ambition","Education","Future"],ph:"Lumen Stock",cl:0,conf:1,arr:0,wl:0,amb:2,rank:12,d:"A student works late under a lamp, notes everywhere.",art:"student"}
+];
+PH.forEach(p=>p.feat=[p.subj,p.comp,p.emo,p.col,p.ph,...p.con]);
+const FM=[
+ {id:1,t:"Rain on Pier Nine",y:2023,min:128,g:"Crime thriller",crime:1,v:3,h:0,tone:"Tense and grim",style:"Rain-soaked noir",pace:"Brisk",cast:["Dana Okafor","Lev Marin"],dir:"Hal Bergstrom",smart:1,dem:1,silly:0,rank:1,d:"A dock inspector finds a shipping container that isn\u2019t on any manifest.",art:"rain"},
+ {id:2,t:"The Long Orbit",y:2024,min:142,g:"Science fiction",v:1,h:1,tone:"Quiet and hopeful",style:"Vast and spare",pace:"Slow",cast:["Priya Raman","Tomas Weller"],dir:"Noor Haddad",smart:2,dem:2,silly:0,rank:2,d:"Two engineers keep a failing station alive for one more season.",art:"orbit"},
+ {id:3,t:"Second Helpings",y:2022,min:104,g:"Romantic comedy",v:0,h:3,tone:"Warm",style:"Bright and sunny",pace:"Brisk",cast:["Jules Ferrante","Ama Boateng"],dir:"Rosa Lindqvist",smart:1,dem:0,silly:1,rank:3,d:"Rival caterers are booked for the same wedding.",art:"cup",seen:1},
+ {id:4,t:"Ochre Country",y:2021,min:131,g:"Western",v:3,h:0,tone:"Grim",style:"Sun-bleached",pace:"Slow",cast:["Tomas Weller","Dana Okafor"],dir:"Hal Bergstrom",smart:1,dem:1,silly:0,rank:4,d:"A surveyor is hired to settle a border three families have fought over.",art:"sun",seen:1},
+ {id:5,t:"The Hum Below",y:2023,min:91,g:"Horror",v:2,h:0,tone:"Unsettling",style:"Claustrophobic",pace:"Medium",cast:["Owen Clarke","Priya Raman"],dir:"Ike Mensah",smart:1,dem:1,silly:0,rank:5,d:"A sound engineer hears something in the walls of a new house.",art:"wave"},
+ {id:6,t:"Quiet Numbers",y:2024,min:112,g:"Crime drama",crime:1,v:0,h:1,tone:"Tense and talky",style:"Muted office light",pace:"Medium",cast:["Lev Marin","Ama Boateng"],dir:"Ike Mensah",smart:2,dem:2,silly:0,rank:6,d:"A forensic accountant traces a charity\u2019s missing millions to a town council.",art:"ledger"},
+ {id:7,t:"The Polite Heist",y:2022,min:96,g:"Crime comedy",crime:1,v:0,h:2,tone:"Playful",style:"Bright and crisp",pace:"Brisk",cast:["Dana Okafor","Ama Boateng"],dir:"Celeste Moreau",smart:2,dem:1,silly:0,rank:7,d:"Three retirees rob a bank without anyone noticing, including the bank.",art:"key"},
+ {id:8,t:"Saltmarsh",y:2020,min:99,g:"Drama",v:0,h:1,tone:"Melancholy",style:"Coastal grey-blue",pace:"Slow",cast:["Priya Raman","Owen Clarke"],dir:"Noor Haddad",smart:2,dem:1,silly:0,rank:8,d:"A widower restores his late wife\u2019s boat one plank at a time.",art:"boat",seen:1},
+ {id:9,t:"Tidewater Sisters",y:2023,min:108,g:"Family drama",v:0,h:2,tone:"Bittersweet",style:"Coastal grey-blue",pace:"Medium",cast:["Mei Tanaka","Jules Ferrante"],dir:"Rosa Lindqvist",smart:1,dem:1,silly:0,rank:9,d:"Two estranged sisters run their mother\u2019s seaside guesthouse for one summer.",art:"house"},
+ {id:10,t:"Detour Weekend",y:2024,min:86,g:"Road comedy",v:1,h:3,tone:"Raucous",style:"Handheld and loud",pace:"Brisk",cast:["Jules Ferrante","Tomas Weller"],dir:"Teo Barros",smart:0,dem:0,silly:2,rank:10,d:"A best man drives the groom\u2019s grandmother across three states to make the wedding.",art:"road"},
+ {id:11,t:"Lantern Season",y:2021,min:94,g:"Drama",v:0,h:1,tone:"Wistful",style:"Warm night light",pace:"Slow",cast:["Owen Clarke","Mei Tanaka"],dir:"Teo Barros",smart:1,dem:1,silly:0,rank:11,d:"A night-market cook gets one last season to win back the stall.",art:"lantern"},
+ {id:12,t:"The Clockmaker\u2019s Night",y:2022,min:84,g:"Fantasy adventure",v:1,h:2,tone:"Whimsical",style:"Storybook",pace:"Brisk",cast:["Mei Tanaka","Lev Marin"],dir:"Celeste Moreau",smart:1,dem:0,silly:1,rank:12,d:"When every clock in town stops, an apprentice has until dawn to restart them.",art:"clock"}
+];
+const ART={
+ rain:'M20 20l-6 16M36 14l-6 16M52 20l-6 16M68 14l-6 16M84 20l-6 16M10 80h80M20 80V60h20v20M48 80V52h30v28',
+ orbit:'M50 50m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0M10 50c0-12 80-12 80 0s-80 12-80 0M78 30a3 3 0 1 0 .1 0',
+ cup:'M28 40h40v20a20 20 0 0 1-40 0zM68 46h8a6 6 0 0 1 0 12h-8M38 30c0-6 6-6 6-12M54 30c0-6 6-6 6-12',
+ sun:'M50 46m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M50 20v-8M50 80v-8M24 46h-8M84 46h-8M10 88h80M20 88l14-14 12 10 16-18 28 22',
+ wave:'M10 50c8-16 12 16 20 0s12 16 20 0 12 16 20 0 12 16 20 0M10 70c8-8 12 8 20 0s12 8 20 0 12 8 20 0 12 8 20 0M10 30h80',
+ ledger:'M26 16h48v68H26zM34 30h32M34 42h32M34 54h20M34 66h26M58 54l8 12',
+ key:'M30 50m-12 0a12 12 0 1 0 24 0a12 12 0 1 0-24 0M42 50h40M70 50v10M78 50v8',
+ boat:'M14 62h72l-10 14H24zM50 62V20l22 34H50M10 84c8-4 12 4 20 0s12 4 20 0 12 4 20 0 12 4 20 0',
+ house:'M24 80V46l26-20 26 20v34zM42 80V60h16v20M10 88c10-4 14 4 24 0s14 4 24 0 14 4 24 0',
+ road:'M40 90L48 10M60 90L52 10M50 84v-8M50 64v-8M50 44v-8M50 24v-6M14 80h12l4-8h16l4 8',
+ lantern:'M50 10v10M38 20h24M34 30c0-12 32-12 32 0v32c0 12-32 12-32 0zM38 74h24M50 80v8M34 46h32',
+ clock:'M50 50m-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0M50 50V30M50 50l14 8M50 22v-4M50 82v-4M22 50h-4M82 50h-4'
+};
+const seenF=FM.filter(f=>f.seen);
+FM.forEach(f=>{f.links=f.seen?[]:seenF.filter(s=>s.dir===f.dir||s.cast.some(c=>f.cast.includes(c)));f.fam=f.seen?"Already seen":f.links.length?"Connected to something you\u2019ve seen":"Nothing like what you\u2019ve seen";f.feat=[...f.g.split(" "),f.tone,f.style,f.pace,f.dir,...f.cast];});
+
+const DOM={
+ photo:{label:"Find a photograph",items:PH,
+  briefs:[
+   {l:"You\u2019re developing a campaign for a financial services company. Find an image that communicates confidence without arrogance, success without conspicuous wealth, and ambition without corporate clich\u00e9s.",s:"Hard to describe; easy to recognise",crit:[[p=>p.conf>=1&&p.arr===0,"confidence without arrogance"],[p=>p.wl===0,"no conspicuous wealth"],[p=>p.amb>=1&&!p.cl,"ambition without a clich\u00e9"]]},
+   {l:"You need a plain handshake image for an internal slide announcing a partnership. Nobody will look at it for long.",s:"Here, fewer options is genuinely easier",crit:[[p=>p.id===1,"a handshake"]]},
+   {l:"A bakery client wants warm, early-morning light with a person in the picture.",s:"Needs information, not more options",crit:[[p=>p.col==="Warm dawn","warm dawn colour"],[p=>p.subj!=="Objects and symbols","a person in the picture"]]}
+  ],
+  caps:[["filters","Filters: subject, composition, emotion, colour"],["concepts","Conceptual associations"],["similar","More like this / less like this"],["compare","Save and compare"]],
+  facets:[["subj","Subject","filters"],["comp","Composition","filters"],["emo","Emotional expression","filters"],["col","Colour","filters"]],
+  art:p=>`<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PART[p.art]}"/></svg>`,
+  std:p=>`${p.subj} \u00b7 by ${p.ph}`,
+  ext:p=>`${p.comp} \u00b7 ${p.emo} \u00b7 ${p.col}<br>Concepts: ${p.con.join(", ")}`,
+  cmpRows:[["Subject",p=>p.subj],["Composition",p=>p.comp],["Emotion",p=>p.emo],["Colour",p=>p.col],["Concepts",p=>p.con.join(", ")]],
+  minTitle:false},
+ film:{label:"Find a movie",items:FM,
+  briefs:[
+   {l:"You want something intelligent but undemanding. Funny without being ridiculous. Familiar enough to feel comfortable, but different enough to be interesting.",s:"A subjective brief: you\u2019ve seen Second Helpings, Ochre Country and Saltmarsh",crit:[[f=>f.smart>=1&&f.dem<=1,"intelligent but undemanding"],[f=>f.h>=1&&f.silly===0,"funny without being ridiculous"],[f=>f.links.length>0,"connected to a film you\u2019ve seen"],[f=>!f.seen&&f.links.length>0&&f.links.every(s=>s.g!==f.g),"different from it in kind"]]},
+   {l:"Friends are over and you want something everyone will have heard of, on in the background while you talk.",s:"Here, fewer options is genuinely easier",crit:[[f=>f.rank<=3,"widely known"],[f=>f.v<=1,"nothing violent in the background"]]},
+   {l:"Something light that finishes before you leave in 90 minutes.",s:"Needs information, not more options",crit:[[f=>f.min<=88,"under 90 minutes, with time to start"],[f=>f.h>=2,"light and funny"]]}
+  ],
+  caps:[["filters","Filters: genre, tone, visual style, pacing"],["people","Cast, director and familiarity"],["similar","More like this / less like this"],["compare","Save and compare"]],
+  facets:[["g","Genre","filters"],["tone","Emotional tone","filters"],["style","Visual style","filters"],["pace","Pacing","filters"],["cast","Cast","people"],["dir","Director","people"],["fam","Familiarity","people"]],
+  art:f=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ART[f.art]}"/></svg>`,
+  std:f=>`${f.y} \u00b7 ${f.g} \u00b7 ${f.min} min`,
+  ext:f=>`${f.cast.join(", ")} \u00b7 dir. ${f.dir}<br>${f.tone} \u00b7 ${f.style} \u00b7 ${f.pace} pace<br>Violence: ${["none","mild","moderate","strong"][f.v]} \u00b7 ${f.fam}`,
+  cmpRows:[["Genre",f=>f.g],["Running time",f=>f.min+" min"],["Tone",f=>f.tone],["Style",f=>f.style],["Pace",f=>f.pace],["People",f=>f.cast.join(", ")+"; dir. "+f.dir],["Familiarity",f=>f.fam]],
+  minTitle:true}
+};
+const X={dom:"photo",brief:0,n:12,info:"std",caps:new Set(["filters","concepts","people","similar","compare"]),fac:{},concept:"",more:[],less:[],saved:[],chosen:null};
+const resetPrefs=()=>{X.fac={};X.concept="";X.more=[];X.less=[];X.saved=[];X.chosen=null;};
+$('exTabs').innerHTML=Object.entries(DOM).map(([k,d])=>`<button type="button" data-d="${k}" aria-pressed="${k===X.dom}">${d.label}</button>`).join('');
+$('exTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;X.dom=b.dataset.d;X.brief=0;resetPrefs();$('exTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBriefs();drawDims();exRender();};
+const drawBriefs=()=>{const D=DOM[X.dom];$('briefs').innerHTML=D.briefs.map((b,i)=>`<button type="button" data-b="${i}" aria-pressed="${i===X.brief}">${esc(b.l)}<small>${esc(b.s)}</small></button>`).join('');};
+$('briefs').onclick=e=>{const b=e.target.closest('button');if(!b)return;X.brief=+b.dataset.b;X.chosen=null;drawBriefs();exRender();};
+const drawDims=()=>{
+ seg($('dN'),[["3","3"],["6","6"],["12","12"]],String(X.n),v=>{X.n=+v;exRender()});
+ seg($('dI'),[["min","Minimal"],["std","Standard"],["ext","Extensive"]],X.info,v=>{X.info=v;exRender()});
+ const D=DOM[X.dom];
+ $('dW').innerHTML=D.caps.map(([id,l])=>`<label><input type="checkbox" data-c="${id}" ${X.caps.has(id)?'checked':''}> ${esc(l)}</label>`).join('');
+ $('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+};
+const ALLC=["filters","concepts","people","similar","compare"];
+const PRESETS=[
+ ["Everything",{n:12,info:"std",caps:ALLC}],
+ ["Can\u2019t compare",{caps:ALLC.filter(c=>c!=="compare")}],
+ ["No concepts or people",{caps:["filters","similar","compare"]}],
+ ["Only three highly ranked results",{n:3,info:"min",caps:[]}],
+ ["Twelve, minimal information",{n:12,info:"min",caps:[]}],
+ ["Three, extensive information",{n:3,info:"ext",caps:[]}],
+ ["Twelve with every tool",{n:12,info:"ext",caps:ALLC}]
+];
+$('dW').onchange=e=>{const c=e.target.dataset.c;if(!c)return;e.target.checked?X.caps.add(c):X.caps.delete(c);exRender();};
+$('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PRESETS[+b.dataset.p][1];if(p.n)X.n=p.n;if(p.info)X.info=p.info;if(p.caps)X.caps=new Set(p.caps);resetPrefs();drawDims();exRender();};
+const has=c=>X.caps.has(c);
+const exList=()=>{const D=DOM[X.dom];let L=D.items.slice();
+ for(const [k,v] of Object.entries(X.fac)){const f=D.facets.find(x=>x[0]===k);if(!v||!f||!has(f[2]))continue;L=L.filter(it=>Array.isArray(it[k])?it[k].includes(v):it[k]===v);}
+ if(X.concept&&has("concepts"))L=L.filter(it=>it.con&&it.con.includes(X.concept));
+ const ov=(a,b)=>a.feat.filter(x=>b.feat.includes(x)).length;
+ const useSim=has("similar");
+ if(useSim)L=L.filter(it=>!X.less.includes(it.id));
+ const sc=it=>-it.rank/100+(useSim?X.more.reduce((s,id)=>s+ov(it,D.items.find(x=>x.id===id)),0)-X.less.reduce((s,id)=>s+1.5*ov(it,D.items.find(x=>x.id===id)),0):0);
+ L.sort((a,b)=>sc(b)-sc(a));
+ return {all:L.length,shown:L.slice(0,X.n)};};
+const exRender=()=>{const D=DOM[X.dom],B=D.briefs[X.brief];
+ const fs=D.facets.filter(f=>has(f[2]));
+ const opts=k=>[...new Set(D.items.flatMap(it=>Array.isArray(it[k])?it[k]:[it[k]]))].sort();
+ let tools='';
+ if(fs.length)tools+=fs.map(([k,l])=>`<select data-f="${k}" aria-label="${l}"><option value="">${l}: any</option>${opts(k).map(o=>`<option ${X.fac[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`).join('');
+ if(X.dom==="photo"&&has("concepts")){const cs=[...new Set(PH.flatMap(p=>p.con))].sort();tools+=`<select data-con="1" aria-label="Conceptual association"><option value="">Concept: any</option>${cs.map(o=>`<option ${X.concept===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;}
+ if(has("similar")&&(X.more.length||X.less.length))tools+=`<button type="button" data-clr="sim">Clear more/less (${X.more.length+X.less.length})</button>`;
+ if(tools)tools+=`<button type="button" data-clr="all">Reset</button>`;
+ $('tools').innerHTML=tools?`<div class="tools">${tools}</div>`:'';
+ const {all,shown}=exList();
+ const fits=it=>B.crit.every(([f])=>f(it));
+ $('shelf').innerHTML=shown.length?shown.map(it=>{
+  const sel=X.chosen===it.id;
+  const title=(X.info!=="min"||D.minTitle)?`<div class="t">${esc(it.t)}${it.seen?'<span class="seen">Seen</span>':''}</div>`:'';
+  const std=X.info!=="min"?`<div class="m">${esc(D.std(it))}</div><p class="d">${esc(it.d)}</p>`:'';
+  const ext=X.info==="ext"?`<div class="m">${D.ext(it).split('<br>').map(esc).join('<br>')}</div>`:'';
+  let ctl=`<button type="button" data-ch="${it.id}" aria-pressed="${sel}">Choose</button>`;
+  if(has("similar"))ctl+=`<button type="button" data-mo="${it.id}" aria-pressed="${X.more.includes(it.id)}">More like this</button><button type="button" data-le="${it.id}">Less like this</button>`;
+  if(has("compare"))ctl+=`<button type="button" data-sv="${it.id}" aria-pressed="${X.saved.includes(it.id)}">${X.saved.includes(it.id)?'Saved':'Save'}</button>`;
+  return `<div class="item ${sel?'sel':''}"><div class="art">${D.art(it)}</div>${title}${std}${ext}<div class="row">${ctl}</div></div>`}).join(''):'<p class="empty">Nothing matches every preference you\u2019ve set. Remove one to widen the list.</p>';
+ const sv=X.saved.map(id=>D.items.find(x=>x.id===id));
+ if(has("compare")&&sv.length){$('cmp').hidden=false;
+  $('cmp').innerHTML=`<b>Saved to compare</b> (up to 3)<div class="scroll"><table><thead><tr><th></th>${sv.map(s=>`<th>${esc(s.t)}</th>`).join('')}</tr></thead><tbody>${D.cmpRows.map(([l,f])=>`<tr><th>${l}</th>${sv.map(s=>`<td>${esc(f(s))}</td>`).join('')}</tr>`).join('')}<tr><th>Fits the brief</th>${sv.map(s=>`<td>${fits(s)?'\u2713':'\u2014'}</td>`).join('')}</tr></tbody></table></div>`;}
+ else{$('cmp').hidden=true;$('cmp').innerHTML='';}
+ const nFit=D.items.filter(fits).length,shownFit=shown.filter(fits).length;
+ const capNames=D.caps.filter(c=>has(c[0])).map(c=>c[1].split(':')[0].toLowerCase());
+ $('state').textContent=`Showing ${shown.length} of ${all}${all<12?' that match':''} \u00b7 information: ${({min:'minimal',std:'standard',ext:'extensive'})[X.info]} \u00b7 ways of choosing: ${capNames.length?capNames.join(', '):'none, just a ranked list'} \u00b7 items on screen that fit this brief: ${shownFit} of ${nFit}.`;
+ const c=D.items.find(x=>x.id===X.chosen);
+ $('fit').innerHTML=c?`<b>${esc(c.t)}:</b> `+B.crit.map(([f,l])=>{const ok=f(c);return `<span class="${ok?'y':'n'}">${ok?'\u2713':'\u2717'} ${esc(l)}</span>`}).join(' \u00b7 '):'<span class="note">Choose something to see whether it fits the brief. Whether something fits is our judgement, encoded in the invented catalog; nothing is recorded.</span>';
+ $('exNote').textContent=X.dom==="photo"?"Twelve invented images, drawn for this page. The most highly ranked ones are deliberately the familiar stock clich\u00e9s, as they often are in real searches, which is why the handshake brief is easy with three results and the campaign brief isn\u2019t. The briefs and catalog were written by us, so this shows an idea and tests nothing.":"Twelve invented films. You\u2019ve \u201cseen\u201d three of them. The ranking is an imaginary popularity score. The first brief has two answers, both outside the top six; the second has two inside the top three; the third needs running times more than it needs more films. The briefs and catalog were written by us, so this shows an idea and tests nothing.";};
+$('tools').onchange=e=>{const t=e.target;if(t.dataset.f){X.fac[t.dataset.f]=t.value;exRender();}else if(t.dataset.con){X.concept=t.value;exRender();}};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clr==='sim'){X.more=[];X.less=[];}else if(b.dataset.clr==='all')resetPrefs();exRender();};
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ch){X.chosen=+b.dataset.ch;}
+ else if(b.dataset.mo){const id=+b.dataset.mo;X.more=X.more.includes(id)?X.more.filter(x=>x!==id):[...X.more,id];}
+ else if(b.dataset.le){X.less.push(+b.dataset.le);X.more=X.more.filter(x=>x!==+b.dataset.le);}
+ else if(b.dataset.sv){const id=+b.dataset.sv;X.saved=X.saved.includes(id)?X.saved.filter(x=>x!==id):[...X.saved,id].slice(-3);}
+ exRender();};
+drawBriefs();drawDims();exRender();
+
+/* ---------- Creative strip (illustrative) ---------- */
+const STRIP=[["roof","The familiar picture: an executive on a rooftop. Not right, but something to react to."],["dawn","\u201cMore like this: the city at first light. Less like this: suits and posing.\u201d"],["escape","A direction nobody searched for by name: first light from a fire escape."]];
+$('strip').innerHTML=STRIP.map((s,i)=>`${i?`<div class="arr" aria-hidden="true">\u2192</div>`:''}<figure><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PART[s[0]]}"/></svg><figcaption>${esc(s[1])}</figcaption></figure>`).join('');
+
+/* ---------- Metrics ---------- */
+const MET=[["Search-to-download conversion","Discovery-to-play conversion"],["First-time asset licensing","First-time title viewing"],["Discovery of new contributors","Discovery of new content"],["Saved collection revisitation","Watchlist revisitation"],["Subscription renewal","Member retention"],["Catalog utilization","Catalog utilization"]];
+$('met').innerHTML=MET.map(r=>`<div class="mrow"><div>${esc(r[0])}</div><div>${esc(r[1])}</div></div>`).join('');
+
+/* ---------- Literature ---------- */
+const LIT=[
+ {s:'ch',t:'When choice is demotivating',c:'Iyengar & Lepper (2000). Journal of Personality and Social Psychology 79(6), 995–1006.',doi:'10.1037/0022-3514.79.6.995',inv:'Whether larger assortments reduce the motivation to choose and satisfaction with the choice, in a supermarket tasting booth (6 vs 24 jams) and lab studies with chocolates and essay topics.',obs:'The 24-jam display drew more shoppers to stop (60% vs 40%), but 30% of those who stopped at 6 jams bought one, against 3% at 24.',when:'Unfamiliar, similar options (exotic jams of one brand), a non-essential purchase, no guidance.',lim:'One store and brand; later replications are mixed (see Scheibehenne et al.).',rel:'A big display can attract attention and still convert poorly: an argument for measuring what happens after the first glance.'},
+ {s:'cx',t:'Can there ever be too many options?',c:'Scheibehenne, Greifeneder & Todd (2010). Journal of Consumer Research 37(3), 409–425.',doi:'10.1086/651235',inv:'A meta-analysis of 63 conditions from 50 published and unpublished experiments (N = 5,036).',obs:'The mean effect of more options was virtually zero, with considerable variation between studies. No sufficient conditions for overload could be identified.',when:'Across lab and field studies of many kinds of choice.',lim:'Pools very different tasks and outcome measures; a near-zero average can hide real effects in both directions.',rel:'The strongest reason not to treat "show fewer" as a rule. Whether it helps depends on the situation.'},
+ {s:'cx',t:'Choice overload: a conceptual review and meta-analysis',c:'Chernev, Böckenholt & Goodman (2015). Journal of Consumer Psychology 25(2), 333–358.',doi:'10.1016/j.jcps.2014.08.002',inv:'A meta-analysis of 99 observations (N = 7,202) testing what moderates the effect of assortment size.',obs:'Once moderators were included, the overall effect of assortment size on overload was significant. Four factors reliably increased it: choice set complexity, decision task difficulty, preference uncertainty, and an effort-minimising goal.',when:'When those moderators are present; weaker when they aren\'t.',lim:'Mostly lab experiments; moderators were coded from published descriptions.',rel:'More options can make choosing harder. Whether they do depends on conditions, three of which a discovery interface can plausibly affect: how comparable options are, how hard the task is, and how sure someone is of what they want.'},
+ {s:'cx',t:'When more is less and less is more',c:'Chernev (2003). Journal of Consumer Research 30(2), 170–183.',doi:'10.1086/376808',inv:'Whether having an "ideal point" (a clear idea of the attribute combination you want) changes the effect of assortment size. Four experiments.',obs:'With a large assortment, people who already had an ideal point formed stronger preferences for what they chose than people who didn\'t. With a small assortment, the pattern reversed. So larger sets suit people who know what they want, and smaller sets suit people who don\'t.',when:'When preferences can be stated in terms of attributes.',lim:'Lab choices among simple products, with attributes listed for participants.',rel:'Both halves matter. Ways to express a preference might help people form an ideal point, but for someone without one a smaller set may genuinely be easier.'},
+ {s:'su',t:'Overchoice and assortment type',c:'Gourville & Soman (2005). Marketing Science 24(3), 382–395.',doi:'10.1287/mksc.1040.0109',inv:'Alignable assortments (options differ on one dimension) versus nonalignable ones (options differ on several at once). Three studies.',obs:'Larger nonalignable assortments reduced a brand\'s share through effort and anticipated regret. Simpler information presentation, reversible choices and less nonalignability reduced or removed the effect.',when:'When options require trade-offs between different attributes.',lim:'Brand-choice scenarios; not entertainment.',rel:'Films are highly nonalignable. Showing them along a shared dimension ("funnier", "shorter") is a way to make them comparable.'},
+ {s:'ch',t:'Consumers\' perceptions of assortment and item reduction',c:'Broniarczyk, Hoyer & McAlister (1998). Journal of Marketing Research 35(2), 166–176.',doi:'10.1177/002224379803500203',inv:'How shoppers perceive assortment after items are cut, focusing on two cues: whether a favourite is still available and how much shelf space the category gets.',obs:'Removing less-preferred items didn\'t hurt perceived assortment, as long as favourites stayed and space was held constant.',when:'Familiar grocery categories with clear favourites.',lim:'Perceptions of variety, not satisfaction with a choice. Field evidence is mixed: cutting low-selling items raised sales in one study (Boatwright & Nunes, 2001) and reduced shopping in another (Borle et al., 2005).',rel:'The case for less: reduction can work if what people value survives. Discovery is harder, because you don\'t know which unseen title they would value.'},
+ {s:'cx',t:'Understanding choice overload in recommender systems',c:'Bollen, Knijnenburg, Willemsen & Graus (2010). RecSys \'10, 63–70.',doi:'10.1145/1864708.1864724',inv:'Effects of recommendation set size and quality on perceived variety, attractiveness, choice difficulty and satisfaction, in a movie recommender.',obs:'Larger sets of only good items did not necessarily give higher choice satisfaction than smaller sets; added attractiveness was offset by added difficulty.',when:'Personalised lists where every item is plausible.',lim:'One user study; short sessions.',rel:'More good options don\'t automatically help, which is why it matters what people can do with the options.'},
+ {s:'bg',t:'Constructive consumer choice processes',c:'Bettman, Luce & Payne (1998). Journal of Consumer Research 25(3), 187–217.',doi:'10.1086/209535',inv:'A review and framework for how consumers decide.',obs:'Because processing capacity is limited, people often don\'t have well-defined preferences in advance. They construct them while deciding, with strategies that depend on the task.',when:'Especially for unfamiliar, complex or emotionally difficult decisions.',lim:'A conceptual review, not a single test.',rel:'If preferences are built during browsing, the interface is part of how they get built, not just a way of displaying them.'},
+ {s:'bg',t:'An evaluation cost model of consideration sets',c:'Hauser & Wernerfelt (1990). Journal of Consumer Research 16(4), 393–408.',doi:'10.1086/209225',inv:'Why people consider only a few of the options available.',obs:'Consideration sets come from weighing the cost of evaluating another option against the benefit of a larger set. Considering is separate from consuming.',when:'Wherever evaluation takes real effort.',lim:'A formal model, tested against existing data on set sizes.',rel:'The number that matters may be how many titles someone seriously considers, not how many they were shown.'},
+ {s:'bg',t:'Information foraging',c:'Pirolli & Card (1999). Psychological Review 106(4), 643–675.',doi:'10.1037/0033-295X.106.4.643',inv:'How people search information environments, modelled on how animals forage for food.',obs:'People follow "information scent" (cues about what lies down a path) and trade the expected value of information against the cost of getting it.',when:'Browsing and search where the next step must be chosen from cues.',lim:'Built on studies of expert information work; scent is hard to measure directly.',rel:'A refinement or a familiar anchor is scent. Removing it can make a page look simpler and the path harder to see.'},
+ {s:'bg',t:'Recognition memory for words, sentences and pictures',c:'Shepard (1967). Journal of Verbal Learning and Verbal Behavior 6(1), 156–163.',doi:'10.1016/S0022-5371(67)80067-7',inv:'How well people recognise items seen once, using two-alternative forced choice.',obs:'Recognition was very high: about 97% for 612 pictures and 88% for 540 words.',when:'Recognising something you have seen, not producing it from memory.',lim:'Memory for previously seen items; says nothing about preference.',rel:'Background only. People are remarkably good at recognising things they have seen before. That fits the observation that searchers often know the right image when they see it, but this study measures memory, not preference.'},
+ {s:'cx',t:'The same old song: familiarity in music choice',c:'Ward, Goodman & Irwin (2014). Marketing Letters 25(1), 1–11.',doi:'10.1007/s11002-013-9238-1',inv:'Whether familiarity predicts music choice. Several studies.',obs:'People said they would prefer unfamiliar music, but familiarity predicted their choices of songs, playlists and stations at least as well as liking did, more so when their need for stimulation was low.',when:'Low-effort listening; music, not films.',lim:'Stated choices in study settings.',rel:'Familiarity pulls hard. It can crowd out discovery, or, as in conversation 21583, serve as a bridge to it.'},
+ {s:'su',t:'Putting users in control of their recommendations',c:'Harper, Xu, Kaur, Condiff, Chang & Terveen (2015). RecSys \'15, 3–10.',doi:'10.1145/2792838.2800179',inv:'Letting MovieLens users adjust popularity and recency in their recommendations.',obs:'Users given these controls evaluated the resulting recommendations much more positively, and chose a wide range of settings.',when:'An engaged film audience on one site.',lim:'Self-reported evaluations; no long-term viewing outcome.',rel:'Self-reported evidence that a simple way to express a preference changes how recommendations are judged, without changing the catalog.'},
+ {s:'cx',t:'Explicit or implicit feedback? Engagement or satisfaction?',c:'Zhao, Harper, Adomavicius & Konstan (2018). ACM SAC \'18, 1331–1340.',doi:'10.1145/3167132.3167275',inv:'A field experiment on MovieLens comparing recommenders trained on explicit ratings and on implicit actions.',obs:'The design objective significantly affected user experience. Blending explicit and implicit feedback kept the engagement benefit while reducing one cost: increased browsing effort.',when:'One enthusiast audience over a few weeks.',lim:'One site and one algorithm family.',rel:'More browsing can be a cost, not a success. Engagement alone can\'t tell you which.'}
+];
+const ST={su:['Supports the proposition','var(--blue)'],cx:['Complicates it','var(--soft)'],ch:['Challenges it','var(--pink)'],bg:['Background mechanism','var(--ink)']};
+let lf='all';
+const drawLit=()=>{$('lit').innerHTML=LIT.filter(x=>lf==='all'||x.s===lf).map(x=>`<article class="card"><span class="stance" style="color:${ST[x.s][1]}">${ST[x.s][0]}</span><h4>${esc(x.t)}</h4><div class="cite">${esc(x.c)} <a href="https://doi.org/${x.doi}">doi:${x.doi}</a></div><p style="font-size:16px;margin:0">${esc(x.rel)}</p><details><summary>Study details</summary><dl><dt>Investigated</dt><dd>${esc(x.inv)}</dd><dt>Observed</dt><dd>${esc(x.obs)}</dd><dt>When it applies</dt><dd>${esc(x.when)}</dd><dt>Limitations</dt><dd>${esc(x.lim)}</dd></dl></details></article>`).join('');};
+seg($('litF'),[['all','All 14'],['su','Supports'],['cx','Complicates'],['ch','Challenges'],['bg','Background']],lf,v=>{lf=v;drawLit()});
+drawLit();
+$('refs').innerHTML=LIT.map(x=>`<li>${esc(x.c)} <a href="https://doi.org/${x.doi}">https://doi.org/${x.doi}</a></li>`).join('')+'<li>Li, R., Kahou, S., Schulz, H., Michalski, V., Charlin, L. &amp; Pal, C. (2018). Towards deep conversational recommendations. NeurIPS 2018. <a href="https://arxiv.org/abs/1812.07617">arXiv:1812.07617</a></li>';
+
+/* ---------- Ladder and framework ---------- */
+const RUNGS=[
+ ['Number of results','Easy to count','Shows supply. Says nothing about fit: a hundred results can contain nothing anyone wants.'],
+ ['Number of relevant results','Needs a judgement of fit','Better, but relevance is judged by the system, and "relevant" can still mean "already seen".'],
+ ['Number of unseen results','What the dialogues showed','The discovery opportunity. In ReDial conversations with three one-film suggestions in a row, about half held one or no unseen films: roughly what a 50% seen rate implies.'],
+ ['Number seriously considered','The consideration set','Title-detail visits, saves and comparisons approximate it. Hauser and Wernerfelt: consideration costs effort, and is not consumption.'],
+ ['Ability to express a preference','Decision support','Can someone say "this actor", "less violent", "like this but funnier"? Counted in uses of refinements and whether those sessions end well.'],
+ ['Effort to evaluate alternatives','Cost, not just time','Reformulations, filters added and removed, rows scrolled again. Read with the outcome: effort that ends in a confident choice is different from effort that ends in abandonment.'],
+ ['Confidence in the decision','Rarely measured directly','Approximated by viewing that continues past the opening minutes, and by fewer switches early on.'],
+ ['Consumption and satisfaction','What the business needs','First-time viewing that lasts, return visits and retention. The measure that matters, and the slowest to move.']
+];
+$('ladder').innerHTML=RUNGS.map((r,i)=>`<div class="rung"><button type="button" aria-expanded="false" data-i="${i}">${i+1}. ${esc(r[0])}<span>${esc(r[1])}</span></button><div class="body" hidden>${esc(r[2])}</div></div>`).join('');
+$('ladder').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.hidden=o;};
+const FR=[
+ ['Search reformulations','Words not matching intent','Narrowing a search that is working','The next session event: a viewing, a refinement, or leaving'],
+ ['Filters added and removed','A preference with nowhere to go','Exploring what the catalog holds','Whether the final set was viewed from'],
+ ['Repeated exposure','A title that isn\'t landing','Building familiarity before a first viewing','The first viewing after many exposures, and its duration'],
+ ['Title-detail visits','Serious consideration','Confusion about what the title is','Whether visits end in a save or a viewing'],
+ ['Saves and later viewing','Intent to watch','Polite deferral, never revisited','Time to first viewing from the saved list'],
+ ['First-time viewing','Discovery','Mistaken choice, abandoned quickly','Meaningful viewing duration'],
+ ['Abandonment','Difficulty or no fit','Browsing for its own sake; return later','Return within days, and what happens then'],
+ ['Meaningful viewing duration','A good choice','Background viewing','Completion and later viewing of related titles'],
+ ['Subsequent retention','Lasting value','Unrelated to this session','Cohorts matched on prior activity; randomized records for causal claims']
+];
+$('frame').innerHTML=FR.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Signal','Could indicate','Could also indicate','Read it with'][i]}">${i===0?'<b class="sans">'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+</body>
+</html>
