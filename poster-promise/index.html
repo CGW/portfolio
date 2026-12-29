@@ -59,7 +59,7 @@
  <div class="s-card pp-ev" aria-labelledby="pp-ev">
   <h2 class="pp-evh" id="pp-ev">What randomized image tests can tell us</h2>
   <p class="s-cap" style="margin-top:0">There's no public randomized data on film artwork and viewing. The closest open evidence is the Upworthy Research Archive: experiments Upworthy ran on its own headlines and images. My work is an independent reanalysis of the editorial clicks.</p>
-  <table class="s-tbl">
+  <table class="s-tbl pp-sum">
    <thead><tr><th scope="col">What</th><th scope="col" class="n">Result</th><th scope="col">Kind of evidence</th></tr></thead>
    <tbody>
     <tr><th scope="row">Tests where only the image varied (four images; headline, excerpt and lede fixed)</th><td class="n"><span class="s-pc">349 tests</span><span class="s-ct">4,754,340 impressions</span></td><td><span class="s-chip sk-rct">Randomized</span></td></tr>
@@ -67,6 +67,26 @@
     <tr><th scope="row">Gap expected if all four images were equally good, median (noise benchmark)</th><td class="n"><span class="s-pc">about 0.39 points</span><span class="s-ct">simulated, same test sizes</span></td><td><span class="s-chip sk-sim">Simulation</span></td></tr>
    </tbody>
   </table>
+  <p class="pp-dh">How the gaps are spread across the 349 tests</p>
+  <p class="ppd-axm">Gap between best and worst image, in percentage points of click-through</p>
+<svg class="pp-dist" viewBox="0 0 640 250" role="img" aria-labelledby="ppd-t ppd-d" style="width:100%;height:auto;display:block">
+<title id="ppd-t">Distribution of best-minus-worst click-through gaps in 349 four-image tests, against the distribution expected from noise alone</title>
+<desc id="ppd-d">Observed gaps: median 0.59 points, mean 0.73, standard deviation 0.51. Noise-only gaps: median 0.39, mean 0.44, standard deviation 0.25. The observed curve is wider and shifted right; both are skewed right.</desc>
+<g font-family="'Bricolage Grotesque','Segoe UI',Arial,sans-serif" font-size="13" fill="#565b63">
+<line x1="48" x2="620" y1="212" y2="212" stroke="#8b9098"/><line x1="48.0" x2="48.0" y1="212" y2="217" stroke="#8b9098"/><text x="48.0" y="232" text-anchor="middle">0</text><line x1="162.4" x2="162.4" y1="212" y2="217" stroke="#8b9098"/><text x="162.4" y="232" text-anchor="middle">0.5</text><line x1="276.8" x2="276.8" y1="212" y2="217" stroke="#8b9098"/><text x="276.8" y="232" text-anchor="middle">1</text><line x1="391.2" x2="391.2" y1="212" y2="217" stroke="#8b9098"/><text x="391.2" y="232" text-anchor="middle">1.5</text><line x1="505.6" x2="505.6" y1="212" y2="217" stroke="#8b9098"/><text x="505.6" y="232" text-anchor="middle">2</text><line x1="620.0" x2="620.0" y1="212" y2="217" stroke="#8b9098"/><text x="620.0" y="232" text-anchor="middle">2.5</text>
+<text x="334" y="248" text-anchor="middle" class="ppd-ax">Gap between best and worst image, percentage points of click-through</text>
+<path d="M48.0,212 L48.0,203.4 52.6,196.3 57.2,186.0 61.7,172.7 66.3,156.7 70.9,139.2 75.5,121.3 80.0,103.8 84.6,87.2 89.2,71.4 93.8,57.0 98.3,45.2 102.9,37.2 107.5,32.9 112.1,31.1 116.6,30.1 121.2,28.8 125.8,27.4 130.4,27.2 134.9,29.8 139.5,35.7 144.1,44.6 148.7,55.0 153.2,65.6 157.8,74.9 162.4,82.7 167.0,89.6 171.6,96.5 176.1,104.1 180.7,112.3 185.3,120.6 189.9,128.5 194.4,135.8 199.0,142.4 203.6,148.3 208.2,153.2 212.7,157.4 217.3,161.1 221.9,164.9 226.5,168.9 231.0,172.9 235.6,176.8 240.2,180.1 244.8,182.9 249.3,185.3 253.9,187.6 258.5,189.8 263.1,191.8 267.6,193.7 272.2,195.3 276.8,196.8 281.4,198.1 286.0,199.4 290.5,200.6 295.1,201.7 299.7,202.7 304.3,203.5 308.8,204.1 313.4,204.4 318.0,204.6 322.6,204.8 327.1,205.3 331.7,205.9 336.3,206.7 340.9,207.3 345.4,207.8 350.0,208.2 354.6,208.5 359.2,208.7 363.7,209.1 368.3,209.4 372.9,209.9 377.5,210.3 382.0,210.6 386.6,210.9 391.2,211.2 395.8,211.3 400.4,211.4 404.9,211.4 409.5,211.3 414.1,211.3 418.7,211.2 423.2,211.2 427.8,211.3 432.4,211.4 437.0,211.5 441.5,211.6 446.1,211.7 450.7,211.8 455.3,211.8 459.8,211.8 464.4,211.8 469.0,211.8 473.6,211.8 478.1,211.8 482.7,211.8 487.3,211.8 491.9,211.9 496.4,211.9 501.0,211.9 505.6,211.9 510.2,211.9 514.8,211.9 519.3,211.9 523.9,211.9 528.5,212.0 533.1,211.9 537.6,211.9 542.2,211.9 546.8,211.9 551.4,211.9 555.9,211.9 560.5,212.0 565.1,212.0 569.7,212.0 574.2,212.0 578.8,212.0 583.4,212.0 588.0,212.0 592.5,212.0 597.1,212.0 601.7,212.0 606.3,212.0 610.8,212.0 615.4,212.0 620.0,212.0 L620.0,212 Z" fill="#8b9098" fill-opacity=".28" stroke="#6b7078" stroke-width="2"/>
+<path d="M48.0,212 L48.0,191.2 52.6,187.9 57.2,184.2 61.7,180.3 66.3,176.2 70.9,171.8 75.5,167.4 80.0,162.7 84.6,158.0 89.2,153.3 93.8,148.6 98.3,144.0 102.9,139.4 107.5,135.0 112.1,130.8 116.6,126.9 121.2,123.3 125.8,120.0 130.4,117.2 134.9,114.7 139.5,112.7 144.1,111.2 148.7,110.2 153.2,109.8 157.8,109.8 162.4,110.3 167.0,111.3 171.6,112.8 176.1,114.6 180.7,116.7 185.3,119.1 189.9,121.7 194.4,124.4 199.0,127.2 203.6,130.1 208.2,132.9 212.7,135.7 217.3,138.4 221.9,141.0 226.5,143.5 231.0,145.8 235.6,147.9 240.2,150.0 244.8,151.9 249.3,153.6 253.9,155.3 258.5,156.9 263.1,158.3 267.6,159.7 272.2,161.1 276.8,162.4 281.4,163.6 286.0,164.9 290.5,166.1 295.1,167.4 299.7,168.6 304.3,169.9 308.8,171.3 313.4,172.6 318.0,174.1 322.6,175.5 327.1,177.1 331.7,178.6 336.3,180.2 340.9,181.8 345.4,183.4 350.0,185.0 354.6,186.5 359.2,188.0 363.7,189.5 368.3,190.8 372.9,192.1 377.5,193.3 382.0,194.4 386.6,195.5 391.2,196.4 395.8,197.2 400.4,198.0 404.9,198.7 409.5,199.4 414.1,200.0 418.7,200.5 423.2,201.0 427.8,201.4 432.4,201.8 437.0,202.2 441.5,202.5 446.1,202.8 450.7,203.1 455.3,203.4 459.8,203.7 464.4,204.0 469.0,204.2 473.6,204.5 478.1,204.8 482.7,205.0 487.3,205.3 491.9,205.5 496.4,205.7 501.0,205.9 505.6,206.1 510.2,206.3 514.8,206.5 519.3,206.7 523.9,206.8 528.5,206.9 533.1,207.1 537.6,207.2 542.2,207.3 546.8,207.4 551.4,207.5 555.9,207.6 560.5,207.7 565.1,207.8 569.7,208.0 574.2,208.1 578.8,208.3 583.4,208.5 588.0,208.7 592.5,208.9 597.1,209.2 601.7,209.4 606.3,209.7 610.8,209.9 615.4,210.1 620.0,210.4 L620.0,212 Z" fill="#b23c17" fill-opacity=".12" stroke="#b23c17" stroke-width="3"/>
+<line x1="136.8" x2="136.8" y1="26" y2="212" stroke="#4b5058" stroke-width="2" stroke-dasharray="5 4"/><text x="142.8" y="28" fill="#4b5058" font-weight="600" class="ppd-m1">Noise median 0.39</text>
+<line x1="182.8" x2="182.8" y1="26" y2="212" stroke="#b23c17" stroke-width="2" stroke-dasharray="5 4"/><text x="188.8" y="48" fill="#b23c17" font-weight="600" class="ppd-m2">Observed median 0.59</text>
+</g></svg>
+<table class="s-tbl pp-sd">
+<thead><tr><th scope="col">Distribution of gaps</th><th scope="col" class="n">Median</th><th scope="col" class="n">Mean</th><th scope="col" class="n">Standard deviation</th></tr></thead>
+<tbody>
+<tr class="hi"><th scope="row"><i class="pp-sw o"></i>Observed, 349 tests <span class="s-chip sk-rct">Randomized</span></th><td class="n">0.59</td><td class="n">0.73</td><td class="n">0.51</td></tr>
+<tr><th scope="row"><i class="pp-sw n"></i>Noise only, 200 simulated runs <span class="s-chip sk-sim">Simulation</span></th><td class="n">0.39</td><td class="n">0.44</td><td class="n">0.25</td></tr>
+</tbody></table>
+  <p class="s-cap">The observed gaps are about twice as spread out as noise alone would produce (standard deviation 0.51 against 0.25 points), so some image choices matter more than chance explains. Neither curve is a true bell: a gap can't fall below zero, so both lean right. Two tests with gaps above 2.5 points (the largest is 4.0) run off the right edge.</p>
   <p class="s-cap">Picking the best and worst of four always finds a gap, so chance alone accounts for a large part of the observed one. The difference between the two medians is not an estimate of any viewing lift: these are clicks on news stories, not films. Tests with any package created 25 June 2013 to 10 January 2014 are excluded, following the archive's randomization warning. Simulation method and uncertainty: <a href="#more-words">text–image interactions and the full reanalysis</a>.</p>
  </div>
 </div></section>
@@ -114,7 +134,7 @@
 <h2 id="pp-more">Supporting material</h2>
 <p class="s-intro">The full reanalysis, a published poster study, my earlier research, the measurement framework and sources. Open any of them.</p>
 <p class="s-group">The evidence in more detail</p>
-<details class="s-d" id="more-words"><summary>Text–image interactions and the full Upworthy reanalysis <span class="s-chip sk-rct">Randomized</span><small>Ten reversals in 18 headline-by-image tests, the joint test and multiple-comparison correction, and the four-image noise benchmark with its simulation method. Exploratory.</small></summary><div class="s-body"><section id="words" data-no-track><div class="w">
+<details class="s-d" id="more-words" open><summary>Text–image interactions and the full Upworthy reanalysis <span class="s-chip sk-rct">Randomized</span><small>Ten reversals in 18 headline-by-image tests, the joint test and multiple-comparison correction, and the four-image noise benchmark with its simulation method. Exploratory.</small></summary><div class="s-body"><section id="words" data-no-track><div class="w">
  <p class="step">6 · Original archival analysis, with Alex</p>
  <h2 class="s-dup">When the words change the picture</h2>
  <p>If a picture's appeal depends on the words beside it, then optimizing images one at a time will mislead. The Upworthy Research Archive lets us look. Upworthy randomly showed readers different headline-and-image packages for the same story and logged clicks. These are editorial stories, not films, and the archive keeps image IDs but not the images. <i class="chip A">Archival</i></p>
@@ -155,7 +175,7 @@
   </ul>
  </details>
 </div></section></div></details>
-<details class="s-d" id="more-survey"><summary>The cameo that cost a point <span class="s-chip sk-obs">Published survey</span><small>A published survey on alternative posters for familiar films, and why familiarity swamps everything else.</small></summary><div class="s-body"><section id="survey" data-no-track><div class="w">
+<details class="s-d" id="more-survey" open><summary>The cameo that cost a point <span class="s-chip sk-obs">Published survey</span><small>A published survey on alternative posters for familiar films, and why familiarity swamps everything else.</small></summary><div class="s-body"><section id="survey" data-no-track><div class="w">
  <p class="step">5 · What one study found</p>
  <h2 class="s-dup">The cameo that cost a point</h2>
  <p>Kim and Lee (2021) showed 152 adults four artworks each for two films and asked how much each made them want to watch, on a four-point scale. <i>Parasite</i> was familiar; almost everyone had seen its main poster. <i>The Devil All the Time</i> was not. <i class="chip P">Published</i></p>
@@ -178,7 +198,7 @@
  </details>
 </div></section></div></details>
 <p class="s-group">Further explorations</p>
-<details class="s-d" id="more-wine"><summary>The wine shop that redesigned itself for you <span class="s-chip sk-ill">Illustration</span><small>A thought experiment: personalize every label in a shop and watch the shelf become harder to choose from.</small></summary><div class="s-body"><section id="wine" data-no-track><div class="w">
+<details class="s-d" id="more-wine" open><summary>The wine shop that redesigned itself for you <span class="s-chip sk-ill">Illustration</span><small>A thought experiment: personalize every label in a shop and watch the shelf become harder to choose from.</small></summary><div class="s-body"><section id="wine" data-no-track><div class="w">
  <p class="step">1 · A thought experiment</p>
  <h2 class="s-dup">The wine shop that redesigned itself for you</h2>
  <p>Twelve fictional wines, each with its own label. Pick the one whose label you like best. Then let an imaginary personalization system redesign every label toward your taste. <i class="chip N">Illustration</i></p>
@@ -205,7 +225,7 @@
   <p>Neither study tests what happens to a <em>shelf</em> when every label is tuned to one person. That is the gap this demonstration points at, not something it measures.</p>
  </details>
 </div></section></div></details>
-<details class="s-d" id="more-promises"><summary>Which of these would you watch tonight? <span class="s-chip sk-ill">Illustration</span><small>Four promises for one fictional film, Calder Road, and what each poster sets up.</small></summary><div class="s-body"><section id="promises" data-no-track class="dark"><div class="w">
+<details class="s-d" id="more-promises" open><summary>Which of these would you watch tonight? <span class="s-chip sk-ill">Illustration</span><small>Four promises for one fictional film, Calder Road, and what each poster sets up.</small></summary><div class="s-body"><section id="promises" data-no-track class="dark"><div class="w">
  <p class="step">2 · The same movie, four different promises</p>
  <h2 class="s-dup">Which of these would you watch tonight?</h2>
  <p>Four films. For each one, say what kind of film you think it is. <i class="chip N">Illustration</i></p>
@@ -220,7 +240,7 @@
   <p class="note" id="fourYou"></p>
  </div>
 </div></section></div></details>
-<details class="s-d" id="more-intent"><summary>Two words, six different requests <span class="s-chip sk-obs">Observational</span><small>What people meant when they named an actor in public movie-recommendation conversations.</small></summary><div class="s-body"><section id="intent"><div class="w">
+<details class="s-d" id="more-intent" open><summary>Two words, six different requests <span class="s-chip sk-obs">Observational</span><small>What people meant when they named an actor in public movie-recommendation conversations.</small></summary><div class="s-body"><section id="intent"><div class="w">
  <p class="step">3 · Challenge the assumption that search intent is explicit</p>
  <h2 class="s-dup">Two words, six different requests</h2>
  <p>In August 2026 a streaming company published a description of its multimodal artwork personalization system. One part makes artwork <em>query-aware</em> in search: the ranker blends its usual personalization score with how closely each image matches the words typed, using CLIP's shared text-and-image space. The published example is a search for an actor, where every result then shows artwork featuring that actor. The post reports gains for the artwork and video-preview models; for this query-aware feature it gives an illustration but no numbers. <i class="chip P">Published</i></p>
@@ -245,7 +265,7 @@
  <p class="note">These three conversations illustrate different intentions. They don't tell us how often each intention occurs in commercial search, and they say nothing about which artwork would perform better.</p>
  <div class="callout"><b>A published example</b>In 2017 one streaming company explained artwork personalization with <i>Good Will Hunting</i>: someone who watches many romances might see Matt Damon and Minnie Driver; someone who watches comedies might see Robin Williams. That example personalizes by viewing history. Query-aware search adds a second signal, the words typed, and the table above is my case that those words carry more than one meaning. <i class="chip P">Published</i></div>
 </div></section></div></details>
-<details class="s-d" id="more-since2007"><summary>I’ve been asking this question since 2007<small>My Carnegie Mellon content analysis of words and images in advertising, and a synopsis swap.</small></summary><div class="s-body"><section id="since2007" data-no-track><div class="w">
+<details class="s-d" id="more-since2007" open><summary>I’ve been asking this question since 2007<small>My Carnegie Mellon content analysis of words and images in advertising, and a synopsis swap.</small></summary><div class="s-body"><section id="since2007" data-no-track><div class="w">
  <p class="step">7 · Return to the beginning</p>
  <h2 class="s-dup">I've been asking this question since 2007</h2>
  <p>At Carnegie Mellon I coded 45 magazine ads from <i>Dwell</i>, <i>The Economist</i>, <i>Food &amp; Wine</i>, <i>InStyle</i>, <i>Runner's World</i> and <i>WIRED</i>, each with first-person copy and at least one person pictured. Two patterns stood out. When the person looks at the camera ("I/at"), the copy reads as a statement to you, and the words <em>anchor</em> the image, telling you how to read it. When the person looks away ("I/away"), you overhear a thought, and words and picture <em>relay</em> a story together. Swapping copy between ads showed that anchored lines travelled between pictures; relayed ones broke. <i class="chip C">Content analysis</i></p>
@@ -265,7 +285,7 @@
   </div>
  </div>
 </div></section></div></details>
-<details class="s-d" id="more-close"><summary>A closing reflection<small>If everything looks like something I would like, how do I discover something different?</small></summary><div class="s-body"><section id="close" class="dark closing"><div class="w narrow">
+<details class="s-d" id="more-close" open><summary>A closing reflection<small>If everything looks like something I would like, how do I discover something different?</small></summary><div class="s-body"><section id="close" class="dark closing"><div class="w narrow">
  <p class="big">Imagine walking into a wine shop where every bottle had been designed especially for you. Every label uses your favourite colours. Every illustration appeals to your sensibilities. Every description uses words you associate with things you enjoy.</p>
  <p class="big">You like every bottle in the shop. How do you choose one?</p>
  <p>I've spent much of my career helping people find things that are relevant to them. Increasingly, I find myself thinking about the differences between those things. We need to recognize what makes something appealing. We also need to recognize what makes it different.</p>
@@ -273,7 +293,7 @@
  <p class="note">Christopher Ward</p>
 </div></section></div></details>
 <p class="s-group">Measurement and proposals</p>
-<details class="s-d" id="more-published"><summary>What I’d ask about the published findings on artwork<small>Questions that published industry research on artwork leaves open.</small></summary><div class="s-body"><section id="published"><div class="w">
+<details class="s-d" id="more-published" open><summary>What I’d ask about the published findings on artwork<small>Questions that published industry research on artwork leaves open.</small></summary><div class="s-body"><section id="published"><div class="w">
  <p class="step">8 · Extending a published conversation</p>
  <h2 class="s-dup">What I'd ask about the published findings on artwork</h2>
  <p>Netflix has published more about artwork than almost any company, and much of what I'm raising it raised first. In 2017 it wrote that a bold close-up may work because it stands out on a page, but that if every title had a similar image the page as a whole might not seem as compelling, and that it aims to choose a diverse set of images across a page and a session. The same post worries that changing artwork could make a title harder to recognize, and treats an image that draws a click but leads to poor engagement as clickbait. Its 2016 testing work listed avoiding misrepresenting titles as one of three goals. These studies are my own independent research. They extend that published conversation, not correct it, and I know nothing about any company's internal systems beyond what's published. <i class="chip P">Published</i></p>
@@ -288,7 +308,7 @@
    <tr><td>Better artwork increased engagement; a later multi-title test showed gains in aggregate streaming hours.</td><td>How does optimization affect breadth: first-time viewing, new titles, long-term audience development?</td></tr>
   </tbody></table></div>
 </div></section></div></details>
-<details class="s-d" id="more-measure"><summary>Measure all three objectives, not just the click <span class="s-chip sk-prop">Proposed</span><small>Attraction, differentiation and expectation, with a measure for each.</small></summary><div class="s-body"><section id="measure"><div class="w">
+<details class="s-d" id="more-measure" open><summary>Measure all three objectives, not just the click <span class="s-chip sk-prop">Proposed</span><small>Attraction, differentiation and expectation, with a measure for each.</small></summary><div class="s-body"><section id="measure"><div class="w">
  <p class="step">9 · The commercial opportunity</p>
  <h2 class="s-dup">Measure all three objectives, not just the click</h2>
  <p>Here is the retrospective framework I'd propose to a streaming team. Everything in this section is a proposal; none of it has been run, and it's separate from the archival results above. <i class="chip R">Proposal</i></p>
@@ -306,7 +326,7 @@
  <h3>Separating one image from the set it appeared in</h3>
  <p>To tell an image's own effect from the effect of what surrounded it, you need the full page each member saw: every title, its position and its assigned image, logged at impression time. With that, you can describe each page's visual diversity and estimate how one title's performance changes with its neighbours. The cleanest test randomizes the <em>page policy</em> (pick each image alone, or pick images jointly for diversity) at the member level and compares whole-session outcomes. Recommendations logged without their assignments can't identify any of this.</p>
 </div></section></div></details>
-<details class="s-d" id="more-product"><summary>A shared artwork intelligence service <span class="s-chip sk-prop">Proposed</span><small>A proposed technical service that any surface could call.</small></summary><div class="s-body"><section id="product"><div class="w">
+<details class="s-d" id="more-product" open><summary>A shared artwork intelligence service <span class="s-chip sk-prop">Proposed</span><small>A proposed technical service that any surface could call.</small></summary><div class="s-body"><section id="product"><div class="w">
  <p class="step">10 · Product strategy</p>
  <h2 class="s-dup">A shared artwork intelligence service</h2>
  <p>One service that chooses images for search results, recommendations, the home screen, saved lists, new-release promotion, and mobile and TV layouts, and that can choose for a whole set of images together as well as one image at a time. <i class="chip R">Proposal</i></p>
@@ -323,7 +343,7 @@
   <li><b>Shared service.</b> If search shows sustained gains, move set-level selection into a service the home screen and new-release rows can call.</li>
  </ol>
 </div></section></div></details>
-<details class="s-d" id="more-methods"><summary>How this was made<small>Methods, corrections made during review, sources and image credits.</small></summary><div class="s-body"><section id="methods"><div class="w">
+<details class="s-d" id="more-methods" open><summary>How this was made<small>Methods, corrections made during review, sources and image credits.</small></summary><div class="s-body"><section id="methods"><div class="w">
  <p class="step">Methods, sources and corrections</p>
  <h2 class="s-dup">How this was made</h2>
  <p>Research and archival analysis by Christopher Ward and Alex, independently checked and extended by Claude. All interactive demonstrations are fictional and collect nothing.</p>
