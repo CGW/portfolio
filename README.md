@@ -1,6 +1,6 @@
 # Portfolio (Christopher Ward)
 
-Last updated: 24 Dec 2026
+Last updated: 29 Dec 2026
 
 One static Vercel site. Each piece of work lives in its own folder:
 
@@ -9,6 +9,7 @@ One static Vercel site. Each piece of work lives in its own folder:
 - `/ai-purchasing/` → "Does your product survive the conversation?" research (standalone page, from AI-Purchasing-Portfolio.zip)
 - `/reddit-discovery/` → Audience Potential: product concept for Reddit community discovery (synthetic data; replaces the earlier Subtxt research page, 16 Dec 2026)
 - `/taste/` → The Boundaries of Taste: research page for Sunograph Edge Facets (catalogue findings, research, planned A/B test; Next Song and FirstRank as related explorations). Source copy also in CGW/next-song (branch edge-facets, public/lab.html).
+- `/conversational-ai-evaluation/` → Questions without Context: exploratory accuracy and risk assessment of Begun's conversational AI interviewer (published 29 Dec 2026 with Christopher's approval, named and with short transcript quotations; home card after Correct Numbers). The full transcript, audio and correspondence are NOT in the repo; build record in the project docs. noindex.
 - `/correct-numbers/` → Correct Numbers, Wrong Decisions: applied AI evaluation case study (published 24 Dec 2026, cards on `/taste/` and the home page). Charts use the synthetic data of two smoke-test scenarios only. Never add scores, reviewer judgments, model rankings, reference answers or sealed evidence; the research repository stays private. noindex. Moved from `/taste/b01/` on 24 Dec 2026; vercel.json redirects the old address.
 - `/clickhouse/` → ClickHouse agent eval findings page (copy of agent-trust-test.vercel.app, from github.com/CGW/agent-trust-test site/)
 - `/patente-decoded/`, `/skoolgrades/`, `/beyond-persuasion/` → case studies (staging branch `case-studies-staging`, 18 Dec 2026; branch previews disabled in vercel.json; noindex until approved). Built by scripts outside the repo; evidence ledger in the shared Drive.
@@ -30,6 +31,7 @@ Standing rule: every page keeps its tracking scripts (Vercel Web Analytics and `
 ## Changelog
 | Date | Change |
 |---|---|
+| 29 Dec 2026 | Added `/conversational-ai-evaluation/` (Questions without Context) with og.jpg and a home card (`shots/questions-without-context.jpg`) after Correct Numbers. |
 | 29 Dec 2026 | Books featured in a sticky left column: How Do We Find Things? (Amazon B0HY4TT989) on `/search-and-discovery/`; What Else Might I Like? (no link yet) on `/film-studies/`. Covers in `shots/`. |
 | 29 Dec 2026 | Added `/search-and-discovery/`: one grid ordered Boundaries of Taste, Shutterstock, the three film studies, ClassPass, Subtxt, Wholesale, Retail, Agentic RAG, Beyond Persuasion, stock-images paper. Not linked from the homepage yet. |
 | 29 Dec 2026 | Added `/film-studies/` overview: the three studies plus related search and discovery work (Shutterstock, ClassPass, Subtxt, Boundaries of Taste, Wholesale, Retail, Agentic RAG, Beyond Persuasion, the stock-images paper). Homepage Film studies heading links to it; study thumbnails refreshed from the revised openings. |
