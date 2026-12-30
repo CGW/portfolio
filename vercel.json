@@ -53,5 +53,13 @@
       ],
       "destination": "/play/"
     }
-  ]
+  ],
+  "functions": {
+    "api/search-game.js": {
+      "maxDuration": 60
+    },
+    "api/metric-assistant.js": {
+      "maxDuration": 30
+    }
+  }
 }

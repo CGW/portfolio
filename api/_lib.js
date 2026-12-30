@@ -29,8 +29,9 @@ async function claude({ model, system, user, maxTokens, temperature = 0.3 }) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model, max_tokens: maxTokens, temperature, system, messages: [{ role: 'user', content: user }] })
   });
-  if (!r.ok) throw new Error('upstream ' + r.status);
+  if (!r.ok) { const t = await r.text().catch(() => ''); console.error('claude upstream', r.status, t.slice(0, 300)); throw new Error('upstream ' + r.status); }
   const j = await r.json();
+  if (j.stop_reason === 'max_tokens') console.error('claude: output hit max_tokens', model, maxTokens);
   return (j.content || []).map(c => c.text || '').join('');
 }
 
