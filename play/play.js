@@ -1,5 +1,6 @@
-// SearchGames experiment builder. Your text goes only to this site's /api/search-game, which sends it to
-// Anthropic to design the experiment. Nothing is stored; the design lives in this tab.
+// SearchGames. Home: explore the metric-family wheel. "Design your own search game" opens a modal; the
+// design is built on its own permalink page (/g/<id>/), cached in this browser and saved (abstracted)
+// to the site's build log once a Blob store is connected.
 (function(){
   'use strict';
   var D = JSON.parse(document.getElementById('sg-data').textContent), S = D.sample;
@@ -12,10 +13,11 @@
   var LIMIT = 8, KEY = 'sg-designs';
   function used(){try{return +sessionStorage.getItem(KEY)||0}catch(e){return window.__sgN||0}}
   function bump(){var n=used()+1;try{sessionStorage.setItem(KEY,n)}catch(e){window.__sgN=n}}
-  var log=$('#log'), stage=$('#stage'), ta=$('#say'), send=$('#send'), drawer=$('#dive');
+  var MODE=document.body.getAttribute('data-mode')||'home';
+  var note=$('#note'), stage=$('#stage'), ta=$('#say'), send=$('#send'), drawer=$('#dive');
 
   /* ---------- chat ---------- */
-  function say(who, html){ var d=document.createElement('div'); d.className='msg '+who; d.innerHTML=(who==='ai'?'<p class="who">SearchGames</p>':'')+html; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
+  function say(who, html){ if(who!=='ai'||!note) return {remove:function(){},set innerHTML(v){}}; note.innerHTML=html; note.hidden=false; return note; }
   function questions(d){
     if(!d.questions||!d.questions.length) return '';
     return '<p>Answers to these would sharpen it:</p>'+d.questions.map(function(q){
@@ -36,7 +38,7 @@
   function failMsg(e){
     return '<p class="err">'+(/limit/.test(e.message)?'You\'ve reached this visit\'s limit for live designs.':'The designer isn\'t reachable here.')+'</p><p>You can still explore the finished streaming example.</p><div class="chips"><button type="button" class="chip" data-act="sample">Show the example</button></div>';
   }
-  function setBusy(on){ st.busy=on; send.disabled=on; }
+  function setBusy(on){ st.busy=on; if(send) send.disabled=on; }
 
   function loadDetails(){
     var core=st.core, getD=function(){ return api('details',{design:core}).then(function(r){ var x=r.details||{}; ['size','analysis','plan','iterations','report','questions','decision'].forEach(function(k){ if(x[k]!=null) st.design[k]=x[k]; }); if(!st.design.size) throw 0; }); };
@@ -58,8 +60,9 @@
       st.core=core; st.detailsFailed=0;
       var pd=loadDetails();
       return Promise.all([pm,pd]).then(function(){
+        saveBuild();
         var q=questions(st.design);
-        say('ai','<p>The full design is ready.</p>'+q+'<p class="cap">Click any circle or metric to go deeper, tell me what to change, or ask for the report.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button></div>');
+        say('ai','<p>Ready. Click any circle or metric to go deeper, answer the questions under <b>Sharpen it</b>, or change something here.</p>');
       });
     }).catch(function(e){ st.loading=null; st.design=prev; render(); say('ai',failMsg(e)); E('SearchGames step',{step:'design',mode:'unavailable'}); })
       .then(function(){ setBusy(false); });
@@ -70,12 +73,22 @@
       out[k]=(a[k]||[]).map(function(m,i){ var full=(b[k]||[]).filter(function(x){return x.name.toLowerCase()===m.name.toLowerCase()})[0]||(b[k]||[])[i]; return full?Object.assign({},m,full,{name:m.name,family:m.family||full.family}):m; });
     }); return out;
   }
+  var cbox=$('#consent-box'), cwrap=$('#consent');
+  function consented(){ try{ return localStorage.getItem('sg-consent')==='1' }catch(e){ return !!st.consent } }
+  if(cwrap && consented()) cwrap.hidden=true;
+  if(cbox) cbox.addEventListener('change',function(){ if(cbox.checked){ st.consent=1; try{localStorage.setItem('sg-consent','1')}catch(e){} cwrap.classList.remove('need'); } });
+  function cacheBuild(){ try{ localStorage.setItem('sgb:'+st.buildId, JSON.stringify({id:st.buildId, scenario:st.scenario, changes:st.changes||[], design:st.design, md:st.md||''})) }catch(e){} }
+  function newId(){ var a=new Uint8Array(8); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){return ('0'+x.toString(36)).slice(-2)}).join('').slice(0,16); }
+  function saveBuild(){
+    if(st.sample||!st.design||!st.buildId) return; cacheBuild();
+    fetch('/api/builds',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:st.buildId,consent:1,scenario:st.scenario,changes:st.changes||[],report:!!st.md,md:st.md||'',dives:st.diveCount||0,design:st.design})}).catch(function(){});
+  }
   function submit(text){
     text=(text||'').trim(); if(text.length<3) return;
+    if(!st.design){ return; }
     say('me','<p>'+esc(text)+'</p>'); ta.value='';
-    if(st.sample){ say('ai','<p>This is the pre-written example, so I can\'t change it. Start a new design with your own scenario.</p><div class="chips"><button type="button" class="chip" data-act="new">Start a new design</button></div>'); return; }
-    if(!st.design){ if(text.length<12){ say('ai','<p>Tell me a little more: what product, and what do you want to find out?</p>'); return; } st.scenario=text; build(); }
-    else build(text);
+    if(st.sample){ say('ai','<p>This is the pre-written example, so it can\'t be changed. Start your own from the wheel.</p><div class="chips"><a class="chip" href="/">Design your own search game</a></div>'); return; }
+    (st.changes=st.changes||[]).push(text); build(text);
   }
 
   /* ---------- chord chart ---------- */
@@ -146,6 +159,7 @@
       ((an.checks||[]).length?sec('Methods &amp; tools',an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
       sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
       sec('Decision','<p>'+esc(d.decision)+'</p>')+
+      ((d.questions||[]).length&&!st.sample?sec('Sharpen it',questions(d)):'')+
       sec('Iterations',(d.iterations||[]).map(function(i){return '<div class="it"><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join(''))+
       sec('Report','<ol class="rep">'+(d.report||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol>'+(st.md?'':'<div class="acts"><button type="button" class="ghost" data-act="writeup">Write the full report</button></div>'))+
       (st.md?sec('Write-up','<div class="wu">'+md(st.md)+'</div><div class="acts"><button type="button" class="ghost" data-act="copy">Copy as Markdown</button><button type="button" class="ghost" data-act="download">Download .md</button><button type="button" class="ghost" data-act="print">Print or save as PDF</button></div><p class="cap" id="copied" aria-live="polite"></p>'):'');
@@ -200,7 +214,7 @@
     var gloss=Object.keys(D.gloss).filter(function(n){return D.gloss[n].family===k}).map(function(n){return D.gloss[n]});
     hl(k);
     openDrawer('<p class="kick" style="color:'+f.col+'">Metric family</p><h2>'+esc(f.name)+'</h2><p class="lede">'+esc(f.q)+'</p>'+
-      (u.length?'<h3>In this design</h3>'+u.map(function(x){return '<button type="button" class="dchip r-'+x.role[0]+'" data-metric="'+x.role+':'+x.i+'">'+esc(x.m.name)+' <small>'+x.role+'</small></button>'}).join(''):'<p class="cap">This design doesn\'t measure this family.</p>')+
+      (u.length?'<h3>In this design</h3>'+u.map(function(x){return '<button type="button" class="dchip r-'+x.role[0]+'" data-metric="'+x.role+':'+x.i+'">'+esc(x.m.name)+' <small>'+x.role+'</small></button>'}).join(''):(d?'<p class="cap">This design doesn\'t measure this family.</p>':''))+
       (links.length?'<h3>Cascade: read together with</h3><ul class="casc">'+links.map(function(l){var o=l.a===k?l.b:l.a; return '<li><button type="button" class="flink" data-fam="'+o+'">'+esc(D.families[o].name)+'</button> '+esc(l.why)+'</li>'}).join('')+'</ul>':'')+
       (studyLinks.length?'<h3>Measured together in the Search Games studies</h3><p>'+studyLinks.map(function(e){var o=e[0]===k?e[1]:e[0]; return '<button type="button" class="flink" data-fam="'+o+'">'+esc(D.families[o].name)+' <small>'+e[2]+'</small></button>'}).join(' ')+'</p>':'')+
       '<h3>All metrics in this family</h3><p>'+gloss.map(function(g){return '<button type="button" class="dchip" data-gloss="'+esc(g.name.toLowerCase())+'">'+esc(g.name)+'</button>'}).join(' ')+'</p>');
@@ -215,6 +229,7 @@
     if(dv) return openDrawer(base+diveHtml(dv,m,g));
     openDrawer(base+localHtml(m,g)+(st.sample?'':'<div id="dv-live">'+wait('Working out the maths and a worked example…')+'</div>'));
     if(st.sample) return;
+    st.diveCount=(st.diveCount||0)+1;
     api('dive',{metric:{name:m.name,definition:m.definition,formula:m.formula,analysis:m.analysis}}).then(function(j){ st.dives[key]=j.dive; if(!drawer.hidden && drawer.querySelector('h2') && drawer.querySelector('h2').textContent.indexOf(m.name)===0) openDrawer(base+diveHtml(j.dive,m,g)); })
       .catch(function(){ var x=$('#dv-live'); if(x) x.innerHTML='<p class="cap">The deeper explanation isn\'t reachable here; the summary above comes from the design and the glossary.</p>'; });
     E('SearchGames dive',{kind:'metric',name:m.name});
@@ -273,7 +288,7 @@
   document.addEventListener('click',function(e){
     var n=e.target.closest('.nd'); if(n && !n.closest('.loading')){ family(n.getAttribute('data-k')); return; }
     var b=e.target.closest('button'); if(!b) return;
-    if(b.hasAttribute('data-start')){ ta.value=b.getAttribute('data-start'); ta.focus(); return; }
+    if(b.hasAttribute('data-start')) return;
     if(b.hasAttribute('data-ans')){ b.classList.add('on'); submit(b.getAttribute('data-ans')); return; }
     if(b.hasAttribute('data-metric')){ var r=b.getAttribute('data-metric'), m=findMetric(r); if(m) metricPanel(m, r.split(':')[0]); return; }
     if(b.hasAttribute('data-gloss')){ var g=D.gloss[b.getAttribute('data-gloss')]; if(g) metricPanel({name:g.name, family:g.family, definition:g.unit+' · ÷ '+g.denominator}, null); return; }
@@ -282,11 +297,13 @@
     if(a==='close'){ closeDrawer(); return; }
     if(a==='sample'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; say('me','<p>'+esc(S.scenario)+'</p>'); render(true);
       say('ai','<p>This is the finished example, written for the page. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives), ask for the report, or start your own design.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><button type="button" class="chip" data-act="new">Start a new design</button></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
-    if(a==='new'){ st=fresh(); log.innerHTML=''; closeDrawer(); intro(); render(); ta.focus(); return; }
+    if(a==='new'){ location.href='/'; return; }
+    if(a==='open-modal'){ openModal(); return; }
+    if(a==='close-modal'){ $('#modal').close(); return; }
     if(a==='retry-details'){ st.detailsFailed=0; loadDetails(); render(); return; }
     if(a==='writeup'){ if(!st.design||st.pending.details) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
       if(st.busy) return; setBusy(true); var w=say('ai','<p><span class="dots"><span></span><span></span><span></span></span> Writing the report with Claude Sonnet…</p>');
-      api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
+      api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); saveBuild(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
         .catch(function(e){ w.innerHTML='<p class="who">SearchGames</p>'+failMsg(e); }).then(function(){ setBusy(false); }); return; }
     if(a==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(st.md):Promise.reject()).then(function(){$('#copied').textContent='Copied.'}).catch(function(){$('#copied').textContent='Copy blocked here: select the text instead.'}); E('SearchGames action',{action:'copy'}); return; }
     if(a==='download'){ try{var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([st.md],{type:'text/markdown'}));l.download=(st.design.title||'search-experiment').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md';document.body.appendChild(l);l.click();l.remove()}catch(x){$('#copied').textContent='Download blocked here: use Copy instead.'} E('SearchGames action',{action:'download'}); return; }
@@ -296,7 +313,62 @@
   stage.addEventListener('mouseover',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden && !n.closest('.loading')) hl(n.getAttribute('data-k'))});
   stage.addEventListener('mouseout',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden) hl(null)});
   stage.addEventListener('input',function(e){ if(/^r-/.test(e.target.id)) drawSize(); });
-  send.addEventListener('click',function(){ submit(ta.value) });
-  ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(ta.value) } });
-  intro(); render();
+  if(send){ send.addEventListener('click',function(){ submit(ta.value) });
+    ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(ta.value) } }); }
+
+  /* ---------- home: the wheel ---------- */
+  function chartAll(){
+    var deg={}; D.edges.forEach(function(e){deg[e[0]]=(deg[e[0]]||0)+e[2]; deg[e[1]]=(deg[e[1]]||0)+e[2]});
+    var max=Math.max.apply(null,D.edges.map(function(e){return e[2]}));
+    var paths=D.edges.slice().sort(function(a,b){return a[2]-b[2]}).map(function(e,i){var f=D.families[e[0]];
+      return '<path class="ch draw" data-a="'+e[0]+'" data-b="'+e[1]+'" pathLength="1" style="animation-delay:'+(i*.05)+'s" d="'+curve(POS[e[0]],POS[e[1]])+'" stroke="'+f.col+'" stroke-opacity=".5" stroke-width="'+(1.2+3.6*e[2]/max).toFixed(1)+'"><title>'+esc(f.name+' + '+D.families[e[1]].name+': measured together in '+e[2]+' '+(e[2]>1?'studies':'study'))+'</title></path>'}).join('');
+    var nd=KEYS.map(function(k){var p=POS[k], f=D.families[k], rad=12+Math.min(12,(deg[k]||0)*1.1);
+      var right=p[0]>CX+8, left=p[0]<CX-8, top=p[1]<CY-R*.8, bottom=p[1]>CY+R*.8;
+      var lx=right?p[0]+rad+10:left?p[0]-rad-10:p[0], ly=top?p[1]-rad-10:bottom?p[1]+rad+20:p[1]+5, an=right?'start':left?'end':'middle';
+      return '<g class="nd" data-k="'+k+'" tabindex="0" role="button" aria-label="'+esc(f.name)+': open"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+f.col+'" fill-opacity=".22" stroke="'+f.col+'" stroke-width="1.4"/><text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'" font-size="15" font-weight="600" fill="#2a2d33">'+esc(f.short)+'</text></g>'}).join('');
+    return '<svg viewBox="0 0 560 470" role="img" aria-label="Ten families of search metrics; lines join families measured together in the Search Games studies">'+paths+nd+'</svg>';
+  }
+  function renderHome(){
+    stage.className='stage home';
+    stage.innerHTML='<header class="hero hh"><h1>Search<b>Games</b></h1><p>Investigations of how humans search and how machines measure success.</p></header>'+
+      '<div class="chart wheel">'+chartAll()+'<div class="lg hl-side"><p class="note">Ten families of search metrics. Thicker lines: measured together in more of the twenty studies.</p><p class="tipbig" id="tip" aria-live="polite">Click a circle to see its metrics and what it connects to.</p>'+
+      '<button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div></div>';
+  }
+  function openModal(){
+    var m=$('#modal'); $('#m-text').value=$('#m-text').value||''; if(consented()) $('#m-consent').hidden=true;
+    m.showModal(); $('#m-text').focus(); E('SearchGames step',{step:'modal'});
+  }
+  function startFromModal(){
+    var txt=$('#m-text').value.trim(), cb=$('#m-consent-box');
+    if(txt.length<12){ $('#m-err').textContent='Tell it a little more: what product, and what do you want to find out?'; return; }
+    if(!consented()){ if(!cb.checked){ $('#m-consent').classList.add('need'); cb.focus(); return; } try{localStorage.setItem('sg-consent','1')}catch(e){} }
+    if(used()>=LIMIT){ $('#m-err').textContent='You\'ve reached this visit\'s limit for live designs.'; return; }
+    var id=newId(); try{ sessionStorage.setItem('sg-pending-'+id, txt) }catch(e){}
+    location.href='/g/'+id+'/';
+  }
+
+  /* ---------- build page: one design per permalink ---------- */
+  function bootBuild(){
+    var m=location.pathname.match(/\/g\/([a-z0-9]+)\/?$/), id=m&&m[1];
+    if(!id){ location.replace('/'); return; }
+    if(id==='example'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; render(true);
+      say('ai','<p>A finished example. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives).</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><a class="chip" href="/">Design your own search game</a></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
+    st.buildId=id; st.changes=[]; st.diveCount=0;
+    var pending=null; try{ pending=sessionStorage.getItem('sg-pending-'+id) }catch(e){}
+    if(pending){ try{ sessionStorage.removeItem('sg-pending-'+id) }catch(e){} st.scenario=pending; build(); return; }
+    var cached=null; try{ cached=JSON.parse(localStorage.getItem('sgb:'+id)||'null') }catch(e){}
+    if(cached&&cached.design){ show(cached); return; }
+    stage.innerHTML='<header class="hero"><h1>Opening this design…</h1></header>';
+    fetch('/api/builds?id='+id).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ if(!j.build) throw 0; show(j.build); })
+      .catch(function(){ stage.innerHTML='<header class="hero"><h1>This design isn\'t here</h1><p>It may have been made in another browser before designs were saved online.</p></header><p><a class="send big" href="/">Design your own search game</a></p>'; });
+  }
+  function show(b){ st.scenario=b.scenario; st.design=b.design; st.changes=b.changes||[]; st.md=b.md||''; render(true);
+    say('ai','<p>Click any circle or metric to go deeper, or change something here.</p>'); }
+
+  if(MODE==='home'){ renderHome();
+    stage.addEventListener('mouseover',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden){ hl(n.getAttribute('data-k')); var t=$('#tip'); if(t) t.textContent=D.families[n.getAttribute('data-k')].name+': '+D.families[n.getAttribute('data-k')].q; }});
+    $('#m-go').addEventListener('click',startFromModal);
+    $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); startFromModal(); } });
+    $('#modal').addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); } if(e.target===$('#modal')) $('#modal').close(); });
+  } else bootBuild();
 })();

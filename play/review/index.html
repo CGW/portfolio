@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SearchGames · Saved builds</title>
+<link rel="stylesheet" href="../play.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+<style>
+body{background:#faf8f3;font-family:inherit;margin:0}.rv{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+.rv h1{font-size:28px;margin:0 0 4px}.rv .cap{color:#5f646c;font-size:13px}
+.keyf{display:flex;gap:8px;margin:18px 0}.keyf input{flex:1;max-width:320px;padding:8px 10px;border:1px solid #d9d4c8;border-radius:8px;font:inherit}
+.stats{display:flex;gap:28px;margin:18px 0 8px;flex-wrap:wrap}.stats b{display:block;font-size:26px}.stats span{font-size:12px;color:#5f646c}
+.fl{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}.fl button{border:1px solid #d9d4c8;background:none;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.fl button.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.b{border-top:1px solid #e4e0d6;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.b h3{margin:0;font-size:17px}.b .sc{margin:2px 0;color:#33373d}.b .meta{font-size:12px;color:#5f646c}
+.b .tags span{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#E1F5EE;color:#0f6b4f;margin:2px 4px 0 0}
+.b .tags span.p{background:#FAECE7;color:#a6401f}.b .tags span.g{background:#FAEEDA;color:#8a5510}
+.b .st{display:flex;gap:6px;align-items:start}.b .st button{border:1px solid #d9d4c8;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.b .st button.on{background:#1D9E75;color:#fff;border-color:#1D9E75}.b .st button.no.on{background:#9aa0a8;border-color:#9aa0a8}
+.b details{grid-column:1/-1;font-size:13px}.b pre{white-space:pre-wrap;background:#fff;border:1px solid #e4e0d6;border-radius:8px;padding:10px;max-height:380px;overflow:auto}
+</style></head><body><main class="rv">
+<h1>Saved builds</h1><p class="cap">Private. Every finished SearchGames design, newest first. Scenarios are abstracted before saving. Mark the good ones; they become the learning set.</p>
+<form class="keyf" id="kf"><input id="key" type="password" placeholder="Review key" autocomplete="current-password"><button class="send" type="submit">Open</button></form>
+<p class="cap" id="msg"></p>
+<div id="out"></div>
+</main>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, key=sessionStorage.getItem('sg-rk')||'', data=[], filter='all';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function names(m,r){return ((m||{})[r]||[]).map(function(x){return x.name})}
+  function load(){
+    $('#msg').textContent='Loading…';
+    fetch('/api/builds',{headers:{'x-review-key':key}}).then(function(r){ if(r.status===401){ throw new Error('That key did not work.') } return r.json() }).then(function(j){
+      sessionStorage.setItem('sg-rk',key); $('#kf').hidden=true;
+      if(!j.on){ $('#msg').textContent='Saving is not switched on yet: connect a Blob store to the portfolio project in Vercel.'; return; }
+      data=j.builds; $('#msg').textContent=''; draw(j.total);
+    }).catch(function(e){ $('#msg').textContent=e.message||'Could not load.' });
+  }
+  function draw(total){
+    var refined=data.filter(function(b){return b.changes&&b.changes.length}).length, rep=data.filter(function(b){return b.report}).length, good=data.filter(function(b){return b.star===true}).length;
+    var fam={}; data.forEach(function(b){ ['primary','secondary','guardrails'].forEach(function(r){ ((b.design.measurements||{})[r]||[]).forEach(function(m){ if(m.family) fam[m.family]=(fam[m.family]||0)+1 }) }) });
+    var top=Object.keys(fam).sort(function(a,b){return fam[b]-fam[a]}).slice(0,3).join(', ');
+    var list=data.filter(function(b){ return filter==='all'||(filter==='good'&&b.star===true)||(filter==='unrated'&&b.star==null)||(filter==='refined'&&b.changes&&b.changes.length)||(filter==='report'&&b.report) });
+    $('#out').innerHTML='<div class="stats"><div><b>'+(total||data.length)+'</b><span>builds saved</span></div><div><b>'+refined+'</b><span>refined by the visitor</span></div><div><b>'+rep+'</b><span>turned into a report</span></div><div><b>'+good+'</b><span>marked good</span></div><div><b style="font-size:15px;padding-top:8px">'+esc(top||'–')+'</b><span>most-used families</span></div></div>'+
+      '<div class="fl">'+['all','unrated','good','refined','report'].map(function(f){return '<button type="button" data-f="'+f+'" class="'+(f===filter?'on':'')+'">'+f+'</button>'}).join('')+'</div>'+
+      list.map(function(b){ var d=b.design||{}, m=d.measurements||{}, e=d.experiment||{};
+        return '<div class="b"><div><h3>'+esc(d.title)+'</h3><p class="sc">'+esc(b.scenario)+'</p><p class="meta">'+new Date(b.at).toLocaleString()+' · '+esc(e.pattern||'')+(b.changes&&b.changes.length?' · '+b.changes.length+' change(s)':'')+(b.report?' · report':'')+(b.dives?' · '+b.dives+' deep dive(s)':'')+'</p>'+
+          '<div class="tags">'+names(m,'primary').map(function(n){return '<span class="p">'+esc(n)+'</span>'}).join('')+names(m,'secondary').map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+names(m,'guardrails').map(function(n){return '<span class="g">'+esc(n)+'</span>'}).join('')+'</div></div>'+
+          '<div class="st"><button type="button" data-star="1" data-id="'+b.id+'" class="'+(b.star===true?'on':'')+'">Good</button><button type="button" data-star="0" data-id="'+b.id+'" class="no '+(b.star===false?'on':'')+'">Not good</button></div>'+
+          '<details><summary>Full design'+(b.changes&&b.changes.length?' and changes asked':'')+'</summary>'+(b.changes&&b.changes.length?'<p><b>Changes asked:</b> '+b.changes.map(esc).join(' · ')+'</p>':'')+'<pre>'+esc(JSON.stringify(d,null,2))+'</pre></details></div>' }).join('');
+  }
+  document.addEventListener('click',function(ev){
+    var f=ev.target.closest('[data-f]'); if(f){ filter=f.getAttribute('data-f'); draw(); return; }
+    var s=ev.target.closest('[data-star]'); if(!s) return;
+    var id=s.getAttribute('data-id'), v=s.getAttribute('data-star')==='1', b=data.filter(function(x){return x.id===id})[0];
+    var nv=(b.star===v)?null:v;
+    fetch('/api/builds',{method:'POST',headers:{'content-type':'application/json','x-review-key':key},body:JSON.stringify({id:id,star:nv===null?false:nv})}).then(function(r){ if(r.ok){ b.star=nv===null?false:nv; draw(); } });
+  });
+  $('#kf').addEventListener('submit',function(e){ e.preventDefault(); key=$('#key').value.trim(); if(key) load(); });
+  if(key) load();
+})();
+</script></body></html>

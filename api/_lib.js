@@ -1,4 +1,4 @@
-// Shared helpers for the portfolio's AI functions. Questions are never logged or stored.
+// Shared helpers for the portfolio AI functions. These helpers never log questions; SearchGames builds are saved separately by api/builds.js.
 const ORIGIN_OK = /^https:\/\/((www\.)?searchgames\.app|cgw-portfolio[\w-]*\.vercel\.app|portfolio[\w-]*\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/;
 const buckets = new Map(); let day = '', dayCount = 0;
 
