@@ -90,7 +90,7 @@
   function submit(text){
     text=(text||'').trim(); if(text.length<3) return;
     if(!st.design){ return; }
-    say('me','<p>'+esc(text)+'</p>'); ta.value='';
+    say('me','<p>'+esc(text)+'</p>'); if(ta) ta.value='';
     if(st.sample){ say('ai','<p>This is the pre-written example, so it can\'t be changed. Start your own from the wheel.</p><div class="chips"><a class="chip" href="/">Design your own search game</a></div>'); return; }
     (st.changes=st.changes||[]).push(text); build(text);
   }
@@ -133,7 +133,7 @@
   function legend(d){
     var h='<h4><i style="background:#FAECE7;border-color:#D85A30"></i>Primary: decides it</h4>', s='<h4><i style="background:#E1F5EE;border-color:#1D9E75"></i>Secondary: explains it</h4>', g='<h4><i style="background:#FAEEDA;border-color:#BA7517"></i>Guardrails: no harm</h4>';
     if(!d) return '<div class="lg">'+h+s+g+'<p class="note">Your design lights up the families it uses. Lines show which are read together.</p></div>';
-    var m=d.measurements||{}; function li(a,role){return '<ul>'+(a||[]).map(function(x,i){return '<li><button type="button" class="mlink" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?'<span class="new">new</span>':'')+'</li>'}).join('')+'</ul>'}
+    var m=d.measurements||{}; function li(a,role){return '<ul>'+(a||[]).map(function(x,i){var nm=String(x.name), sh=nm.replace(/\s*\(.*\)\s*$/,''); return '<li><button type="button" class="mlink" data-metric="'+role+':'+i+'" title="'+esc(nm)+'">'+esc(sh)+'</button>'+(x.custom?' <span class="new">new</span>':'')+'</li>'}).join('')+'</ul>'}
     return '<div class="lg">'+h+li(m.primary,'primary')+s+li(m.secondary,'secondary')+g+li(m.guardrails,'guardrails')+'<p class="note">Click a circle or a metric to go deeper. Lines: measured together in this design.</p></div>';
   }
 
