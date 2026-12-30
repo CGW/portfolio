@@ -497,3 +497,10 @@ body[data-mode=home] #metrics.sx{height:auto;max-width:860px;margin:30px auto 0;
 .sgb .sx-k{font:800 12.5px/1.4 var(--sans)!important;letter-spacing:.14em!important;color:var(--coral,#D85A30)!important;text-transform:uppercase;margin:0 0 18px!important}
 .sgb .sgb-sub{font:italic 400 clamp(20px,2.2vw,25px)/1.35 var(--serif)!important;letter-spacing:0!important;color:#3a3e44!important;margin:0 0 20px!important}
 .mxs .mx h3{font-size:20px!important;line-height:1.2!important}
+
+.sx-head{text-align:center;max-width:860px;margin:0 auto 26px}
+.sx-head .dz-sub{margin-left:auto!important;margin-right:auto!important}
+.cs .sx-head .sx-k{text-align:center}
+.sgb .sx-head .sx-k{text-align:center!important}
+.sgb .sgb-t{font:600 clamp(26px,3vw,34px)/1.1 var(--serif);margin:0 0 6px}
+.sx-head h2.dz-h{font:600 clamp(32px,4vw,46px)/1.08 var(--serif)!important;letter-spacing:-.015em!important;margin:0 0 12px!important}
