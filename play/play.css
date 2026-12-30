@@ -422,3 +422,4 @@ body[data-mode=build] .stage{padding-bottom:60px}
 .cs .door-part h3{font:600 24px/1.2 var(--serif);margin:4px 0 2px}
 html{scroll-behavior:smooth}
 .gx:has(+ .cs){padding-bottom:30px}
+body[data-mode=home] #metrics{display:block;max-width:1208px;height:0;margin:8px auto 0;border-top:1px solid var(--rule);top:0}
