@@ -210,10 +210,8 @@
     var head='<p class="kicker">'+esc(d?d.title:'Search experiment')+badge+'</p><h1>'+esc(d?(d.question||d.title):'Design a search experiment')+'</h1>';
     var body=(typeof s==='string'?'':s.top)+'<section class="sec map-sec" data-toc="Measurement map"><p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart'+(st.loading?' busy':'')+'">'+(st.loading?chartLoading():chart(d,animate))+legend(d)+'</div></section>'+(typeof s==='string'?s:s.rest);
     if(MODE==='build' && d){
-      head='<h1 class="kicker q-kicker">'+esc(d.question||d.title)+badge+'</h1>';
-      stage.className='stage rep';
-      stage.innerHTML='<aside class="toc" aria-label="Report contents"><div class="toc-in"><header class="hero">'+head+'</header><nav class="toc-nav" id="toc-nav"></nav></div></aside><div class="rep-main">'+body+'</div>';
-      buildToc();
+      stage.className='stage rep1';
+      stage.innerHTML='<header class="hero rep-hero">'+head+'</header>'+body;
     } else stage.innerHTML='<header class="hero">'+head+'</header>'+body;
     if(d && !st.pending.details) drawSize();
   }

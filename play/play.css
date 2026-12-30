@@ -364,3 +364,9 @@ body[data-mode=home] .stage.home{padding-top:16px}
 
 .toc .hero h1.q-kicker{font:600 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#3a3e44;margin:0}
 .toc .hero h1.q-kicker .badge{display:inline-block;margin-top:6px}
+
+/* ---- v13: centred report, no side menu ---- */
+.stage.rep1{max-width:980px;margin:0 auto}
+.rep-hero{margin:8px 0 22px}
+.rep-hero .kicker{font:600 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#5f646c;margin:0 0 10px}
+.rep-hero h1{font:600 clamp(28px,3.6vw,40px)/1.18 var(--serif);margin:0;letter-spacing:-.01em;max-width:860px}
