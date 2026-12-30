@@ -4,7 +4,7 @@
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
   var main=$('.sg-study'); if(!main) return;
   var gate=$('.sg-gated');
-  function openGate(){ if(gate){gate.classList.add('on'); window.dispatchEvent(new Event('resize'));} }
+  function openGate(){ try{window.sgEv&&window.sgEv('Game step',{game:location.pathname.split('/').filter(Boolean).pop(),step:'evidence'})}catch(e){} if(gate){gate.classList.add('on'); window.dispatchEvent(new Event('resize'));} }
   function press(group,btn){$$('button',group).forEach(function(b){if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',b===btn?'true':'false')})}
   var turn=$('.sg-turn'), go=$('.sg-go',turn);
   function enable(){ if(go) go.disabled=false; }

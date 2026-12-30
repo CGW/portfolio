@@ -6,6 +6,7 @@
   var S = D.sample;
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var stage = $('#stage'), STEPS = ['Scenario','Questions','Experiment','Proposal'];
   var st = {step:0, scenario:'', clarify:null, answers:{}, bp:null, md:'', sample:false, size:null, busy:false};
@@ -33,7 +34,7 @@
       var ok = i===0 || (i===1 && st.clarify) || (i===2 && st.bp) || (i===3 && st.md);
       return '<button type="button" data-go="'+i+'" class="'+(i===st.step?'on':'')+(ok&&i<st.step?' done':'')+'"'+(ok?'':' disabled')+'>'+(i+1)+' · '+n+'</button>' }).join('');
   }
-  function go(i){ st.step=i; render(); window.scrollTo({top:0,behavior:'smooth'}) }
+  function go(i){ E('Search game step',{step:STEPS[i],mode:st.sample?'sample':'live'}); st.step=i; render(); window.scrollTo({top:0,behavior:'smooth'}) }
 
   /* ---------- step 0: scenario ---------- */
   function s0(){
@@ -170,7 +171,7 @@
     if(t.hasAttribute('data-opt')){ var q=t.closest('.q'); $$('.opt',q).forEach(function(o){o.classList.remove('on')}); t.classList.add('on'); st.answers[q.getAttribute('data-q')]=t.getAttribute('data-opt'); $('.own',q).value=''; return; }
     var act=t.getAttribute('data-act'); if(!act) return;
     if(act==='sample') return sample();
-    if(act==='new'){ st={step:0,scenario:'',clarify:null,answers:{},bp:null,md:'',sample:false,size:null,busy:false}; return render(); }
+    if(act==='new'){ E('Search game action',{action:'new game',mode:st.sample?'sample':'live'}); st={step:0,scenario:'',clarify:null,answers:{},bp:null,md:'',sample:false,size:null,busy:false}; return render(); }
     if(act==='start'){ st.scenario=($('#sc').value||'').trim(); if(st.scenario.length<12){ $('#sc').focus(); return; }
       if(used()>=LIMIT){ errorBox(new Error('limit')); return; }
       st.sample=false; st.answers={}; st.bp=null; st.md=''; st.size=null; busy(true,'Reading your scenario…');
@@ -178,12 +179,12 @@
     if(act==='build'){ if(st.sample){ st.bp=JSON.parse(JSON.stringify(S.blueprint)); return go(2) }
       var answers=st.clarify.questions.map(function(q){return {q:q.q, a:st.answers[q.id]||'No preference'}});
       busy(true,'Designing the experiment…'); ask('blueprint',{answers:answers}).then(function(j){ busy(false); st.bp=j.blueprint; st.size=null; st.md=''; go(2) }).catch(function(e){ busy(false); errorBox(e) }); return; }
-    if(act==='revise'){ var ins=($('#rev').value||'').trim(); if(!ins) return; busy(true,'Revising…');
+    if(act==='revise'){ E('Search game action',{action:'revise',mode:st.sample?'sample':'live'}); var ins=($('#rev').value||'').trim(); if(!ins) return; busy(true,'Revising…');
       ask('revise',{blueprint:st.bp, instruction:ins}).then(function(j){ busy(false); st.bp=j.blueprint; st.size=null; st.md=''; render() }).catch(function(e){ busy(false); errorBox(e) }); return; }
     if(act==='proposal'){ if(st.sample){ st.md=S.proposal; return go(3) }
       busy(true,'Writing the proposal with Claude Sonnet…'); ask('proposal',{blueprint:st.bp, sizing:sizeNote()}).then(function(j){ busy(false); st.md=j.markdown; go(3) }).catch(function(e){ busy(false); errorBox(e) }); return; }
-    if(act==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(st.md):Promise.reject()).then(function(){ $('#copied').textContent='Copied.' }).catch(function(){ $('#copied').textContent='Copy blocked here: select the text and copy it.' }); return; }
-    if(act==='download'){ try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([st.md],{type:'text/markdown'})); a.download=(st.bp&&st.bp.title||'search-game').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md'; document.body.appendChild(a); a.click(); a.remove(); }catch(err){ $('#copied').textContent='Download blocked here: use Copy instead.' } return; }
+    if(act==='copy'){ E('Search game action',{action:'copy',mode:st.sample?'sample':'live'}); (navigator.clipboard?navigator.clipboard.writeText(st.md):Promise.reject()).then(function(){ $('#copied').textContent='Copied.' }).catch(function(){ $('#copied').textContent='Copy blocked here: select the text and copy it.' }); return; }
+    if(act==='download'){ E('Search game action',{action:'download',mode:st.sample?'sample':'live'}); try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([st.md],{type:'text/markdown'})); a.download=(st.bp&&st.bp.title||'search-game').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md'; document.body.appendChild(a); a.click(); a.remove(); }catch(err){ $('#copied').textContent='Download blocked here: use Copy instead.' } return; }
     if(act==='print'){ window.print(); return; }
   });
   render();

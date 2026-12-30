@@ -2,6 +2,8 @@
 (function(){
   function $(s,r){return (r||document).querySelector(s)}
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
+  var SLUG=location.pathname.split('/').filter(Boolean).pop()||'search-games';
   /* ---------- everything expanded by default; reader can switch back to predict-first ---------- */
   (function(){
     var root=document.documentElement, main=$('main'); if(!main) return;
@@ -60,7 +62,7 @@
 
   /* ---------- predictions, reveals and next-step choices ---------- */
   function press(group,btn){$$('button',group).forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})}
-  $$('[data-pred]').forEach(function(b){b.addEventListener('click',function(){press(b.parentNode,b)})});
+  $$('[data-pred]').forEach(function(b){b.addEventListener('click',function(){press(b.parentNode,b); E('Game step',{game:SLUG,step:'predicted'})})});
   $$('.sm-reveal').forEach(function(b){
     b.addEventListener('click',function(){
       var t=document.getElementById(b.getAttribute('aria-controls')); if(!t) return;
@@ -71,7 +73,7 @@
     });
   });
   $$('[data-choice]').forEach(function(b){b.addEventListener('click',function(){
-    press(b.parentNode,b); var w=$('.sm-why',b.closest('section')); if(w) w.classList.add('on');
+    press(b.parentNode,b); E('Game step',{game:SLUG,step:'revealed'}); var w=$('.sm-why',b.closest('section')); if(w) w.classList.add('on');
     var r2=document.getElementById('r2sec'); if(r2) r2.classList.add('on');
   })});
   var rs=$('#sm-reset'); if(rs) rs.addEventListener('click',function(){
@@ -139,7 +141,7 @@
         var clear=0, right=0; figs.forEach(function(f){f.classList.add('shown'); var a=f.getAttribute('data-ans'), p=f.getAttribute('data-pick');
           if(a!=='edge'){clear++; if(p===a) right++}});
         score.textContent='You matched '+right+' of the '+clear+' clear-cut answers. Two have no single right answer.';
-        why.classList.add('on');
+        why.classList.add('on'); E('Game step',{game:'authenticity',step:'whale answers'});
       });
     })();
     // photo survey: visitor's own answers only, kept in memory on this page
@@ -190,7 +192,7 @@
         out+= best&&best.g>0 ? '<p>Of the three, your YES followed <b>'+best.hi.toLowerCase()+'</b> most closely. Eight photos are far too few to say this about you in general; it is a prompt to think, not a finding.</p>'
                              : '<p>None of the three questions separated your YES from your NO in this small set.</p>';
         out+='<p>That was my problem in 2015: people agreed on the answer more often than on the reason. Below is a simulated panel that shows how I measured it.</p>';
-        fin.innerHTML=out; fin.hidden=false;
+        fin.innerHTML=out; fin.hidden=false; E('Game step',{game:'authenticity',step:'photo survey done'});
       }
       $('#sg-psreset').addEventListener('click',begin);
       begin();

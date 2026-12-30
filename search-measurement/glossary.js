@@ -2,6 +2,7 @@
 (function(){
   function $(s,r){return (r||document).querySelector(s)}
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* ---------- families map ---------- */
   var gd=$('#gm-data');
@@ -9,8 +10,8 @@
     var D=JSON.parse(gd.textContent), svg=$('.gm-svg'), panel=$('.gm-panel');
     var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){svg.classList.add('gm-in');io.disconnect()}})},{threshold:.25}):null;
     if(io) io.observe(svg); else svg.classList.add('gm-in');
-    function pick(k){
-      var f=D[k]; svg.classList.add('gm-focus');
+    function pick(k,user){
+      var f=D[k]; if(user) E('Glossary family',{family:f.name}); svg.classList.add('gm-focus');
       $$('.gm-n',svg).forEach(function(n){var on=n.getAttribute('data-k')===k, near=f.links.some(function(l){return l[0]===n.getAttribute('data-k')});
         n.classList.toggle('on',on); n.classList.toggle('near',near); n.setAttribute('aria-pressed',on?'true':'false')});
       $$('.gm-e',svg).forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===k||e.getAttribute('data-b')===k)});
@@ -23,7 +24,7 @@
       $$('.gm-chip',panel).forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-k'))})});
     }
     $$('.gm-n',svg).forEach(function(n){
-      n.addEventListener('click',function(){pick(n.getAttribute('data-k'))});
+      n.addEventListener('click',function(){pick(n.getAttribute('data-k'),1)});
       n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n.getAttribute('data-k'))}});
     });
     pick(Object.keys(D)[0]);
@@ -66,7 +67,7 @@
     var ctl=('AbortController' in window)?new AbortController():null; var t=setTimeout(function(){if(ctl)ctl.abort()},20000);
     fetch('/api/metric-assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:text}),signal:ctl?ctl.signal:undefined})
       .then(function(r){if(!r.ok) throw new Error(r.status); return r.json()})
-      .then(function(j){clearTimeout(t); bump(); render(j,false)})
-      .catch(function(){clearTimeout(t); render(offline(text),true); show()});
+      .then(function(j){clearTimeout(t); bump(); render(j,false); E('Design game asked',{mode:'live'})})
+      .catch(function(){clearTimeout(t); render(offline(text),true); show(); E('Design game asked',{mode:'offline'})});
   });
 })();

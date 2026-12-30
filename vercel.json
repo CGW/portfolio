@@ -41,7 +41,7 @@
           "value": "www.searchgames.app"
         }
       ],
-      "destination": "/play/"
+      "destination": "/search-measurement/home/"
     },
     {
       "source": "/",
@@ -51,7 +51,7 @@
           "value": "searchgames.app"
         }
       ],
-      "destination": "/play/"
+      "destination": "/search-measurement/home/"
     }
   ]
 }
