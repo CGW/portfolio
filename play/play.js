@@ -341,7 +341,7 @@
   function cta(){ return ''; }
   function renderHome(){
     stage.className='stage home';
-    stage.innerHTML='<h1 class="s-vh">SearchGames</h1>'+
+    stage.innerHTML=
 
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
     if(!$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
