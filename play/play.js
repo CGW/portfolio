@@ -270,6 +270,9 @@
       (g?'<h3>From the glossary</h3><dl class="gl"><dt>Unit</dt><dd>'+esc(g.unit)+'</dd><dt>Denominator</dt><dd>'+esc(g.denominator)+'</dd><dt>Window</dt><dd>'+esc(g.window)+'</dd><dt>Leaves out</dt><dd>'+esc(g.exclusions)+'</dd><dt>Worked example</dt><dd>'+esc(g.example)+'</dd><dt>Watch out</dt><dd>'+esc(g.misreading)+'</dd></dl>':'')+
       visual(guessVisual(m),m);
   }
+  function glossVisual(g){var u=(g.unit+' '+g.name).toLowerCase();
+    if(/second|minute|millisecond|latency|time to/.test(u)) return 'survival'; if(/rank|reciprocal|discounted|dcg|position|ap\b|map/.test(u)) return 'rank';
+    if(/count|rewrites|pages viewed/.test(u)) return 'count'; if(/mean|currency|score|grade|distance/.test(u)) return 'mean'; if(/÷|ratio/.test(u)) return 'ratio'; return 'proportion'}
   function guessVisual(m){var t=((m.analysis||'')+' '+(m.formula||'')+' '+m.name).toLowerCase();
     if(/survival|kaplan|time to|watch time|dwell/.test(t)) return 'survival'; if(/rank|mrr|position|ndcg|slot/.test(t)) return 'rank';
     if(/count|poisson|binomial reg|sessions with/.test(t)) return 'count'; if(/mean|t-test|days|revenue/.test(t)) return 'mean'; if(/÷.*impression|ratio|delta/.test(t)) return 'ratio'; return 'proportion'}
@@ -318,7 +321,7 @@
   /* ---------- events ---------- */
   document.addEventListener('click',function(e){
     var n=e.target.closest('.nd'); if(n && !n.closest('.loading')){ family(n.getAttribute('data-k')); return; }
-    var b=e.target.closest('button, .sm-mc[data-gloss]'); if(!b) return;
+    var b=e.target.closest('button, .sm-mc[data-gloss], .mx[data-gloss]'); if(!b) return;
     if(b.hasAttribute('data-start')) return;
     if(b.hasAttribute('data-ans')){ b.classList.add('on'); submit(b.getAttribute('data-ans')); return; }
     if(b.hasAttribute('data-metric')){ var r=b.getAttribute('data-metric'), m=findMetric(r); if(m) metricPanel(m, r.split(':')[0]); return; }
@@ -355,6 +358,7 @@
 
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
     if(!INLINE && !$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
+    $$('.mx-p[data-pic]').forEach(function(el){ var g=D.gloss[el.getAttribute('data-pic')]; if(g) el.innerHTML=visual(glossVisual(g)); });
     var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
     // Pastel wheel styling: tinted circles with a coloured ring, coloured dots and chords.
     $$('.gm-n',svg).forEach(function(n){ var k=n.getAttribute('data-k'), c=n.querySelector('.gm-c'); c.setAttribute('fill',C(k)); c.style.setProperty('--c',C(k));
@@ -418,7 +422,7 @@
       var n=e.target.closest('.gm-n'); if(n) pick(n.getAttribute('data-k'));
     });
     stage.addEventListener('keydown',function(e){ var n=e.target.closest('.gm-n'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(n.getAttribute('data-k')); } });
-    document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
+    document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss], .mx[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
     $('#m-go').addEventListener('click',startFromModal);
     $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(INLINE?!e.shiftKey:(e.metaKey||e.ctrlKey))){ e.preventDefault(); startFromModal(); } });
     var box=$('#modal')||$('#design');

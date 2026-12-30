@@ -428,3 +428,31 @@ body[data-mode=home] #metrics{display:block;max-width:1208px;height:0;margin:8px
 .cs.s .sm-grp{margin:22px 0 8px}
 .cs.s>p a{color:#a6401f}
 .stage.home .gm-wrap{background:transparent;border:0;padding:0;border-radius:0}
+
+/* ---- metric reference: one-across cards with a picture ---- */
+.mxs .mx-fam{padding:22px 0 30px;border-bottom:1px solid var(--rule)}
+.mxs .mx-fam h2{font:600 28px/1.2 var(--serif);margin:0 0 4px}
+.mxs .mx-q{font:italic 19px/1.4 var(--serif);color:#3a3e44;margin:0 0 4px}
+.mxs .mx-used{font-size:13px;color:#5f646c;margin:0 0 14px}.mxs .mx-used a{color:#a6401f}
+.mx-list{display:grid;gap:14px}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:28px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 24px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.mx:hover,.mx:focus-visible{border-color:#15171b;box-shadow:0 8px 24px #11151b12;outline:none}
+.mx h3{font:600 24px/1.2 var(--serif);margin:0 0 2px}
+.mx-u{font:400 17px var(--serif);color:#3a3e44;margin:0 0 12px}
+.mx dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.45}
+.mx dt{color:#8a8f96}.mx dd{margin:0;color:#15171b}
+.mx-p h3{display:none}.mx-p .dvis{width:100%;height:auto}.mx-p .cap{font-size:12.5px;color:#5f646c;margin:4px 0 0}
+@media (max-width:760px){.mx{grid-template-columns:1fr;gap:12px;padding:16px}.mx dl{grid-template-columns:110px minmax(0,1fr)}}
+
+/* ---- book section above the designer ---- */
+.sgb{padding:clamp(34px,5vw,60px) clamp(14px,4vw,56px) 34px}
+.sgb-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.sgb img{width:100%;height:auto;border-radius:4px;box-shadow:0 14px 36px #11151b33}
+.sgb h1{font:600 clamp(42px,5.4vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.sgb-sub{font:italic 400 clamp(20px,2.2vw,25px)/1.35 var(--serif);margin:0 0 20px;color:#2a2d33}
+.sgb p{font:400 18px/1.6 var(--serif);color:#2a2d33;margin:0 0 14px;max-width:680px}
+.sgb-buy{margin-top:20px!important}
+.sgb-rule{max-width:1208px;margin:6px auto 0;border:0;border-top:1px solid var(--rule)}
+.dz{padding-top:clamp(28px,4vw,46px)}
+.dz-h{font:600 clamp(32px,4vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 12px}
+@media (max-width:700px){.sgb-in{grid-template-columns:1fr}.sgb img{max-width:200px}}
