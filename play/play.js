@@ -386,9 +386,9 @@
   function startFromModal(){
     var txt=$('#m-text').value.trim(), cb=$('#m-consent-box');
     if(txt.length<12){ $('#m-err').textContent='Tell it a little more: what product, and what do you want to find out?'; return; }
-    if(!consented()){ if(!cb.checked){ $('#m-consent').classList.add('need'); cb.focus(); return; } try{localStorage.setItem('sg-consent','1')}catch(e){} }
+    if(cb && !consented()){ if(!cb.checked){ $('#m-consent').classList.add('need'); cb.focus(); return; } try{localStorage.setItem('sg-consent','1')}catch(e){} }
     if(used()>=LIMIT){ $('#m-err').textContent='You\'ve reached this visit\'s limit for live designs.'; return; }
-    if(startFromModal.busy) return; startFromModal.busy=1; var go=$('#m-go'); if(go){ go.disabled=true; go.textContent='Opening…'; }
+    if(startFromModal.busy) return; startFromModal.busy=1; var go=$('#m-go'); if(go){ go.disabled=true; go.classList.add('busy'); }
     var id=newId(); try{ sessionStorage.setItem('sg-pending-'+id, txt) }catch(e){}
     location.href='/g/'+id+'/';
   }
@@ -420,12 +420,12 @@
     stage.addEventListener('keydown',function(e){ var n=e.target.closest('.gm-n'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(n.getAttribute('data-k')); } });
     document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
     $('#m-go').addEventListener('click',startFromModal);
-    $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); startFromModal(); } });
+    $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(INLINE?!e.shiftKey:(e.metaKey||e.ctrlKey))){ e.preventDefault(); startFromModal(); } });
     var box=$('#modal')||$('#design');
     box.addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); E('SearchGames step',{step:'starter'}); } if($('#modal')&&e.target===$('#modal')) $('#modal').close(); });
     if(INLINE){ if(consented()&&$('#m-consent')) $('#m-consent').hidden=true;
       var pr=null; try{ pr=new URLSearchParams(location.search).get('preset') }catch(e){}
       if(pr&&PRESETS[pr]){ $('#m-text').value=PRESETS[pr]; setTimeout(function(){ $('#m-text').focus(); $('#design').scrollIntoView({block:'start'}); },50); }
-      window.addEventListener('pageshow',function(){ startFromModal.busy=0; var go=$('#m-go'); if(go){ go.disabled=false; go.textContent='Design an experiment'; } }); }
+      window.addEventListener('pageshow',function(){ startFromModal.busy=0; var go=$('#m-go'); if(go){ go.disabled=false; go.classList.remove('busy'); } }); }
   } else bootBuild();
 })();
