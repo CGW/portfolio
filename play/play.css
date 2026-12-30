@@ -456,3 +456,7 @@ body[data-mode=home] #metrics{display:block;max-width:1208px;height:0;margin:8px
 .dz{padding-top:clamp(28px,4vw,46px)}
 .dz-h{font:600 clamp(32px,4vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 12px}
 @media (max-width:700px){.sgb-in{grid-template-columns:1fr}.sgb img{max-width:200px}}
+
+.sgb-sub{font:500 clamp(30px,3.6vw,44px)/1.15 var(--serif)!important;font-style:normal!important;letter-spacing:-.01em;color:#15171b!important;margin:0 0 22px!important;max-width:720px}
+.sgb-cov{display:flex;flex-direction:column;align-items:center;gap:14px}
+.sgb-amz img{height:52px;width:auto;box-shadow:none;border:1px solid var(--rule);border-radius:8px;background:#fff;display:block}
