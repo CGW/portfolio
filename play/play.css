@@ -414,3 +414,11 @@ body[data-mode=build] .stage{padding-bottom:60px}
 .dz-send:hover{transform:translateY(-1px)}.dz-send:focus-visible{outline:3px solid #1D9E75;outline-offset:2px}
 .dz-send:disabled,.dz-send.busy{opacity:.45;cursor:default}
 .dz-acts{margin-top:8px}
+
+.anchor{display:block;position:relative;top:-10px}
+.cs{max-width:1320px;margin:0 auto;padding:34px clamp(14px,4vw,56px) 70px;border-top:1px solid var(--rule)}
+.cs h2{font:600 30px/1.2 var(--serif);margin:0 0 6px}.cs>p{margin:0;color:#3a3e44}.cs>p a{color:#a6401f}
+.cs .door-parts{margin-top:22px;border-top:0;padding-top:0}
+.cs .door-part h3{font:600 24px/1.2 var(--serif);margin:4px 0 2px}
+html{scroll-behavior:smooth}
+.gx:has(+ .cs){padding-bottom:30px}
