@@ -29,7 +29,7 @@ body{background:#faf8f3;font-family:inherit;margin:0}.rv{max-width:1100px;margin
   function names(m,r){return ((m||{})[r]||[]).map(function(x){return x.name})}
   function load(){
     $('#msg').textContent='Loading…';
-    fetch('/api/builds',{headers:{'x-review-key':key}}).then(function(r){ if(r.status===401){ throw new Error('That key did not work.') } return r.json() }).then(function(j){
+    fetch('/api/builds/',{headers:{'x-review-key':key}}).then(function(r){ if(r.status===401){ throw new Error('That key did not work.') } return r.json() }).then(function(j){
       sessionStorage.setItem('sg-rk',key); $('#kf').hidden=true;
       if(!j.on){ $('#msg').textContent='Saving is not switched on yet: connect a Blob store to the portfolio project in Vercel.'; return; }
       data=j.builds; $('#msg').textContent=''; draw(j.total);
@@ -53,7 +53,7 @@ body{background:#faf8f3;font-family:inherit;margin:0}.rv{max-width:1100px;margin
     var s=ev.target.closest('[data-star]'); if(!s) return;
     var id=s.getAttribute('data-id'), v=s.getAttribute('data-star')==='1', b=data.filter(function(x){return x.id===id})[0];
     var nv=(b.star===v)?null:v;
-    fetch('/api/builds',{method:'POST',headers:{'content-type':'application/json','x-review-key':key},body:JSON.stringify({id:id,star:nv===null?false:nv})}).then(function(r){ if(r.ok){ b.star=nv===null?false:nv; draw(); } });
+    fetch('/api/builds/',{method:'POST',headers:{'content-type':'application/json','x-review-key':key},body:JSON.stringify({id:id,star:nv===null?false:nv})}).then(function(r){ if(r.ok){ b.star=nv===null?false:nv; draw(); } });
   });
   $('#kf').addEventListener('submit',function(e){ e.preventDefault(); key=$('#key').value.trim(); if(key) load(); });
   if(key) load();

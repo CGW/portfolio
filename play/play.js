@@ -81,7 +81,7 @@
   function newId(){ var a=new Uint8Array(8); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){return ('0'+x.toString(36)).slice(-2)}).join('').slice(0,16); }
   function saveBuild(){
     if(st.sample||!st.design||!st.buildId) return; cacheBuild();
-    fetch('/api/builds',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:st.buildId,consent:1,scenario:st.scenario,changes:st.changes||[],report:!!st.md,md:st.md||'',dives:st.diveCount||0,design:st.design})}).catch(function(){});
+    fetch('/api/builds/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:st.buildId,consent:1,scenario:st.scenario,changes:st.changes||[],report:!!st.md,md:st.md||'',dives:st.diveCount||0,design:st.design})}).catch(function(){});
   }
   function submit(text){
     text=(text||'').trim(); if(text.length<3) return;
@@ -359,7 +359,7 @@
     var cached=null; try{ cached=JSON.parse(localStorage.getItem('sgb:'+id)||'null') }catch(e){}
     if(cached&&cached.design){ show(cached); return; }
     stage.innerHTML='<header class="hero"><h1>Opening this design…</h1></header>';
-    fetch('/api/builds?id='+id).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ if(!j.build) throw 0; show(j.build); })
+    fetch('/api/builds/?id='+id).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ if(!j.build) throw 0; show(j.build); })
       .catch(function(){ stage.innerHTML='<header class="hero"><h1>This design isn\'t here</h1><p>It may have been made in another browser before designs were saved online.</p></header><p><a class="send big" href="/">Design your own search game</a></p>'; });
   }
   function show(b){ st.scenario=b.scenario; st.design=b.design; st.changes=b.changes||[]; st.md=b.md||''; render(true);
