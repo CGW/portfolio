@@ -5,7 +5,7 @@ export const config = { matcher: '/' };
 export default function middleware(request) {
   const host = (request.headers.get('host') || '').toLowerCase();
   if (host === 'searchgames.app' || host === 'www.searchgames.app') {
-    const url = new URL('/search-measurement/home/', request.url);
+    const url = new URL('/play/', request.url);
     return new Response(null, { headers: { 'x-middleware-rewrite': url.toString() } });
   }
 }

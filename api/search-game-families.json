@@ -1,0 +1,119 @@
+{
+ "relevance": {
+  "name": "Relevance",
+  "metrics": [
+   "Precision",
+   "Precision@K",
+   "Graded judgments",
+   "Contextual judgments",
+   "Semantic similarity"
+  ]
+ },
+ "retrieval": {
+  "name": "Retrieval and accuracy",
+  "metrics": [
+   "Recall",
+   "Recall@K",
+   "F1",
+   "Exact matches",
+   "False positives / negatives",
+   "Zero results"
+  ]
+ },
+ "ranking": {
+  "name": "Ranking",
+  "metrics": [
+   "First relevant rank",
+   "MRR",
+   "MAP",
+   "DCG",
+   "nDCG",
+   "Expected reciprocal rank"
+  ]
+ },
+ "depth": {
+  "name": "Depth",
+  "metrics": [
+   "Scroll depth",
+   "Visible results",
+   "Pagination",
+   "Click position",
+   "Download position",
+   "Successful rank"
+  ]
+ },
+ "breadth": {
+  "name": "Breadth",
+  "metrics": [
+   "Catalog coverage",
+   "Category coverage",
+   "Intra-list diversity",
+   "Unique design share",
+   "Novelty",
+   "Serendipity",
+   "Redundancy",
+   "Long-tail exposure",
+   "Popularity bias"
+  ]
+ },
+ "refinement": {
+  "name": "Refinement",
+  "metrics": [
+   "Facet adoption",
+   "Facet combinations",
+   "Facet removal",
+   "Query reformulation",
+   "Refinement success",
+   "Abandonment",
+   "Filtered zero results"
+  ]
+ },
+ "efficiency": {
+  "name": "Efficiency",
+  "metrics": [
+   "Time to first click",
+   "Time to success",
+   "Clicks to success",
+   "Queries to success",
+   "Interactions to success",
+   "Latency"
+  ]
+ },
+ "positive": {
+  "name": "Positive engagement",
+  "metrics": [
+   "CTR",
+   "Meaningful dwell",
+   "Saves and collections",
+   "Downloads",
+   "Repeat visits",
+   "Acceptance",
+   "Useful exploration"
+  ]
+ },
+ "negative": {
+  "name": "Negative engagement",
+  "metrics": [
+   "Exits",
+   "No-click searches",
+   "Rapid returns",
+   "Pogo-sticking",
+   "Repeated failures",
+   "Backtracking",
+   "Frustration clicks"
+  ]
+ },
+ "commercial": {
+  "name": "Commercial and longitudinal",
+  "metrics": [
+   "Search conversion",
+   "Cart rate",
+   "Revenue per search",
+   "Downloads per session",
+   "Subscription conversion",
+   "Retention",
+   "Satisfaction",
+   "Repeat discovery"
+  ]
+ }
+}
