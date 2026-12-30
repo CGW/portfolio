@@ -280,7 +280,7 @@ html.sm-xall .sg-gated:not(.on),html.sm-xall .sm-hide:not(.on),html.sm-xall .sm-
 .sm-wq .s-btn.on{outline:2px solid currentColor;font-weight:700}
 .sm-wa{display:none;margin-top:6px}
 .sm-whale.shown .sm-wa{display:block}
-.sm-whale.shown[data-ans="yes"]{border-color:#0f766e}.sm-whale.shown[data-ans="no"]{border-color:#b23c17}.sm-whale.shown[data-ans="edge"]{border-color:#b7791f;border-style:dashed}
+.sm-whale.shown[data-ans="yes"]{border-color:#0f766e}.sm-whale.shown[data-ans="no"]{border-color:#8a8f96}.sm-whale.shown[data-ans="edge"]{border-color:#b7791f;border-style:dashed}
 .js .sm-wwhy:not(.on){display:none}
 html.sm-xall .sm-wwhy{display:block}
 .sm-frame img,.sm-pv img,.sm-r2 img,.sm-pick img,.sm-map img{display:block;width:100%;height:auto;border-radius:8px}
