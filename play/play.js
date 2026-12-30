@@ -143,32 +143,43 @@
   function npdf(x,m,s){return Math.exp(-.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Math.PI))}
   function sec(t,html,id){return '<section class="sec"'+(id?' id="'+id+'"':'')+'><h3>'+t+'</h3><div>'+html+'</div></section>'}
   function wait(t){return '<p class="shimmer"><span></span><span></span><span></span></p><p class="cap">'+esc(t)+'</p>'}
-  function mlist(a,role){return (a||[]).map(function(x,i){var f=x.family&&D.families[x.family]; return '<div class="m"><button type="button" class="mlink big-m" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?' <span class="badge">new metric</span>':'')+
-    (x.definition?'<small>'+esc(x.definition)+'</small>':'')+(x.formula?'<code class="fx">'+esc(x.formula)+'</code>':'')+(x.analysis?'<small class="an"><b>Analysis</b> '+esc(x.analysis)+'</small>':'')+(x.why?'<small>'+esc(x.why)+(f?' <span class="fam">· '+esc(f.name)+'</span>':'')+'</small>':(f?'<small class="fam">'+esc(f.name)+'</small>':''))+'</div>'}).join('')}
+  function mlist(a,role){return '<div class="mcards">'+(a||[]).map(function(x,i){var f=x.family&&D.families[x.family]; return '<div class="m mc-'+role+'"'+(f?' style="--fc:'+f.col+'"':'')+'>'+(f?'<span class="mfam">'+esc(f.short)+'</span>':'')+'<button type="button" class="mlink big-m" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?' <span class="badge">new metric</span>':'')+
+    (x.definition?'<small>'+esc(x.definition)+'</small>':'')+(x.formula?'<code class="fx">'+esc(x.formula)+'</code>':'')+(x.analysis?'<small class="an"><b>Analysis</b> '+esc(x.analysis)+'</small>':'')+'</div>'}).join('')+'</div>'}
   function sections(d){
     if(!d) return ['Hypothesis','Experiment','Measurements','Plan','Iterations','Report'].map(function(t){return sec(t,'<p class="cap">Appears here once you describe your scenario.</p>')}).join('');
     var e=d.experiment||{}, m=d.measurements||{}, P=st.pending;
-    var experiment=sec('Experiment','<p class="big">'+esc(e.pattern)+'</p><p>'+esc(e.why)+'</p><p><b>Randomised by</b> '+esc(e.unit)+(e.audience?' · <b>Who</b> '+esc(e.audience):'')+'</p><div class="arms">'+(e.arms||[]).map(function(a){return '<div><b>'+esc(a.name)+'</b>'+esc(a.description)+'</div>'}).join('')+'</div>'+(e.quick_test?'<p class="cap">'+esc(e.quick_test)+'</p>':''),'experiment');
-    experiment=sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+experiment;
+    var arms=(e.arms||[]), nA=arms.length||2, split=Math.round(100/nA);
+    var experiment=sec('Experiment','<div class="abx">'+
+      '<p class="abx-h"><b>'+esc(e.pattern||'A/B test')+'</b><span>randomised by '+esc(e.unit||'user')+'</span>'+(e.audience?'<span>'+esc(e.audience)+'</span>':'')+'</p>'+
+      '<div class="abx-split" aria-hidden="true">'+arms.map(function(a,k){return '<i class="'+(k?'t':'c')+'" style="flex:1">'+String.fromCharCode(65+k)+' · '+split+'%</i>'}).join('')+'</div>'+
+      '<div class="abx-arms" style="grid-template-columns:repeat('+nA+',minmax(0,1fr))">'+arms.map(function(a,k){return '<div class="abx-arm '+(k?'t':'c')+'">'+wire(k)+'<b>'+esc(a.name)+'</b><p>'+esc(a.description)+'</p></div>'}).join('')+'</div>'+
+      (e.why?'<p class="cap">'+esc(e.why)+'</p>':'')+(e.quick?'<p class="abx-pilot"><b>Pilot</b> '+esc(e.quick)+'</p>':'')+'</div>');
+    experiment=sec('Hypothesis','<p class="hyp">'+esc(d.hypothesis)+'</p>')+experiment;
     var rest=sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary,'primary')+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary,'secondary')+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails,'guardrails')+'</div></div>'+(P.metrics?wait('Adding formulas and analysis methods…'):''));
     if(P.details||!d.size) return { top:experiment+sec('Size',(!P.details&&st.detailsFailed)?'<p>The plan didn\'t come back this time.</p><div class="acts"><button type="button" class="ghost" data-act="retry-details">Try again</button></div>':wait('Working out the sample size and plan…')), rest: rest };
     if(!st.size) st.size={p:d.size.baseline,d:d.size.mde,daily:d.size.daily};
     var an=d.analysis||{};
-    experiment+=sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
+    experiment+=sec('Size','<div class="sz sz2"><div class="kpi"><div><b id="k-n"></b><span>people per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
+        '<details class="adj"><summary>Adjust the assumptions</summary><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
         '<label>Baseline for the primary metric: <output id="o-p"></output></label><input type="range" id="r-p" min="0.005" max="0.6" step="0.005" value="'+st.size.p+'">'+
         '<label>Smallest change worth detecting: <output id="o-d"></output></label><input type="range" id="r-d" min="0.002" max="0.1" step="0.001" value="'+st.size.d+'">'+
-        '<label>Eligible per day: <output id="o-t"></output></label><input type="range" id="r-t" min="2" max="5.5" step="0.05" value="'+Math.log10(st.size.daily)+'">'+
-        '<div class="kpi"><div><b id="k-n"></b><span>per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
+        '<label>Eligible per day: <output id="o-t"></output></label><input type="range" id="r-t" min="2" max="5.5" step="0.05" value="'+Math.log10(st.size.daily)+'"></details>'+
         '<p class="cap">Two-proportion test, 95% confidence, 80% power. Grey: the difference if the change does nothing. Coral: the effect you want to catch; shaded, the chance you detect it.</p></div>');
     rest+=(P.methods?sec('Methods &amp; tools',wait('Choosing statistical methods, iterations and the report…')):'')+
-      ((an.checks||[]).length?sec('Methods &amp; tools',an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
-      sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
-      sec('Decision','<p>'+esc(d.decision)+'</p>')+
+      ((an.checks||[]).length?sec('Methods &amp; tools','<div class="cgrid">'+an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+'</div>'+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
+      sec('Plan','<ol class="tline">'+(d.plan||[]).map(function(p){return '<li><span class="dot"></span><b>'+esc(p.when)+'</b><p>'+esc(p.what)+'</p></li>'}).join('')+'</ol>')+
+      sec('Decision','<p class="rule"><span aria-hidden="true">✓</span>'+esc(d.decision)+'</p>')+
       ((d.questions||[]).length&&!st.sample?sec('Sharpen it',questions(d)):'')+
-      ((d.iterations||[]).length?sec('Iterations',(d.iterations||[]).map(function(i){return '<div class="it"><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join('')):'')+
+      ((d.iterations||[]).length?sec('Iterations','<div class="cgrid">'+(d.iterations||[]).map(function(i,k){return '<div class="it"><small>Next '+(k+1)+'</small><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join('')+'</div>'):'')+
       ((d.report||[]).length?sec('Report','<ol class="rep">'+(d.report||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol>'+(st.md?'':'<div class="acts"><button type="button" class="ghost" data-act="writeup">Write the full report</button></div>')):'')+
       (st.md?sec('Write-up','<div class="wu">'+md(st.md)+'</div><div class="acts"><button type="button" class="ghost" data-act="copy">Copy as Markdown</button><button type="button" class="ghost" data-act="download">Download .md</button><button type="button" class="ghost" data-act="print">Print or save as PDF</button></div><p class="cap" id="copied" aria-live="polite"></p>'):'');
     return {top:experiment, rest:rest};
+  }
+  function wire(k){
+    // A generic results page: grey rows; the treatment adds a highlighted band for the change being tested.
+    var rows='', y=k?58:40; for(var i=0;i<4;i++){ rows+='<rect x="12" y="'+(y+i*22)+'" width="22" height="16" rx="3" fill="#ece8de"/><rect x="40" y="'+(y+i*22+2)+'" width="'+(110-i*12)+'" height="5" rx="2.5" fill="#d9d4c8"/><rect x="40" y="'+(y+i*22+10)+'" width="'+(70-i*6)+'" height="4" rx="2" fill="#ece8de"/>'; }
+    var band=k?'<rect x="12" y="34" width="176" height="16" rx="8" fill="#FAECE7" stroke="#D85A30"/><rect x="18" y="39" width="30" height="6" rx="3" fill="#D85A30" opacity=".7"/><rect x="54" y="39" width="38" height="6" rx="3" fill="#D85A30" opacity=".7"/><rect x="98" y="39" width="26" height="6" rx="3" fill="#D85A30" opacity=".7"/>':'';
+    return '<svg class="wire" viewBox="0 0 200 '+(k?150:132)+'" aria-hidden="true"><rect x="1" y="1" width="198" height="'+(k?148:130)+'" rx="10" fill="#fff" stroke="#e4e0d6"/><rect x="12" y="12" width="176" height="14" rx="7" fill="#f3f0e9"/>'+band+rows+'</svg>';
   }
   function drawSize(){
     var rp=$('#r-p'); if(!rp) return;
