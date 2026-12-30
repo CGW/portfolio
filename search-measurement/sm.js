@@ -188,7 +188,7 @@
           out+='<li>'+A[1]+': YES on '+ya+' of '+na+'. '+B[1]+': YES on '+yb+' of '+nb+'.</li>';
         }
         out+='</ul>';
-        out+= best&&best.g>0 ? '<p>Of the three, your YES followed <b>'+best.hi.toLowerCase()+'</b> most closely. Four photos are far too few to say this about you in general; it is a prompt to think, not a finding.</p>'
+        out+= best&&best.g>0 ? '<p>Of the three, your YES followed <b>'+best.hi.toLowerCase()+'</b> most closely. Eight photos are far too few to say this about you in general; it is a prompt to think, not a finding.</p>'
                              : '<p>None of the three questions separated your YES from your NO in this small set.</p>';
         out+='<p>That was my problem in 2015: people agreed on the answer more often than on the reason. Below is a simulated panel that shows how I measured it.</p>';
         fin.innerHTML=out; fin.hidden=false; E('Game step',{game:'authenticity',step:'photo survey done'});
