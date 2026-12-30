@@ -4,6 +4,7 @@
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
   function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var BASE=(function(){var s=document.querySelector('script[src*="glossary.js"]');return s?s.src.replace(/glossary\.js.*$/,''):'/search-measurement/'})(), LIDX='';
   /* ---------- families map ---------- */
   var gd=$('#gm-data');
   if(gd){
@@ -19,7 +20,7 @@
       panel.innerHTML='<p class="gm-pk" style="--c:'+f.col+'">'+esc(f.name)+'</p><p class="gm-pq">'+esc(f.q)+'</p>'+
         '<p class="gm-ph">Metrics</p><p>'+f.metrics.map(function(m,i){return '<a class="gm-met" href="#'+f.ids[i]+'" style="--c:'+f.col+'">'+esc(m)+'</a>'}).join(' ')+'</p>'+
         '<p class="gm-ph">Measured together with</p><p>'+links+'</p>'+
-        '<p class="gm-ph">Studies</p><p class="s-cap">'+(f.studies.length?f.studies.map(function(s){return '<a href="/search-measurement/'+s[2]+'/">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet. This family is for questions the studies haven\'t reached.')+'</p>'+
+        '<p class="gm-ph">Studies</p><p class="s-cap">'+(f.studies.length?f.studies.map(function(s){return '<a href="'+BASE+s[2]+'/'+LIDX+'">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet. This family is for questions the studies haven\'t reached.')+'</p>'+
         '<p><a href="#'+k+'">Read the '+esc(f.name.toLowerCase())+' definitions ↓</a></p>';
       $$('.gm-chip',panel).forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-k'))})});
     }
