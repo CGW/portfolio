@@ -1,11 +1,11 @@
 // SearchGames experiment builder backend (Vercel Node function).
-// Haiku designs and refines; Sonnet writes the final report only.
+// Haiku designs, refines and writes the report (the earlier Sonnet model was retired upstream).
 // Limits: 600-char scenario, 40 calls per IP per hour (6 write-ups), per-instance daily cap. Nothing is stored.
 // Env: ANTHROPIC_API_KEY (required); optional SEARCH_GAME_FAST_MODEL, SEARCH_GAME_WRITE_MODEL, SEARCH_GAME_DAILY_CAP.
 const { guard, body, claude, json } = require('./_lib');
 const FAMILIES = require('./search-game-families.json'); // {key: {name, metrics: [..]}}
 const FAST = process.env.SEARCH_GAME_FAST_MODEL || 'claude-haiku-4-5';
-const WRITE = process.env.SEARCH_GAME_WRITE_MODEL || 'claude-sonnet-4-5';
+const WRITE = process.env.SEARCH_GAME_WRITE_MODEL || 'claude-haiku-4-5';
 // max tokens raised for the richer design
 const DAILY = +(process.env.SEARCH_GAME_DAILY_CAP || 400);
 const KEYS = Object.keys(FAMILIES);

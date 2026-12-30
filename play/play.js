@@ -336,10 +336,14 @@
     if(a==='open-modal'){ openModal(); return; }
     if(a==='close-modal'){ $('#modal').close(); return; }
     if(a==='retry-details'){ st.detailsFailed=0; loadDetails(); render(); return; }
-    if(a==='writeup'){ if(!st.design||st.pending.details||st.pending.methods) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
-      if(st.busy) return; setBusy(true); var w=say('ai','<p><span class="dots"><span></span><span></span><span></span></span> Writing the report with Claude Sonnet…</p>');
-      api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); saveBuild(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
-        .catch(function(e){ w.innerHTML='<p class="who">SearchGames</p>'+failMsg(e); }).then(function(){ setBusy(false); }); return; }
+    if(a==='writeup'){ var box=b.closest('.acts')||b.parentNode;
+      function inl(h){ if(box){ box.innerHTML='<p class="cap wu-wait">'+h+'</p>'; } }
+      if(!st.design) return;
+      if(st.pending.details||st.pending.methods){ inl('The plan is still being filled in. The report button will work as soon as it finishes.'); setTimeout(function(){ render(); }, 4000); return; }
+      if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
+      if(st.busy) return; setBusy(true); inl('<span class="dots"><span></span><span></span><span></span></span> Writing the full report. This takes about a minute.');
+      api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ st.md=j.markdown; render(); saveBuild(); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
+        .catch(function(e){ inl('The report couldn\'t be written just now. <button type="button" class="ghost" data-act="writeup">Try again</button>'); }).then(function(){ setBusy(false); }); return; }
     if(a==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(st.md):Promise.reject()).then(function(){$('#copied').textContent='Copied.'}).catch(function(){$('#copied').textContent='Copy blocked here: select the text instead.'}); E('SearchGames action',{action:'copy'}); return; }
     if(a==='download'){ try{var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([st.md],{type:'text/markdown'}));l.download=(st.design.title||'search-experiment').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md';document.body.appendChild(l);l.click();l.remove()}catch(x){$('#copied').textContent='Download blocked here: use Copy instead.'} E('SearchGames action',{action:'download'}); return; }
     if(a==='print'){ window.print(); return; }
@@ -391,6 +395,8 @@
   function startFromModal(){
     var txt=$('#m-text').value.trim(), cb=$('#m-consent-box');
     if(txt.length<12){ $('#m-err').textContent='Tell it a little more: what product, and what do you want to find out?'; return; }
+    var norm=function(x){return String(x||'').replace(/\s+/g,' ').replace(/[’']/g,"'").trim().toLowerCase()};
+    if(norm(txt)===norm($('#m-text').defaultValue)){ location.href='/g/preset/'; return; }  // the starter question has a saved design: no credits spent
     if(cb && !consented()){ if(!cb.checked){ $('#m-consent').classList.add('need'); cb.focus(); return; } try{localStorage.setItem('sg-consent','1')}catch(e){} }
     if(used()>=LIMIT){ $('#m-err').textContent='You\'ve reached this visit\'s limit for live designs.'; return; }
     if(startFromModal.busy) return; startFromModal.busy=1; var go=$('#m-go'); if(go){ go.disabled=true; go.classList.add('busy'); }
@@ -402,6 +408,9 @@
   function bootBuild(){
     var m=location.pathname.match(/\/g\/([a-z0-9]+)\/?$/), id=m&&m[1];
     if(!id){ location.replace('/play/'); return; }
+    if(id==='preset'){ stage.innerHTML='<header class="hero"><h1>Opening this design…</h1></header>';
+      fetch('/play/preset.json').then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(b){ show(b); st.buildId=null; })
+        .catch(function(){ location.replace('/play/#design'); }); return; }
     if(id==='example'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; render(true);
       say('ai','<p>A finished example. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives).</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><a class="chip" href="/play/">Design your own search game</a></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
     st.buildId=id; st.changes=[]; st.diveCount=0;
