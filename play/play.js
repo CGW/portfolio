@@ -441,5 +441,32 @@
       var pr=null; try{ pr=new URLSearchParams(location.search).get('preset') }catch(e){}
       if(pr&&PRESETS[pr]){ $('#m-text').value=PRESETS[pr]; setTimeout(function(){ $('#m-text').focus(); $('#design').scrollIntoView({block:'start'}); },50); }
       window.addEventListener('pageshow',function(){ startFromModal.busy=0; var go=$('#m-go'); if(go){ go.disabled=false; go.classList.remove('busy'); } }); }
-  } else bootBuild();
+  } else { bootBuild(); refineUI(); }
+
+  /* ---------- refine sheet (results pages) ---------- */
+  function refineUI(){
+    var btn=document.createElement('button'); btn.type='button'; btn.className='rf-btn'; btn.textContent='Refine this experiment';
+    var sh=document.createElement('div'); sh.className='rf-sheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','false'); sh.setAttribute('aria-labelledby','rf-h');
+    sh.innerHTML='<div class="rf-in"><button type="button" class="rf-x" aria-label="Close">×</button><h2 id="rf-h" class="rf-h">Refine this experiment</h2>'+
+      '<p class="rf-k">Original prompt</p><p class="rf-orig"></p><div class="rf-prev"></div>'+
+      '<label class="rf-k" for="rf-t">What should change?</label><textarea id="rf-t" rows="3" maxlength="400" placeholder="e.g. Measure satisfaction with a survey instead of retention, and keep the test to two weeks."></textarea>'+
+      '<p class="rf-msg cap" aria-live="polite"></p><div class="rf-row"><button type="button" class="send big rf-go">Refine</button></div></div>';
+    document.body.appendChild(btn); document.body.appendChild(sh);
+    var t=sh.querySelector('#rf-t'), msg=sh.querySelector('.rf-msg');
+    function open(){ sh.querySelector('.rf-orig').textContent=st.scenario||'';
+      var ch=st.changes||[]; sh.querySelector('.rf-prev').innerHTML=ch.length?'<p class="rf-k">Refinements so far</p><ol>'+ch.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ol>':'';
+      msg.textContent=''; sh.classList.add('open'); btn.setAttribute('aria-expanded','true'); setTimeout(function(){ t.focus() },250); E('SearchGames step',{step:'refine-open'}); }
+    function close(){ sh.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.focus(); }
+    btn.addEventListener('click',function(){ sh.classList.contains('open')?close():open() });
+    sh.querySelector('.rf-x').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sh.classList.contains('open')) close(); });
+    t.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); go(); } });
+    sh.querySelector('.rf-go').addEventListener('click',go);
+    function go(){ var v=t.value.trim();
+      if(v.length<3){ msg.textContent='Say what should change.'; return; }
+      if(!st.design||st.busy){ msg.textContent='The design is still loading. Try again in a moment.'; return; }
+      if(st.sample){ msg.innerHTML='This is the written example, so it can\'t be changed. <a href="/play/#design">Design your own</a>.'; return; }
+      if(!st.buildId){ st.buildId=newId(); try{ history.replaceState(null,'','/g/'+st.buildId+'/') }catch(e){} }
+      t.value=''; close(); window.scrollTo({top:0,behavior:'smooth'}); submit(v); }
+  }
 })();
