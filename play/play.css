@@ -423,3 +423,8 @@ body[data-mode=build] .stage{padding-bottom:60px}
 html{scroll-behavior:smooth}
 .gx:has(+ .cs){padding-bottom:30px}
 body[data-mode=home] #metrics{display:block;max-width:1208px;height:0;margin:8px auto 0;border-top:1px solid var(--rule);top:0}
+
+.cs.s{background:transparent;font:16px/1.5 var(--sans)}
+.cs.s .sm-grp{margin:22px 0 8px}
+.cs.s>p a{color:#a6401f}
+.stage.home .gm-wrap{background:transparent;border:0;padding:0;border-radius:0}
