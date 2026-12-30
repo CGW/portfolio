@@ -79,7 +79,7 @@ function cleanDetails(d) {
   const s = d.size || {}; d.size = { baseline: Math.min(0.95, Math.max(0.005, +s.baseline || 0.2)), mde: Math.min(0.2, Math.max(0.005, +s.mde || 0.02)), daily: Math.max(10, +s.daily || 5000), note: String(s.note || '') };
   const an = d.analysis || {}; d.analysis = { checks: (an.checks || []).slice(0, 8), quick_test: String(an.quick_test || ''), tools: (an.tools || []).slice(0, 6).map(String) };
   ['plan', 'iterations', 'report', 'questions'].forEach(k => { d[k] = (d[k] || []).slice(0, k === 'report' ? 7 : 5) });
-  return d;
+  return { size: d.size, analysis: d.analysis, plan: d.plan, iterations: d.iterations, report: d.report, questions: d.questions, decision: String(d.decision || '') };
 }
 
 module.exports = async (req, res) => {

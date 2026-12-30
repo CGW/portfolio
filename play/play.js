@@ -38,6 +38,11 @@
   }
   function setBusy(on){ st.busy=on; send.disabled=on; }
 
+  function loadDetails(){
+    var core=st.core, getD=function(){ return api('details',{design:core}).then(function(r){ var x=r.details||{}; ['size','analysis','plan','iterations','report','questions','decision'].forEach(function(k){ if(x[k]!=null) st.design[k]=x[k]; }); if(!st.design.size) throw 0; }); };
+    st.pending.details=1;
+    return getD().catch(getD).catch(function(){ st.detailsFailed=1; }).then(function(){ delete st.pending.details; render(); });
+  }
   // Sequential build: the core (test, hypothesis, metrics, links) first, then metric details and the plan in parallel.
   function build(instruction){
     if(st.busy) return;
@@ -50,7 +55,8 @@
       E('SearchGames step',{step:instruction?'refine':'design',mode:'live'});
       var core=JSON.parse(JSON.stringify(j.design));
       var pm=api('metrics',{design:core}).then(function(r){ st.design.measurements=merge(st.design.measurements, r.measurements); }).catch(function(){}).then(function(){ delete st.pending.metrics; render(); });
-      var pd=api('details',{design:core}).then(function(r){ Object.assign(st.design, r.details); }).catch(function(){}).then(function(){ delete st.pending.details; render(); });
+      st.core=core; st.detailsFailed=0;
+      var pd=loadDetails();
       return Promise.all([pm,pd]).then(function(){
         var q=questions(st.design);
         say('ai','<p>The full design is ready.</p>'+q+'<p class="cap">Click any circle or metric to go deeper, tell me what to change, or ask for the report.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button></div>');
@@ -123,12 +129,12 @@
   function mlist(a,role){return (a||[]).map(function(x,i){var f=x.family&&D.families[x.family]; return '<div class="m"><button type="button" class="mlink big-m" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?' <span class="badge">new metric</span>':'')+
     (x.definition?'<small>'+esc(x.definition)+'</small>':'')+(x.formula?'<code class="fx">'+esc(x.formula)+'</code>':'')+(x.analysis?'<small class="an"><b>Analysis</b> '+esc(x.analysis)+'</small>':'')+(x.why?'<small>'+esc(x.why)+(f?' <span class="fam">· '+esc(f.name)+'</span>':'')+'</small>':(f?'<small class="fam">'+esc(f.name)+'</small>':''))+'</div>'}).join('')}
   function sections(d){
-    if(!d) return ['Experiment','Hypothesis','Measurements','Plan','Iterations','Report'].map(function(t){return sec(t,'<p class="cap">Appears here once you describe your scenario.</p>')}).join('');
+    if(!d) return ['Hypothesis','Experiment','Measurements','Plan','Iterations','Report'].map(function(t){return sec(t,'<p class="cap">Appears here once you describe your scenario.</p>')}).join('');
     var e=d.experiment||{}, m=d.measurements||{}, P=st.pending;
     var experiment=sec('Experiment','<p class="big">'+esc(e.pattern)+'</p><p>'+esc(e.why)+'</p><p><b>Randomised by</b> '+esc(e.unit)+(e.audience?' · <b>Who</b> '+esc(e.audience):'')+'</p><div class="arms">'+(e.arms||[]).map(function(a){return '<div><b>'+esc(a.name)+'</b>'+esc(a.description)+'</div>'}).join('')+'</div>'+(e.quick_test?'<p class="cap">'+esc(e.quick_test)+'</p>':''),'experiment');
-    var rest=sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+
-      sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary,'primary')+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary,'secondary')+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails,'guardrails')+'</div></div>'+(P.metrics?wait('Adding formulas and analysis methods…'):''));
-    if(P.details||!d.size) return { top:experiment, rest: rest+sec('Size and plan',wait('Working out size, plan, checks and iterations…')) };
+    experiment=sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+experiment;
+    var rest=sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary,'primary')+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary,'secondary')+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails,'guardrails')+'</div></div>'+(P.metrics?wait('Adding formulas and analysis methods…'):''));
+    if(P.details||!d.size) return { top:experiment, rest: rest+sec('Size and plan',(!P.details&&st.detailsFailed)?'<p>The plan didn\'t come back this time.</p><div class="acts"><button type="button" class="ghost" data-act="retry-details">Try again</button></div>':wait('Working out size, plan, checks and iterations…')) };
     if(!st.size) st.size={p:d.size.baseline,d:d.size.mde,daily:d.size.daily};
     var an=d.analysis||{};
     rest+=sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
@@ -165,7 +171,7 @@
 
   /* ---------- render ---------- */
   function render(animate){
-    var d=st.design, s=sections(d), badge=st.sample?' <span class="badge">Example · pre-written</span>':(d?' <span class="badge">Designed with Claude</span>':'');
+    var d=st.design, s=sections(d), badge=st.sample?' <span class="badge">Example · pre-written</span>':'';
     stage.className='stage'+(d||st.loading?'':' empty');
     if(st.loading && !d){
       stage.innerHTML='<header class="hero"><h1>Designing…</h1><p>'+esc(st.scenario)+'</p></header><div class="chart">'+chartLoading()+legend(null)+'</div>'+s;
@@ -277,6 +283,7 @@
     if(a==='sample'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; say('me','<p>'+esc(S.scenario)+'</p>'); render(true);
       say('ai','<p>This is the finished example, written for the page. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives), ask for the report, or start your own design.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><button type="button" class="chip" data-act="new">Start a new design</button></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
     if(a==='new'){ st=fresh(); log.innerHTML=''; closeDrawer(); intro(); render(); ta.focus(); return; }
+    if(a==='retry-details'){ st.detailsFailed=0; loadDetails(); render(); return; }
     if(a==='writeup'){ if(!st.design||st.pending.details) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
       if(st.busy) return; setBusy(true); var w=say('ai','<p><span class="dots"><span></span><span></span><span></span></span> Writing the report with Claude Sonnet…</p>');
       api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
