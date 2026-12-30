@@ -2,6 +2,23 @@
 (function(){
   function $(s,r){return (r||document).querySelector(s)}
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  /* ---------- everything expanded by default; reader can switch back to predict-first ---------- */
+  (function(){
+    var root=document.documentElement, main=$('main'); if(!main) return;
+    function set(on){
+      root.classList.toggle('sm-xall',on);
+      $$('details').forEach(function(d){d.open=on});
+      if(btn){btn.setAttribute('aria-pressed',on?'true':'false');
+        btn.textContent=on?'Showing all results · switch to predict first':'Predict first · show all results';}
+    }
+    var gated=$$('.sg-gated,.sm-hide,.sm-why').length>0, btn=null;
+    if(!gated){$$('details').forEach(function(d){d.open=true}); return;}
+    var bar=document.createElement('div'); bar.className='sm-openbar s-w';
+    btn=document.createElement('button'); btn.type='button'; btn.className='s-btn'; bar.appendChild(btn);
+    var head=$('.s-head',main); main.insertBefore(bar, head?head.nextSibling:main.firstChild);
+    btn.addEventListener('click',function(){set(!root.classList.contains('sm-xall'))});
+    set(true);
+  })();
   function pct(v){return v==null?'No responses':(100*v).toFixed(1)+'%'}
 
   /* ---------- charts: hover, touch and arrow keys move a cursor; values go to a live line below ---------- */
@@ -112,6 +129,59 @@
   var ad=$('#auth-data');
   if(ad){
     var D=JSON.parse(ad.textContent);
+    // photo survey: visitor's own answers only, kept in memory on this page
+    (function(){
+      var box=$('#photos'); if(!box||!D.photos) return;
+      var P=D.photos, L=D.dimlabels, q=$('.sg-psq',box), img=$('.sg-psi',box), cap=$('.sg-pscap',box),
+          res=$('.sg-psr',box), prog=$('.sg-psp',box), fin=$('.sg-psdone',box), dimEls=$$('.sg-psd',box), k, ans;
+      function lab(v){for(var d=0;d<L.length;d++){for(var j=0;j<2;j++){if(L[d][j][0]===v)return L[d][j][1]}}return v}
+      function begin(){k=0; ans=[]; fin.hidden=true; q.hidden=false; show()}
+      function show(){
+        var p=P[k]; ans[k]={a:null,d:[null,null,null]};
+        img.src=p.src; img.alt=p.alt; cap.textContent=p.prov; res.hidden=true; res.innerHTML='';
+        $$('button',box).forEach(function(b){b.classList.remove('on'); b.setAttribute('aria-pressed','false'); b.disabled=false});
+        dimEls.forEach(function(e){e.hidden=true});
+        prog.textContent='Photo '+(k+1)+' of '+P.length+'.';
+      }
+      function check(){
+        var r=ans[k]; if(!r.a) return;
+        dimEls.forEach(function(e){e.hidden=false});
+        if(r.d.some(function(x){return x===null})) return;
+        var p=P[k], rows='';
+        for(var d=0;d<3;d++){var same=r.d[d]===p.mine[d];
+          rows+='<li>'+lab(r.d[d])+' (you) · '+lab(p.mine[d])+' (me)'+(same?' ✓':'')+'</li>'}
+        res.innerHTML='<p class="s-take">My reading, which is a judgment, not a fact</p><ul>'+rows+'</ul><p>'+p.why+'</p>'+
+          '<p><button type="button" class="s-btn sg-psnext">'+(k+1<P.length?'Next photo':'See what your answers say')+'</button></p>';
+        res.hidden=false;
+        $('.sg-psnext',res).addEventListener('click',function(){k++; if(k<P.length) show(); else summary()});
+      }
+      $$('.sg-psa button',box).forEach(function(b){b.addEventListener('click',function(){
+        $$('.sg-psa button',box).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+        b.classList.add('on'); b.setAttribute('aria-pressed','true'); ans[k].a=b.getAttribute('data-a'); check()})});
+      dimEls.forEach(function(e){var d=+e.getAttribute('data-dim');
+        $$('button',e).forEach(function(b){b.addEventListener('click',function(){
+          $$('button',e).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+          b.classList.add('on'); b.setAttribute('aria-pressed','true'); ans[k].d[d]=b.getAttribute('data-d'); check()})})});
+      function summary(){
+        q.hidden=true;
+        var answered=ans.filter(function(r){return r.a==='YES'||r.a==='NO'}), yes=answered.filter(function(r){return r.a==='YES'}).length;
+        var out='<p class="s-take">What your answers say</p><p>You said YES to '+yes+' of '+answered.length+' photos you answered'+(answered.length<P.length?' (you skipped '+(P.length-answered.length)+')':'')+'.</p><ul>';
+        var best=null;
+        for(var d=0;d<3;d++){
+          var A=L[d][0], B=L[d][1], ya=0,na=0,yb=0,nb=0;
+          answered.forEach(function(r){if(r.d[d]===A[0]){na++; if(r.a==='YES')ya++} else {nb++; if(r.a==='YES')yb++}});
+          var gap=(na&&nb)?Math.abs(ya/na-yb/nb):0; if(na&&nb&&(!best||gap>best.g)) best={g:gap,d:d,hi:(ya/na>yb/nb?A[1]:B[1])};
+          out+='<li>'+A[1]+': YES on '+ya+' of '+na+'. '+B[1]+': YES on '+yb+' of '+nb+'.</li>';
+        }
+        out+='</ul>';
+        out+= best&&best.g>0 ? '<p>Of the three, your YES followed <b>'+best.hi.toLowerCase()+'</b> most closely. Eight photos are far too few to say this about you in general; it is a prompt to think, not a finding.</p>'
+                             : '<p>None of the three questions separated your YES from your NO in this small set.</p>';
+        out+='<p>That was my problem in 2015: people agreed on the answer more often than on the reason. Below is a simulated panel that shows how I measured it.</p>';
+        fin.innerHTML=out; fin.hidden=false;
+      }
+      $('#sg-psreset').addEventListener('click',begin);
+      begin();
+    })();
     // try the task
     var frame=$('.sm-frame'), after=$('.sm-after'), prog=$('.sm-prog'), done=$('.sm-done'), full=$('#sm-full'), ansBox=$('.sm-ans');
     var list, i, mine;
