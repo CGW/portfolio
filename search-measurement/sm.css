@@ -294,3 +294,7 @@ html.sm-xall .sm-wwhy{display:block}
 .sgh-n{font:600 12px var(--s-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--s-accent)}
 .sgh-card b{font:600 18px/1.3 var(--s-serif)}
 .sgh-ev{font:13px var(--s-sans);color:var(--s-soft)}
+
+/* panel left of the map on desktop */
+@media (min-width:761px){.gm-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.gm-panel{order:-1}}
+.s-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

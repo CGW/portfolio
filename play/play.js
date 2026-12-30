@@ -325,8 +325,8 @@
   function cta(){ return ''; }
   function renderHome(){
     stage.className='stage home';
-    stage.innerHTML='<header class="hero hh"><p>Investigations of how humans search and how machines measure success.</p></header>'+
-      '<p class="cap">Ten families of search metrics. For each metric: its unit, what it divides by, the window, what it leaves out, a small worked example and one way it gets misread.</p>'+
+    stage.innerHTML='<h1 class="s-vh">SearchGames</h1>'+
+
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
     if(!$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
     var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
@@ -335,8 +335,9 @@
       n.querySelector('.gm-num').style.fill='#2a2d33'; $$('.gm-m',n).forEach(function(m){m.setAttribute('fill',C(k))}); });
     $$('.gm-e',svg).forEach(function(e){ e.style.setProperty('--c',C(e.getAttribute('data-a'))); });
     requestAnimationFrame(function(){ svg.classList.add('gm-in'); });
+    pick('relevance',1);
   }
-  function pick(k){
+  function pick(k,auto){
     var M=D.map, f=M[k], svg=$('.gm-svg'), panel=$('#gm-panel'); if(!f) return;
     svg.classList.add('gm-focus');
     $$('.gm-n',svg).forEach(function(n){var kk=n.getAttribute('data-k'); n.classList.toggle('on',kk===k); n.classList.toggle('near',f.links.some(function(l){return l[0]===kk}))});
@@ -347,7 +348,7 @@
       '<p class="gm-ph">Metrics · click one for its deep dive</p><p>'+f.metrics.map(function(m){return '<button type="button" class="gm-met" data-gloss="'+esc(m.toLowerCase())+'" style="--c:'+fc+'">'+esc(m)+'</button>'}).join(' ')+'</p>'+
       '<p class="gm-ph">Measured together with</p><p>'+links+'</p>'+
       '<p class="gm-ph">Studies</p><p class="cap studies">'+(f.studies.length?f.studies.map(function(s){return '<a href="/search-measurement/'+s[2]+'/">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet.')+'</p>'+cta();
-    E('SearchGames family',{family:f.name});
+    if(!auto) E('SearchGames family',{family:f.name});
   }
   function openModal(){
     var m=$('#modal'); $('#m-text').value=$('#m-text').value||''; if(consented()) $('#m-consent').hidden=true;
