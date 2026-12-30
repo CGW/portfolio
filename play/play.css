@@ -264,3 +264,35 @@ body[data-mode=home] .stage{max-width:1320px;padding-bottom:20px}
 .gx .sm-mcx b,.gx .sm-mcw b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .gx details.s-d{border-top:1px solid var(--rule)}
 .gx details.s-d>summary{cursor:pointer;padding:12px 0;font:600 15px var(--sans)}
+
+/* ---- v10: report layout with a left contents menu (design pages) ---- */
+.stage.rep{display:grid;grid-template-columns:minmax(0,275px) minmax(0,1fr);gap:52px;max-width:1280px;align-items:start}
+.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-bottom:20px}
+.toc .hero{margin:0 0 18px}
+.toc .hero .kicker{font-size:12px;margin-bottom:8px}
+.toc .hero h1{font:600 21px/1.3 var(--serif);margin:0;letter-spacing:0}
+.toc-nav{display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+.toc-nav a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid transparent;color:#5f646c;text-decoration:none;font-size:14.5px;line-height:1.3;transition:color .15s,border-color .15s}
+.toc-nav a:hover{color:#15171b}
+.toc-nav a.on{color:#15171b;border-left-color:#1D9E75;font-weight:600}
+.rep-main{min-width:0}
+.rep-main .sec{scroll-margin-top:20px}
+.rep-main .sec:first-child{margin-top:0}
+@media (max-width:979px){
+  .stage.rep{grid-template-columns:1fr;gap:0}
+  .toc{position:sticky;top:0;z-index:15;max-height:none;overflow:visible;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);margin:0 -14px;padding:10px 14px 0}
+  .toc .hero h1{font-size:22px}
+  .toc-nav{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid var(--rule);scrollbar-width:none;gap:4px}
+  .toc-nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:8px 10px;margin:0 0 -1px}
+  .toc-nav a.on{border-bottom-color:#1D9E75}
+  .rep-main .sec{scroll-margin-top:130px}
+}
+@media print{.toc{position:static}.toc-nav{display:none}.stage.rep{display:block}}
+.toc,.toc-in,.toc-nav{min-width:0;max-width:100%}
+@media (max-width:979px){.toc{max-width:none;width:auto}}
+@media (max-width:979px){
+  .toc,.toc-in{display:contents}
+  .toc .hero{margin:0 0 10px}
+  .toc-nav{position:sticky;top:0;z-index:15;background:rgba(250,248,243,.97);backdrop-filter:blur(6px);margin:0 -14px 14px;padding:0 14px}
+  .rep-main .sec{scroll-margin-top:60px}
+}

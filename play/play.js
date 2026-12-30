@@ -196,9 +196,25 @@
       stage.innerHTML='<header class="hero"><h1>Designing…</h1><p>'+esc(st.scenario)+'</p></header><div class="chart">'+chartLoading()+legend(null)+'</div>'+s;
       return;
     }
-    stage.innerHTML='<header class="hero"><p class="kicker">'+esc(d?d.title:'Search experiment')+badge+'</p><h1>'+esc(d?(d.question||d.title):'Design a search experiment')+'</h1></header>'+
-      (typeof s==='string'?'':s.top)+'<p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart'+(st.loading?' busy':'')+'">'+(st.loading?chartLoading():chart(d,animate))+legend(d)+'</div>'+(typeof s==='string'?s:s.rest);
+    var head='<p class="kicker">'+esc(d?d.title:'Search experiment')+badge+'</p><h1>'+esc(d?(d.question||d.title):'Design a search experiment')+'</h1>';
+    var body=(typeof s==='string'?'':s.top)+'<section class="sec map-sec" data-toc="Measurement map"><p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart'+(st.loading?' busy':'')+'">'+(st.loading?chartLoading():chart(d,animate))+legend(d)+'</div></section>'+(typeof s==='string'?s:s.rest);
+    if(MODE==='build' && d){
+      stage.className='stage rep';
+      stage.innerHTML='<aside class="toc" aria-label="Report contents"><div class="toc-in"><header class="hero">'+head+'</header><nav class="toc-nav" id="toc-nav"></nav></div></aside><div class="rep-main">'+body+'</div>';
+      buildToc();
+    } else stage.innerHTML='<header class="hero">'+head+'</header>'+body;
     if(d && !st.pending.details) drawSize();
+  }
+  var tocObs=null;
+  function slug(s){return 'r-'+String(s).toLowerCase().replace(/&amp;/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function buildToc(){
+    var nav=$('#toc-nav'); if(!nav) return; var secs=$$('.rep-main .sec'), seen={};
+    nav.innerHTML=secs.map(function(s){ var h=s.querySelector('h3'), label=s.getAttribute('data-toc')||(h?h.textContent:''); if(!label) return '';
+      var id=slug(label); if(seen[id]) id+='-'+(seen[id]++); else seen[id]=1; s.id=id; return '<a href="#'+id+'" data-id="'+id+'">'+esc(label)+'</a>'; }).join('');
+    if(tocObs) tocObs.disconnect();
+    if(!('IntersectionObserver' in window)) return;
+    tocObs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('#toc-nav a').forEach(function(a){ var on=a.getAttribute('data-id')===e.target.id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); if(on&&a.scrollIntoView&&window.innerWidth<980) a.parentNode.scrollLeft=a.offsetLeft-20; }); } }); },{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ tocObs.observe(s); });
   }
   function hl(k){
     var c=$('.chart'); if(!c) return;
