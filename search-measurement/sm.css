@@ -343,3 +343,18 @@ html.sg-allopen{overflow:hidden}
 .sg-allh{font:600 28px/1.2 var(--s-serif);margin:6px 0 2px}
 .sg-allnav .sm-ea.sg-cur{border-color:var(--s-ink);box-shadow:0 0 0 1px var(--s-ink)}
 .sg-allnav .sm-grp{margin-top:10px}
+
+/* screenshot cards for Search Games */
+.pc-part{margin:28px 0 8px}.pc-h{font:400 30px/1.15 var(--serif,Georgia,serif);margin:0 0 2px;letter-spacing:-.01em}
+.pc-h span{display:block;font:700 12px/1.4 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#6b7079;margin-bottom:6px}
+.pc-q{margin:0 0 16px;color:#5f646c;font-style:italic}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.pc{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:#FFFDF7;border:1px solid #DED9CC;border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 10px 30px #11151B12;text-decoration:none}
+.pc-cur{outline:2px solid #15171b;outline-offset:2px}
+.pc-art{display:block;aspect-ratio:16/9;background:#EFEBE1;border-bottom:1px solid #DED9CC;overflow:hidden}.pc-art img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-b{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
+.pc-m{font:700 11.5px/1.4 var(--sans,system-ui,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#5E6672}
+.pc-t{font:400 24px/1.15 var(--serif,Georgia,serif);letter-spacing:-.01em;color:#11151B}
+.pc-p{color:#48525F;font-size:16px;line-height:1.5}
+.pc-go{color:#1F35C7;font:650 14.5px var(--sans,system-ui,sans-serif);margin-top:2px}.pc-cur .pc-go{color:#5f646c}

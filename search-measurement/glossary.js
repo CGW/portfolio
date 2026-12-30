@@ -4,7 +4,7 @@
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
   function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var BASE=(function(){var s=document.querySelector('script[src*="glossary.js"]');return s?s.src.replace(/glossary\.js.*$/,''):'/search-measurement/'})(), LIDX='';
+  var BASE=(function(){var s=document.querySelector('script[src*="glossary.js"]');return s?s.src.replace(/glossary\.js.*$/,''):'/search-games/'})(), LIDX='';
   /* ---------- families map ---------- */
   var gd=$('#gm-data');
   if(gd){

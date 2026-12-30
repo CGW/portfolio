@@ -2,6 +2,26 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/search-measurement/seven-actions/",
+      "destination": "/search-games/",
+      "permanent": false
+    },
+    {
+      "source": "/search-measurement/seven-actions",
+      "destination": "/search-games/",
+      "permanent": false
+    },
+    {
+      "source": "/search-measurement/",
+      "destination": "/search-games/",
+      "permanent": false
+    },
+    {
+      "source": "/search-measurement",
+      "destination": "/search-games/",
+      "permanent": false
+    },
+    {
       "source": "/taste/b01",
       "destination": "/correct-numbers/",
       "permanent": false
