@@ -326,7 +326,7 @@
   function renderHome(){
     stage.className='stage home';
     stage.innerHTML='<header class="hero hh"><p>Investigations of how humans search and how machines measure success.</p></header>'+
-      '<p class="cap">Circle size: how many of the 20 studies use the family. Small dots: its metrics. Lines: families measured together in the same study. Pick a family, then a metric for its deep dive.</p>'+
+      '<p class="cap">Ten families of search metrics. For each metric: its unit, what it divides by, the window, what it leaves out, a small worked example and one way it gets misread.</p>'+
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
     if(!$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
     var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
