@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Do You Know You’ve Discovered a New Interest? · Christopher Ward</title>
+<title>Do familiar recommendations prevent discovery? · Christopher Ward</title>
 <meta name="description" content="A shopper clicks artists they already follow. Boosting those artists earns the click today. Does it cost the discovery that brings them back next month?">
 <meta name="robots" content="noindex">
 <script>document.documentElement.className+=' js'</script>
@@ -12,19 +12,112 @@
 <link rel="stylesheet" href="/search-measurement/sm.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.sgEv=function(n,d){try{window.va("event",{name:n,data:d})}catch(e){}}</script>
 <script defer src="/_vercel/insights/script.js"></script><script defer src="/track.js"></script>
+
+<style>
+.ni .ni-tags{font:600 13px var(--s-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--s-soft);margin:4px 0 10px}
+.ni .ni-sim{font-size:15px;color:var(--s-soft);max-width:760px}
+.ni-lede{font:400 23px/1.45 var(--s-serif);max-width:780px;margin:0 0 20px}
+.ni-opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px}
+.ni-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1.5px solid var(--s-rule);border-radius:16px;padding:16px;font:inherit;cursor:pointer}
+.ni-opt:hover,.ni-opt:focus-visible{border-color:var(--s-ink);outline:none}
+.ni-opt.on{border-color:#1D9E75;box-shadow:0 0 0 3px #1D9E7522}
+.ni-opt svg{width:100%;max-height:150px;margin-bottom:6px}
+.ni-opt b{font:600 17px var(--s-sans)}.ni-opt span{font-size:15px;color:var(--s-soft)}
+.ni-small{font-size:14px;color:var(--s-soft);margin-top:12px}
+.ni-you{font:italic 19px/1.5 var(--s-serif);color:#0f6b4f;min-height:1em}
+.ni-w{max-width:780px}
+.ni-w h2{font:600 26px/1.2 var(--s-serif);margin:40px 0 10px}
+.ni-hyp{font:400 20px/1.5 var(--s-serif);border-left:3px solid #1D9E75;padding-left:16px}
+.ni-fig{margin:10px 0 6px}.ni-db{width:100%;height:auto;font-family:var(--s-sans)}
+.ni-fig figcaption{font-size:13.5px;color:var(--s-soft)}
+.k{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}.k-c{border:2.4px solid #8a8f96;background:#fff}.k-v{background:#c2410c}
+.ni-big{font:600 22px/1.4 var(--s-serif);margin:16px 0 6px}
+.ni-call{font:400 21px/1.45 var(--s-serif);background:#fff;border:1px solid var(--s-rule);border-radius:14px;padding:16px 18px}
+.ni-rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.ni-rule>div{background:#fff;border:1px solid var(--s-rule);border-radius:14px;padding:14px}
+.ni-rule b{display:block;font:600 15px/1.3 var(--s-sans);margin-bottom:8px}
+.ni-rule span{display:inline-block;font:700 12px var(--s-sans);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.ni-rule .ok{background:#E1F5EE;color:#0f6b4f}.ni-rule .near{background:#FAEEDA;color:#8a5510}.ni-rule .no{background:#FAECE7;color:#a6401f}
+.ni-rule p{font-size:14.5px;margin:8px 0 0}
+.ni-how{margin-top:34px}.ni-spec{padding-left:18px}.ni-spec li{margin:6px 0}
+.ni-tbl td small{display:block;color:var(--s-soft);font-size:12.5px}.ni-tw{overflow-x:auto}
+.ni-orig{margin-top:24px;border-top:1px solid var(--s-rule);padding-top:10px}
+.ni ~ * .sm-openbar,.ni .sm-openbar{display:none}
+.ni-adapt{margin:44px 0 10px;padding-top:26px;border-top:1px solid var(--s-rule)}
+.ni-go{background:var(--s-ink);color:#fff!important;border-color:var(--s-ink);text-decoration:none}
+@media (max-width:640px){.ni-opts,.ni-rule{grid-template-columns:1fr}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var said={a:'You picked the familiar print. In the simulation that choice wins the click, and costs something later.',b:'You picked the unexpected photograph. That trades a likely click today for a chance at discovery.'};
+document.querySelectorAll('.ni-opt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ni-opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});document.getElementById('ni-you').textContent=said[b.getAttribute('data-pick')];setTimeout(function(){document.getElementById('findings').scrollIntoView({behavior:'smooth'})},900);});});});
+</script>
 </head>
 <body class="s">
 <header class="sm-top"><div class="s-w"><a href="/" class="sm-name">Christopher Ward</a><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">LinkedIn</a></span></div></header>
 
-<main id="main" data-study="10">
-<section class="s-head"><div class="s-w">
-<p class="s-eyebrow"><a href="/search-measurement/">Search Games</a><span>/</span><span>10 · New interests</span><span>/</span><span>Society6-style catalog</span> <span class="s-chip sk-sim">Simulated data</span></p>
-<h1 class="s-q">How Do You Know You’ve Discovered a New Interest?</h1>
-<p class="s-prop">A shopper clicks artists they already follow. Boosting those artists earns the click today. Does it cost the discovery that brings them back next month?</p>
-<p class="sm-meta">Breadth · Positive engagement · Commercial and longitudinal · <a href="/search-measurement/glossary/">Metric definitions</a></p>
-<p class="sm-note sm-sim"><span class="s-chip sk-ill">Teaching scenario</span> A deliberately authored scenario with fictional data, set in a catalog like Society6's. These are not recovered historical experiments and contain no Society6 data. The generating rates were chosen to make the scenario plausible; the draws come from one fixed seed (20261230) that was never changed to reach significance.</p>
-
+<main id="main" data-study="10" class="ni">
+<section class="s-head ni-head"><div class="s-w">
+<p class="s-eyebrow"><a href="/search-measurement/">Search Games</a><span>/</span><span>10 · New interests</span><span>/</span><span>Simulated data</span></p>
+<h1 class="s-q">Do familiar recommendations prevent discovery?</h1>
+<p class="ni-tags">Simulated A/B tests · Personalization · 28-day follow-up</p>
+<p class="ni-sim"><span class="s-chip sk-ill">Simulated</span> A teaching scenario with fictional shoppers, set in a catalog like Society6’s. It contains no Society6 data, and none of these numbers are historical results.</p>
 </div></section>
+
+<section class="s-read ni-choice" data-no-track><div class="s-w">
+<p class="ni-lede">A shopper follows a printmaker who draws houses at night. There’s one space left in their recommendations. Do you show a new print by that artist, or a photograph of a laundromat glowing at two in the morning?</p>
+<div class="ni-opts" role="group" aria-label="Which would you recommend?">
+<button type="button" class="ni-opt" data-pick="a"><svg viewBox="0 0 170 150" aria-hidden="true" focusable="false"><path d="M18 132 L18 78 L60 44 L102 78 L102 132 L18 132 M40 132 L40 102 L58 102 L58 132 M72 92 L90 92 L90 108 L72 108 L72 92 M102 78 L118 66 L118 40 L128 40 L128 132 L102 132 M150 34 C138 38 136 58 150 64 C140 66 128 54 132 42 C134 36 142 32 150 34" fill="none" stroke="#1F35C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>A · Something familiar</b><span>A new print by the artist they already follow</span></button>
+<button type="button" class="ni-opt" data-pick="b"><svg viewBox="0 0 170 150" aria-hidden="true" focusable="false"><path d="M14 132 L14 30 L156 30 L156 132 L14 132 M14 50 L156 50 M30 66 L66 66 L66 118 L30 118 L30 66 M48 92 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M86 66 L122 66 L122 118 L86 118 L86 66 M104 92 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M134 66 L146 66 L146 80 L134 80 L134 66 M40 40 L130 40" fill="none" stroke="#1F35C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="56" width="130" height="70" fill="#f5c542" opacity=".18"/></svg><b>B · Something unexpected</b><span>A photograph by an artist they’ve never seen</span></button>
+</div>
+<p class="ni-small">Line drawings stand in for the two pictures. Your choice stays on this page and isn’t recorded. <a href="#findings" class="ni-read">Read the findings</a></p>
+<p class="ni-you" id="ni-you" aria-live="polite"></p>
+</div></section>
+
+<section class="s-read" id="findings"><div class="s-w ni-w">
+<h2>What we thought would happen</h2>
+<p class="ni-hyp">Showing more of the artists a shopper already follows will win more clicks today, without reducing how often they discover someone new.</p>
+
+<h2>How we tested it</h2>
+<p>Each simulated shopper who follows at least three artists is assigned at random to the usual ranking or to a version that boosts the artists they follow: 1,680 shoppers in each group. Then we watch every one of them for 28 days. The question that decides it: do they come back on purpose to an artist they first met during the test?</p>
+
+<h2>What happened</h2>
+<figure class="ni-fig"><svg class="ni-db" viewBox="0 0 720 176" role="img" aria-label="Round one: usual ranking against the familiar-artist boost. First-session clicks rose from 30.4% to 38.9%. Coming back to a newly met artist within 28 days fell from 20.6% to 14.2%."><title>Round one: usual ranking against the familiar-artist boost</title><line x1="250.0" x2="250.0" y1="20" y2="152" stroke="#ece8de"/><text x="250.0" y="168" font-size="12" fill="#5f646c" text-anchor="middle">0%</text><line x1="321.7" x2="321.7" y1="20" y2="152" stroke="#ece8de"/><text x="321.7" y="168" font-size="12" fill="#5f646c" text-anchor="middle">10%</text><line x1="393.3" x2="393.3" y1="20" y2="152" stroke="#ece8de"/><text x="393.3" y="168" font-size="12" fill="#5f646c" text-anchor="middle">20%</text><line x1="465.0" x2="465.0" y1="20" y2="152" stroke="#ece8de"/><text x="465.0" y="168" font-size="12" fill="#5f646c" text-anchor="middle">30%</text><line x1="536.7" x2="536.7" y1="20" y2="152" stroke="#ece8de"/><text x="536.7" y="168" font-size="12" fill="#5f646c" text-anchor="middle">40%</text><line x1="608.3" x2="608.3" y1="20" y2="152" stroke="#ece8de"/><text x="608.3" y="168" font-size="12" fill="#5f646c" text-anchor="middle">50%</text><line x1="680.0" x2="680.0" y1="20" y2="152" stroke="#ece8de"/><text x="680.0" y="168" font-size="12" fill="#5f646c" text-anchor="middle">60%</text><text x="0" y="56" font-size="14" fill="#15171b" font-weight="400">First-session clicks</text><line x1="467.6" x2="529.0" y1="52" y2="52" stroke="#c2410c" stroke-width="3" opacity=".55"/><circle cx="467.6" cy="52" r="7" fill="#fff" stroke="#8a8f96" stroke-width="2.4"/><circle cx="529.0" cy="52" r="7" fill="#c2410c"/><text x="455.6" y="40" font-size="13" fill="#5f646c" text-anchor="end">30.4%</text><text x="541.0" y="40" font-size="13" fill="#c2410c" font-weight="700" text-anchor="start">38.9%</text><text x="0" y="114" font-size="14" fill="#15171b" font-weight="600">Came back to a new artist</text><line x1="397.6" x2="351.5" y1="110" y2="110" stroke="#1f4fb5" stroke-width="3" opacity=".55"/><circle cx="397.6" cy="110" r="7" fill="#fff" stroke="#8a8f96" stroke-width="2.4"/><circle cx="351.5" cy="110" r="7" fill="#1f4fb5"/><text x="409.6" y="98" font-size="13" fill="#5f646c" text-anchor="start">20.6%</text><text x="339.5" y="98" font-size="13" fill="#1f4fb5" font-weight="700" text-anchor="end">14.2%</text></svg>
+<figcaption><span class="k k-c"></span>Usual ranking <span class="k k-v"></span>Familiar-artist boost. Each line runs from the usual ranking to the boost; 1,680 shoppers per group.</figcaption></figure>
+<p class="ni-big">The familiar artists won the click. Fewer shoppers came back to someone new.</p>
+<p>First-session clicks rose from 30.4% to 38.9%. But the share who came back to a newly met artist within 28 days fell from 20.6% to 14.2%: −6.4 points, with a 95% interval from −9.0 to −3.9 points.</p>
+
+<h2>What we decided</h2>
+<p class="ni-call">I’d reject the boost. Optimising for today’s click was eroding the discovery it was meant to support.</p>
+
+<h2>What we changed next</h2>
+<p>Instead of boosting the familiar, reserve one recommendation slot for an unfamiliar artist who shares something with an artist the shopper already likes: the same subject, palette or medium. We ran it with a fresh control group and new shoppers.</p>
+<figure class="ni-fig"><svg class="ni-db" viewBox="0 0 720 234" role="img" aria-label="Round two: usual ranking against one reserved discovery slot. Coming back to a newly met artist rose from 20.7% to 24.4%. Returning to the site at all moved from 46.0% to 44.0%. First-session clicks moved from 30.4% to 31.8%."><title>Round two: usual ranking against one reserved discovery slot</title><line x1="250.0" x2="250.0" y1="20" y2="210" stroke="#ece8de"/><text x="250.0" y="226" font-size="12" fill="#5f646c" text-anchor="middle">0%</text><line x1="321.7" x2="321.7" y1="20" y2="210" stroke="#ece8de"/><text x="321.7" y="226" font-size="12" fill="#5f646c" text-anchor="middle">10%</text><line x1="393.3" x2="393.3" y1="20" y2="210" stroke="#ece8de"/><text x="393.3" y="226" font-size="12" fill="#5f646c" text-anchor="middle">20%</text><line x1="465.0" x2="465.0" y1="20" y2="210" stroke="#ece8de"/><text x="465.0" y="226" font-size="12" fill="#5f646c" text-anchor="middle">30%</text><line x1="536.7" x2="536.7" y1="20" y2="210" stroke="#ece8de"/><text x="536.7" y="226" font-size="12" fill="#5f646c" text-anchor="middle">40%</text><line x1="608.3" x2="608.3" y1="20" y2="210" stroke="#ece8de"/><text x="608.3" y="226" font-size="12" fill="#5f646c" text-anchor="middle">50%</text><line x1="680.0" x2="680.0" y1="20" y2="210" stroke="#ece8de"/><text x="680.0" y="226" font-size="12" fill="#5f646c" text-anchor="middle">60%</text><text x="0" y="56" font-size="14" fill="#15171b" font-weight="600">Came back to a new artist</text><line x1="398.0" x2="424.9" y1="52" y2="52" stroke="#c2410c" stroke-width="3" opacity=".55"/><circle cx="398.0" cy="52" r="7" fill="#fff" stroke="#8a8f96" stroke-width="2.4"/><circle cx="424.9" cy="52" r="7" fill="#c2410c"/><text x="386.0" y="40" font-size="13" fill="#5f646c" text-anchor="end">20.7%</text><text x="436.9" y="40" font-size="13" fill="#c2410c" font-weight="700" text-anchor="start">24.4%</text><text x="0" y="114" font-size="14" fill="#15171b" font-weight="400">Returned to the site at all</text><line x1="579.3" x2="565.7" y1="110" y2="110" stroke="#1f4fb5" stroke-width="3" opacity=".55"/><circle cx="579.3" cy="110" r="7" fill="#fff" stroke="#8a8f96" stroke-width="2.4"/><circle cx="565.7" cy="110" r="7" fill="#1f4fb5"/><text x="591.3" y="98" font-size="13" fill="#5f646c" text-anchor="start">46.0%</text><text x="553.7" y="98" font-size="13" fill="#1f4fb5" font-weight="700" text-anchor="end">44.0%</text><text x="0" y="172" font-size="14" fill="#15171b" font-weight="400">First-session clicks</text><line x1="468.0" x2="478.2" y1="168" y2="168" stroke="#c2410c" stroke-width="3" opacity=".55"/><circle cx="468.0" cy="168" r="7" fill="#fff" stroke="#8a8f96" stroke-width="2.4"/><circle cx="478.2" cy="168" r="7" fill="#c2410c"/><text x="456.0" y="156" font-size="13" fill="#5f646c" text-anchor="end">30.4%</text><text x="490.2" y="156" font-size="13" fill="#c2410c" font-weight="700" text-anchor="start">31.8%</text></svg>
+<figcaption><span class="k k-c"></span>Usual ranking (fresh control) <span class="k k-v"></span>One reserved discovery slot. 1,680 shoppers per group.</figcaption></figure>
+<p>Coming back to a newly met artist rose from 347 of 1,680 (20.7%) to 410 of 1,680 (24.4%): +3.8 points, with a 95% interval from +0.9 to +6.6. Returning to the site at all moved from 46.0% to 44.0%: −1.9 points, interval −5.3 to +1.5.</p>
+
+<h2>Would we launch?</h2>
+<div class="ni-rule">
+<div><b>Is there evidence of a real gain?</b><span class="ok">Yes</span><p>The whole interval for the discovery measure is above zero.</p></div>
+<div><b>Is it as big as we planned for?</b><span class="near">Just short</span><p>The estimate (+3.8 points) is just under the 4-point gain we said would matter.</p></div>
+<div><b>Is the guardrail safe?</b><span class="no">Not confirmed</span><p>We agreed to tolerate a fall of at most 3 points in return visits. The interval still allows a fall of 5.3.</p></div>
+</div>
+<p class="ni-call">I’d keep testing. A result can be statistically positive and still not justify a launch: it has to be big enough to matter, and we have to be confident it isn’t quietly costing us return visits. Here the second part isn’t settled.</p>
+<p class="ni-small">The rule was written before any results: ship only if the discovery interval sits above zero and the worst plausible change in return visits stays within 3 points. Return visits show interest; they don’t prove when a preference began.</p>
+
+<details class="s-d ni-how" data-closed><summary>How I tested it<small>The full experiment record</small></summary><div class="s-body">
+<ul class="ni-spec">
+<li><b>Who:</b> simulated shoppers following at least three artists, assigned individually at random.</li>
+<li><b>Size:</b> 1,680 shoppers per group in each round, with a fresh control group and new shoppers in round two. At a 20.6% baseline, that gives about 79% power to detect a 4-point change at a two-sided 5% level.</li>
+<li><b>Window:</b> a fixed 28 days, with everyone followed for the full window; one look at the end and no peeking.</li>
+<li><b>Primary outcome:</b> the share of all assigned shoppers who deliberately return to an artist first met in the test within 28 days. Shoppers with no return stay in the denominator.</li>
+<li><b>Guardrail:</b> returning to the site at all within 28 days; a fall of more than 3 points counts as harm. In round one it moved −1.4 points (−4.8 to +1.9).</li>
+<li><b>Intervals:</b> Newcombe intervals for differences in proportions; differences computed from raw counts before rounding.</li>
+<li><b>Limits:</b> the data are simulated from authored rates with one fixed seed; purchases moved too little to detect in 28 days; a return visit is evidence of interest, not proof that a new preference formed.</li>
+</ul>
+<div class="ni-tw"><table class="s-tbl ni-tbl"><caption>Round one, all measures</caption><thead><tr><th scope="col">Measure</th><th scope="col">Usual ranking</th><th scope="col">Change</th><th scope="col">Difference (95% interval)</th></tr></thead><tbody><tr><th scope="row">First-session clicks</th><td>30.4%<small>510 of 1,680</small></td><td>38.9%<small>654 of 1,680</small></td><td>+8.6 points<small>+5.4 to +11.8</small></td></tr><tr><th scope="row">Came back to a new artist</th><td>20.6%<small>346 of 1,680</small></td><td>14.2%<small>238 of 1,680</small></td><td>−6.4 points<small>−9.0 to −3.9</small></td></tr><tr><th scope="row">Returned to the site at all</th><td>46.3%<small>778 of 1,680</small></td><td>44.9%<small>754 of 1,680</small></td><td>−1.4 points<small>−4.8 to +1.9</small></td></tr></tbody></table></div>
+<div class="ni-tw"><table class="s-tbl ni-tbl"><caption>Round two, all measures</caption><thead><tr><th scope="col">Measure</th><th scope="col">Usual ranking</th><th scope="col">Change</th><th scope="col">Difference (95% interval)</th></tr></thead><tbody><tr><th scope="row">Came back to a new artist</th><td>20.7%<small>347 of 1,680</small></td><td>24.4%<small>410 of 1,680</small></td><td>+3.8 points<small>+0.9 to +6.6</small></td></tr><tr><th scope="row">Returned to the site at all</th><td>46.0%<small>772 of 1,680</small></td><td>44.0%<small>740 of 1,680</small></td><td>−1.9 points<small>−5.3 to +1.5</small></td></tr><tr><th scope="row">First-session clicks</th><td>30.4%<small>511 of 1,680</small></td><td>31.8%<small>535 of 1,680</small></td><td>+1.4 points<small>−1.7 to +4.6</small></td></tr></tbody></table></div>
+<div class="ni-orig">
+
 
 <section class="s-viz" data-no-track><div class="s-w">
 <div class="s-card"><p class="s-take">Try it: one query, two rankings <span class="s-chip sk-ill">Reconstructed interface</span></p>
@@ -136,6 +229,11 @@
 <details class="s-d"><summary>Example rows<small>Three fictional users from each arm of round one</small></summary><div class="s-body"><div class="sm-tw"><table class="s-tbl"><thead><tr><th scope=col>User</th><th scope=col>Arm</th><th scope=col>Primary event</th><th scope=col>When (rank, time or day)</th><th scope=col>Guardrail event</th></tr></thead><tbody><tr><td>10-1-00004</td><td>Control</td><td>Yes</td><td>13</td><td>No</td></tr><tr><td>10-1-00007</td><td>Control</td><td>Yes</td><td>3</td><td>No</td></tr><tr><td>10-1-00010</td><td>Control</td><td>No</td><td>—</td><td>Yes</td></tr><tr><td>10-1-00000</td><td>Variant</td><td>No</td><td>—</td><td>No</td></tr><tr><td>10-1-00001</td><td>Variant</td><td>Yes</td><td>2</td><td>Yes</td></tr><tr><td>10-1-00002</td><td>Variant</td><td>No</td><td>—</td><td>No</td></tr></tbody></table></div></div></details>
 <details class="s-d"><summary>Assumptions<small>What the intervals assume</small></summary><div class="s-body"><p>Proportions use Wilson intervals; differences use the Newcombe hybrid score interval. Means and per-search rates use 2,000 bootstrap resamples of assigned users. Users are assumed independent; there is one fixed horizon and no peeking. Subgroup results are exploratory unless they were set before assignment.</p></div></details>
 <p class="sm-reset"><button type="button" class="s-btn" id="sm-reset">Reset this page</button></p>
+</div></section>
+</div>
+</div></details>
+
+<section class="ni-adapt"><h2>Adapt this experiment</h2><p>Open the designer with this question filled in, change it to fit your product, and get your own plan.</p><p><a class="s-btn ni-go" href="/play/?preset=new-interest#design">Adapt this experiment</a></p></section>
 </div></section>
 </main>
 <nav class="s-series" aria-label="Search Games studies"><div class="s-w"><div class="sg-pnx"><a class="sg-pnx-p" href="/search-measurement/breadth/" rel="prev"><small>Previous</small><b>08 · Diversity</b><span>What Happens When Everything Looks the Same?</span></a><a class="sg-pnx-n" href="/search-measurement/customers-or-peers/" rel="next"><small>Next</small><b>17 · Customers or peers</b><span>Can an AI Find Your Customers Without Mistaking Them for Your Peers?</span></a></div><b>Search Games</b> · <a href="/search-measurement/">Index</a> · <a href="/search-measurement/glossary/">Glossary</a><h3 class="sg-nh">Part I · Describe ↔ Elude <span>Understanding · Do we know what someone wants?</span></h3><ol class="sm-ser"><li><a href="/search-measurement/authenticity/"><b>Opening study</b><span>What Does Authentic Look Like?</span></a></li><li><a href="/search-measurement/intent/"><b>01 · Relevance</b><span>Can Every Search Result Be Correct and Still Be Wrong?</span></a></li><li><a href="/search-measurement/preference/"><b>04 · Personalization</b><span>Do You Like the Artwork or the Mug?</span></a></li><li><a href="/search-measurement/twin-transfer/"><b>12 · Twin transfer</b><span>Does Getting the Answer Right Mean You Understand the Question?</span></a></li><li><a href="/search-measurement/concept-coverage/"><b>13 · Concept coverage</b><span>How Many Different Questions Are We Really Asking?</span></a></li><li><a href="/search-measurement/influence/"><b>14 · Influence</b><span>Does Popularity Predict Influence?</span></a></li><li><a href="/search-measurement/depth/"><b>03 · Ranking</b><span>How Far Should Someone Have to Look?</span></a></li></ol><h3 class="sg-nh">Part II · Guide ↔ Mislead <span>Measurement · Do we know whether we’re helping?</span></h3><ol class="sm-ser"><li><a href="/search-measurement/recall/"><b>02 · Recall</b><span>What Did We Lose When We Fixed Zero Results?</span></a></li><li><a href="/search-measurement/facets/"><b>05 · Faceting</b><span>How Many Filters Are Enough?</span></a></li><li><a href="/search-measurement/repeat-search/"><b>07 · Engagement</b><span>Is a Second Search a Sign of Success or Failure?</span></a></li><li><a href="/search-measurement/incrementality/"><b>09 · Recommendations</b><span>Can Better Recommendations Make Search Worse?</span></a></li><li><a href="/search-measurement/learning-model/"><b>11 · Learning model</b><span>I Built a Learning Model on Myself. Then 55 People Used It.</span></a></li><li><a href="/search-measurement/empty-results/"><b>15 · Empty results</b><span>When Is an Empty Search Result the Right Answer?</span></a></li><li><a href="/search-measurement/seven-actions/"><b>16 · Seven actions</b><span>We Evaluated 206,557 Opportunities. Customers Acted on Seven.</span></a></li><li><a href="/search-measurement/repeat-judge/"><b>18 · Repeat judge</b><span>What Happens When the Judge Disagrees With Itself?</span></a></li></ol><h3 class="sg-nh">Part III · Simplify ↔ Complicate <span>Intervention · How much should we do on someone’s behalf?</span></h3><ol class="sm-ser"><li><a href="/search-measurement/effort/"><b>06 · Efficiency</b><span>Is a Faster Search a Better Search?</span></a></li><li><a href="/search-measurement/breadth/"><b>08 · Diversity</b><span>What Happens When Everything Looks the Same?</span></a></li><li><a href="/search-measurement/new-interest/" aria-current="page"><b>10 · New interests</b><span>How Do You Know You’ve Discovered a New Interest?</span></a></li><li><a href="/search-measurement/customers-or-peers/"><b>17 · Customers or peers</b><span>Can an AI Find Your Customers Without Mistaking Them for Your Peers?</span></a></li><li><a href="/search-measurement/choosing-the-post/"><b>19 · Choosing the post</b><span>We Tested the Writing. The Problem Was the Judgment.</span></a></li></ol></div></nav>

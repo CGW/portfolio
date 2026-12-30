@@ -91,7 +91,7 @@
     text=(text||'').trim(); if(text.length<3) return;
     if(!st.design){ return; }
     say('me','<p>'+esc(text)+'</p>'); if(ta) ta.value='';
-    if(st.sample){ say('ai','<p>This is the pre-written example, so it can\'t be changed. Start your own from the wheel.</p><div class="chips"><a class="chip" href="/">Design your own search game</a></div>'); return; }
+    if(st.sample){ say('ai','<p>This is the pre-written example, so it can\'t be changed. Start your own from the wheel.</p><div class="chips"><a class="chip" href="/play/">Design your own search game</a></div>'); return; }
     (st.changes=st.changes||[]).push(text); build(text);
   }
 
@@ -159,7 +159,7 @@
     if(P.details||!d.size) return { top:experiment+sec('Size',(!P.details&&st.detailsFailed)?'<p>The plan didn\'t come back this time.</p><div class="acts"><button type="button" class="ghost" data-act="retry-details">Try again</button></div>':wait('Working out the sample size and plan…')), rest: rest };
     if(!st.size) st.size={p:d.size.baseline,d:d.size.mde,daily:d.size.daily};
     var an=d.analysis||{};
-    experiment+=sec('Size','<div class="sz sz2"><div class="kpi"><div><b id="k-n"></b><span>people per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
+    experiment+=sec('Size','<div class="sz sz2"><div class="kpi"><div><b id="k-n"></b><span>'+esc(String(e.unit||'people').replace(/\s*\(.*\)\s*$/,'').toLowerCase().replace(/([^s])$/,'$1s'))+' per arm</span></div><div><b id="k-days"></b><span>days to enrol them</span></div></div><p class="cap">Then wait for the outcome to be observed for the last person enrolled (for example a 28-day return window) before reading the result.</p><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
         '<details class="adj"><summary>Adjust the assumptions</summary><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
         '<label>Baseline for the primary metric: <output id="o-p"></output></label><input type="range" id="r-p" min="0.005" max="0.6" step="0.005" value="'+st.size.p+'">'+
         '<label>Smallest change worth detecting: <output id="o-d"></output></label><input type="range" id="r-d" min="0.002" max="0.1" step="0.001" value="'+st.size.d+'">'+
@@ -201,7 +201,7 @@
 
   /* ---------- render ---------- */
   function render(animate){
-    var d=st.design, s=sections(d), badge=st.sample?' <span class="badge">Example · pre-written</span>':'';
+    var d=st.design, s=sections(d), badge=st.sample?' <span class="badge">Worked example · a plan with assumptions</span>':(d&&MODE==='build'?' <span class="badge">Generated plan · not run</span>':'');
     stage.className='stage'+(d||st.loading?'':' empty');
     if(st.loading && !d){
       stage.innerHTML='<header class="hero"><h1>Designing…</h1><p>'+esc(st.scenario)+'</p></header><div class="chart">'+chartLoading()+legend(null)+'</div>'+s;
@@ -328,7 +328,7 @@
     if(a==='close'){ closeDrawer(); return; }
     if(a==='sample'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; say('me','<p>'+esc(S.scenario)+'</p>'); render(true);
       say('ai','<p>This is the finished example, written for the page. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives), ask for the report, or start your own design.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><button type="button" class="chip" data-act="new">Start a new design</button></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
-    if(a==='new'){ location.href='/'; return; }
+    if(a==='new'){ location.href='/play/'; return; }
     if(a==='open-modal'){ openModal(); return; }
     if(a==='close-modal'){ $('#modal').close(); return; }
     if(a==='retry-details'){ st.detailsFailed=0; loadDetails(); render(); return; }
@@ -354,7 +354,7 @@
     stage.innerHTML=
 
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
-    if(!$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
+    if(!INLINE && !$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
     var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
     // Pastel wheel styling: tinted circles with a coloured ring, coloured dots and chords.
     $$('.gm-n',svg).forEach(function(n){ var k=n.getAttribute('data-k'), c=n.querySelector('.gm-c'); c.setAttribute('fill',C(k)); c.style.setProperty('--c',C(k));
@@ -376,7 +376,10 @@
       '<p class="gm-ph">Studies</p><p class="cap studies">'+(f.studies.length?f.studies.map(function(s){return '<a href="/search-measurement/'+s[2]+'/">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet.')+'</p>'+cta();
     if(!auto) E('SearchGames family',{family:f.name});
   }
+  var INLINE=!!$('#design');
+  var PRESETS={'new-interest':'We reserved one recommendation slot for an unfamiliar artist who shares something with artists a shopper already likes. Does it help shoppers discover someone new without reducing return visits?'};
   function openModal(){
+    if(INLINE){ var d=$('#design'); d.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ $('#m-text').focus(); },250); return; }
     var m=$('#modal'); $('#m-text').value=$('#m-text').value||''; if(consented()) $('#m-consent').hidden=true;
     m.showModal(); $('#m-text').focus(); E('SearchGames step',{step:'modal'});
   }
@@ -385,6 +388,7 @@
     if(txt.length<12){ $('#m-err').textContent='Tell it a little more: what product, and what do you want to find out?'; return; }
     if(!consented()){ if(!cb.checked){ $('#m-consent').classList.add('need'); cb.focus(); return; } try{localStorage.setItem('sg-consent','1')}catch(e){} }
     if(used()>=LIMIT){ $('#m-err').textContent='You\'ve reached this visit\'s limit for live designs.'; return; }
+    if(startFromModal.busy) return; startFromModal.busy=1; var go=$('#m-go'); if(go){ go.disabled=true; go.textContent='Opening…'; }
     var id=newId(); try{ sessionStorage.setItem('sg-pending-'+id, txt) }catch(e){}
     location.href='/g/'+id+'/';
   }
@@ -392,9 +396,9 @@
   /* ---------- build page: one design per permalink ---------- */
   function bootBuild(){
     var m=location.pathname.match(/\/g\/([a-z0-9]+)\/?$/), id=m&&m[1];
-    if(!id){ location.replace('/'); return; }
+    if(!id){ location.replace('/play/'); return; }
     if(id==='example'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; render(true);
-      say('ai','<p>A finished example. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives).</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><a class="chip" href="/">Design your own search game</a></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
+      say('ai','<p>A finished example. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives).</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><a class="chip" href="/play/">Design your own search game</a></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
     st.buildId=id; st.changes=[]; st.diveCount=0;
     var pending=null; try{ pending=sessionStorage.getItem('sg-pending-'+id) }catch(e){}
     if(pending){ try{ sessionStorage.removeItem('sg-pending-'+id) }catch(e){} st.scenario=pending; build(); return; }
@@ -402,7 +406,7 @@
     if(cached&&cached.design){ show(cached); return; }
     stage.innerHTML='<header class="hero"><h1>Opening this design…</h1></header>';
     fetch('/api/builds/?id='+id).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ if(!j.build) throw 0; show(j.build); })
-      .catch(function(){ stage.innerHTML='<header class="hero"><h1>This design isn\'t here</h1><p>It may have been made in another browser before designs were saved online.</p></header><p><a class="send big" href="/">Design your own search game</a></p>'; });
+      .catch(function(){ stage.innerHTML='<header class="hero"><h1>This design isn\'t here</h1><p>It may have been made in another browser before designs were saved online.</p></header><p><a class="send big" href="/play/">Design your own search game</a></p>'; });
   }
   function show(b){ st.scenario=b.scenario; st.design=b.design; st.changes=b.changes||[]; st.md=b.md||''; render(true);
     say('ai','<p>Click any circle or metric to go deeper, or change something here.</p>'); }
@@ -417,6 +421,11 @@
     document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
     $('#m-go').addEventListener('click',startFromModal);
     $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); startFromModal(); } });
-    $('#modal').addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); } if(e.target===$('#modal')) $('#modal').close(); });
+    var box=$('#modal')||$('#design');
+    box.addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); E('SearchGames step',{step:'starter'}); } if($('#modal')&&e.target===$('#modal')) $('#modal').close(); });
+    if(INLINE){ if(consented()&&$('#m-consent')) $('#m-consent').hidden=true;
+      var pr=null; try{ pr=new URLSearchParams(location.search).get('preset') }catch(e){}
+      if(pr&&PRESETS[pr]){ $('#m-text').value=PRESETS[pr]; setTimeout(function(){ $('#m-text').focus(); $('#design').scrollIntoView({block:'start'}); },50); }
+      window.addEventListener('pageshow',function(){ startFromModal.busy=0; var go=$('#m-go'); if(go){ go.disabled=false; go.textContent='Design an experiment'; } }); }
   } else bootBuild();
 })();
