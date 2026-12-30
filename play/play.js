@@ -316,23 +316,26 @@
   if(send){ send.addEventListener('click',function(){ submit(ta.value) });
     ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(ta.value) } }); }
 
-  /* ---------- home: the wheel ---------- */
-  function chartAll(){
-    var deg={}; D.edges.forEach(function(e){deg[e[0]]=(deg[e[0]]||0)+e[2]; deg[e[1]]=(deg[e[1]]||0)+e[2]});
-    var max=Math.max.apply(null,D.edges.map(function(e){return e[2]}));
-    var paths=D.edges.slice().sort(function(a,b){return a[2]-b[2]}).map(function(e,i){var f=D.families[e[0]];
-      return '<path class="ch draw" data-a="'+e[0]+'" data-b="'+e[1]+'" pathLength="1" style="animation-delay:'+(i*.05)+'s" d="'+curve(POS[e[0]],POS[e[1]])+'" stroke="'+f.col+'" stroke-opacity=".5" stroke-width="'+(1.2+3.6*e[2]/max).toFixed(1)+'"><title>'+esc(f.name+' + '+D.families[e[1]].name+': measured together in '+e[2]+' '+(e[2]>1?'studies':'study'))+'</title></path>'}).join('');
-    var nd=KEYS.map(function(k){var p=POS[k], f=D.families[k], rad=12+Math.min(12,(deg[k]||0)*1.1);
-      var right=p[0]>CX+8, left=p[0]<CX-8, top=p[1]<CY-R*.8, bottom=p[1]>CY+R*.8;
-      var lx=right?p[0]+rad+10:left?p[0]-rad-10:p[0], ly=top?p[1]-rad-10:bottom?p[1]+rad+20:p[1]+5, an=right?'start':left?'end':'middle';
-      return '<g class="nd" data-k="'+k+'" tabindex="0" role="button" aria-label="'+esc(f.name)+': open"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+f.col+'" fill-opacity=".22" stroke="'+f.col+'" stroke-width="1.4"/><text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'" font-size="15" font-weight="600" fill="#2a2d33">'+esc(f.short)+'</text></g>'}).join('');
-    return '<svg viewBox="0 0 560 470" role="img" aria-label="Ten families of search metrics; lines join families measured together in the Search Games studies">'+paths+nd+'</svg>';
-  }
+  /* ---------- home: the families map (glossary style) ---------- */
+  function cta(){ return '<div class="gm-cta"><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; }
   function renderHome(){
     stage.className='stage home';
     stage.innerHTML='<header class="hero hh"><h1>Search<b>Games</b></h1><p>Investigations of how humans search and how machines measure success.</p></header>'+
-      '<div class="chart wheel">'+chartAll()+'<div class="lg hl-side"><p class="note">Ten families of search metrics. Thicker lines: measured together in more of the twenty studies.</p><p class="tipbig" id="tip" aria-live="polite">Click a circle to see its metrics and what it connects to.</p>'+
-      '<button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div></div>';
+      '<p class="cap">Circle size: how many of the 20 studies use the family. Small dots: its metrics. Lines: families measured together in the same study. Pick a family, then a metric for its deep dive.</p>'+
+      '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
+    var svg=$('.gm-svg'); requestAnimationFrame(function(){ svg.classList.add('gm-in'); });
+  }
+  function pick(k){
+    var M=D.map, f=M[k], svg=$('.gm-svg'), panel=$('#gm-panel'); if(!f) return;
+    svg.classList.add('gm-focus');
+    $$('.gm-n',svg).forEach(function(n){var kk=n.getAttribute('data-k'); n.classList.toggle('on',kk===k); n.classList.toggle('near',f.links.some(function(l){return l[0]===kk}))});
+    $$('.gm-e',svg).forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===k||e.getAttribute('data-b')===k)});
+    var links=f.links.length?f.links.map(function(l){return '<button type="button" class="gm-chip" data-pick="'+l[0]+'" style="--c:'+M[l[0]].col+'">'+esc(M[l[0]].name)+' <small>'+l[1]+'</small></button>'}).join(' '):'<span class="cap">Not yet paired with another family in these studies.</span>';
+    panel.innerHTML='<p class="gm-pk" style="--c:'+f.col+'">'+esc(f.name)+'</p><p class="gm-pq">'+esc(f.q)+'</p>'+
+      '<p class="gm-ph">Metrics · click one for its deep dive</p><p>'+f.metrics.map(function(m){return '<button type="button" class="gm-met" data-gloss="'+esc(m.toLowerCase())+'" style="--c:'+f.col+'">'+esc(m)+'</button>'}).join(' ')+'</p>'+
+      '<p class="gm-ph">Measured together with</p><p>'+links+'</p>'+
+      '<p class="gm-ph">Studies</p><p class="cap studies">'+(f.studies.length?f.studies.map(function(s){return '<a href="/search-measurement/'+s[2]+'/">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet.')+'</p>'+cta();
+    E('SearchGames family',{family:f.name});
   }
   function openModal(){
     var m=$('#modal'); $('#m-text').value=$('#m-text').value||''; if(consented()) $('#m-consent').hidden=true;
@@ -366,7 +369,12 @@
     say('ai','<p>Click any circle or metric to go deeper, or change something here.</p>'); }
 
   if(MODE==='home'){ renderHome();
-    stage.addEventListener('mouseover',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden){ hl(n.getAttribute('data-k')); var t=$('#tip'); if(t) t.textContent=D.families[n.getAttribute('data-k')].name+': '+D.families[n.getAttribute('data-k')].q; }});
+    stage.addEventListener('click',function(e){
+      var c=e.target.closest('[data-pick]'); if(c){ pick(c.getAttribute('data-pick')); return; }
+      var m=e.target.closest('.gm-m'); if(m){ var g=D.gloss[m.getAttribute('data-m')]; pick(m.closest('.gm-n').getAttribute('data-k')); if(g) metricPanel({name:g.name, family:g.family, definition:g.unit+' · ÷ '+g.denominator}, null); return; }
+      var n=e.target.closest('.gm-n'); if(n) pick(n.getAttribute('data-k'));
+    });
+    stage.addEventListener('keydown',function(e){ var n=e.target.closest('.gm-n'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(n.getAttribute('data-k')); } });
     $('#m-go').addEventListener('click',startFromModal);
     $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); startFromModal(); } });
     $('#modal').addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); } if(e.target===$('#modal')) $('#modal').close(); });
