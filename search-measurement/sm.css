@@ -311,3 +311,9 @@ html.sm-xall .sm-wwhy{display:block}
 .sg-pnx b{display:block;font-size:13px;margin:2px 0}.sg-pnx span{font:600 16px/1.3 var(--s-serif)}
 .sg-pnx-n{text-align:right}
 @media (max-width:560px){.sg-pnx{grid-template-columns:1fr}.sg-pnx-n{text-align:left}}
+
+/* lighter pages: methods, limitations, extra charts and proposals fold away */
+.sg-foldsec{padding-top:6px;padding-bottom:6px}
+details.sg-fold>summary{font:600 20px/1.35 var(--s-serif)}
+details.sg-fold>summary .s-chip{font:600 11px var(--s-sans);vertical-align:middle}
+details.sg-fold[open]>summary{margin-bottom:6px}
