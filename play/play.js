@@ -7,59 +7,75 @@
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function E(n,d){try{window.sgEv&&window.sgEv(n,d)}catch(e){}}
-  var st = {scenario:'', design:null, md:'', sample:false, size:null, busy:false};
-  var LIMIT = 6, KEY = 'sg-calls';
+  function fresh(){return {scenario:'', design:null, md:'', sample:false, size:null, busy:false, loading:null, pending:{}, dives:{}}}
+  var st = fresh();
+  var LIMIT = 8, KEY = 'sg-designs';
   function used(){try{return +sessionStorage.getItem(KEY)||0}catch(e){return window.__sgN||0}}
   function bump(){var n=used()+1;try{sessionStorage.setItem(KEY,n)}catch(e){window.__sgN=n}}
-  var log = $('#log'), stage = $('#stage'), ta = $('#say'), send = $('#send');
+  var log=$('#log'), stage=$('#stage'), ta=$('#say'), send=$('#send'), drawer=$('#dive');
 
   /* ---------- chat ---------- */
   function say(who, html){ var d=document.createElement('div'); d.className='msg '+who; d.innerHTML=(who==='ai'?'<p class="who">SearchGames</p>':'')+html; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
-  function thinking(t){ return say('ai','<p><span class="dots"><span></span><span></span><span></span></span> '+esc(t)+'</p>'); }
   function questions(d){
     if(!d.questions||!d.questions.length) return '';
     return '<p>Answers to these would sharpen it:</p>'+d.questions.map(function(q){
       return '<p class="qq">'+esc(q.q)+'</p><div class="chips">'+(q.options||[]).map(function(o){return '<button type="button" class="chip" data-ans="'+esc(q.q+': '+o)+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('');
   }
   function intro(){
-    say('ai','<p>Describe a search, recommendation or discovery product and what you want to find out. I\'ll design the experiment: the hypothesis, the test, the plan, what to measure and how those measures connect on the chart, the next iterations and the report.</p>'+
+    say('ai','<p>Describe a search, recommendation or discovery product and what you want to find out. I\'ll design the experiment: the test, the hypothesis, what to measure and how those measures connect on the chart, the plan, the next iterations and the report.</p>'+
       '<p class="cap">Try one:</p><div class="chips">'+D.starters.map(function(s){return '<button type="button" class="chip" data-start="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+
       '<button type="button" class="chip" data-act="sample">See a finished example (streaming)</button></div>');
   }
 
   /* ---------- API ---------- */
   function api(mode, extra){
-    var ctl=('AbortController' in window)?new AbortController():null, t=setTimeout(function(){if(ctl)ctl.abort()}, mode==='writeup'?60000:40000);
+    var ctl=('AbortController' in window)?new AbortController():null, t=setTimeout(function(){if(ctl)ctl.abort()}, mode==='writeup'?70000:45000);
     return fetch('/api/search-game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({mode:mode,scenario:st.scenario},extra||{})),signal:ctl?ctl.signal:undefined})
       .then(function(r){clearTimeout(t); if(!r.ok) return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.error||('HTTP '+r.status))}); return r.json()});
   }
-  function failed(e, el){
-    el.innerHTML='<p class="who">SearchGames</p><p class="err">'+(/limit/.test(e.message)?'You\'ve reached this visit\'s limit for live designs.':'The designer isn\'t reachable here.')+'</p><p>You can still explore the finished streaming example.</p><div class="chips"><button type="button" class="chip" data-act="sample">Show the example</button></div>';
+  function failMsg(e){
+    return '<p class="err">'+(/limit/.test(e.message)?'You\'ve reached this visit\'s limit for live designs.':'The designer isn\'t reachable here.')+'</p><p>You can still explore the finished streaming example.</p><div class="chips"><button type="button" class="chip" data-act="sample">Show the example</button></div>';
   }
-  function run(mode, extra, wait, done){
-    if(st.busy) return; if(used()>=LIMIT){ failed(new Error('limit'), say('ai','')); return; }
-    st.busy=true; send.disabled=true; var w=thinking(wait);
-    api(mode, extra).then(function(j){ bump(); w.remove(); done(j); E('SearchGames step',{step:mode,mode:'live'}); })
-      .catch(function(e){ failed(e, w); E('SearchGames step',{step:mode,mode:'unavailable'}); })
-      .then(function(){ st.busy=false; send.disabled=false; });
+  function setBusy(on){ st.busy=on; send.disabled=on; }
+
+  // Sequential build: the core (test, hypothesis, metrics, links) first, then metric details and the plan in parallel.
+  function build(instruction){
+    if(st.busy) return;
+    if(used()>=LIMIT){ say('ai',failMsg(new Error('limit'))); return; }
+    setBusy(true); st.loading='Choosing the test and the metrics…'; st.md=''; render();
+    var prev=st.design;
+    api('core', instruction?{instruction:instruction, design:prev}:{}).then(function(j){
+      bump(); st.design=j.design; st.size=null; st.loading=null; st.pending={metrics:1, details:1}; render(true);
+      say('ai','<p>'+(instruction?'Updated: ':'First design: ')+'<b>'+esc(j.design.title)+'</b>. The chart shows the families it measures and how they\'re read together. Filling in formulas and the plan…</p>');
+      E('SearchGames step',{step:instruction?'refine':'design',mode:'live'});
+      var core=JSON.parse(JSON.stringify(j.design));
+      var pm=api('metrics',{design:core}).then(function(r){ st.design.measurements=merge(st.design.measurements, r.measurements); }).catch(function(){}).then(function(){ delete st.pending.metrics; render(); });
+      var pd=api('details',{design:core}).then(function(r){ Object.assign(st.design, r.details); }).catch(function(){}).then(function(){ delete st.pending.details; render(); });
+      return Promise.all([pm,pd]).then(function(){
+        var q=questions(st.design);
+        say('ai','<p>The full design is ready.</p>'+q+'<p class="cap">Click any circle or metric to go deeper, tell me what to change, or ask for the report.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button></div>');
+      });
+    }).catch(function(e){ st.loading=null; st.design=prev; render(); say('ai',failMsg(e)); E('SearchGames step',{step:'design',mode:'unavailable'}); })
+      .then(function(){ setBusy(false); });
+  }
+  function merge(a, b){
+    if(!b) return a; var out={};
+    ['primary','secondary','guardrails'].forEach(function(k){
+      out[k]=(a[k]||[]).map(function(m,i){ var full=(b[k]||[]).filter(function(x){return x.name.toLowerCase()===m.name.toLowerCase()})[0]||(b[k]||[])[i]; return full?Object.assign({},m,full,{name:m.name,family:m.family||full.family}):m; });
+    }); return out;
   }
   function submit(text){
     text=(text||'').trim(); if(text.length<3) return;
     say('me','<p>'+esc(text)+'</p>'); ta.value='';
     if(st.sample){ say('ai','<p>This is the pre-written example, so I can\'t change it. Start a new design with your own scenario.</p><div class="chips"><button type="button" class="chip" data-act="new">Start a new design</button></div>'); return; }
-    if(!st.design){
-      if(text.length<12){ say('ai','<p>Tell me a little more: what product, and what do you want to find out?</p>'); return; }
-      st.scenario=text;
-      run('design',{},'Designing your experiment…',function(j){ st.design=j.design; st.size=null; st.md=''; render(true);
-        say('ai','<p>Here\'s a first design: <b>'+esc(j.design.title)+'</b>. The chart shows which metric families it uses and how they\'re read together.</p>'+questions(j.design)+'<p class="cap">Or tell me what to change. When it looks right, ask me to write the report.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button></div>'); });
-    } else {
-      run('refine',{design:st.design, instruction:text},'Updating the design…',function(j){ st.design=j.design; st.size=null; st.md=''; render(true);
-        say('ai','<p>Updated.</p>'+questions(j.design)+'<div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button></div>'); });
-    }
+    if(!st.design){ if(text.length<12){ say('ai','<p>Tell me a little more: what product, and what do you want to find out?</p>'); return; } st.scenario=text; build(); }
+    else build(text);
   }
 
   /* ---------- chord chart ---------- */
-  var ROLECOL = {p:['#FAECE7','#D85A30'], s:['#E1F5EE','#1D9E75'], g:['#FAEEDA','#BA7517']};
+  var ROLECOL={p:['#FAECE7','#D85A30'], s:['#E1F5EE','#1D9E75'], g:['#FAEEDA','#BA7517']};
+  var KEYS=Object.keys(D.families), CX=280, CY=238, R=180, POS={};
+  KEYS.forEach(function(k,i){var a=-Math.PI/2+2*Math.PI*i/KEYS.length; POS[k]=[CX+R*Math.cos(a), CY+R*Math.sin(a)]});
   function roles(d){
     var r={}; if(!d) return r; var m=d.measurements||{};
     (m.guardrails||[]).forEach(function(x){ if(x.family) r[x.family]=r[x.family]||'g' });
@@ -67,58 +83,67 @@
     (m.primary||[]).forEach(function(x){ if(x.family) r[x.family]='p' });
     return r;
   }
-  function chart(d, animate){
-    var keys=Object.keys(D.families), W=560, H=470, cx=280, cy=238, R=180, pos={}, r=roles(d);
-    keys.forEach(function(k,i){var a=-Math.PI/2+2*Math.PI*i/keys.length; pos[k]=[cx+R*Math.cos(a), cy+R*Math.sin(a)]});
-    var links=(d&&d.links)||[], out=[];
-    links.forEach(function(l,i){
-      var a=pos[l.a], b=pos[l.b]; if(!a||!b) return;
-      var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, qx=mx*.45+cx*.55, qy=my*.45+cy*.55;
-      var role = r[l.a]==='p'||r[l.b]==='p' ? 'p' : (r[l.a]==='g'||r[l.b]==='g' ? 'g' : 's');
-      var wdt = i===0 ? 5 : (role==='p' ? 3 : 2.2);
-      out.push('<path class="ch'+(animate?' draw':'')+'" data-a="'+l.a+'" data-b="'+l.b+'" pathLength="1" style="animation-delay:'+(i*.12)+'s" d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' Q'+qx.toFixed(1)+' '+qy.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" stroke="'+ROLECOL[role][1]+'" stroke-width="'+wdt+'"><title>'+esc(D.families[l.a].name+' + '+D.families[l.b].name+': '+l.why)+'</title></path>');
-    });
-    keys.forEach(function(k){
-      var p=pos[k], ro=r[k], rad=ro==='p'?24:(ro?18:10), fill=ro?ROLECOL[ro][0]:'#efefef', stroke=ro?ROLECOL[ro][1]:'#b3b3b3';
-      var right=p[0]>cx+8, left=p[0]<cx-8, top=p[1]<cy-R*.8, bottom=p[1]>cy+R*.8;
+  function curve(a,b){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,qx=mx*.45+CX*.55,qy=my*.45+CY*.55;return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' Q'+qx.toFixed(1)+' '+qy.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}
+  function nodes(r){
+    return KEYS.map(function(k){
+      var p=POS[k], ro=r[k], rad=ro==='p'?24:(ro?18:10), fill=ro?ROLECOL[ro][0]:'#efefef', stroke=ro?ROLECOL[ro][1]:'#b3b3b3';
+      var right=p[0]>CX+8, left=p[0]<CX-8, top=p[1]<CY-R*.8, bottom=p[1]>CY+R*.8;
       var lx=right?p[0]+rad+10:left?p[0]-rad-10:p[0], ly=top?p[1]-rad-10:bottom?p[1]+rad+20:p[1]+5, an=right?'start':left?'end':'middle';
-      out.push('<g class="nd" data-k="'+k+'" tabindex="0" role="button" aria-label="'+esc(D.families[k].name)+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+rad+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(ro?1.2:1)+'"/>'+
-        '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'" font-size="'+(ro?16:13)+'" font-weight="'+(ro?600:400)+'" fill="'+(ro?'#15171b':'#7a7f87')+'">'+esc(D.families[k].short)+'</text></g>');
+      return '<g class="nd" data-k="'+k+'" tabindex="0" role="button" aria-label="'+esc(D.families[k].name)+': open"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+rad+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(ro?1.2:1)+'"/>'+
+        '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'" font-size="'+(ro?16:13)+'" font-weight="'+(ro?600:400)+'" fill="'+(ro?'#15171b':'#7a7f87')+'">'+esc(D.families[k].short)+'</text></g>';
+    }).join('');
+  }
+  function chart(d, animate){
+    var r=roles(d), out=[];
+    ((d&&d.links)||[]).forEach(function(l,i){
+      var a=POS[l.a], b=POS[l.b]; if(!a||!b) return;
+      var role=r[l.a]==='p'||r[l.b]==='p'?'p':(r[l.a]==='g'||r[l.b]==='g'?'g':'s');
+      out.push('<path class="ch'+(animate?' draw':'')+'" data-a="'+l.a+'" data-b="'+l.b+'" pathLength="1" style="animation-delay:'+(i*.12)+'s" d="'+curve(a,b)+'" stroke="'+ROLECOL[role][1]+'" stroke-width="'+(i===0?5:role==='p'?3:2.2)+'"><title>'+esc(D.families[l.a].name+' + '+D.families[l.b].name+': '+l.why)+'</title></path>');
     });
-    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Metric families used by this design; lines join families read together">'+out.join('')+'</svg>';
+    return '<svg viewBox="0 0 560 470" role="img" aria-label="Metric families used by this design; lines join families read together">'+out.join('')+nodes(r)+'</svg>';
+  }
+  function chartLoading(){
+    var pairs=[['relevance','positive'],['ranking','depth'],['negative','commercial'],['breadth','retrieval'],['efficiency','refinement'],['positive','negative'],['relevance','ranking'],['commercial','breadth']];
+    var paths=pairs.map(function(p,i){return '<path class="ch scan" pathLength="1" style="animation-delay:'+(i*.35)+'s" d="'+curve(POS[p[0]],POS[p[1]])+'" stroke="'+['#D85A30','#1D9E75','#BA7517'][i%3]+'" stroke-width="2.4"/>'}).join('');
+    return '<svg class="loading" viewBox="0 0 560 470" role="img" aria-label="Designing: trying combinations of metric families">'+paths+nodes({}).replace(/class="nd"/g,'class="nd pulse"')+'<text x="'+CX+'" y="'+(CY+4)+'" text-anchor="middle" font-size="14" fill="#5f646c" font-style="italic">'+esc(st.loading||'')+'</text></svg>';
   }
   function legend(d){
     var h='<h4><i style="background:#FAECE7;border-color:#D85A30"></i>Primary: decides it</h4>', s='<h4><i style="background:#E1F5EE;border-color:#1D9E75"></i>Secondary: explains it</h4>', g='<h4><i style="background:#FAEEDA;border-color:#BA7517"></i>Guardrails: no harm</h4>';
     if(!d) return '<div class="lg">'+h+s+g+'<p class="note">Your design lights up the families it uses. Lines show which are read together.</p></div>';
-    var m=d.measurements||{}; function li(a){return '<ul>'+(a||[]).map(function(x){return '<li>'+esc(x.name)+(x.custom?'<span class="new">new</span>':'')+'</li>'}).join('')+'</ul>'}
-    return '<div class="lg">'+h+li(m.primary)+s+li(m.secondary)+g+li(m.guardrails)+'<p class="note">Lines: measured together in this design. Point at a family or a line for why.</p></div>';
+    var m=d.measurements||{}; function li(a,role){return '<ul>'+(a||[]).map(function(x,i){return '<li><button type="button" class="mlink" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?'<span class="new">new</span>':'')+'</li>'}).join('')+'</ul>'}
+    return '<div class="lg">'+h+li(m.primary,'primary')+s+li(m.secondary,'secondary')+g+li(m.guardrails,'guardrails')+'<p class="note">Click a circle or a metric to go deeper. Lines: measured together in this design.</p></div>';
   }
 
   /* ---------- design sections ---------- */
   var ZA=1.959964, ZB=0.841621;
   function nPerArm(p,dd){var p2=Math.min(.999,p+dd),pb=(p+p2)/2;return Math.ceil(Math.pow(ZA*Math.sqrt(2*pb*(1-pb))+ZB*Math.sqrt(p*(1-p)+p2*(1-p2)),2)/(dd*dd))}
   function npdf(x,m,s){return Math.exp(-.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Math.PI))}
-  function sec(t,html){return '<section class="sec"><h3>'+t+'</h3><div>'+html+'</div></section>'}
-  function mlist(a){return (a||[]).map(function(x){var f=x.family&&D.families[x.family]; return '<div class="m"><b>'+esc(x.name)+'</b>'+(x.custom?' <span class="badge">new metric</span>':'')+'<small>'+esc(x.definition)+'</small>'+(x.formula?'<code class="fx">'+esc(x.formula)+'</code>':'')+(x.analysis?'<small class="an"><b>Analysis</b> '+esc(x.analysis)+'</small>':'')+'<small>'+esc(x.why)+(f?' <span class="fam">· '+esc(f.name)+'</span>':'')+'</small></div>'}).join('')}
+  function sec(t,html,id){return '<section class="sec"'+(id?' id="'+id+'"':'')+'><h3>'+t+'</h3><div>'+html+'</div></section>'}
+  function wait(t){return '<p class="shimmer"><span></span><span></span><span></span></p><p class="cap">'+esc(t)+'</p>'}
+  function mlist(a,role){return (a||[]).map(function(x,i){var f=x.family&&D.families[x.family]; return '<div class="m"><button type="button" class="mlink big-m" data-metric="'+role+':'+i+'">'+esc(x.name)+'</button>'+(x.custom?' <span class="badge">new metric</span>':'')+
+    (x.definition?'<small>'+esc(x.definition)+'</small>':'')+(x.formula?'<code class="fx">'+esc(x.formula)+'</code>':'')+(x.analysis?'<small class="an"><b>Analysis</b> '+esc(x.analysis)+'</small>':'')+(x.why?'<small>'+esc(x.why)+(f?' <span class="fam">· '+esc(f.name)+'</span>':'')+'</small>':(f?'<small class="fam">'+esc(f.name)+'</small>':''))+'</div>'}).join('')}
   function sections(d){
-    if(!d) return ['Hypothesis','Experiment','Plan','Measurements','Iterations','Report'].map(function(t){return sec(t,'<p class="cap">Appears here once you describe your scenario.</p>')}).join('');
-    var e=d.experiment||{}, m=d.measurements||{};
+    if(!d) return ['Experiment','Hypothesis','Measurements','Plan','Iterations','Report'].map(function(t){return sec(t,'<p class="cap">Appears here once you describe your scenario.</p>')}).join('');
+    var e=d.experiment||{}, m=d.measurements||{}, P=st.pending;
+    var experiment=sec('Experiment','<p class="big">'+esc(e.pattern)+'</p><p>'+esc(e.why)+'</p><p><b>Randomised by</b> '+esc(e.unit)+(e.audience?' · <b>Who</b> '+esc(e.audience):'')+'</p><div class="arms">'+(e.arms||[]).map(function(a){return '<div><b>'+esc(a.name)+'</b>'+esc(a.description)+'</div>'}).join('')+'</div>'+(e.quick_test?'<p class="cap">'+esc(e.quick_test)+'</p>':''),'experiment');
+    var rest=sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+
+      sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary,'primary')+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary,'secondary')+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails,'guardrails')+'</div></div>'+(P.metrics?wait('Adding formulas and analysis methods…'):''));
+    if(P.details||!d.size) return { top:experiment, rest: rest+sec('Size and plan',wait('Working out size, plan, checks and iterations…')) };
     if(!st.size) st.size={p:d.size.baseline,d:d.size.mde,daily:d.size.daily};
-    return sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+
-      sec('Experiment','<p class="big">'+esc(e.pattern)+'</p><p>'+esc(e.why)+'</p><p><b>Randomised by</b> '+esc(e.unit)+(e.audience?' · <b>Who</b> '+esc(e.audience):'')+'</p><div class="arms">'+(e.arms||[]).map(function(a){return '<div><b>'+esc(a.name)+'</b>'+esc(a.description)+'</div>'}).join('')+'</div>'+(e.quick_test?'<p class="cap">'+esc(e.quick_test)+'</p>':''))+
-      sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
-      sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary)+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary)+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails)+'</div></div>')+
-      sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
+    var an=d.analysis||{};
+    rest+=sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
         '<label>Baseline for the primary metric: <output id="o-p"></output></label><input type="range" id="r-p" min="0.005" max="0.6" step="0.005" value="'+st.size.p+'">'+
         '<label>Smallest change worth detecting: <output id="o-d"></output></label><input type="range" id="r-d" min="0.002" max="0.1" step="0.001" value="'+st.size.d+'">'+
         '<label>Eligible per day: <output id="o-t"></output></label><input type="range" id="r-t" min="2" max="5.5" step="0.05" value="'+Math.log10(st.size.daily)+'">'+
         '<div class="kpi"><div><b id="k-n"></b><span>per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
         '<p class="cap">Two-proportion test, 95% confidence, 80% power. Grey: the difference if the change does nothing. Coral: the effect you want to catch; shaded, the chance you detect it.</p></div>')+
-      (d.analysis?sec('Methods &amp; tools',(d.analysis.checks||[]).map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(d.analysis.quick_test?'<div class="it"><b>Quick first test</b>'+esc(d.analysis.quick_test)+'</div>':'')+((d.analysis.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+d.analysis.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
+      ((an.checks||[]).length?sec('Methods &amp; tools',an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
+      sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
       sec('Decision','<p>'+esc(d.decision)+'</p>')+
       sec('Iterations',(d.iterations||[]).map(function(i){return '<div class="it"><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join(''))+
       sec('Report','<ol class="rep">'+(d.report||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol>'+(st.md?'':'<div class="acts"><button type="button" class="ghost" data-act="writeup">Write the full report</button></div>'))+
       (st.md?sec('Write-up','<div class="wu">'+md(st.md)+'</div><div class="acts"><button type="button" class="ghost" data-act="copy">Copy as Markdown</button><button type="button" class="ghost" data-act="download">Download .md</button><button type="button" class="ghost" data-act="print">Print or save as PDF</button></div><p class="cap" id="copied" aria-live="polite"></p>'):'');
+    return {top:experiment, rest:rest};
   }
   function drawSize(){
     var rp=$('#r-p'); if(!rp) return;
@@ -132,7 +157,7 @@
     $('#bell').innerHTML='<line x1="8" x2="552" y1="'+(T+ph)+'" y2="'+(T+ph)+'" stroke="#e4e0d6"/><path d="'+sh+'" fill="#D85A30" opacity=".16"/><path d="'+path(0)+'" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="5 4"/><path d="'+path(d)+'" fill="none" stroke="#D85A30" stroke-width="2.4"/>'+
       '<text x="'+X(0)+'" y="'+(H-6)+'" font-size="12" fill="#5f646c" text-anchor="middle">no effect</text><text x="'+X(d)+'" y="'+(H-6)+'" font-size="12" fill="#D85A30" text-anchor="middle">+'+(d*100).toFixed(1)+' pts</text>';
   }
-  function sizing(){var s=st.size, n=nPerArm(s.p,s.d); return 'Assumed baseline '+(s.p*100).toFixed(1)+'%, smallest change '+(s.d*100).toFixed(1)+' points, 95% confidence, 80% power: about '+n.toLocaleString()+' per arm, roughly '+Math.ceil(n*2/s.daily)+' days at '+s.daily.toLocaleString()+' per day.'}
+  function sizing(){var s=st.size||{p:.2,d:.02,daily:5000}, n=nPerArm(s.p,s.d); return 'Assumed baseline '+(s.p*100).toFixed(1)+'%, smallest change '+(s.d*100).toFixed(1)+' points, 95% confidence, 80% power: about '+n.toLocaleString()+' per arm, roughly '+Math.ceil(n*2/s.daily)+' days at '+s.daily.toLocaleString()+' per day.'}
   function md(t){var o=[],L=null;t.split('\n').forEach(function(line){var l=esc(line).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>'),m;
     if((m=l.match(/^(#{1,3})\s+(.*)/))){if(L){o.push('</ul>');L=null}o.push('<h'+m[1].length+'>'+m[2]+'</h'+m[1].length+'>')}
     else if((m=l.match(/^\s*[-*]\s+(.*)/))){if(!L){o.push('<ul>');L=1}o.push('<li>'+m[1]+'</li>')}
@@ -140,39 +165,129 @@
 
   /* ---------- render ---------- */
   function render(animate){
-    var d=st.design;
-    stage.className='stage'+(d?'':' empty');
-    stage.innerHTML='<header class="hero"><h1>'+esc(d?d.title:'Design a search experiment')+(st.sample?' <span class="badge">Example · pre-written</span>':(d?' <span class="badge">Designed with Claude</span>':''))+'</h1><p>'+esc(d?d.question:'Start in the chat. Your design appears here: the families it measures, how they connect, and everything you need to run it.')+'</p></header>'+
-      '<p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart">'+chart(d,animate)+legend(d)+'</div>'+sections(d);
-    if(d) drawSize();
+    var d=st.design, s=sections(d), badge=st.sample?' <span class="badge">Example · pre-written</span>':(d?' <span class="badge">Designed with Claude</span>':'');
+    stage.className='stage'+(d||st.loading?'':' empty');
+    if(st.loading && !d){
+      stage.innerHTML='<header class="hero"><h1>Designing…</h1><p>'+esc(st.scenario)+'</p></header><div class="chart">'+chartLoading()+legend(null)+'</div>'+s;
+      return;
+    }
+    stage.innerHTML='<header class="hero"><h1>'+esc(d?d.title:'Design a search experiment')+badge+'</h1><p>'+esc(d?d.question:'Start in the chat. Your design appears here: the test, the families it measures, how they connect, and everything you need to run it.')+'</p></header>'+
+      (typeof s==='string'?'':s.top)+'<p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart'+(st.loading?' busy':'')+'">'+(st.loading?chartLoading():chart(d,animate))+legend(d)+'</div>'+(typeof s==='string'?s:s.rest);
+    if(d && !st.pending.details) drawSize();
   }
-  function tip(k){
-    var d=st.design, t=$('#tip'), c=$('.chart'); if(!t) return;
-    if(!k){ t.textContent=''; c.classList.remove('focus'); $$('.ch').forEach(function(x){x.classList.remove('hl')}); return; }
-    var f=D.families[k], u=[]; if(d){var m=d.measurements; [].concat(m.primary||[],m.secondary||[],m.guardrails||[]).forEach(function(x){if(x.family===k) u.push(x.name)})}
-    t.textContent=f.name+': '+(u.length?'this design measures '+u.join(', ')+'.':f.q);
-    c.classList.add('focus'); $$('.ch').forEach(function(x){x.classList.toggle('hl', x.getAttribute('data-a')===k||x.getAttribute('data-b')===k)});
+  function hl(k){
+    var c=$('.chart'); if(!c) return;
+    if(!k){ c.classList.remove('focus'); $$('.ch').forEach(function(x){x.classList.remove('hl')}); $$('.nd').forEach(function(x){x.classList.remove('dim')}); var t=$('#tip'); if(t) t.textContent=''; return; }
+    var linked={}; linked[k]=1;
+    c.classList.add('focus'); $$('.ch').forEach(function(x){var on=x.getAttribute('data-a')===k||x.getAttribute('data-b')===k; x.classList.toggle('hl',on); if(on){linked[x.getAttribute('data-a')]=1; linked[x.getAttribute('data-b')]=1}});
+    $$('.nd').forEach(function(x){x.classList.toggle('dim',!linked[x.getAttribute('data-k')])});
+    var t=$('#tip'); if(t){var u=usedIn(k); t.textContent=D.families[k].name+': '+(u.length?'this design measures '+u.map(function(x){return x.m.name}).join(', ')+'. Click for the cascade.':D.families[k].q)}
+  }
+  function usedIn(k){var d=st.design,out=[]; if(!d) return out; var m=d.measurements||{}; ['primary','secondary','guardrails'].forEach(function(r){(m[r]||[]).forEach(function(x,i){if(x.family===k) out.push({m:x,role:r,i:i})})}); return out;}
+
+  /* ---------- deep-dive panel ---------- */
+  function openDrawer(html){ drawer.innerHTML='<button type="button" class="x" data-act="close" aria-label="Close">×</button>'+html; drawer.hidden=false; document.body.classList.add('dive-open'); drawer.scrollTop=0; drawer.focus(); }
+  function closeDrawer(){ drawer.hidden=true; document.body.classList.remove('dive-open'); hl(null); }
+  function family(k){
+    var f=D.families[k], u=usedIn(k), d=st.design, links=((d&&d.links)||[]).filter(function(l){return l.a===k||l.b===k});
+    var studyLinks=D.edges.filter(function(e){return e[0]===k||e[1]===k}).sort(function(a,b){return b[2]-a[2]});
+    var gloss=Object.keys(D.gloss).filter(function(n){return D.gloss[n].family===k}).map(function(n){return D.gloss[n]});
+    hl(k);
+    openDrawer('<p class="kick" style="color:'+f.col+'">Metric family</p><h2>'+esc(f.name)+'</h2><p class="lede">'+esc(f.q)+'</p>'+
+      (u.length?'<h3>In this design</h3>'+u.map(function(x){return '<button type="button" class="dchip r-'+x.role[0]+'" data-metric="'+x.role+':'+x.i+'">'+esc(x.m.name)+' <small>'+x.role+'</small></button>'}).join(''):'<p class="cap">This design doesn\'t measure this family.</p>')+
+      (links.length?'<h3>Cascade: read together with</h3><ul class="casc">'+links.map(function(l){var o=l.a===k?l.b:l.a; return '<li><button type="button" class="flink" data-fam="'+o+'">'+esc(D.families[o].name)+'</button> '+esc(l.why)+'</li>'}).join('')+'</ul>':'')+
+      (studyLinks.length?'<h3>Measured together in the Search Games studies</h3><p>'+studyLinks.map(function(e){var o=e[0]===k?e[1]:e[0]; return '<button type="button" class="flink" data-fam="'+o+'">'+esc(D.families[o].name)+' <small>'+e[2]+'</small></button>'}).join(' ')+'</p>':'')+
+      '<h3>All metrics in this family</h3><p>'+gloss.map(function(g){return '<button type="button" class="dchip" data-gloss="'+esc(g.name.toLowerCase())+'">'+esc(g.name)+'</button>'}).join(' ')+'</p>');
+    E('SearchGames dive',{kind:'family',name:f.name});
+  }
+  function findMetric(ref){var p=ref.split(':'), m=st.design&&st.design.measurements&&st.design.measurements[p[0]]; return m?m[+p[1]]:null}
+  function metricPanel(m, role){
+    var g=D.gloss[String(m.name).toLowerCase()], key=String(m.name).toLowerCase();
+    if(m.family) hl(m.family);
+    var base='<p class="kick">'+(role?esc(role)+' metric':'Glossary metric')+(m.family&&D.families[m.family]?' · '+esc(D.families[m.family].name):'')+'</p><h2>'+esc(m.name)+(m.custom?' <span class="badge">new metric</span>':'')+'</h2>'+(m.definition?'<p class="lede">'+esc(m.definition)+'</p>':'');
+    var dv=st.dives[key] || (st.sample && S.dives && S.dives[m.name]);
+    if(dv) return openDrawer(base+diveHtml(dv,m,g));
+    openDrawer(base+localHtml(m,g)+(st.sample?'':'<div id="dv-live">'+wait('Working out the maths and a worked example…')+'</div>'));
+    if(st.sample) return;
+    api('dive',{metric:{name:m.name,definition:m.definition,formula:m.formula,analysis:m.analysis}}).then(function(j){ st.dives[key]=j.dive; if(!drawer.hidden && drawer.querySelector('h2') && drawer.querySelector('h2').textContent.indexOf(m.name)===0) openDrawer(base+diveHtml(j.dive,m,g)); })
+      .catch(function(){ var x=$('#dv-live'); if(x) x.innerHTML='<p class="cap">The deeper explanation isn\'t reachable here; the summary above comes from the design and the glossary.</p>'; });
+    E('SearchGames dive',{kind:'metric',name:m.name});
+  }
+  function localHtml(m,g){
+    return (m.formula?'<h3>Formula</h3><code class="fx big-fx">'+esc(m.formula)+'</code>':'')+(m.analysis?'<h3>How to analyse it</h3><p>'+esc(m.analysis)+'</p>':'')+
+      (g?'<h3>From the glossary</h3><dl class="gl"><dt>Unit</dt><dd>'+esc(g.unit)+'</dd><dt>Denominator</dt><dd>'+esc(g.denominator)+'</dd><dt>Window</dt><dd>'+esc(g.window)+'</dd><dt>Leaves out</dt><dd>'+esc(g.exclusions)+'</dd><dt>Worked example</dt><dd>'+esc(g.example)+'</dd><dt>Watch out</dt><dd>'+esc(g.misreading)+'</dd></dl>':'')+
+      visual(guessVisual(m),m);
+  }
+  function guessVisual(m){var t=((m.analysis||'')+' '+(m.formula||'')+' '+m.name).toLowerCase();
+    if(/survival|kaplan|time to|watch time|dwell/.test(t)) return 'survival'; if(/rank|mrr|position|ndcg|slot/.test(t)) return 'rank';
+    if(/count|poisson|binomial reg|sessions with/.test(t)) return 'count'; if(/mean|t-test|days|revenue/.test(t)) return 'mean'; if(/÷.*impression|ratio|delta/.test(t)) return 'ratio'; return 'proportion'}
+  function diveHtml(v,m,g){
+    return '<p class="plain">'+esc(v.plain||'')+'</p><h3>Formula</h3><code class="fx big-fx">'+esc(v.formula||m.formula||'')+'</code>'+
+      ((v.variables||[]).length?'<dl class="vars">'+v.variables.map(function(x){return '<dt>'+esc(x.sym)+'</dt><dd>'+esc(x.meaning)+'</dd>'}).join('')+'</dl>':'')+
+      visual(v.visual||guessVisual(m),m)+
+      (v.example?'<h3>Worked example</h3><p>'+esc(v.example.setup)+'</p><ol class="steps">'+(v.example.steps||[]).map(function(s){return '<li><code>'+esc(s)+'</code></li>'}).join('')+'</ol><p class="res">'+esc(v.example.result||'')+'</p>':'')+
+      (v.uncertainty?'<h3>Uncertainty</h3><p>'+esc(v.uncertainty)+'</p>':'')+(v.test?'<h3>Test</h3><p>'+esc(v.test)+'</p>':'')+
+      ((v.assumptions||[]).length?'<h3>Assumptions</h3><ul>'+v.assumptions.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')+
+      ((v.pitfalls||[]).length?'<h3>Pitfalls</h3><ul class="pit">'+v.pitfalls.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'')+
+      ((v.related||[]).length?'<h3>Related</h3><p>'+v.related.map(function(r){return D.gloss[String(r).toLowerCase()]?'<button type="button" class="dchip" data-gloss="'+esc(String(r).toLowerCase())+'">'+esc(r)+'</button>':'<span class="dchip off">'+esc(r)+'</span>'}).join(' ')+'</p>':'')+
+      (g?'<h3>Glossary</h3><dl class="gl"><dt>Unit</dt><dd>'+esc(g.unit)+'</dd><dt>Watch out</dt><dd>'+esc(g.misreading)+'</dd></dl>':'');
+  }
+  // Illustrative visuals per metric type (shapes only; the numbers are an illustration, not data).
+  function visual(type){
+    var A='#9aa0a8', B='#D85A30', body='', W=340, H=170;
+    if(type==='survival'){
+      var sa='M20 20', sb='M20 20', ya=20, yb=20; for(var i=1;i<=12;i++){var x=20+i*25; var na=20+130*(1-Math.exp(-i/4.2)), nb=20+130*(1-Math.exp(-i/5.4)); sa+=' H'+x+' V'+na.toFixed(0); sb+=' H'+x+' V'+nb.toFixed(0)}
+      body='<path d="'+sa+'" fill="none" stroke="'+A+'" stroke-width="2"/><path d="'+sb+'" fill="none" stroke="'+B+'" stroke-width="2.4"/><line x1="95" x2="95" y1="14" y2="152" stroke="#15171b" stroke-dasharray="3 3"/><text x="99" y="24" font-size="11" fill="#15171b">n minutes</text><text x="20" y="166" font-size="11" fill="#5f646c">watch time →</text><text x="250" y="70" font-size="11" fill="'+A+'">A</text><text x="250" y="52" font-size="11" fill="'+B+'">B</text>';
+      return fig(body,'Share of starts still watching over time (Kaplan–Meier). Quick stops are the drop before the dashed line.');
+    }
+    if(type==='rank'){
+      body=[1,2,3,4,5].map(function(k,i){var w=180/k; return '<text x="10" y="'+(30+i*26)+'" font-size="12" fill="#5f646c">slot '+k+'</text><rect x="60" y="'+(18+i*26)+'" width="'+w.toFixed(0)+'" height="16" rx="3" fill="'+B+'" opacity="'+(1-i*.15)+'"/><text x="'+(66+w)+'" y="'+(30+i*26)+'" font-size="12" fill="#15171b">1/'+k+' = '+(1/k).toFixed(2)+'</text>'}).join('');
+      return fig(body,'Reciprocal rank: a start in slot k scores 1/k. MRR averages it over impressions.');
+    }
+    if(type==='count'){
+      var rows=[[0,1,0,2,1,0,3,1],[0,0,1,0,1,0,1,0]];
+      body=rows.map(function(r,j){return r.map(function(c,i){var s='';for(var q=0;q<c;q++) s+='<circle cx="'+(70+i*30)+'" cy="'+(40+j*70-q*12)+'" r="5" fill="'+(j?B:A)+'"/>'; return s+'<line x1="'+(60+i*30)+'" x2="'+(80+i*30)+'" y1="'+(48+j*70)+'" y2="'+(48+j*70)+'" stroke="#e4e0d6"/>'}).join('')+'<text x="10" y="'+(44+j*70)+'" font-size="12" fill="#5f646c">'+(j?'B':'A')+'</text>'}).join('');
+      return fig(body,'Events per session (dots), compared between arms. Counts are skewed, so use Poisson or negative binomial models.');
+    }
+    if(type==='mean'){
+      body='<line x1="30" x2="310" y1="140" y2="140" stroke="#e4e0d6"/><rect x="80" y="60" width="60" height="80" fill="'+A+'" opacity=".5"/><rect x="200" y="48" width="60" height="92" fill="'+B+'" opacity=".6"/><line x1="110" x2="110" y1="50" y2="70" stroke="#15171b"/><line x1="230" x2="230" y1="36" y2="60" stroke="#15171b"/><text x="102" y="158" font-size="12" fill="#5f646c">A</text><text x="222" y="158" font-size="12" fill="#5f646c">B</text>';
+      return fig(body,'Means per arm with 95% intervals (whiskers). A Welch t-test asks whether the gap is bigger than the noise.');
+    }
+    if(type==='ratio'){
+      body='<text x="10" y="44" font-size="12" fill="#5f646c">A</text><rect x="40" y="30" width="260" height="20" rx="3" fill="#efefef"/><rect x="40" y="30" width="62" height="20" rx="3" fill="'+A+'"/><text x="10" y="94" font-size="12" fill="#5f646c">B</text><rect x="40" y="80" width="260" height="20" rx="3" fill="#efefef"/><rect x="40" y="80" width="81" height="20" rx="3" fill="'+B+'"/><text x="40" y="130" font-size="11" fill="#5f646c">numerator (filled) ÷ denominator (whole bar)</text>';
+      return fig(body,'A ratio of two sums. Both parts vary per user, so its variance needs the delta method or a bootstrap by user.');
+    }
+    var dots=''; for(var i=0;i<50;i++){var x=20+(i%10)*14, y=26+Math.floor(i/10)*14; dots+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(i<9?A:'#e4e0d6')+'"/><circle cx="'+(x+170)+'" cy="'+y+'" r="5" fill="'+(i<11?B:'#e4e0d6')+'"/>'}
+    body=dots+'<text x="20" y="112" font-size="12" fill="#5f646c">A: 9 of 50</text><text x="190" y="112" font-size="12" fill="#5f646c">B: 11 of 50</text>';
+    return fig(body,'Each dot is one unit (a member). The metric is the filled share; the test asks whether B\'s share differs from A\'s by more than chance.');
+    function fig(b,cap){return '<h3>Picture it</h3><svg class="dvis" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(cap)+'">'+b+'</svg><p class="cap">'+esc(cap)+' Illustration, not data.</p>'}
   }
 
   /* ---------- events ---------- */
   document.addEventListener('click',function(e){
+    var n=e.target.closest('.nd'); if(n && !n.closest('.loading')){ family(n.getAttribute('data-k')); return; }
     var b=e.target.closest('button'); if(!b) return;
     if(b.hasAttribute('data-start')){ ta.value=b.getAttribute('data-start'); ta.focus(); return; }
     if(b.hasAttribute('data-ans')){ b.classList.add('on'); submit(b.getAttribute('data-ans')); return; }
+    if(b.hasAttribute('data-metric')){ var r=b.getAttribute('data-metric'), m=findMetric(r); if(m) metricPanel(m, r.split(':')[0]); return; }
+    if(b.hasAttribute('data-gloss')){ var g=D.gloss[b.getAttribute('data-gloss')]; if(g) metricPanel({name:g.name, family:g.family, definition:g.unit+' · ÷ '+g.denominator}, null); return; }
+    if(b.hasAttribute('data-fam')){ family(b.getAttribute('data-fam')); return; }
     var a=b.getAttribute('data-act'); if(!a) return;
-    if(a==='sample'){ st={scenario:S.scenario, design:JSON.parse(JSON.stringify(S.design)), md:'', sample:true, size:null, busy:false}; say('me','<p>'+esc(S.scenario)+'</p>'); render(true);
-      say('ai','<p>This is the finished example, written for the page. Ask for the report to see the write-up, or start your own design.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><button type="button" class="chip" data-act="new">Start a new design</button></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
-    if(a==='new'){ st={scenario:'',design:null,md:'',sample:false,size:null,busy:false}; log.innerHTML=''; intro(); render(); ta.focus(); return; }
-    if(a==='writeup'){ if(!st.design) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
-      run('writeup',{design:st.design, sizing:sizing()},'Writing the report with Claude Sonnet…',function(j){ st.md=j.markdown; render(); say('ai','<p>The full report is at the bottom of the design.</p>'); var w=$('.wu'); if(w) w.scrollIntoView({behavior:'smooth'}); }); return; }
+    if(a==='close'){ closeDrawer(); return; }
+    if(a==='sample'){ st=fresh(); st.scenario=S.scenario; st.design=JSON.parse(JSON.stringify(S.design)); st.sample=true; say('me','<p>'+esc(S.scenario)+'</p>'); render(true);
+      say('ai','<p>This is the finished example, written for the page. Click any circle or metric to go deeper (Rapid returns and Completed plays have full deep dives), ask for the report, or start your own design.</p><div class="chips"><button type="button" class="chip" data-act="writeup">Write the report</button><button type="button" class="chip" data-act="new">Start a new design</button></div>'); E('SearchGames step',{step:'example',mode:'sample'}); return; }
+    if(a==='new'){ st=fresh(); log.innerHTML=''; closeDrawer(); intro(); render(); ta.focus(); return; }
+    if(a==='writeup'){ if(!st.design||st.pending.details) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
+      if(st.busy) return; setBusy(true); var w=say('ai','<p><span class="dots"><span></span><span></span><span></span></span> Writing the report with Claude Sonnet…</p>');
+      api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
+        .catch(function(e){ w.innerHTML='<p class="who">SearchGames</p>'+failMsg(e); }).then(function(){ setBusy(false); }); return; }
     if(a==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(st.md):Promise.reject()).then(function(){$('#copied').textContent='Copied.'}).catch(function(){$('#copied').textContent='Copy blocked here: select the text instead.'}); E('SearchGames action',{action:'copy'}); return; }
     if(a==='download'){ try{var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([st.md],{type:'text/markdown'}));l.download=(st.design.title||'search-experiment').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md';document.body.appendChild(l);l.click();l.remove()}catch(x){$('#copied').textContent='Download blocked here: use Copy instead.'} E('SearchGames action',{action:'download'}); return; }
     if(a==='print'){ window.print(); return; }
   });
-  stage.addEventListener('mouseover',function(e){var n=e.target.closest('.nd'); if(n) tip(n.getAttribute('data-k'))});
-  stage.addEventListener('mouseout',function(e){var n=e.target.closest('.nd'); if(n) tip(null)});
-  stage.addEventListener('focusin',function(e){var n=e.target.closest('.nd'); if(n) tip(n.getAttribute('data-k'))});
-  stage.addEventListener('focusout',function(e){var n=e.target.closest('.nd'); if(n) tip(null)});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !drawer.hidden) closeDrawer(); var n=e.target.closest&&e.target.closest('.nd'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); family(n.getAttribute('data-k')); } });
+  stage.addEventListener('mouseover',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden && !n.closest('.loading')) hl(n.getAttribute('data-k'))});
+  stage.addEventListener('mouseout',function(e){var n=e.target.closest('.nd'); if(n && drawer.hidden) hl(null)});
   stage.addEventListener('input',function(e){ if(/^r-/.test(e.target.id)) drawSize(); });
   send.addEventListener('click',function(){ submit(ta.value) });
   ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(ta.value) } });
