@@ -60,9 +60,9 @@
       say('ai','<p>'+(instruction?'Updated: ':'First design: ')+'<b>'+esc(j.design.title)+'</b>. The chart shows the families it measures and how they\'re read together. Filling in formulas and the plan…</p>');
       E('SearchGames step',{step:instruction?'refine':'design',mode:'live'});
       var core=JSON.parse(JSON.stringify(j.design));
-      var pm=api('metrics',{design:core}).then(function(r){ st.design.measurements=merge(st.design.measurements, r.measurements); }).catch(function(){}).then(function(){ delete st.pending.metrics; render(); });
       st.core=core; st.detailsFailed=0;
       var pd=loadDetails();
+      var pm=api('metrics',{design:core}).then(function(r){ st.design.measurements=merge(st.design.measurements, r.measurements); }).catch(function(){}).then(function(){ delete st.pending.metrics; render(); });
       return Promise.all([pm,pd]).then(function(){
         saveBuild();
         var q=questions(st.design);
@@ -151,16 +151,16 @@
     var experiment=sec('Experiment','<p class="big">'+esc(e.pattern)+'</p><p>'+esc(e.why)+'</p><p><b>Randomised by</b> '+esc(e.unit)+(e.audience?' · <b>Who</b> '+esc(e.audience):'')+'</p><div class="arms">'+(e.arms||[]).map(function(a){return '<div><b>'+esc(a.name)+'</b>'+esc(a.description)+'</div>'}).join('')+'</div>'+(e.quick_test?'<p class="cap">'+esc(e.quick_test)+'</p>':''),'experiment');
     experiment=sec('Hypothesis','<p class="big">'+esc(d.hypothesis)+'</p>')+experiment;
     var rest=sec('Measurements','<div class="mrow"><span class="role r-p">Primary</span><div>'+mlist(m.primary,'primary')+'</div></div><div class="mrow"><span class="role r-s">Secondary</span><div>'+mlist(m.secondary,'secondary')+'</div></div><div class="mrow"><span class="role r-g">Guardrails</span><div>'+mlist(m.guardrails,'guardrails')+'</div></div>'+(P.metrics?wait('Adding formulas and analysis methods…'):''));
-    if(P.details||!d.size) return { top:experiment, rest: rest+sec('Size and plan',(!P.details&&st.detailsFailed)?'<p>The plan didn\'t come back this time.</p><div class="acts"><button type="button" class="ghost" data-act="retry-details">Try again</button></div>':wait('Working out size, plan, checks and iterations…')) };
+    if(P.details||!d.size) return { top:experiment+sec('Size',(!P.details&&st.detailsFailed)?'<p>The plan didn\'t come back this time.</p><div class="acts"><button type="button" class="ghost" data-act="retry-details">Try again</button></div>':wait('Working out the sample size and plan…')), rest: rest };
     if(!st.size) st.size={p:d.size.baseline,d:d.size.mde,daily:d.size.daily};
     var an=d.analysis||{};
-    rest+=sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
+    experiment+=sec('Size','<div class="sz"><p class="cap">'+esc(d.size.note||'Baseline and effect are planning assumptions.')+'</p>'+
         '<label>Baseline for the primary metric: <output id="o-p"></output></label><input type="range" id="r-p" min="0.005" max="0.6" step="0.005" value="'+st.size.p+'">'+
         '<label>Smallest change worth detecting: <output id="o-d"></output></label><input type="range" id="r-d" min="0.002" max="0.1" step="0.001" value="'+st.size.d+'">'+
         '<label>Eligible per day: <output id="o-t"></output></label><input type="range" id="r-t" min="2" max="5.5" step="0.05" value="'+Math.log10(st.size.daily)+'">'+
         '<div class="kpi"><div><b id="k-n"></b><span>per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
-        '<p class="cap">Two-proportion test, 95% confidence, 80% power. Grey: the difference if the change does nothing. Coral: the effect you want to catch; shaded, the chance you detect it.</p></div>')+
-      (P.methods?sec('Methods &amp; tools',wait('Choosing statistical methods, iterations and the report…')):'')+
+        '<p class="cap">Two-proportion test, 95% confidence, 80% power. Grey: the difference if the change does nothing. Coral: the effect you want to catch; shaded, the chance you detect it.</p></div>');
+    rest+=(P.methods?sec('Methods &amp; tools',wait('Choosing statistical methods, iterations and the report…')):'')+
       ((an.checks||[]).length?sec('Methods &amp; tools',an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
       sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
       sec('Decision','<p>'+esc(d.decision)+'</p>')+
@@ -196,7 +196,7 @@
       stage.innerHTML='<header class="hero"><h1>Designing…</h1><p>'+esc(st.scenario)+'</p></header><div class="chart">'+chartLoading()+legend(null)+'</div>'+s;
       return;
     }
-    stage.innerHTML='<header class="hero"><h1>'+esc(d?d.title:'Design a search experiment')+badge+'</h1><p>'+esc(d?d.question:'Start in the chat. Your design appears here: the test, the families it measures, how they connect, and everything you need to run it.')+'</p></header>'+
+    stage.innerHTML='<header class="hero"><p class="kicker">'+esc(d?d.title:'Search experiment')+badge+'</p><h1>'+esc(d?(d.question||d.title):'Design a search experiment')+'</h1></header>'+
       (typeof s==='string'?'':s.top)+'<p class="fam-tip" id="tip" aria-live="polite"></p><div class="chart'+(st.loading?' busy':'')+'">'+(st.loading?chartLoading():chart(d,animate))+legend(d)+'</div>'+(typeof s==='string'?s:s.rest);
     if(d && !st.pending.details) drawSize();
   }

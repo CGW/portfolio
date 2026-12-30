@@ -222,3 +222,7 @@ a.chip{text-decoration:none;color:inherit}
 .foot-cta .cap{margin:0}
 body[data-mode=home] .stage{padding-bottom:110px}
 @media print{.foot-cta{display:none}}
+
+/* ---- v8: the question leads, the title is the kicker ---- */
+.hero .kicker{font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#5f646c;margin:0 0 10px;max-width:none}
+.hero .kicker .badge{text-transform:none;letter-spacing:0}
