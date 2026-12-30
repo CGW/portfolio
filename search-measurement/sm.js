@@ -7,12 +7,12 @@
     var root=document.documentElement, main=$('main'); if(!main) return;
     function set(on){
       root.classList.toggle('sm-xall',on);
-      $$('details').forEach(function(d){d.open=on});
+      $$('details:not([data-closed])').forEach(function(d){d.open=on});
       if(btn){btn.setAttribute('aria-pressed',on?'true':'false');
         btn.textContent=on?'Showing all results · switch to predict first':'Predict first · show all results';}
     }
     var gated=$$('.sg-gated,.sm-hide,.sm-why').length>0, btn=null;
-    if(!gated){$$('details').forEach(function(d){d.open=true}); return;}
+    if(!gated){$$('details:not([data-closed])').forEach(function(d){d.open=true}); return;}
     var bar=document.createElement('div'); bar.className='sm-openbar s-w';
     btn=document.createElement('button'); btn.type='button'; btn.className='s-btn'; bar.appendChild(btn);
     var head=$('.s-head',main); main.insertBefore(bar, head?head.nextSibling:main.firstChild);

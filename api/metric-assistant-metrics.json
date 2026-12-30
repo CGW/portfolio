@@ -1,0 +1,270 @@
+[
+{
+"name": "Precision",
+"family": "Relevance"
+},
+{
+"name": "Precision@K",
+"family": "Relevance"
+},
+{
+"name": "Graded judgments",
+"family": "Relevance"
+},
+{
+"name": "Contextual judgments",
+"family": "Relevance"
+},
+{
+"name": "Semantic similarity",
+"family": "Relevance"
+},
+{
+"name": "Recall",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "Recall@K",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "F1",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "Exact matches",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "False positives / negatives",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "Zero results",
+"family": "Retrieval and accuracy"
+},
+{
+"name": "First relevant rank",
+"family": "Ranking"
+},
+{
+"name": "MRR",
+"family": "Ranking"
+},
+{
+"name": "MAP",
+"family": "Ranking"
+},
+{
+"name": "DCG",
+"family": "Ranking"
+},
+{
+"name": "nDCG",
+"family": "Ranking"
+},
+{
+"name": "Expected reciprocal rank",
+"family": "Ranking"
+},
+{
+"name": "Scroll depth",
+"family": "Depth"
+},
+{
+"name": "Visible results",
+"family": "Depth"
+},
+{
+"name": "Pagination",
+"family": "Depth"
+},
+{
+"name": "Click position",
+"family": "Depth"
+},
+{
+"name": "Download position",
+"family": "Depth"
+},
+{
+"name": "Successful rank",
+"family": "Depth"
+},
+{
+"name": "Catalog coverage",
+"family": "Breadth"
+},
+{
+"name": "Category coverage",
+"family": "Breadth"
+},
+{
+"name": "Intra-list diversity",
+"family": "Breadth"
+},
+{
+"name": "Unique design share",
+"family": "Breadth"
+},
+{
+"name": "Novelty",
+"family": "Breadth"
+},
+{
+"name": "Serendipity",
+"family": "Breadth"
+},
+{
+"name": "Redundancy",
+"family": "Breadth"
+},
+{
+"name": "Long-tail exposure",
+"family": "Breadth"
+},
+{
+"name": "Popularity bias",
+"family": "Breadth"
+},
+{
+"name": "Facet adoption",
+"family": "Refinement"
+},
+{
+"name": "Facet combinations",
+"family": "Refinement"
+},
+{
+"name": "Facet removal",
+"family": "Refinement"
+},
+{
+"name": "Query reformulation",
+"family": "Refinement"
+},
+{
+"name": "Refinement success",
+"family": "Refinement"
+},
+{
+"name": "Abandonment",
+"family": "Refinement"
+},
+{
+"name": "Filtered zero results",
+"family": "Refinement"
+},
+{
+"name": "Time to first click",
+"family": "Efficiency"
+},
+{
+"name": "Time to success",
+"family": "Efficiency"
+},
+{
+"name": "Clicks to success",
+"family": "Efficiency"
+},
+{
+"name": "Queries to success",
+"family": "Efficiency"
+},
+{
+"name": "Interactions to success",
+"family": "Efficiency"
+},
+{
+"name": "Latency",
+"family": "Efficiency"
+},
+{
+"name": "CTR",
+"family": "Positive engagement"
+},
+{
+"name": "Meaningful dwell",
+"family": "Positive engagement"
+},
+{
+"name": "Saves and collections",
+"family": "Positive engagement"
+},
+{
+"name": "Downloads",
+"family": "Positive engagement"
+},
+{
+"name": "Repeat visits",
+"family": "Positive engagement"
+},
+{
+"name": "Acceptance",
+"family": "Positive engagement"
+},
+{
+"name": "Useful exploration",
+"family": "Positive engagement"
+},
+{
+"name": "Exits",
+"family": "Negative engagement"
+},
+{
+"name": "No-click searches",
+"family": "Negative engagement"
+},
+{
+"name": "Rapid returns",
+"family": "Negative engagement"
+},
+{
+"name": "Pogo-sticking",
+"family": "Negative engagement"
+},
+{
+"name": "Repeated failures",
+"family": "Negative engagement"
+},
+{
+"name": "Backtracking",
+"family": "Negative engagement"
+},
+{
+"name": "Frustration clicks",
+"family": "Negative engagement"
+},
+{
+"name": "Search conversion",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Cart rate",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Revenue per search",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Downloads per session",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Subscription conversion",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Retention",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Satisfaction",
+"family": "Commercial and longitudinal"
+},
+{
+"name": "Repeat discovery",
+"family": "Commercial and longitudinal"
+}
+]
