@@ -479,3 +479,4 @@ html{scroll-padding-top:72px}
 .sgb .sgb-sub{font:600 clamp(32px,4vw,46px)/1.08 var(--serif)!important;font-style:normal!important;letter-spacing:-.015em!important;color:var(--ink)!important}
 
 .mxs-h{font:600 clamp(32px,4vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 28px}
+.dive{z-index:60!important}
