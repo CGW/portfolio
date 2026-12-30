@@ -37,7 +37,23 @@ async function claude({ model, system, user, maxTokens, temperature = 0.3 }) {
 
 function json(text) {
   const m = text.match(/\{[\s\S]*\}/); if (!m) throw new Error('no json');
-  return JSON.parse(m[0]);
+  try { return JSON.parse(m[0]); } catch (e) {
+    // Repair the usual model slips: trailing commas, then a cut-off tail (close open strings, arrays, objects).
+    let s = m[0].replace(/,\s*([}\]])/g, '$1').replace(/([}\]"])\s*\n?\s*([{"])/g, (x, a, b) => a + ',' + b);
+    try { return JSON.parse(s); } catch (e2) {}
+    s = text.slice(text.indexOf('{'));
+    const stack = []; let inStr = false, esc = false, lastSafe = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true; else if (c === '{' || c === '[') stack.push(c); else if (c === '}' || c === ']') { stack.pop(); lastSafe = i + 1; } else if (c === ',') lastSafe = i;
+    }
+    let cut = s.slice(0, lastSafe).replace(/,\s*$/, '');
+    const st2 = []; inStr = false; esc = false;
+    for (const c of cut) { if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; } if (c === '"') inStr = true; else if (c === '{' || c === '[') st2.push(c); else if (c === '}' || c === ']') st2.pop(); }
+    cut += st2.reverse().map(c => c === '{' ? '}' : ']').join('');
+    return JSON.parse(cut.replace(/,\s*([}\]])/g, '$1'));
+  }
 }
 
 module.exports = { guard, body, claude, json };

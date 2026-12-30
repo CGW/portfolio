@@ -41,9 +41,13 @@
   function setBusy(on){ st.busy=on; if(send) send.disabled=on; }
 
   function loadDetails(){
-    var core=st.core, getD=function(){ return api('details',{design:core}).then(function(r){ var x=r.details||{}; ['size','analysis','plan','iterations','report','questions','decision'].forEach(function(k){ if(x[k]!=null) st.design[k]=x[k]; }); if(!st.design.size) throw 0; }); };
-    st.pending.details=1;
-    return getD().catch(getD).catch(function(){ st.detailsFailed=1; }).then(function(){ delete st.pending.details; render(); });
+    // Two small calls in parallel: size and plan first (it unlocks the chart), methods and report alongside.
+    var core=st.core;
+    function get(mode, keys, need){ var f=function(){ return api(mode,{design:core}).then(function(r){ var x=r.details||{}; keys.forEach(function(k){ if(x[k]!=null) st.design[k]=x[k]; }); if(need&&!st.design[need]) throw 0; }); }; return f().catch(f); }
+    st.pending.details=1; st.pending.methods=1; st.detailsFailed=0;
+    var a=get('plan',['size','plan','decision','questions'],'size').catch(function(){ st.detailsFailed=1; }).then(function(){ delete st.pending.details; render(); });
+    var b=get('methods',['analysis','iterations','report']).catch(function(){}).then(function(){ delete st.pending.methods; render(); });
+    return Promise.all([a,b]);
   }
   // Sequential build: the core (test, hypothesis, metrics, links) first, then metric details and the plan in parallel.
   function build(instruction){
@@ -52,7 +56,7 @@
     setBusy(true); st.loading='Choosing the test and the metrics…'; st.md=''; render();
     var prev=st.design;
     api('core', instruction?{instruction:instruction, design:prev}:{}).then(function(j){
-      bump(); st.design=j.design; st.size=null; st.loading=null; st.pending={metrics:1, details:1}; render(true);
+      bump(); st.design=j.design; st.size=null; st.loading=null; st.pending={metrics:1, details:1, methods:1}; render(true);
       say('ai','<p>'+(instruction?'Updated: ':'First design: ')+'<b>'+esc(j.design.title)+'</b>. The chart shows the families it measures and how they\'re read together. Filling in formulas and the plan…</p>');
       E('SearchGames step',{step:instruction?'refine':'design',mode:'live'});
       var core=JSON.parse(JSON.stringify(j.design));
@@ -156,12 +160,13 @@
         '<label>Eligible per day: <output id="o-t"></output></label><input type="range" id="r-t" min="2" max="5.5" step="0.05" value="'+Math.log10(st.size.daily)+'">'+
         '<div class="kpi"><div><b id="k-n"></b><span>per arm</span></div><div><b id="k-days"></b><span>days at that traffic</span></div></div><svg class="bell" id="bell" viewBox="0 0 560 170" role="img" aria-label="No-effect curve against the smallest detectable effect"></svg>'+
         '<p class="cap">Two-proportion test, 95% confidence, 80% power. Grey: the difference if the change does nothing. Coral: the effect you want to catch; shaded, the chance you detect it.</p></div>')+
+      (P.methods?sec('Methods &amp; tools',wait('Choosing statistical methods, iterations and the report…')):'')+
       ((an.checks||[]).length?sec('Methods &amp; tools',an.checks.map(function(c){return '<div class="it"><b>'+esc(c.name)+'</b>'+esc(c.detail)+'</div>'}).join('')+(an.quick_test?'<div class="it"><b>Quick first test</b>'+esc(an.quick_test)+'</div>':'')+((an.tools||[]).length?'<p class="tl-h">Tools</p><ul class="tools">'+an.tools.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')):'')+
       sec('Plan','<ol class="pl">'+(d.plan||[]).map(function(p){return '<li><b>'+esc(p.when)+'</b>: '+esc(p.what)+'</li>'}).join('')+'</ol>')+
       sec('Decision','<p>'+esc(d.decision)+'</p>')+
       ((d.questions||[]).length&&!st.sample?sec('Sharpen it',questions(d)):'')+
-      sec('Iterations',(d.iterations||[]).map(function(i){return '<div class="it"><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join(''))+
-      sec('Report','<ol class="rep">'+(d.report||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol>'+(st.md?'':'<div class="acts"><button type="button" class="ghost" data-act="writeup">Write the full report</button></div>'))+
+      ((d.iterations||[]).length?sec('Iterations',(d.iterations||[]).map(function(i){return '<div class="it"><b>'+esc(i.title)+'</b>'+esc(i.detail)+'</div>'}).join('')):'')+
+      ((d.report||[]).length?sec('Report','<ol class="rep">'+(d.report||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol>'+(st.md?'':'<div class="acts"><button type="button" class="ghost" data-act="writeup">Write the full report</button></div>')):'')+
       (st.md?sec('Write-up','<div class="wu">'+md(st.md)+'</div><div class="acts"><button type="button" class="ghost" data-act="copy">Copy as Markdown</button><button type="button" class="ghost" data-act="download">Download .md</button><button type="button" class="ghost" data-act="print">Print or save as PDF</button></div><p class="cap" id="copied" aria-live="polite"></p>'):'');
     return {top:experiment, rest:rest};
   }
@@ -301,7 +306,7 @@
     if(a==='open-modal'){ openModal(); return; }
     if(a==='close-modal'){ $('#modal').close(); return; }
     if(a==='retry-details'){ st.detailsFailed=0; loadDetails(); render(); return; }
-    if(a==='writeup'){ if(!st.design||st.pending.details) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
+    if(a==='writeup'){ if(!st.design||st.pending.details||st.pending.methods) return; if(st.sample){ st.md=S.writeup; render(); $('.wu').scrollIntoView({behavior:'smooth'}); return; }
       if(st.busy) return; setBusy(true); var w=say('ai','<p><span class="dots"><span></span><span></span><span></span></span> Writing the report with Claude Sonnet…</p>');
       api('writeup',{design:st.design, sizing:sizing()}).then(function(j){ w.remove(); st.md=j.markdown; render(); saveBuild(); say('ai','<p>The full report is at the bottom of the design.</p>'); var x=$('.wu'); if(x) x.scrollIntoView({behavior:'smooth'}); })
         .catch(function(e){ w.innerHTML='<p class="who">SearchGames</p>'+failMsg(e); }).then(function(){ setBusy(false); }); return; }
@@ -317,12 +322,13 @@
     ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(ta.value) } }); }
 
   /* ---------- home: the families map (glossary style) ---------- */
-  function cta(){ return '<div class="gm-cta"><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; }
+  function cta(){ return ''; }
   function renderHome(){
     stage.className='stage home';
     stage.innerHTML='<header class="hero hh"><p>Investigations of how humans search and how machines measure success.</p></header>'+
       '<p class="cap">Circle size: how many of the 20 studies use the family. Small dots: its metrics. Lines: families measured together in the same study. Pick a family, then a metric for its deep dive.</p>'+
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
+    if(!$('.foot-cta')){ var fb=document.createElement('footer'); fb.className='foot-cta'; fb.innerHTML='<div><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; document.body.appendChild(fb); }
     var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
     // Pastel wheel styling: tinted circles with a coloured ring, coloured dots and chords.
     $$('.gm-n',svg).forEach(function(n){ var k=n.getAttribute('data-k'), c=n.querySelector('.gm-c'); c.setAttribute('fill',C(k)); c.style.setProperty('--c',C(k));

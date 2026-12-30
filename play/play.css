@@ -215,3 +215,10 @@ a.chip{text-decoration:none;color:inherit}
 .home .gm-n.on .gm-c{fill-opacity:.4;stroke-width:2.4}
 .home .gm-l{fill:#2a2d33}
 .home .gm-met:hover,.home .gm-chip:hover{background:color-mix(in srgb,var(--c) 18%,#fff);color:#15171b!important}
+
+/* ---- v7: fixed footer call to action on the home ---- */
+.foot-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,248,243,.95);backdrop-filter:blur(6px);border-top:1px solid var(--rule);padding:12px clamp(14px,4vw,56px)}
+.foot-cta>div{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-cta .cap{margin:0}
+body[data-mode=home] .stage{padding-bottom:110px}
+@media print{.foot-cta{display:none}}
