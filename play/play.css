@@ -476,3 +476,4 @@ html{scroll-padding-top:72px}
  .top.open .hb span:nth-child(2){opacity:0}
  .top.open .hb span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
+.sgb .sgb-sub{font:600 clamp(32px,4vw,46px)/1.08 var(--serif)!important;font-style:normal!important;letter-spacing:-.015em!important;color:var(--ink)!important}
