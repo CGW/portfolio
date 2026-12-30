@@ -292,7 +292,7 @@
   /* ---------- events ---------- */
   document.addEventListener('click',function(e){
     var n=e.target.closest('.nd'); if(n && !n.closest('.loading')){ family(n.getAttribute('data-k')); return; }
-    var b=e.target.closest('button'); if(!b) return;
+    var b=e.target.closest('button, .sm-mc[data-gloss]'); if(!b) return;
     if(b.hasAttribute('data-start')) return;
     if(b.hasAttribute('data-ans')){ b.classList.add('on'); submit(b.getAttribute('data-ans')); return; }
     if(b.hasAttribute('data-metric')){ var r=b.getAttribute('data-metric'), m=findMetric(r); if(m) metricPanel(m, r.split(':')[0]); return; }
@@ -388,6 +388,7 @@
       var n=e.target.closest('.gm-n'); if(n) pick(n.getAttribute('data-k'));
     });
     stage.addEventListener('keydown',function(e){ var n=e.target.closest('.gm-n'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(n.getAttribute('data-k')); } });
+    document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
     $('#m-go').addEventListener('click',startFromModal);
     $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); startFromModal(); } });
     $('#modal').addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); } if(e.target===$('#modal')) $('#modal').close(); });
