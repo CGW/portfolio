@@ -1,0 +1,309 @@
+{
+ "source": "Search Games brief, 30 Dec 2026 (summarising the product research reports; reports not supplied)",
+ "status": "reported, not yet verified",
+ "studies": {
+  "11": {
+   "product": "Patente",
+   "status": "reported",
+   "learners_paying": 55,
+   "answers": 55003,
+   "founder": {
+    "rate": 0.022,
+    "n": 226,
+    "unit": "qualifying delayed repeats"
+   },
+   "learners": {
+    "rate": 0.204,
+    "n": 4836,
+    "unit": "qualifying delayed repeats",
+    "learners_in_pool": 32
+   },
+   "learner_median": {
+    "rate": 0.19,
+    "learners_eligible": 21
+   },
+   "sot_h3": {
+    "zero_correct": 0.18,
+    "after_one_or_two": 0.025,
+    "n": 286,
+    "note": "SOT H3 (3 Oct, founder only)"
+   },
+   "pending": [
+    "By number of successful corrections (1 vs 2)",
+    "By time elapsed since the previous answer",
+    "By chapter difficulty",
+    "By practice mode",
+    "Per-learner error distribution and a learner-clustered interval",
+    "Founder rows excluded from the learner pool (confirm)"
+   ]
+  },
+  "12": {
+   "product": "Patente",
+   "status": "reported",
+   "groups": [
+    [
+     "No previous exposure to its partner",
+     0.223,
+     6604,
+     null
+    ],
+    [
+     "Partner always answered correctly",
+     0.118,
+     1146,
+     null
+    ],
+    [
+     "Partner missed, then corrected",
+     0.175,
+     228,
+     20
+    ],
+    [
+     "Partner missed, still unresolved",
+     0.152,
+     66,
+     null
+    ]
+   ],
+   "definition": [
+    "Same underlying concept",
+    "Same relevant figure",
+    "Opposite correct answer",
+    "Trigram similarity of at least 0.70"
+   ],
+   "pending": [
+    "Learner counts for three of the four groups",
+    "Clustered intervals",
+    "Results under alternative twin definitions (similarity 0.6 / 0.8; figure not required)",
+    "Elapsed time between partner and counterpart",
+    "Match-quality audit sample",
+    "Duplicate-count check"
+   ]
+  },
+  "13": {
+   "product": "Patente",
+   "status": "reported",
+   "hierarchy": [
+    [
+     "Statements",
+     7492
+    ],
+    [
+     "Concepts",
+     716
+    ],
+    [
+     "Themes",
+     201
+    ],
+    [
+     "Principles",
+     28
+    ]
+   ],
+   "exposure": [
+    [
+     "0",
+     0.204,
+     null
+    ],
+    [
+     "1",
+     0.159,
+     null
+    ],
+    [
+     "2",
+     0.143,
+     null
+    ],
+    [
+     "3",
+     0.151,
+     null
+    ],
+    [
+     "4–7",
+     null,
+     null
+    ],
+    [
+     "10+",
+     null,
+     null
+    ]
+   ],
+   "exposure_ranges": {
+    "4–7": [
+     0.122,
+     0.136
+    ],
+    "10+": [
+     0.099,
+     0.099
+    ]
+   },
+   "pending": [
+    "Exact denominators for every exposure group",
+    "Exact rates for 4–7 and 10+ (reported only as approximate)",
+    "The missing 8–9 group",
+    "Learner counts per group",
+    "Hierarchy mapping audit (every statement to one concept, theme and principle)"
+   ]
+  },
+  "14": {
+   "product": "Skoolgrades",
+   "status": "reported",
+   "communities": 22,
+   "authors": 442,
+   "min_posts": 2,
+   "min_authors": 10,
+   "start": "1 January 2026",
+   "rho": [
+    [
+     "Lifetime points vs influence",
+     0.17,
+     [
+      0.05,
+      0.26
+     ]
+    ],
+    [
+     "Likes per post vs influence",
+     0.54,
+     null
+    ]
+   ],
+   "overlap": {
+    "k": 24,
+    "n": 103
+   },
+   "pending": [
+    "Per-community correlation values (for the distribution)",
+    "Interquartile range for likes vs influence",
+    "Tie handling: average ranks vs the original SQL rank",
+    "Results excluding admins and moderators",
+    "Post-age adjustment"
+   ]
+  },
+  "15": {
+   "product": "Skoolgrades",
+   "status": "reported",
+   "searches": 33,
+   "empty": 17,
+   "correct_empty": 14,
+   "possible_miss": 3,
+   "pending": [
+    "Audit of the 16 non-empty searches",
+    "Search conditions reconstructed at query time (date range, timezone, sync state, filters)",
+    "Classification method for the 3 possible misses",
+    "Count of searches still unresolved"
+   ]
+  },
+  "16": {
+   "product": "Skoolgrades",
+   "status": "reported",
+   "accounts": 44,
+   "window": "18 September – 10 November 2026",
+   "funnel": [
+    [
+     "Rejected",
+     173824
+    ],
+    [
+     "Expired",
+     31936
+    ],
+    [
+     "Open",
+     775
+    ],
+    [
+     "Dismissed",
+     15
+    ],
+    [
+     "Acted on",
+     7
+    ]
+   ],
+   "total": 206557,
+   "cost": 18.33,
+   "pending": [
+    "Displayed (impressions)",
+    "Viewed (row opened or scrolled into view)",
+    "Successful downstream outcomes",
+    "Rejected split: classifier rejection vs cut by the per-scan cap",
+    "Duplicate candidates",
+    "Cost scope: which calls the $18.33 covers"
+   ]
+  },
+  "17": {
+   "product": "Chime In",
+   "status": "reported",
+   "accounts_used": 4,
+   "bands": [
+    [
+     "Scored 7–10",
+     0.06,
+     9
+    ],
+    [
+     "Scored 5–6",
+     1.62,
+     6
+    ]
+   ],
+   "pending": [
+    "Group-level reads and finds (aggregated, not identifiable)",
+    "Weighting used for the averages",
+    "Score timestamps relative to the observed reads",
+    "Handling of groups marked dead (reads = 99)",
+    "The other three accounts"
+   ]
+  },
+  "18": {
+   "product": "Chime In",
+   "status": "reported",
+   "date": "7 December 2026",
+   "drafts": 19,
+   "identical": 12,
+   "different": 7,
+   "crossed_pass": 3,
+   "crossed_red": 2,
+   "pending": [
+    "The 19 paired scores (needed for the threshold control and the difference distribution)",
+    "Overlap between the pass and red crossings",
+    "Exact-text equality check",
+    "Evaluator settings for both runs (model, temperature, prompt version)"
+   ]
+  },
+  "19": {
+   "product": "Chime In",
+   "status": "reported",
+   "date": "7 December 2026",
+   "threads": 20,
+   "means": [
+    [
+     "Sonnet",
+     4.45
+    ],
+    [
+     "Haiku",
+     4.25
+    ],
+    [
+     "Haiku with rewrite logic",
+     3.95
+    ]
+   ],
+   "pending": [
+    "Per-thread scores for the three arms (paired differences)",
+    "Cost per arm (attribution check)",
+    "Selection and rejection reasons from the following days",
+    "Commit timeline a272738 → 275bc77 → 21f3ad6"
+   ]
+  }
+ }
+}

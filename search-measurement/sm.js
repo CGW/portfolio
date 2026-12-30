@@ -69,35 +69,33 @@
   /* ---------- index filters: kept in the address (shareable, works with back) and for the session ---------- */
   var idx=$('.sm-index');
   if(idx){
-    var state={cat:[],fam:[],q:[],s:''}, KEY='sm-filters';
+    var KEYS=['cat','fam','q','meth','tags'], state={cat:[],fam:[],q:[],meth:[],tags:[],s:''}, KEY='sg-filters';
     function read(){
       var p=new URLSearchParams(location.search), any=false;
-      ['cat','fam','q'].forEach(function(k){var v=p.get(k); state[k]=v?v.split(','):[]; if(v)any=true});
+      KEYS.forEach(function(k){var v=p.get(k); state[k]=v?v.split(','):[]; if(v)any=true});
       state.s=p.get('s')||''; if(state.s) any=true;
-      if(!any){try{var j=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(j) state=j}catch(e){}}
+      if(!any){try{var j=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(j){KEYS.forEach(function(k){state[k]=j[k]||[]}); state.s=j.s||''}}catch(e){}}
     }
     function write(){
       var p=new URLSearchParams();
-      ['cat','fam','q'].forEach(function(k){if(state[k].length)p.set(k,state[k].join(','))});
+      KEYS.forEach(function(k){if(state[k].length)p.set(k,state[k].join(','))});
       if(state.s)p.set('s',state.s);
       var qs=p.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
       try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
     }
     function apply(){
       var shown=0;
-      $$('.sm-e').forEach(function(e){
-        var fam=e.getAttribute('data-fam').split(' ');
-        var ok=(!state.cat.length||state.cat.indexOf(e.getAttribute('data-cat'))>-1)
-          &&(!state.fam.length||state.fam.some(function(f){return fam.indexOf(f)>-1}))
-          &&(!state.q.length||state.q.indexOf(e.getAttribute('data-q'))>-1)
+      var all=$$('.sm-grp .sm-e'); $$('.sm-grp .sm-e').forEach(function(e){
+        function has(attr,k){var raw=e.getAttribute(attr)||'', v=attr==='data-cat'?[raw]:raw.split(' ');return !state[k].length||state[k].some(function(f){return v.indexOf(f)>-1})}
+        var ok=has('data-cat','cat')&&has('data-fam','fam')&&has('data-q','q')&&has('data-meth','meth')&&has('data-tags','tags')
           &&(!state.s||e.getAttribute('data-text').indexOf(state.s.toLowerCase())>-1);
         e.hidden=!ok; if(ok)shown++;
       });
       $$('.sm-grp').forEach(function(g){g.hidden=!$$('.sm-e',g).some(function(e){return !e.hidden})});
       $$('.sm-f').forEach(function(b){b.setAttribute('aria-pressed',state[b.getAttribute('data-f')].indexOf(b.getAttribute('data-v'))>-1?'true':'false')});
       var inp=$('#sm-search'); if(inp&&inp.value!==state.s) inp.value=state.s;
-      if(state.fam.length){var fd=$('.sm-famd'); if(fd) fd.open=true}
-      $('.sm-count').textContent=shown===10?'Showing all ten experiments.':'Showing '+shown+' of ten experiments.';
+      $$('.sm-famd').forEach(function(fd){ if($$('.sm-f[aria-pressed=true]',fd).length) fd.open=true });
+      $('.sm-count').textContent=shown===all.length?'Showing all '+all.length+' studies.':'Showing '+shown+' of '+all.length+' studies.';
     }
     $$('.sm-f').forEach(function(b){b.addEventListener('click',function(){
       var k=b.getAttribute('data-f'), v=b.getAttribute('data-v'), i=state[k].indexOf(v);
@@ -105,7 +103,7 @@
       apply(); write();
     })});
     var inp=$('#sm-search'); inp.addEventListener('input',function(){state.s=inp.value.trim(); apply(); write()});
-    $('#sm-clear').addEventListener('click',function(){state={cat:[],fam:[],q:[],s:''}; apply(); write()});
+    $('#sm-clear').addEventListener('click',function(){state={cat:[],fam:[],q:[],meth:[],tags:[],s:''}; apply(); write()});
     read(); apply(); write();
     window.addEventListener('pageshow',function(){read(); apply()});
   }
