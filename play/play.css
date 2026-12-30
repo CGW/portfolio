@@ -480,3 +480,4 @@ html{scroll-padding-top:72px}
 
 .mxs-h{font:600 clamp(32px,4vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 28px}
 .dive{z-index:60!important}
+.dz-h,.dz-sub{text-align:center}.dz-sub{margin-left:auto!important;margin-right:auto!important}
