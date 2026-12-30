@@ -361,3 +361,6 @@ body[data-mode=home] .stage.home{padding-top:16px}
 .mcards .big-m{font-size:16px;text-align:left}
 .mcards small{font-size:13.5px;line-height:1.45;margin-top:3px}
 .mcards .an{font-size:12.5px}
+
+.toc .hero h1.q-kicker{font:600 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#3a3e44;margin:0}
+.toc .hero h1.q-kicker .badge{display:inline-block;margin-top:6px}
