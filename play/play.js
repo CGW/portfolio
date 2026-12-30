@@ -320,19 +320,25 @@
   function cta(){ return '<div class="gm-cta"><button type="button" class="send big" data-act="open-modal">Design your own search game</button><p class="cap"><a href="/g/example/">See a finished example</a> · <a href="'+D.glossary+'">Full glossary</a></p></div>'; }
   function renderHome(){
     stage.className='stage home';
-    stage.innerHTML='<header class="hero hh"><h1>Search<b>Games</b></h1><p>Investigations of how humans search and how machines measure success.</p></header>'+
+    stage.innerHTML='<header class="hero hh"><p>Investigations of how humans search and how machines measure success.</p></header>'+
       '<p class="cap">Circle size: how many of the 20 studies use the family. Small dots: its metrics. Lines: families measured together in the same study. Pick a family, then a metric for its deep dive.</p>'+
       '<div class="gm-wrap">'+D.mapSvg+'<aside class="gm-panel" id="gm-panel" aria-live="polite"><p class="gm-hint">Pick a family on the map to see its metrics, what it\'s measured with, and the studies that use it.</p>'+cta()+'</aside></div>';
-    var svg=$('.gm-svg'); requestAnimationFrame(function(){ svg.classList.add('gm-in'); });
+    var svg=$('.gm-svg'), C=function(k){return D.families[k].col};
+    // Pastel wheel styling: tinted circles with a coloured ring, coloured dots and chords.
+    $$('.gm-n',svg).forEach(function(n){ var k=n.getAttribute('data-k'), c=n.querySelector('.gm-c'); c.setAttribute('fill',C(k)); c.style.setProperty('--c',C(k));
+      n.querySelector('.gm-num').style.fill='#2a2d33'; $$('.gm-m',n).forEach(function(m){m.setAttribute('fill',C(k))}); });
+    $$('.gm-e',svg).forEach(function(e){ e.style.setProperty('--c',C(e.getAttribute('data-a'))); });
+    requestAnimationFrame(function(){ svg.classList.add('gm-in'); });
   }
   function pick(k){
     var M=D.map, f=M[k], svg=$('.gm-svg'), panel=$('#gm-panel'); if(!f) return;
     svg.classList.add('gm-focus');
     $$('.gm-n',svg).forEach(function(n){var kk=n.getAttribute('data-k'); n.classList.toggle('on',kk===k); n.classList.toggle('near',f.links.some(function(l){return l[0]===kk}))});
-    $$('.gm-e',svg).forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===k||e.getAttribute('data-b')===k)});
-    var links=f.links.length?f.links.map(function(l){return '<button type="button" class="gm-chip" data-pick="'+l[0]+'" style="--c:'+M[l[0]].col+'">'+esc(M[l[0]].name)+' <small>'+l[1]+'</small></button>'}).join(' '):'<span class="cap">Not yet paired with another family in these studies.</span>';
-    panel.innerHTML='<p class="gm-pk" style="--c:'+f.col+'">'+esc(f.name)+'</p><p class="gm-pq">'+esc(f.q)+'</p>'+
-      '<p class="gm-ph">Metrics · click one for its deep dive</p><p>'+f.metrics.map(function(m){return '<button type="button" class="gm-met" data-gloss="'+esc(m.toLowerCase())+'" style="--c:'+f.col+'">'+esc(m)+'</button>'}).join(' ')+'</p>'+
+    $$('.gm-e',svg).forEach(function(e){var on=e.getAttribute('data-a')===k||e.getAttribute('data-b')===k; e.classList.toggle('on',on); e.style.setProperty('--c',D.families[on?k:e.getAttribute('data-a')].col)});
+    var links=f.links.length?f.links.map(function(l){return '<button type="button" class="gm-chip" data-pick="'+l[0]+'" style="--c:'+D.families[l[0]].col+'">'+esc(M[l[0]].name)+' <small>'+l[1]+'</small></button>'}).join(' '):'<span class="cap">Not yet paired with another family in these studies.</span>';
+    var fc=D.families[k].col;
+    panel.innerHTML='<p class="gm-pk" style="--c:'+fc+'">'+esc(f.name)+'</p><p class="gm-pq">'+esc(f.q)+'</p>'+
+      '<p class="gm-ph">Metrics · click one for its deep dive</p><p>'+f.metrics.map(function(m){return '<button type="button" class="gm-met" data-gloss="'+esc(m.toLowerCase())+'" style="--c:'+fc+'">'+esc(m)+'</button>'}).join(' ')+'</p>'+
       '<p class="gm-ph">Measured together with</p><p>'+links+'</p>'+
       '<p class="gm-ph">Studies</p><p class="cap studies">'+(f.studies.length?f.studies.map(function(s){return '<a href="/search-measurement/'+s[2]+'/">'+s[0]+' '+esc(s[1])+'</a>'}).join(' · '):'None yet.')+'</p>'+cta();
     E('SearchGames family',{family:f.name});

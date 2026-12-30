@@ -203,3 +203,15 @@ a.chip{text-decoration:none;color:inherit}
 .gm-cta{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
 .gm-hint{font:400 19px/1.45 var(--serif);color:#3a3e44;margin:0}
 .gm-panel button.gm-met{font-family:var(--sans)}
+
+/* ---- v6: pastel styling on the clear map ---- */
+.home .hh{margin-bottom:6px}.home .hh p{font-size:24px;color:#2a2d33}
+.home .gm-c{fill-opacity:.22;stroke:var(--c);stroke-width:1.6}
+.home .gm-num{font-weight:700}
+.home .gm-m{opacity:.75}
+.home .gm-e{stroke:var(--c);stroke-opacity:.45}
+.home .gm-focus .gm-e{opacity:.1}
+.home .gm-focus .gm-e.on{opacity:1;stroke:var(--c);stroke-opacity:.9}
+.home .gm-n.on .gm-c{fill-opacity:.4;stroke-width:2.4}
+.home .gm-l{fill:#2a2d33}
+.home .gm-met:hover,.home .gm-chip:hover{background:color-mix(in srgb,var(--c) 18%,#fff);color:#15171b!important}
