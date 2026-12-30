@@ -129,6 +129,19 @@
   var ad=$('#auth-data');
   if(ad){
     var D=JSON.parse(ad.textContent);
+    // whale quiz: visitor's own picks, in memory only
+    (function(){
+      var figs=$$('.sm-whale[data-ans]'), btn=$('#sm-wshow'), why=$('.sm-wwhy'), score=$('.sm-wscore'); if(!figs.length||!btn) return;
+      figs.forEach(function(f){$$('.sm-wq button',f).forEach(function(b){b.addEventListener('click',function(){
+        $$('.sm-wq button',f).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+        b.classList.add('on'); b.setAttribute('aria-pressed','true'); f.setAttribute('data-pick',b.getAttribute('data-v'))})})});
+      btn.addEventListener('click',function(){
+        var clear=0, right=0; figs.forEach(function(f){f.classList.add('shown'); var a=f.getAttribute('data-ans'), p=f.getAttribute('data-pick');
+          if(a!=='edge'){clear++; if(p===a) right++}});
+        score.textContent='You matched '+right+' of the '+clear+' clear-cut answers. Two have no single right answer.';
+        why.classList.add('on');
+      });
+    })();
     // photo survey: visitor's own answers only, kept in memory on this page
     (function(){
       var box=$('#photos'); if(!box||!D.photos) return;

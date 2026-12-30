@@ -270,3 +270,17 @@ html.sm-xall .sg-gated:not(.on),html.sm-xall .sm-hide:not(.on),html.sm-xall .sm-
 .ga-cav{color:#7a2c10}
 .ga-rep{background:var(--s-bg);padding:8px 12px;border-radius:8px;font:15px/1.5 var(--s-sans)}
 .ga-wait{animation:gm-tw 1.2s infinite}
+
+/* whale quiz */
+.sm-whales{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))!important}
+.sm-whale{background:#fff;border:1px solid var(--s-rule)}
+.sm-whale img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.sm-whale figcaption{padding:8px 10px;font:14px/1.4 var(--s-sans)}
+.sm-wq .s-btn{font-size:13px;min-height:34px;padding:5px 10px}
+.sm-wq .s-btn.on{outline:2px solid currentColor;font-weight:700}
+.sm-wa{display:none;margin-top:6px}
+.sm-whale.shown .sm-wa{display:block}
+.sm-whale.shown[data-ans="yes"]{border-color:#0f766e}.sm-whale.shown[data-ans="no"]{border-color:#b23c17}.sm-whale.shown[data-ans="edge"]{border-color:#b7791f;border-style:dashed}
+.js .sm-wwhy:not(.on){display:none}
+html.sm-xall .sm-wwhy{display:block}
+.sm-frame img,.sm-pv img,.sm-r2 img,.sm-pick img,.sm-map img{display:block;width:100%;height:auto;border-radius:8px}
