@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const origin = req.headers.origin || '';
-  if (origin && !/^https:\/\/(cgw-portfolio[\w-]*\.vercel\.app|localhost(:\d+)?)$/.test(origin)) return res.status(403).json({ error: 'origin' });
+  if (origin && !/^https:\/\/((www\.)?searchgames\.app|cgw-portfolio[\w-]*\.vercel\.app|portfolio[\w-]*\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/.test(origin)) return res.status(403).json({ error: 'origin' });
   const today = new Date().toISOString().slice(0, 10);
   if (today !== day) { day = today; dayCount = 0; hits.clear(); }
   if (dayCount >= DAILY_CAP) return res.status(429).json({ error: 'daily limit' });

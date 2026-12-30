@@ -31,5 +31,27 @@
       "destination": "/wholesale-experiment/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.searchgames.app"
+        }
+      ],
+      "destination": "/play/"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "searchgames.app"
+        }
+      ],
+      "destination": "/play/"
+    }
   ]
 }
