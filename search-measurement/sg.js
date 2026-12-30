@@ -76,7 +76,7 @@
         $('.sg-colout',card).textContent=lv[i][1].toLocaleString()+' '+lv[i][0].toLowerCase()+(i?': about '+(lv[0][1]/lv[i][1]).toFixed(1)+' statements each.':'.');})}
     var th=$('#sg-th',card); if(th){ var known=JSON.parse(th.getAttribute('data-known'));
       function upd(){ $('#sg-tho').textContent=th.value; var k=th.value==='5'?null:known[th.value];
-        $('.sg-thout',card).innerHTML=k?k:'<span class="s-chip sg-pend">Pending data</span> Needs the 19 paired scores to say how many drafts change sides at '+th.value+'.'; }
+        $('.sg-thout',card).innerHTML=k?k:'<span class="s-chip sg-pend">Not available</span> It would take the 19 paired scores to say how many drafts change sides at '+th.value+'.'; }
       th.addEventListener('input',upd); upd(); }
   });
   var rs=$('#sm-reset'); if(rs) rs.addEventListener('click',function(){ location.reload(); });

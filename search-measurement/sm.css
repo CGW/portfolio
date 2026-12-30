@@ -358,3 +358,5 @@ html.sg-allopen{overflow:hidden}
 .pc-t{font:400 24px/1.15 var(--serif,Georgia,serif);letter-spacing:-.01em;color:#11151B}
 .pc-p{color:#48525F;font-size:16px;line-height:1.5}
 .pc-go{color:#1F35C7;font:650 14.5px var(--sans,system-ui,sans-serif);margin-top:2px}.pc-cur .pc-go{color:#5f646c}
+
+.sm-wtext .sm-wdesc{margin:0;padding:22px 14px;min-height:96px;display:flex;align-items:center;font:500 16px/1.4 var(--s-serif,Georgia,serif);background:#f6f3ec;border-bottom:1px solid var(--s-rule)}

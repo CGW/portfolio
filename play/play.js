@@ -320,6 +320,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click',function(e){
+    if(!drawer.hidden && !e.target.closest('#dive') && !e.target.closest('[data-gloss],[data-metric],[data-fam],.nd')) closeDrawer();
     var n=e.target.closest('.nd'); if(n && !n.closest('.loading')){ family(n.getAttribute('data-k')); return; }
     var b=e.target.closest('button, .sm-mc[data-gloss], .mx[data-gloss]'); if(!b) return;
     if(b.hasAttribute('data-start')) return;
@@ -423,7 +424,7 @@
     });
     stage.addEventListener('keydown',function(e){ var n=e.target.closest('.gm-n'); if(n&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(n.getAttribute('data-k')); } });
     document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('.sm-mc[data-gloss], .mx[data-gloss]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); c.click(); } });
-    $('#m-go').addEventListener('click',startFromModal);
+    $('#m-go').addEventListener('click',startFromModal); var go2=$('#m-go2'); if(go2) go2.addEventListener('click',startFromModal);
     $('#m-text').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(INLINE?!e.shiftKey:(e.metaKey||e.ctrlKey))){ e.preventDefault(); startFromModal(); } });
     var box=$('#modal')||$('#design');
     box.addEventListener('click',function(e){ var s=e.target.closest('[data-start]'); if(s){ $('#m-text').value=s.getAttribute('data-start'); $('#m-text').focus(); E('SearchGames step',{step:'starter'}); } if($('#modal')&&e.target===$('#modal')) $('#modal').close(); });
