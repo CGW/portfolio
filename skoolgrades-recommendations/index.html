@@ -21,7 +21,7 @@
 <p class="byline"><b>Christopher Ward</b> · Product Explorer</p>
 <p class="byline">DreamTech · Director, Product Builder (AI, Discovery &amp; Data) · 2023–Present</p>
 </div>
-<div class="heroart"><picture><source media="(max-width:640px)" srcset="./img/hero-mobile.svg"><img src="./img/hero.svg" alt="Illustration: the same eight recommendations ranked two ways. By score only, an urgent renewal check-in is followed by seven message-a-member cards in a row. With a soft repeat penalty, the renewal check-in stays first and six kinds of action appear." width="1200" height="620"></picture></div>
+<figure class="heroart heroart-ill"><picture><source type="image/webp" srcset="/assets/illustrations/skoolgrades-recommendations-480.webp 480w, /assets/illustrations/skoolgrades-recommendations-768.webp 768w, /assets/illustrations/skoolgrades-recommendations-1024.webp 1024w, /assets/illustrations/skoolgrades-recommendations-1536.webp 1536w" sizes="(max-width: 760px) 92vw, (max-width: 1120px) 50vw, 560px"><img src="/assets/illustrations/skoolgrades-recommendations-1024.png" width="1536" height="1024" alt="A woman rests her chin on her hand and watches a conveyor belt of identical envelopes; only the last one carries a red speech bubble." fetchpriority="high" decoding="async"></picture></figure>
 </div>
 
 <p style="margin-top:28px">Skoolgrades is a commercial product for people who run communities on Skool. I built it myself with AI-assisted development. My co-owner, Tosca, runs our own community, and her research and daily use shaped what it became. One part of the product is a feed that tells an owner what to do next: which member to message, which post to answer, which conversation to join. This is the story of that feed, and of four problems I didn't expect.</p>
@@ -113,6 +113,7 @@
 <span>where <i>n</i> is how many cards of the same action type are already placed. The algorithm picks the highest ordering value, places it, increments <i>n</i> for that type, and repeats. Ties keep the earlier card in score order, which falls back to the newer card first, so the same input always gives the same output.</span>
 </div>
 
+<figure class="rank-art"><picture><source media="(max-width:640px)" srcset="./img/hero-mobile.svg"><img src="./img/hero.svg" alt="Illustration: the same eight recommendations ranked two ways. By score only, an urgent renewal check-in is followed by seven message-a-member cards in a row. With a soft repeat penalty, the renewal check-in stays first and six kinds of action appear." width="1200" height="620"></picture><figcaption>The same eight recommendations ranked two ways. By score only, an urgent renewal check-in is followed by seven message-a-member cards in a row. With a soft repeat penalty, the renewal check-in stays first and six kinds of action appear.</figcaption></figure>
 <div class="demo" id="demo" data-no-track>
 <p class="keyline" style="margin-top:0"> Sixteen synthetic cards with fixed scores. The algorithm is the deployed one. The penalty here is illustrative, not the production setting.</p>
 <div class="controls">
