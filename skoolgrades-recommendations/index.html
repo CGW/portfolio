@@ -32,7 +32,6 @@
 <div role="listitem"><b>Operationally impractical</b><p>An eligibility rule kept cycling the same four people while most of the pool could never appear.</p></div>
 <div role="listitem"><b>Difficult to evaluate</b><p>I record what was generated and what owners marked done. I don't record what they actually saw.</p></div>
 </div>
-<p class="keyline">Evidence labels: <span class="chip V" title="Verified directly in source code or by a read-only production query" role="img" aria-label="Evidence: verified in source code or production data">V</span> verified in source code or a read-only production query · <span class="chip D" title="Documented in internal development records" role="img" aria-label="Evidence: documented in development records">D</span> documented in development records · <span class="chip C" title="Calculated on this page from published or documented figures" role="img" aria-label="Evidence: calculated">C</span> calculated from those figures · <span class="chip R" title="Reported by me, not independently verified" role="img" aria-label="Evidence: owner-reported">R</span> reported by me, not independently checked · <span class="chip S" title="Simulated with synthetic data" role="img" aria-label="Evidence: simulated">S</span> simulated · <span class="chip H" title="Proposal or hypothesis, not a finding" role="img" aria-label="Evidence: proposal">H</span> proposal</p>
 </div>
 </div>
 
@@ -44,7 +43,7 @@
 <section id="c1" aria-labelledby="h1c">
 <p class="step">Chapter 1</p>
 <h2 id="h1c">From information to decisions</h2>
-<p>Tosca and I started Skoolgrades because we wanted more precise analytics for our own community than Skool gave us. Before building much, we asked members of our community who also ran communities what they measured and how they made decisions with it. <span class="chip R" title="Reported by me" role="img" aria-label="Evidence: owner-reported">R</span></p>
+<p>Tosca and I started Skoolgrades because we wanted more precise analytics for our own community than Skool gave us. Before building much, we asked members of our community who also ran communities what they measured and how they made decisions with it. </p>
 <p>These were conversations, not a sampled study, and I'm not going to give them a participant count. One question did most of the work:</p>
 <blockquote class="quote">“If your engagement rate dropped by half tomorrow, what would you do differently?”</blockquote>
 <p>Most owners could read a number. Few could say what they would do about it. My starting hypothesis was that owners wanted more data. What I heard pointed the other way: they wanted to be told what to do next, and why. That changed the product from a dashboard into a list of recommended actions, each with its reason attached.</p>
@@ -54,7 +53,7 @@
 <div class="ev" role="listitem"><h4>2 · Insight</h4><p class="q">“A dozen long-time members are quiet here but active in other communities.”</p><p class="a">Closer. It names a cause, but it still leaves the owner to work out what to do.</p></div>
 <div class="ev now" role="listitem"><h4>3 · Recommended action</h4><p class="q">“Message this member today. Here is why, and a draft to start from.”</p><p class="a">One decision, one reason, one step. This is the unit the feed ranks.</p></div>
 </div>
-<p class="keyline"><span class="tag ill">Illustration</span> The three example messages are written for this page. They are not quotes from customers.</p>
+<p class="keyline"> The three example messages are written for this page. They are not quotes from customers.</p>
 <p>Turning advice into a ranked list made it a recommendation problem. The rest of this case study is about what that changed.</p>
 </section>
 
@@ -62,7 +61,7 @@
 <section id="c2" aria-labelledby="h2c">
 <p class="step">Chapter 2</p>
 <h2 id="h2c">How the recommendation engine works</h2>
-<p>The engine has eight stages. Rules decide who is eligible and how cards are ordered. AI interprets text and drafts messages. The split is deliberate: every number an owner sees can be traced back to a query, and a language model never decides who gets recommended. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span></p>
+<p>The engine has eight stages. Rules decide who is eligible and how cards are ordered. AI interprets text and drafts messages. The split is deliberate: every number an owner sees can be traced back to a query, and a language model never decides who gets recommended. </p>
 
 <figure class="archfig" aria-labelledby="archcap">
 <svg id="archsvg" viewBox="0 0 1120 230" role="img" aria-labelledby="archT archD">
@@ -85,8 +84,8 @@
 </div>
 
 <div class="twocol">
-<div><h4>Rule-based scoring</h4><p>Each action type has a base priority. Each candidate gets adjustments from evidence such as recency, topical fit and post signals. Scores from different engines are normalized onto one scale before they are merged. Nothing is learned from clicks. A score is a statement of product judgment, written down so it can be inspected and argued with. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span></p></div>
-<div><h4>What AI does, and doesn't do</h4><p>A small language model summarizes the topics each member engages with across communities, judges whether a post invites a reply, and drafts the message or comment an owner might send. Counts, eligibility and order come from SQL and code. Generated drafts are suggestions that the owner reviews and edits before anything is sent. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span></p></div>
+<div><h4>Rule-based scoring</h4><p>Each action type has a base priority. Each candidate gets adjustments from evidence such as recency, topical fit and post signals. Scores from different engines are normalized onto one scale before they are merged. Nothing is learned from clicks. A score is a statement of product judgment, written down so it can be inspected and argued with. </p></div>
+<div><h4>What AI does, and doesn't do</h4><p>A small language model summarizes the topics each member engages with across communities, judges whether a post invites a reply, and drafts the message or comment an owner might send. Counts, eligibility and order come from SQL and code. Generated drafts are suggestions that the owner reviews and edits before anything is sent. </p></div>
 </div>
 </section>
 
@@ -95,7 +94,7 @@
 <p class="step">Chapter 3</p>
 <h2 id="h3c">The same behavior can mean different things</h2>
 <p>All three of these members joined months ago and have gone completely silent in your community. A dashboard would put them in the same bucket: inactive. Look at what they do elsewhere on Skool, then choose the one you would message this week.</p>
-<p class="keyline"><span class="tag sim">Fictional members</span> Names, activity and topics are invented. They are composites of patterns the engine distinguishes, not real people.</p>
+<p class="keyline"> Names, activity and topics are invented. They are composites of patterns the engine distinguishes, not real people.</p>
 
 <div class="members" id="members"></div>
 <div id="memberReveal" aria-live="polite"></div>
@@ -106,8 +105,8 @@
 <section id="c4" aria-labelledby="h4c">
 <p class="step">Chapter 4</p>
 <h2 id="h4c">When relevance becomes repetitive</h2>
-<p>Inspecting the live feed early on, I saw seven or eight direct-message recommendations in a row at the top. <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented in development records">D</span> Each one was defensible. Together they told the owner that the job was to send messages, and they hid the post that needed a reply and the newcomer who needed a welcome. Clustering is built into score-only ranking. Siblings unrolled from one card are scored a hair apart, and some types simply score higher, so a sort puts them next to each other.</p>
-<p>The fix in the deployed feed is a soft repetition penalty, applied to a copy of the score that is used only for ordering. Each time a type is placed, the next card of that type is discounted. A much stronger card can still beat a fresh type, so urgent work isn't buried for the sake of variety. Nothing is dropped and no score is changed. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span></p>
+<p>Inspecting the live feed early on, I saw seven or eight direct-message recommendations in a row at the top. Each one was defensible. Together they told the owner that the job was to send messages, and they hid the post that needed a reply and the newcomer who needed a welcome. Clustering is built into score-only ranking. Siblings unrolled from one card are scored a hair apart, and some types simply score higher, so a sort puts them next to each other.</p>
+<p>The fix in the deployed feed is a soft repetition penalty, applied to a copy of the score that is used only for ordering. Each time a type is placed, the next card of that type is discounted. A much stronger card can still beat a fresh type, so urgent work isn't buried for the sake of variety. Nothing is dropped and no score is changed. </p>
 
 <div class="formula" aria-label="Formula">
 <code>ordering value = (score − min(0, lowest score)) × penalty<sup>n</sup></code><br>
@@ -115,7 +114,7 @@
 </div>
 
 <div class="demo" id="demo" data-no-track>
-<p class="keyline" style="margin-top:0"><span class="tag sim">Simulated</span> Sixteen synthetic cards with fixed scores. The algorithm is the deployed one. The penalty here is illustrative, not the production setting.</p>
+<p class="keyline" style="margin-top:0"> Sixteen synthetic cards with fixed scores. The algorithm is the deployed one. The penalty here is illustrative, not the production setting.</p>
 <div class="controls">
 <div class="seg" role="group" aria-label="Ranking method"><button type="button" id="mPure" aria-pressed="false">Score only</button><button type="button" id="mDiv" aria-pressed="true">Diversity-aware</button></div>
 <label class="slider" for="decay">Repeat penalty <input type="range" id="decay" min="0.3" max="1" step="0.05" value="0.85" aria-describedby="decayHelp"> <output id="decayOut" for="decay">0.85</output></label>
@@ -132,8 +131,8 @@
 <p class="keyline">The last card has a score just below zero, as a sibling nudge can produce in production. Without the shift, multiplying a negative score by a penalty below 1 moves it up, which would reward repetition. The shift keeps the order the same while making the penalty behave the same way across the whole range.</p></details>
 </div>
 
-<div class="callout"><p><b>What this shows, and what it doesn't.</b> At the default penalty of 0.85, the urgent renewal check-in keeps first place, the longest same-type run in the top eight falls from seven to one, the top eight go from two action types to all six, and their average original score falls from 0.898 to 0.828 <span class="chip S" title="Simulated" role="img" aria-label="Evidence: simulated">S</span>. That fall is the honest cost of variety. At a milder 0.95, a strong second message keeps its place right behind the first, which is the point of a soft penalty. These are properties of a ranking on synthetic data. I have no measurement showing that owners engaged more after the change, and I'm not claiming one.</p></div>
-<p>Two decisions were deliberate. I chose a penalty over a hard cap or a round-robin because a cap would hide cards and a round-robin would put a weak card above an urgent one. And I applied it before the feed is trimmed to its display length, so the variety lands in the rows an owner actually sees, not in the tail that gets cut. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span> An earlier approach that reordered cards in fixed batches by a recipe is no longer used by the feed.</p>
+<div class="callout"><p><b>What this shows, and what it doesn't.</b> At the default penalty of 0.85, the urgent renewal check-in keeps first place, the longest same-type run in the top eight falls from seven to one, the top eight go from two action types to all six, and their average original score falls from 0.898 to 0.828 . That fall is the honest cost of variety. At a milder 0.95, a strong second message keeps its place right behind the first, which is the point of a soft penalty. These are properties of a ranking on synthetic data. I have no measurement showing that owners engaged more after the change, and I'm not claiming one.</p></div>
+<p>Two decisions were deliberate. I chose a penalty over a hard cap or a round-robin because a cap would hide cards and a round-robin would put a weak card above an urgent one. And I applied it before the feed is trimmed to its display length, so the variety lands in the rows an owner actually sees, not in the tail that gets cut. An earlier approach that reordered cards in fixed batches by a recipe is no longer used by the feed.</p>
 </section>
 
 <!-- ============ 5 ============ -->
@@ -141,24 +140,24 @@
 <p class="step">Chapter 5</p>
 <h2 id="h5c">The people the algorithm could never recommend</h2>
 <p>The diversity fix is about <i>order</i>. This problem came from somewhere ranking can't reach: <i>eligibility</i>. A feed can only order the candidates that get through its gates, and a gate that quietly excludes most of a pool looks, from the outside, like a ranker with strange taste.</p>
-<p>In one community's feed, the card for members who are active elsewhere but silent locally kept recommending the same people. The pool was twelve members. The eligibility gate admitted four. <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented in development records">D</span> The gate required either a topic profile or recent engagement in the home community. By definition this group has no local engagement, and the profile data the gate checked was structurally empty for them. The gate was asking for evidence that the card's own audience couldn't produce. Meanwhile, a member whose stated interest was the very tool the community teaches was never surfaced once.</p>
+<p>In one community's feed, the card for members who are active elsewhere but silent locally kept recommending the same people. The pool was twelve members. The eligibility gate admitted four. The gate required either a topic profile or recent engagement in the home community. By definition this group has no local engagement, and the profile data the gate checked was structurally empty for them. The gate was asking for evidence that the card's own audience couldn't produce. Meanwhile, a member whose stated interest was the very tool the community teaches was never surfaced once.</p>
 
 <figure aria-labelledby="poolcap">
-<p class="keyline" style="margin-top:0"><span class="tag ill">Illustration</span> Twelve placeholder positions. Which four were admitted isn't shown, and nobody here is identifiable.</p>
+<p class="keyline" style="margin-top:0"> Twelve placeholder positions. Which four were admitted isn't shown, and nobody here is identifiable.</p>
 <div class="pool" id="pool" role="img" aria-label="Twelve candidates, four admitted by the old gate"></div>
 <div class="row"><button class="btn sm" type="button" id="weekBtn">Run the next week</button><button class="btn sm" type="button" id="weekReset">Reset</button></div>
 <p class="weeklog" id="weeklog" aria-live="polite">Week 0. Four of twelve candidates are eligible. Eight can never be shown.</p>
 <figcaption id="poolcap"><b>Figure 2.</b> Under the old gate, the card can only rotate through the same four candidates. Ranking chooses among them and can never reach the other eight.</figcaption>
 </figure>
 
-<p>I replaced that gate with a fit gate. It asks whether a member's interests match the community, using evidence that does exist for this group, and it requires that every card can show a reason. If no candidate has a displayable reason, the card isn't made at all. I would rather show an owner nothing than a recommendation that can't say why. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span> A separate guard keeps the engine from suggesting a warm message to someone who runs a competing community that already holds many of the owner's members.</p>
+<p>I replaced that gate with a fit gate. It asks whether a member's interests match the community, using evidence that does exist for this group, and it requires that every card can show a reason. If no candidate has a displayable reason, the card isn't made at all. I would rather show an owner nothing than a recommendation that can't say why. A separate guard keeps the engine from suggesting a warm message to someone who runs a competing community that already holds many of the owner's members.</p>
 
 <figure aria-labelledby="covcap">
 <div class="cov" role="img" aria-label="Reachable candidates across the product: 25 of 76 before the gate change, 31 of 76 after">
 <div class="bar"><span>Old gate</span><div class="track"><div class="fill" style="width:32.9%"></div></div><span class="v">25 / 76 · 32.9%</span></div>
 <div class="bar"><span>Fit gate</span><div class="track"><div class="fill new" style="width:40.8%"></div></div><span class="v">31 / 76 · 40.8%</span></div>
 </div>
-<figcaption id="covcap"><b>Figure 3.</b> Across the product, the change moved reachable candidates for this card from 25 to 31 of 76 <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span>: six more people, 32.9% to 40.8% coverage, about a 24% relative increase <span class="chip C" title="Calculated from the documented counts" role="img" aria-label="Evidence: calculated">C</span>. Coverage measures who <i>could</i> be recommended. It says nothing about whether recommending them helped.</figcaption>
+<figcaption id="covcap"><b>Figure 3.</b> Across the product, the change moved reachable candidates for this card from 25 to 31 of 76 : six more people, 32.9% to 40.8% coverage, about a 24% relative increase . Coverage measures who <i>could</i> be recommended. It says nothing about whether recommending them helped.</figcaption>
 </figure>
 
 <div class="twocol">
@@ -172,23 +171,23 @@
 <section id="c6" aria-labelledby="h6c">
 <p class="step">Chapter 6</p>
 <h2 id="h6c">The improvement that almost disappeared</h2>
-<p>Another recommendation asks an owner to respond to a member's first post. Before building it, I looked at what happens after a first post. I took 562 first posts across 44 customer communities and checked whether the author posted again within 90 days, split by who replied in the first seven days. <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span></p>
+<p>Another recommendation asks an owner to respond to a member's first post. Before building it, I looked at what happens after a first post. I took 562 first posts across 44 customer communities and checked whether the author posted again within 90 days, split by who replied in the first seven days. </p>
 
 <figure aria-labelledby="fpcap">
-<p class="keyline" style="margin-top:0"><span class="tag obs">Observational</span> An internal historical analysis. The groups don't overlap.</p>
+<p class="keyline" style="margin-top:0"> An internal historical analysis. The groups don't overlap.</p>
 <div class="bars" role="img" aria-label="Share of first-time posters who posted again within 90 days: no reply 34.8 percent of 187; owner only 35.2 percent of 122; member only 47.6 percent of 21; owner and member 44.8 percent of 232">
 <div class="b"><span>No reply</span><div class="track"><div class="fill alt" style="width:34.8%"></div></div><span class="v">34.8%<small>n = 187</small></span></div>
 <div class="b"><span>Owner only</span><div class="track"><div class="fill alt" style="width:35.2%"></div></div><span class="v">35.2%<small>n = 122</small></span></div>
 <div class="b"><span>Member only</span><div class="track"><div class="fill" style="width:47.6%"></div></div><span class="v">47.6%<small>n = 21</small></span></div>
 <div class="b"><span>Owner + member</span><div class="track"><div class="fill" style="width:44.8%"></div></div><span class="v">44.8%<small>n = 232</small></span></div>
 </div>
-<figcaption id="fpcap"><b>Figure 4.</b> Posted again within 90 days, by who replied within seven days. The four groups add up to 562 posts <span class="chip C" title="Calculated" role="img" aria-label="Evidence: calculated">C</span>. The member-only group has 21 posts, so its rate could easily move several points with a few more.</figcaption>
+<figcaption id="fpcap"><b>Figure 4.</b> Posted again within 90 days, by who replied within seven days. The four groups add up to 562 posts . The member-only group has 21 posts, so its rate could easily move several points with a few more.</figcaption>
 </figure>
 
 <p>An owner reply on its own was no better than silence. A member reply went with more return posting. That became the product's design: the alert asks the owner for a reply that starts a conversation and brings in one or two members, not just a welcome. Then a second cut nearly took the story apart.</p>
 
 <div class="demo" data-no-track>
-<p class="keyline" style="margin-top:0"><span class="tag obs">Observational</span> Owner reply within 48 hours vs no owner reply within 48 hours. A separate cut of the same analysis.</p>
+<p class="keyline" style="margin-top:0"> Owner reply within 48 hours vs no owner reply within 48 hours. A separate cut of the same analysis.</p>
 <div class="controls"><div class="seg" role="group" aria-label="Comparison"><button type="button" id="aggBtn" aria-pressed="true">Pooled across communities</button><button type="button" id="withinBtn" aria-pressed="false">Within each community</button></div></div>
 <div id="aggView" aria-live="polite"></div>
 </div>
@@ -197,7 +196,7 @@
 <p>Pooling compares posts from different communities. Lively communities reply faster <i>and</i> keep more members, for many reasons that have nothing to do with the reply. Comparing replied and unreplied posts inside the same community removes most of that, and most of the gap went with it. The small hypothetical below shows how a gap can come entirely from which communities are in which group.</p>
 
 <figure aria-labelledby="simcap">
-<p class="keyline" style="margin-top:0"><span class="tag sim">Hypothetical numbers</span> Two invented communities, 100 first posts each. Not data.</p>
+<p class="keyline" style="margin-top:0"> Two invented communities, 100 first posts each. Not data.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Community</th><th class="n">Owner replied</th><th class="n">Posted again</th><th class="n">Not replied</th><th class="n">Posted again</th><th class="n">Gap</th></tr></thead>
 <tbody>
@@ -218,10 +217,10 @@
 </ul></details>
 
 <h3>The test I built, and haven't run</h3>
-<p>Correlation isn't a reason to stop. It's a reason to test. The first-post alert includes a randomized holdback: for each detected first post, an account can be set to withhold the alert at random for a share of posts (up to half). The withheld posts form a control group, and whether the author posts again is recorded by arm. <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span> The mechanism is implemented. It has never been switched on.</p>
+<p>Correlation isn't a reason to stop. It's a reason to test. The first-post alert includes a randomized holdback: for each detected first post, an account can be set to withhold the alert at random for a share of posts (up to half). The withheld posts form a control group, and whether the author posts again is recorded by arm. The mechanism is implemented. It has never been switched on.</p>
 
 <figure aria-labelledby="pilotcap">
-<p class="keyline" style="margin-top:0"><span class="tag real">Pilot readout</span> Two accounts enabled, both ours, both with holdback set to 0%. Checked against production data. <span class="chip V" title="Verified by a read-only production query" role="img" aria-label="Evidence: verified in production data">V</span></p>
+<p class="keyline" style="margin-top:0"> Two accounts enabled, both ours, both with holdback set to 0%. Checked against production data. </p>
 <div class="pilot">
 <div><b>8</b><span>first-post alerts</span></div>
 <div><b>7</b><span>posts with an owner reply</span></div>
@@ -250,11 +249,11 @@
 <li><span class="st part">Partial</span><b>Intervention</b>Replies posted through the product are recorded. Messages an owner sends on their own are not.</li>
 <li><span class="st part">Partial</span><b>Outcome</b>Return posting is tracked for the first-post beta. Not yet for other card types.</li>
 </ol>
-<figcaption id="evcap"><b>Figure 7.</b> The measurement chain from candidate to member outcome, as implemented <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span>. The two missing links sit exactly where learning would need to start.</figcaption>
+<figcaption id="evcap"><b>Figure 7.</b> The measurement chain from candidate to member outcome, as implemented . The two missing links sit exactly where learning would need to start.</figcaption>
 </figure>
 
-<p>The product holds more than 24,400 cards with the status “superseded” (24,418 when I first counted, 24,420 on a read-only recount). <span class="chip V" title="Verified by a read-only production query" role="img" aria-label="Evidence: verified in production data">V</span> It's tempting to read that as 24,418 recommendations that owners ignored. It isn't. Superseded is a lifecycle status: a newer card replaced an older one, often before the owner opened the feed at all. Without impression logging, I can't say how many were ever seen, so I can't call them rejected, ignored or irrelevant.</p>
-<p>The qualitative signal is just as thin, and I'd rather say so. One owner told us they had written two posts from moves the feed suggested. <span class="chip R" title="Reported by me" role="img" aria-label="Evidence: owner-reported">R</span> That is encouraging, and it is one person.</p>
+<p>The product holds more than 24,400 cards with the status “superseded” (24,418 when I first counted, 24,420 on a read-only recount). It's tempting to read that as 24,418 recommendations that owners ignored. It isn't. Superseded is a lifecycle status: a newer card replaced an older one, often before the owner opened the feed at all. Without impression logging, I can't say how many were ever seen, so I can't call them rejected, ignored or irrelevant.</p>
+<p>The qualitative signal is just as thin, and I'd rather say so. One owner told us they had written two posts from moves the feed suggested. That is encouraging, and it is one person.</p>
 
 <h3>Why done and dismissed can't train a ranker yet</h3>
 <ul class="prose">
@@ -275,10 +274,10 @@
 <tr><td>intervention_sent</td><td>card id, channel, edited vs drafted, time</td><td>Did a real message or reply go out?</td></tr>
 <tr><td>member_outcome</td><td>subject, outcome type, window, assignment arm</td><td>Did the member's behavior change, compared with a control?</td></tr>
 </tbody></table></div>
-<p class="keyline"><span class="chip H" title="Proposal" role="img" aria-label="Evidence: proposal">H</span> A proposed design, not implemented.</p>
+<p class="keyline">A proposed design, not implemented.</p>
 
 <h3>A fair comparison for the next ranker</h3>
-<p>No learned ranker is deployed. An earlier idea to model churn and rank from it was never completed. Before building one, I would set up the comparison it would have to win: <span class="chip H" title="Proposal" role="img" aria-label="Evidence: proposal">H</span></p>
+<p>No learned ranker is deployed. An earlier idea to model churn and rank from it was never completed. Before building one, I would set up the comparison it would have to win: </p>
 <ul class="prose">
 <li><b>Randomize exposure.</b> Assign each account, or each account-week, to the current rules or the alternative ranker, and log impressions and positions in both.</li>
 <li><b>Define success before looking.</b> Primary: the share of shown recommendations that lead to a sent intervention within seven days. Secondary: the member outcome for that card type over a fixed window, against a holdback.</li>
@@ -324,10 +323,10 @@
 <p class="step">Sources</p>
 <h2 id="hs" style="font-size:30px">Sources and scope</h2>
 <ul class="sources">
-<li>Skoolgrades source code, private repository, production branch: the unified feed and its diversification step, card generators and registry, card-minting job, feed actions, in-Skool navigation panel, first-post alerts and drafting <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified">V</span>.</li>
-<li>Internal development records: the feed roadmap, the gating specification, generator notes on the eligibility change, and the first-post analysis <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span>.</li>
+<li>Skoolgrades source code, private repository, production branch: the unified feed and its diversification step, card generators and registry, card-minting job, feed actions, in-Skool navigation panel, first-post alerts and drafting .</li>
+<li>Internal development records: the feed roadmap, the gating specification, generator notes on the eligibility change, and the first-post analysis .</li>
 <li>Public research for context: <a href="https://www.skoolgrades.com/state-of-skool/2026">State of Skool 2026</a> and its <a href="https://www.skoolgrades.com/published/state-of-skool-2026-findings">published methodology</a> (18,412 communities mapped, 322,331 posts reviewed, 2.8 million membership records observed, 688 of a 761-community public panel with complete post histories). Those populations are separate from the 44 customer communities in Chapter 6 and aren't combined with them.</li>
-<li>Read-only production queries: card status counts and the first-post pilot readout <span class="chip V" title="Verified" role="img" aria-label="Evidence: verified">V</span>.</li><li>Reported by me: the customer conversations and the customer comment.</li>
+<li>Read-only production queries: card status counts and the first-post pilot readout .</li><li>Reported by me: the customer conversations and the customer comment.</li>
 <li>Simulated: the three members, the ranking demo and the two-community example.</li>
 <li>No customer names, profiles, private messages or production weights and thresholds appear on this page.</li>
 </ul>
