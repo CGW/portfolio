@@ -203,7 +203,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <h3 class="cx-ft" id="cx7-t">What earlier studies found (none tested Edge Facets)</h3>
 <div class="cx-bars" role="img" aria-label="What earlier studies found (none tested Edge Facets). TastePaths: preferred a graph from own artists: 12 of 16 participants; Choice-based elicitation beat alternatives: 15 of 24 comparisons"><div class="cx-b"><span class="cx-bl">TastePaths: preferred a graph from own artists</span><div class="cx-track"><div class="cx-fill" style="width:75.00%"></div></div><span class="cx-bv">12 of 16 participants</span></div><div class="cx-b"><span class="cx-bl">Choice-based elicitation beat alternatives</span><div class="cx-track"><div class="cx-fill alt" style="width:62.50%"></div></div><span class="cx-bv">15 of 24 comparisons</span></div><div class="cx-b cx-axis" aria-hidden="true"><span></span><div class="cx-ticks"><span style="left:0.00%">0%</span><span style="left:20.00%">20%</span><span style="left:40.00%">40%</span><span style="left:60.00%">60%</span><span style="left:80.00%">80%</span><span style="left:100.00%">100%</span></div><span></span></div></div>
 <p class="cx-int"><b>Reading:</b> Small studies favor anchoring exploration in the listener’s own taste and contrasting choices. They inform a design; they don’t show that this feature works.</p>
-<figcaption class="cx-cap"><span><b>Unit</b> % of participants or comparisons</span> · <span><b>Sample</b> 16 participants (IUI 2022); 35 participants, 24 comparisons (CHI 2014)</span> · <span><b>Window</b> Published lab studies</span> · <span><b>Source</b> Published papers, checked 17 Dec 2026</span> · <span><b>Reference</b> Bars start at 0%</span></figcaption>
+<figcaption class="cx-cap"><span><b>Unit</b> % of participants or comparisons</span> · <span><b>Sample</b> 16 participants (IUI 2022); 35 participants, 24 comparisons (CHI 2014)</span> · <span><b>Window</b> Published lab studies</span> · <span><b>Source</b> Published papers</span> · <span><b>Reference</b> Bars start at 0%</span></figcaption>
 <details class="cx-data" data-closed><summary>Chart data</summary><div class="cx-tw"><table><thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">TastePaths: preferred a graph from own artists</th><td>12 of 16 participants</td></tr><tr><th scope="row">Choice-based elicitation beat alternatives</th><td>15 of 24 comparisons</td></tr></tbody></table></div></details>
 </figure><dl class="cx-first"><div class="cx-dec"><dt>The decision</dt><dd>Test “keep this, change that” recommendations from an anchor song against similarity alone before building more.</dd></div><div class=""><dt>My role</dt><dd>I built Sunograph and designed Edge Facets and the planned test.</dd></div><div class=""><dt>Key measure</dt><dd>Listeners who save or replay a song by an artist new to them ÷ assigned listeners (proposed)</dd></div><div class=""><dt>Weight of evidence</dt><dd><span class="chip H" title="Proposal or hypothesis, not a finding" role="img" aria-label="Evidence: proposal or hypothesis, not a finding">H</span> Proposal informed by small published studies.</dd></div><div class=""><dt>Next step</dt><dd>A randomized test against similarity-only recommendations.</dd></div></dl><nav class="cx-go" aria-label="Choose a route"><a href="#cx-decision">Read the decision</a><a href="#cx-experiment">Inspect the experiment</a></nav><p class="cx-key">Evidence labels: <span class="chip V" title="Verified in source data or code" role="img" aria-label="Evidence: verified in source data or code">V</span> verified in source data or code · <span class="chip D" title="Documented in development or commercial records" role="img" aria-label="Evidence: documented in development or commercial records">D</span> documented in development or commercial records · <span class="chip C" title="Calculated on this page from published or documented figures" role="img" aria-label="Evidence: calculated on this page from published or documented figures">C</span> calculated on this page from published or documented figures · <span class="chip R" title="Reported by me, not independently verified" role="img" aria-label="Evidence: reported by me, not independently verified">R</span> reported by me, not independently verified · <span class="chip S" title="Simulated with synthetic data" role="img" aria-label="Evidence: simulated with synthetic data">S</span> simulated with synthetic data · <span class="chip H" title="Proposal or hypothesis, not a finding" role="img" aria-label="Evidence: proposal or hypothesis, not a finding">H</span> proposal or hypothesis, not a finding</p></div></section><nav class="cx-toc" aria-label="Chapters"><div class="cx-w"><span class="cx-evl prop">Independent design · proposal</span><a href="#cx-problem">1 · problem</a><a href="#cx-hypothesis">2 · hypothesis</a><a href="#cx-measure">3 · measurement</a><a href="#cx-experiment">4 · experiment</a><a href="#cx-results">5 · results</a><a href="#cx-decision">6 · decision</a><a href="#cx-next">7 · Next steps</a></div></nav><div class="cx-read"><div class="cx-w"><section class="cx-step" id="cx-problem" aria-labelledby="cx-problem-h"><p class="cx-n">Chapter 1 · The problem</p><h2 id="cx-problem-h">Similarity isn’t always discovery</h2><p>A listener might love a song’s instrumentation but want a different genre. Similarity alone can’t express which characteristics matter now. The old approach recommended neighbors; it missed controlled novelty. Scale: about 4,800 songs on the atlas.</p><p><b>My role.</b> I built Sunograph and designed the feature.</p></section><section class="cx-step" id="cx-hypothesis" aria-labelledby="cx-hypothesis-h"><p class="cx-n">Chapter 2 · The hypothesis</p><h2 id="cx-hypothesis-h">Keeping valued characteristics while varying one should raise meaningful discovery</h2><p>Prospective hypothesis: recommendations that keep chosen facets and vary one named facet will raise saves or replays of new artists over similarity-only recommendations. Competing explanation: any labelled recommendation looks more trustworthy. Disproof: no lift, or listeners straying no further from their anchor.</p></section><section class="cx-step" id="cx-measure" aria-labelledby="cx-measure-h"><p class="cx-n">Chapter 3 · The measurement</p><h2 id="cx-measure-h">Meaningful discovery, not attractive navigation</h2><dl class="cx-dl"><dt>Primary</dt><dd>assigned listeners who save or replay a new-artist song ÷ assigned listeners</dd><dt>New</dt><dd>an artist the listener hadn’t played</dd><dt>Guardrails</dt><dd>breadth across groupings; mid-tail share</dd><dt>Limit</dt><dd>listening is invisible; outcomes are proxies</dd></dl><div class="cx-eq">p = listeners with a new-artist save or replay ÷ assigned listeners</div><p><b>The proxy that misleads:</b> clicks and time on the map rise because something is new or pretty.</p><figure class="cx-fig" role="group" aria-labelledby="cx8-t" id="cx8">
 <p class="cx-kind">Calculated · planning sensitivity</p>
@@ -281,7 +281,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <dt>Limitation</dt><dd>Small, qualitative sample of people already keen to explore; rating differences were not significant after correction; one familiar genre per task.</dd>
      <dt>For the product</dt><dd>Start from the listener’s own song, and make the structure around it visible.</dd>
     </dl>
-    <p class="ver"><a href="https://doi.org/10.1145/3490099.3511156">doi.org/10.1145/3490099.3511156</a> · checked against the paper, 17 Dec 2026</p>
+    <p class="ver"><a href="https://doi.org/10.1145/3490099.3511156">doi.org/10.1145/3490099.3511156</a> · checked against the paper</p>
    </article>
    <article class="card rc">
     <h3>Explaining the user experience of recommender systems</h3>
@@ -292,7 +292,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <dt>Limitation</dt><dd>Between-subjects; one dataset; genre is a coarse measure of diversity; model fit was moderate.</dd>
      <dt>For the product</dt><dd>Variety can be experienced as quality, but it has to be measured as people perceive it, not assumed from the data.</dd>
     </dl>
-    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9118-4">doi.org/10.1007/s11257-011-9118-4</a> · checked against the paper, 17 Dec 2026</p>
+    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9118-4">doi.org/10.1007/s11257-011-9118-4</a> · checked against the paper</p>
    </article>
    <article class="card rc">
     <h3>Choice-based preference elicitation for collaborative filtering recommender systems</h3>
@@ -303,7 +303,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <dt>Limitation</dt><dd>Questionnaire data only; one domain; the competing methods may have been under-tuned.</dd>
      <dt>For the product</dt><dd>Contrasts are cheap and informative: a system may need to learn very little to place someone in a taste space.</dd>
     </dl>
-    <p class="ver"><a href="https://doi.org/10.1145/2556288.2557069">doi.org/10.1145/2556288.2557069</a> · checked against the paper, 17 Dec 2026</p>
+    <p class="ver"><a href="https://doi.org/10.1145/2556288.2557069">doi.org/10.1145/2556288.2557069</a> · checked against the paper</p>
    </article>
    <article class="card rc">
     <h3>Designing interfaces for explicit preference elicitation</h3>
@@ -314,7 +314,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <dt>Limitation</dt><dd>Design guidance rather than effect sizes; checked against the published abstract only.</dd>
      <dt>For the product</dt><dd>Keep the question small and expressive: what would you keep, what would you change.</dd>
     </dl>
-    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9116-6">doi.org/10.1007/s11257-011-9116-6</a> · checked against the abstract, 17 Dec 2026</p>
+    <p class="ver"><a href="https://doi.org/10.1007/s11257-011-9116-6">doi.org/10.1007/s11257-011-9116-6</a> · checked against the abstract</p>
    </article>
   </div>
  </div>
@@ -326,7 +326,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="num">04</p>
   <div class="narrow"><h2 id="s4">What we learned from Sunograph</h2>
   <p>Preliminary internal catalogue analysis suggests that map proximity and facet-based retrieval offer different discovery opportunities.</p>
-  <p class="small muted">Catalogue as built on 11 Dec 2026: 4,293 songs by 160 artists. Facets come from the words in each song’s Suno style description, so a difference in metadata is not evidence that people hear the songs as different.</p></div>
+  <p class="small muted">Catalogue as built: 4,293 songs by 160 artists. Facets come from the words in each song’s Suno style description, so a difference in metadata is not evidence that people hear the songs as different.</p></div>
   <div class="fgrid">
    <figure class="card">
     <h3>Map neighbours and most-similar songs rarely coincide</h3>
@@ -349,7 +349,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <figcaption>Candidates by other artists when keeping 1–4 facets (genre, + instrument, + vocal style, + feel) and changing the mood. Dot: median; bar: interquartile range; log scale. Eligible songs and share with zero candidates beneath each point.</figcaption>
    </figure>
   </div>
-  <p class="fine">Reproducible: <code>scripts/edge-facets/audit.js</code> in the Sunograph repository, with the catalogue file it ran on and the 17 Dec 2026 snapshot of artists who added themselves since (live catalogue: 4,811 songs by 171 artists; 46.4% with both genre and mood). Not yet reproduced independently.</p>
+  <p class="fine">Reproducible: <code>scripts/edge-facets/audit.js</code> in the Sunograph repository, with the catalogue file it ran on and the latest snapshot of artists who added themselves since (live catalogue: 4,811 songs by 171 artists; 46.4% with both genre and mood). Not yet reproduced independently.</p>
  </div>
 </section>
 
@@ -366,7 +366,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span class="mark" style="left:30.5%;top:17%" aria-hidden="true">1</span><span class="mark" style="left:10.5%;top:31%" aria-hidden="true">2</span><span class="mark" style="left:57.2%;top:42%" aria-hidden="true">3</span><span class="mark" style="left:95.6%;top:42%" aria-hidden="true">4</span></figure>
   </div>
   <ol class="keys"><li><b>1</b>Anchor: the song playing</li><li><b>2</b>Destination: Forever Fool, by another artist</li><li><b>3</b>Kept: genre (electronic)</li><li><b>4</b>Changed: mood, dark → anthemic</li></ol>
-  <p class="fine">Real screenshots of the build (2D view, cropped), 17 Dec 2026. Three directions in this release: same genre · different mood; same instrument · different genre; same mood · different instrument. Values are categories from the song descriptions; there are no claims of “more intense” or “darker” directions, because no validated ordered scale exists. The Wheel is unchanged.</p>
+  <p class="fine">Real screenshots of the build (2D view, cropped). Three directions in this release: same genre · different mood; same instrument · different genre; same mood · different instrument. Values are categories from the song descriptions; there are no claims of “more intense” or “darker” directions, because no validated ordered scale exists. The Wheel is unchanged.</p>
  </div>
 </section>
 
@@ -470,11 +470,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="num">10</p>
   <h2 id="s10">Research status and references</h2>
   <table class="stat">
-   <thead><tr><th scope="col">Part</th><th scope="col">Status · 17 Dec 2026</th></tr></thead>
+   <thead><tr><th scope="col">Part</th><th scope="col">Status</th></tr></thead>
    <tbody>
     <tr><td>Product hypothesis</td><td>Approved direction</td></tr>
     <tr><td>Catalogue analysis</td><td>Preliminary; script and data versioned; not yet independently reproduced</td></tr>
-    <tr><td>Edge Facets in Atlas</td><td>Live for all visitors as a beta since 17 Dec 2026</td></tr>
+    <tr><td>Edge Facets in Atlas</td><td>Live for all visitors as a beta</td></tr>
     <tr><td>Experiment</td><td>Designed; not running. Analysis window and minimum worthwhile lift to be set before launch</td></tr>
     <tr><td>Results</td><td>None yet. Neutral or negative results will be published as they are</td></tr>
    </tbody>
@@ -484,10 +484,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="small muted">Connected product questions, not three approved experiments. Only Edge Facets in Atlas is in scope now.</p>
   <h3 style="margin-top:30px">How Sunograph is built: with Claude Code</h3>
   <ul class="list small">
-   <li><strong>Prototype to public site in a day.</strong> The Atlas went from first prototype to sunograph.com on 11 Dec 2026, built in Claude Code sessions; Claude Code is one of the three tools named on Sunograph’s Product Hunt listing.</li>
+   <li><strong>Prototype to public site in a day.</strong> The Atlas went from first prototype to sunograph.com, built in Claude Code sessions; Claude Code is one of the three tools named on Sunograph’s Product Hunt listing.</li>
    <li><strong>Mine:</strong> the guiding question (how does a song with 12 plays find the person who will play it 50 times?), the 160 hand-picked starting artists, every product call, and the Edge Facets idea. <strong>Claude Code’s:</strong> the mapping pipeline (TF-IDF, LSA, t-SNE in <code>build_atlas.py</code>), the add and remove APIs, the catalogue analysis on this page, and browser tests.</li>
    <li><strong>Output checked, not assumed.</strong> Early copy said songs were “placed by how they sound”; a check against the code showed positions come from each song’s style text, so the wording changed. Launch claims were audited against the code the same way.</li>
-   <li><strong>Feedback into the product.</strong> Artists mistyped their handles when adding music, so the add flow now accepts a pasted song link too (16 Dec).</li>
+   <li><strong>Feedback into the product.</strong> Artists mistyped their handles when adding music, so the add flow now accepts a pasted song link too.</li>
    <li><strong>Risks, stated.</strong> Sunograph shows only public songs, plays them through Suno’s own player, removes any artist on request and has no privileged access; it reads song data from Suno’s public but undocumented endpoints, which is its main platform risk.</li>
   </ul>
   <h3 style="margin-top:30px">Method notes</h3>
@@ -504,7 +504,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <li>Loepp, B., Hussein, T., &amp; Ziegler, J. (2014). Choice-based preference elicitation for collaborative filtering recommender systems. <em>Proc. CHI ’14</em>, 3085–3094. <a href="https://doi.org/10.1145/2556288.2557069">doi:10.1145/2556288.2557069</a></li>
    <li>Pommeranz, A., Broekens, J., Wiggers, P., Brinkman, W.-P., &amp; Jonker, C. M. (2012). Designing interfaces for explicit preference elicitation: A user-centered investigation of preference representation and elicitation process. <em>User Modeling and User-Adapted Interaction, 22</em>(4–5), 357–397. <a href="https://doi.org/10.1007/s11257-011-9116-6">doi:10.1007/s11257-011-9116-6</a></li>
   </ol>
-  <p class="fine">Version 0.1 · 17 December 2026 · first draft for review.</p>
+  <p class="fine">Version 0.1 · first draft for review.</p>
  </div>
 </section>
 

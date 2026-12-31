@@ -1,5 +1,5 @@
 {
- "source": "Search Games brief, 30 Dec 2026 (summarising the product research reports; reports not supplied)",
+ "source": "Search Games brief (summarising the product research reports; reports not supplied)",
  "status": "reported figures; raw records not available for reanalysis",
  "studies": {
   "11": {
@@ -266,7 +266,6 @@
   "18": {
    "product": "Chime In",
    "status": "reported",
-   "date": "7 December 2026",
    "drafts": 19,
    "identical": 12,
    "different": 7,
@@ -282,7 +281,6 @@
   "19": {
    "product": "Chime In",
    "status": "reported",
-   "date": "7 December 2026",
    "threads": 20,
    "means": [
     [

@@ -1,9 +1,10 @@
 /* Skoolgrades recommendations case study — interactions.
    Everything here is deterministic: no randomness, no network calls, no storage.
    The ranking function mirrors diversify() in the production unified feed
-   (read-only review, 31 Dec 2026); only the penalty value is illustrative. */
+   (read-only review); only the penalty value is illustrative. */
 (function () {
   "use strict";
+  function ago(t){var d={"30":"Today","29":"Yesterday","28":"2 days ago","27":"3 days ago"}[t.slice(8,10)]||"Earlier";return d+" "+t.slice(11);}
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, html) {
     var n = document.createElement(tag);
@@ -119,7 +120,7 @@
     // data table
     var tb = $("demoTable");
     var rows = '<thead><tr><th>Card</th><th>Action type</th><th>Objective</th><th class="n">Score</th><th>Created</th></tr></thead><tbody>';
-    sorted.forEach(function (r) { rows += "<tr><td>" + r.title + "</td><td>" + TYPES[r.card_type].label + "</td><td>" + TYPES[r.card_type].objective + '</td><td class="n">' + fmt(r.score, 3) + "</td><td>" + r.at.replace("T", " ") + "</td></tr>"; });
+    sorted.forEach(function (r) { rows += "<tr><td>" + r.title + "</td><td>" + TYPES[r.card_type].label + "</td><td>" + TYPES[r.card_type].objective + '</td><td class="n">' + fmt(r.score, 3) + "</td><td>" + ago(r.at) + "</td></tr>"; });
     tb.insertAdjacentHTML("beforeend", rows + "</tbody>");
 
     function render() {

@@ -175,7 +175,7 @@
 <p>Another recommendation asks an owner to respond to a member's first post. Before building it, I looked at what happens after a first post. I took 562 first posts across 44 customer communities and checked whether the author posted again within 90 days, split by who replied in the first seven days. <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span></p>
 
 <figure aria-labelledby="fpcap">
-<p class="keyline" style="margin-top:0"><span class="tag obs">Observational</span> An internal historical analysis (9 December 2026). The groups don't overlap.</p>
+<p class="keyline" style="margin-top:0"><span class="tag obs">Observational</span> An internal historical analysis. The groups don't overlap.</p>
 <div class="bars" role="img" aria-label="Share of first-time posters who posted again within 90 days: no reply 34.8 percent of 187; owner only 35.2 percent of 122; member only 47.6 percent of 21; owner and member 44.8 percent of 232">
 <div class="b"><span>No reply</span><div class="track"><div class="fill alt" style="width:34.8%"></div></div><span class="v">34.8%<small>n = 187</small></span></div>
 <div class="b"><span>Owner only</span><div class="track"><div class="fill alt" style="width:35.2%"></div></div><span class="v">35.2%<small>n = 122</small></span></div>
@@ -253,7 +253,7 @@
 <figcaption id="evcap"><b>Figure 7.</b> The measurement chain from candidate to member outcome, as implemented <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified in source code">V</span>. The two missing links sit exactly where learning would need to start.</figcaption>
 </figure>
 
-<p>The product holds more than 24,400 cards with the status “superseded” (24,418 when I first counted, 24,420 on a read-only recount on 31 December 2026). <span class="chip V" title="Verified by a read-only production query" role="img" aria-label="Evidence: verified in production data">V</span> It's tempting to read that as 24,418 recommendations that owners ignored. It isn't. Superseded is a lifecycle status: a newer card replaced an older one, often before the owner opened the feed at all. Without impression logging, I can't say how many were ever seen, so I can't call them rejected, ignored or irrelevant.</p>
+<p>The product holds more than 24,400 cards with the status “superseded” (24,418 when I first counted, 24,420 on a read-only recount). <span class="chip V" title="Verified by a read-only production query" role="img" aria-label="Evidence: verified in production data">V</span> It's tempting to read that as 24,418 recommendations that owners ignored. It isn't. Superseded is a lifecycle status: a newer card replaced an older one, often before the owner opened the feed at all. Without impression logging, I can't say how many were ever seen, so I can't call them rejected, ignored or irrelevant.</p>
 <p>The qualitative signal is just as thin, and I'd rather say so. One owner told us they had written two posts from moves the feed suggested. <span class="chip R" title="Reported by me" role="img" aria-label="Evidence: owner-reported">R</span> That is encouraging, and it is one person.</p>
 
 <h3>Why done and dismissed can't train a ranker yet</h3>
@@ -324,10 +324,10 @@
 <p class="step">Sources</p>
 <h2 id="hs" style="font-size:30px">Sources and scope</h2>
 <ul class="sources">
-<li>Skoolgrades source code, private repository, production branch, read 31 December 2026: the unified feed and its diversification step, card generators and registry, card-minting job, feed actions, in-Skool navigation panel, first-post alerts and drafting <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified">V</span>.</li>
-<li>Internal development records: the feed roadmap, the gating specification, generator notes on the eligibility change, and the 9 December 2026 first-post analysis <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span>.</li>
+<li>Skoolgrades source code, private repository, production branch: the unified feed and its diversification step, card generators and registry, card-minting job, feed actions, in-Skool navigation panel, first-post alerts and drafting <span class="chip V" title="Verified in source code" role="img" aria-label="Evidence: verified">V</span>.</li>
+<li>Internal development records: the feed roadmap, the gating specification, generator notes on the eligibility change, and the first-post analysis <span class="chip D" title="Documented in development records" role="img" aria-label="Evidence: documented">D</span>.</li>
 <li>Public research for context: <a href="https://www.skoolgrades.com/state-of-skool/2026">State of Skool 2026</a> and its <a href="https://www.skoolgrades.com/published/state-of-skool-2026-findings">published methodology</a> (18,412 communities mapped, 322,331 posts reviewed, 2.8 million membership records observed, 688 of a 761-community public panel with complete post histories). Those populations are separate from the 44 customer communities in Chapter 6 and aren't combined with them.</li>
-<li>Read-only production queries, 31 December 2026: card status counts and the first-post pilot readout <span class="chip V" title="Verified" role="img" aria-label="Evidence: verified">V</span>.</li><li>Reported by me: the customer conversations and the customer comment.</li>
+<li>Read-only production queries: card status counts and the first-post pilot readout <span class="chip V" title="Verified" role="img" aria-label="Evidence: verified">V</span>.</li><li>Reported by me: the customer conversations and the customer comment.</li>
 <li>Simulated: the three members, the ranking demo and the two-community example.</li>
 <li>No customer names, profiles, private messages or production weights and thresholds appear on this page.</li>
 </ul>
