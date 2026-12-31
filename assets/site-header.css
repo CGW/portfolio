@@ -1,0 +1,15 @@
+/* One site header on every page, identical to the homepage's: italic Newsreader name, uppercase contact links, a rule below. */
+.site-top{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding:18px 0!important;border-bottom:1px solid #DED9CC!important;width:min(1120px,92vw)!important;max-width:none!important;margin:0!important;left:50%!important;transform:translateX(-50%)!important;box-sizing:border-box!important;background:transparent!important;position:relative!important}
+.site-top .site-name{font:italic 400 26px/27px 'Newsreader',Georgia,serif!important;letter-spacing:0!important;color:#11151B!important;text-decoration:none!important}
+.site-top .site-links{font:600 13px/1.4 'Bricolage Grotesque','Arial Narrow',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#48525F!important}
+.site-top .site-links a{color:#48525F!important;text-decoration:none!important}
+.site-top .site-links a:hover,.site-top .site-name:hover{text-decoration:underline!important}
+.site-top a:focus-visible{outline:3px solid #1F35C7!important;outline-offset:3px!important;border-radius:3px!important}
+@media (max-width:640px){.site-top .site-links{display:none!important}}
+@media print{.site-top .site-links{display:inline!important}}
+
+body.s{margin:0}
+header.site-top::before,header.site-top::after{content:none!important}
+.site-top a{background:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important;min-height:0!important;display:inline!important}
+.site-top .site-name{text-transform:none!important}
+.site-top .site-links a{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}

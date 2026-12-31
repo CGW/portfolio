@@ -51,9 +51,9 @@
 document.addEventListener('DOMContentLoaded',function(){var said={a:'You picked the familiar print. In the simulation that choice wins the click, and costs something later.',b:'You picked the unexpected photograph. That trades a likely click today for a chance at discovery.'};
 document.querySelectorAll('.ni-opt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ni-opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});document.getElementById('ni-you').textContent=said[b.getAttribute('data-pick')];setTimeout(function(){document.getElementById('findings').scrollIntoView({behavior:'smooth'})},900);});});});
 </script>
-<link rel="stylesheet" href="/assets/case.css"></head>
+<link rel="stylesheet" href="/assets/case.css"><link rel="stylesheet" href="/assets/site-header.css"></head>
 <body class="s">
-<header class="sm-top"><div class="s-w"><a href="/" class="sm-name">Christopher Ward</a><span><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> · <a href="https://www.linkedin.com/in/cgward">LinkedIn</a></span></div></header>
+<header class="site-top"><a class="site-name" href="/">Christopher Ward</a><span class="site-links"><a href="mailto:hellocward@gmail.com">hellocward@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/cgward">LinkedIn</a></span></header>
 
 <main id="main" data-study="10" class="ni">
 <section class="s-head ni-head"><div class="s-w">
