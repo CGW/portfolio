@@ -17,7 +17,7 @@
     if(!gated){$$('details:not([data-closed])').forEach(function(d){d.open=true}); return;}
     var bar=document.createElement('div'); bar.className='sm-openbar s-w';
     btn=document.createElement('button'); btn.type='button'; btn.className='s-btn'; bar.appendChild(btn);
-    var head=$('.s-head',main); main.insertBefore(bar, head?head.nextSibling:main.firstChild);
+    var pb=$('#play-body'), head=$('.s-head',main); if(pb) pb.insertBefore(bar,pb.firstChild); else main.insertBefore(bar, head?head.nextSibling:main.firstChild);
     btn.addEventListener('click',function(){set(!root.classList.contains('sm-xall'))});
     set(true);
   })();

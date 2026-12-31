@@ -1,0 +1,114 @@
+/* Case layer, built on the Skoolgrades Recommendations case study (the approved design reference):
+   ivory paper, Newsreader for reading, Bricolage Grotesque for labels, sticky chapter navigation,
+   V/D/C/R/S/H evidence chips, figures as cards. Scoped to .cx* so host pages keep their own styles. */
+.cx,.cx-toc,.cx-read,.cx-play,.cx-orig{--ivory:#F7F4EC;--card:#FFFDF7;--ink:#11151B;--ink2:#48525F;--ink3:#5E6672;--rule:#DED9CC;--blue:#1F35C7;--pink:#FF1F8E;--e1:#9A470C;--e2:#106B49;--e3:#7B3FC4;
+  --sans:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--serif:'Newsreader','Iowan Old Style',Georgia,serif;color:var(--ink)}
+.cx{background:var(--ivory);padding:clamp(18px,3vw,32px) 0 8px;font:18px/1.55 var(--serif)}
+.cx-w{width:min(1120px,92vw);max-width:100%;margin:0 auto}
+.cx p,.cx-read p{margin:0 0 16px;max-width:740px}
+/* evidence key and chips (identical vocabulary to the reference) */
+.cx-key{font:500 13.5px/1.9 var(--sans);color:var(--ink2);margin:0 0 6px;max-width:none}
+.cx .chip,.cx-read .chip,.cx-toc .chip{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.06em;padding:3px 5px;border-radius:5px;vertical-align:3px;margin-left:3px;border:1px solid;cursor:help;text-decoration:none}
+.chip.V{color:#0E5E3F;border-color:#8FD3B2;background:#EAF7F0}.chip.C{color:#1F35C7;border-color:#AEB8F0;background:#EEF0FC}
+.chip.D{color:#48525F;border-color:#CFC9BB;background:#F2EFE6}.chip.R{color:#8A4A0C;border-color:#EBC08F;background:#FFF3E3}
+.chip.H{color:#6A33AE;border-color:#D3BDF0;background:#F6F0FD}.chip.S{color:#8C1D4D;border-color:#EDB2CB;background:#FDF0F5}
+.cx .tag,.cx-read .tag{display:inline-block;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:0 6px 10px 0;border:1px solid currentColor}
+.tag.sim{color:#8C1D4D}.tag.ill{color:var(--ink3)}.tag.real{color:var(--e2)}.tag.obs{color:var(--e1)}.tag.prop{color:#6A33AE}.tag.doc{color:var(--ink2)}
+.cx-status{background:#FFF0D6;border:1px solid #F1D9A8;color:#6B4500;border-radius:10px;padding:10px 14px;font:500 14px/1.45 var(--sans);margin:0 0 18px;max-width:none}
+.cx-status.rep{background:#EAF7F0;border-color:#8FD3B2;color:#0E5E3F}.cx-status.com{background:#EEF0FC;border-color:#AEB8F0;color:#1A2C9E}
+.cx-status.hist,.cx-status.prop{background:#F6F0FD;border-color:#D3BDF0;color:#5A2C96}
+.cx-status b{font-weight:700}
+/* figures */
+.cx-fig{margin:22px 0;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 20px 16px}
+.cx-fig .cx-kind{font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.cx-fig .cx-ft{font:400 clamp(22px,2.4vw,28px)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.cx-svg{width:100%;height:auto;display:block}
+.cx-svg text{font-family:var(--sans)}
+.cx-int{font:400 17px/1.5 var(--serif);margin:12px 0 4px!important;max-width:760px}
+.cx-cap{font:500 14px/1.5 var(--sans);color:var(--ink2);margin-top:10px}
+.cx-cap span+span:before{content:''}
+.cx-cap b{color:var(--ink)}
+.cx-fig details,.cx-read details{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:0 18px;margin:14px 0}
+.cx-fig details summary,.cx-read details summary,.cx-play>summary{cursor:pointer;padding:12px 0;font:650 15px var(--sans);min-height:44px;color:var(--ink)}
+.cx-fig details[open],.cx-read details[open]{padding-bottom:14px}
+.cx-tw{overflow-x:auto}
+.cx-tw table{border-collapse:collapse;width:100%;font:15.5px/1.45 var(--serif);margin:10px 0}
+.cx-tw th,.cx-tw td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cx-tw thead th{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.cx-tw tbody th{font:600 14.5px var(--sans);color:var(--ink)}
+/* first screen: the thesis grid */
+.cx-first{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 18px;padding:0}
+.cx-first div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.cx-first dt{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.cx-first dd{margin:0;font:400 16px/1.45 var(--serif)}
+.cx-first .cx-dec{grid-column:1/-1;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.cx-first .cx-dec dd{font:400 clamp(19px,2vw,23px)/1.35 var(--serif)}
+.cx-go{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.cx-go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:650 14.5px var(--sans);background:transparent}
+.cx-go a:hover,.cx-go a:first-child{background:var(--ink);color:var(--ivory)}
+/* sticky chapter navigation; the evidence type rides with it so it is always visible */
+.cx-toc{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--ivory) 94%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;overflow-x:auto;white-space:nowrap;font:600 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.cx-toc a{text-decoration:none;color:var(--ink2);margin-right:18px;display:inline-block;padding:4px 0}
+.cx-toc a:hover{color:var(--ink)}
+.cx-toc .cx-evl{display:inline-block;margin-right:18px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;font-weight:700}
+.cx-evl.sim{color:#8C1D4D;background:#FDF0F5}.cx-evl.rep{color:#0E5E3F;background:#EAF7F0}.cx-evl.com{color:#1A2C9E;background:#EEF0FC}.cx-evl.hist,.cx-evl.prop{color:#5A2C96;background:#F6F0FD}
+/* chapters */
+.cx-read{background:var(--ivory);font:18px/1.55 var(--serif);padding-bottom:20px}
+.cx-step{padding:clamp(40px,6vw,76px) 0 8px;border-top:1px solid var(--rule);scroll-margin-top:54px}
+.cx-step:first-child{border-top:0}
+.cx-n{font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px;display:block}
+.cx-step h2{font:400 clamp(30px,4vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance;color:var(--ink)}
+.cx-step h3{font:400 24px/1.2 var(--serif);margin:26px 0 8px}
+.cx-step li{margin:0 0 8px;max-width:720px}
+.cx-eq{font:500 14.5px/1.7 var(--sans);background:#F2EFE6;border-radius:12px;padding:12px 16px;margin:14px 0;overflow-x:auto;white-space:pre-wrap;max-width:760px}
+.cx-dl{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr);gap:8px 18px;margin:14px 0 18px;max-width:880px}
+.cx-dl dt{font:700 11.5px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.cx-dl dd{margin:0;font:400 16.5px/1.5 var(--serif)}
+.cx-callout{border-left:3px solid var(--pink);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;max-width:780px}
+.cx-callout p:last-child{margin-bottom:0}
+.cx-judg{background:var(--ink);color:var(--ivory);border-radius:18px;padding:clamp(22px,4vw,40px);margin:22px 0}
+.cx-judg p{color:#E8E4D8}.cx-judg h3{color:#fff;margin-top:0}
+.cx-judg .cx-four{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.cx-judg .cx-four div{border:1px solid #3A414C;border-radius:12px;padding:14px 16px;font:500 15px/1.45 var(--sans);color:#E8E4D8}
+.cx-judg .cx-four b{display:block;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#AEB8F0;margin-bottom:6px}
+.cx-judg .chip{filter:none}
+.cx-play{width:min(1120px,92vw);max-width:100%;margin:18px auto 30px;border:1px solid var(--rule);border-radius:16px;padding:6px 20px;background:var(--card)}
+.cx-play>summary{font-size:16px}
+.cx-orig{border-top:1px solid var(--rule);margin-top:10px;background:var(--ivory)}
+.cx-orig>p{width:min(1120px,92vw);max-width:100%;margin:0 auto;padding:22px 0 6px;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.cx a{color:var(--blue)}
+.cx :focus-visible,.cx-read :focus-visible,.cx-toc :focus-visible,.cx-play :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+@media (max-width:640px){.cx,.cx-read{font-size:17px}.cx-fig{padding:14px}.cx-dl{grid-template-columns:minmax(0,1fr);gap:2px 0}.cx-dl dd{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.cx-read,.cx{scroll-behavior:auto}}
+@media print{.cx-toc{position:static}.cx-play,.cx-go{display:none}.cx-fig{break-inside:avoid}.cx,.cx-read{background:#fff}}
+/* Host headings on Search Games and film pages follow the reference: regular-weight Newsreader title, italic lede */
+body:has(.cx) .s-q{font-family:'Newsreader','Iowan Old Style',Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.03;letter-spacing:-.01em}
+body:has(.cx) .s-prop{font:italic 400 clamp(19px,2vw,23px)/1.4 'Newsreader','Iowan Old Style',Georgia,serif;color:#11151B;max-width:700px}
+body:has(.cx) .s-eyebrow{font-family:'Bricolage Grotesque',Arial,sans-serif}
+/* HTML bar charts, as in the reference (Figure 4 style) */
+.cx-bars{display:grid;gap:10px;margin:8px 0 4px}
+.cx-b{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) minmax(120px,230px);gap:12px;align-items:center;font:600 14px/1.3 var(--sans)}
+.cx-b .cx-bl{color:var(--ink)}
+.cx-track{height:26px;background:#EFEBE1;border-radius:6px;position:relative;overflow:hidden;border-left:2px solid var(--ink)}
+.cx-fill{height:100%;background:var(--blue);border-radius:0 6px 6px 0}
+.cx-fill.alt{background:repeating-linear-gradient(135deg,var(--e2) 0 7px,#2f8a68 7px 10px)}
+.cx-bv{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.cx-axis{font:500 12px var(--sans);color:var(--ink3)}
+.cx-ticks{position:relative;height:16px}
+.cx-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cx-ticks span:first-child{transform:none}.cx-ticks span:last-child{transform:translateX(-100%)}
+@media (max-width:640px){.cx-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}.cx-b .cx-bl{grid-column:1/-1}.cx-b .cx-bv{font-size:13px}.cx-axis .cx-ticks{grid-column:1}}
+/* SVG figures keep legible type on phones by scrolling sideways */
+.cx-svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){.cx-svgwrap .cx-svg{min-width:600px}}
+.cx-about{margin-top:6px}
+/* Study index: the featured path */
+.cx-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px;counter-reset:p}
+@media (max-width:900px){.cx-path{grid-template-columns:minmax(0,1fr)}}
+.cx-path article{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.cx-path .cx-n{margin-bottom:8px}
+.cx-path h3{font:400 24px/1.2 var(--serif);margin:0 0 10px}
+.cx-path p{font-size:16px;line-height:1.5}
+.cx-path .cx-go{margin-top:auto}
+.cx-path .cx-go a{min-height:40px;font-size:13.5px;padding:0 14px}
+.cx-counts{font:500 14px/1.6 var(--sans);color:var(--ink2);margin:6px 0 0}

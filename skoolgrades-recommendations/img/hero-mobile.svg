@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1110" role="img" aria-labelledby="t d"><title id="t">The same eight recommendations, ranked two ways</title><desc id="d">Illustration. Ranked by score only, an urgent renewal check-in is followed by seven message-a-member cards in a row. With a soft repeat penalty, the renewal check-in stays first and six kinds of action appear.</desc><rect width="600" height="1110" fill="#F7F4EC"/>
+<text x="20" y="30" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="28" font-weight="800" fill="#11151B">Ranked by score only</text>
+<text x="20" y="60" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="20" fill="#48525F">Every card is relevant on its own</text>
+<rect x="20" y="80" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="80" width="12" height="42" rx="4" fill="#3D5A6C"/>
+<text x="48" y="108" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">1</text>
+<text x="74" y="109" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#3D5A6C">Check in before renewal</text>
+<rect x="20" y="130" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="130" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="158" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">2</text>
+<text x="74" y="159" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="180" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="180" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="208" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">3</text>
+<text x="74" y="209" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="230" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="230" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="258" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">4</text>
+<text x="74" y="259" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="280" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="280" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="308" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">5</text>
+<text x="74" y="309" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="330" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="330" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="358" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">6</text>
+<text x="74" y="359" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="380" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="380" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="408" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">7</text>
+<text x="74" y="409" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="430" width="470" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="430" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="458" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">8</text>
+<text x="74" y="459" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<path d="M498 130 h14 V472 h-14" fill="none" stroke="#FF1F8E" stroke-width="3"/>
+<text x="524" y="295.0" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="23" font-weight="800" fill="#FF1F8E">7 in</text><text x="524" y="323.0" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="23" font-weight="800" fill="#FF1F8E">a row</text>
+<text x="20" y="508" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="21" fill="#48525F"><tspan font-weight="800" fill="#11151B">2 kinds</tspan> of action in the top 8.</text>
+<path d="M300 530 v34" stroke="#11151B" stroke-width="3"/><path d="M290 556 l10 12 l10 -12" fill="none" stroke="#11151B" stroke-width="3"/>
+<text x="20" y="608" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="28" font-weight="800" fill="#11151B">With a soft repeat penalty</text>
+<text x="20" y="638" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="20" fill="#48525F">Same cards, same scores, new order</text>
+<rect x="20" y="658" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="658" width="12" height="42" rx="4" fill="#3D5A6C"/>
+<text x="48" y="686" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">1</text>
+<text x="74" y="687" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#3D5A6C">Check in before renewal</text>
+<rect x="20" y="708" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="708" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="736" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">2</text>
+<text x="74" y="737" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="758" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="758" width="12" height="42" rx="4" fill="#9A470C"/>
+<text x="48" y="786" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">3</text>
+<text x="74" y="787" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#9A470C">Reply to a first post</text>
+<rect x="20" y="808" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="808" width="12" height="42" rx="4" fill="#106B49"/>
+<text x="48" y="836" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">4</text>
+<text x="74" y="837" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#106B49">Welcome newcomers</text>
+<rect x="20" y="858" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="858" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="886" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">5</text>
+<text x="74" y="887" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="908" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="908" width="12" height="42" rx="4" fill="#7B3FC4"/>
+<text x="48" y="936" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">6</text>
+<text x="74" y="937" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#7B3FC4">Join a conversation</text>
+<rect x="20" y="958" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="958" width="12" height="42" rx="4" fill="#1F35C7"/>
+<text x="48" y="986" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">7</text>
+<text x="74" y="987" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#1F35C7">Message a quiet member</text>
+<rect x="20" y="1008" width="560" height="42" rx="10" fill="#FFFDF7" stroke="#DED9CC" stroke-width="1.5"/>
+<rect x="20" y="1008" width="12" height="42" rx="4" fill="#B0245E"/>
+<text x="48" y="1036" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="17" font-weight="700" fill="#5E6672">8</text>
+<text x="74" y="1037" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="25" font-weight="650" fill="#B0245E">Publish a post idea</text>
+<text x="20" y="1086" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="21" fill="#48525F"><tspan font-weight="800" fill="#11151B">6 kinds</tspan>, and the urgent card stays first.</text>
+</svg>
