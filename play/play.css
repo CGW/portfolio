@@ -523,3 +523,6 @@ body[data-mode=home] #metrics.sx{height:auto;max-width:860px;margin:30px auto 0;
 .rf-row{display:flex;justify-content:flex-end;margin-top:12px}
 body[data-mode=build] .rf-btn{bottom:86px}
 @media print{.rf-btn,.rf-sheet{display:none}}
+/* Designer prompt: smaller type on phones and a box that grows to fit the whole prompt (16px+ avoids iOS zoom on focus) */
+@media (max-width:760px){.dz textarea{font-size:17px;line-height:1.45;padding:14px 16px;padding-right:64px;padding-bottom:18px;min-height:220px}}
+.dz textarea{field-sizing:content;max-height:70vh}
