@@ -535,3 +535,6 @@ body[data-mode=build] .rf-btn{bottom:86px}
 .sgb .sgb-bk .sgb-links{font:600 14px/1.4 var(--sans);font-style:normal;display:flex;flex-wrap:wrap;gap:6px 18px}
 .sgb-links a{color:var(--ink,#11151B)}
 @media (max-width:760px){.sgb-more{grid-template-columns:minmax(0,1fr)}.sgb-bk{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.sgb .sgb-bk img{max-width:96px}}
+/* Section rule now sits between 01 Metrics and 02 Experiment Designer */
+body[data-mode=home] #metrics,body[data-mode=home] #metrics.sx{border-top:0}
+body[data-mode=home] #design::before{content:"";display:block;max-width:860px;margin:0 auto clamp(26px,4vw,44px);border-top:1px solid var(--rule)}
