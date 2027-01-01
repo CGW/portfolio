@@ -526,3 +526,12 @@ body[data-mode=build] .rf-btn{bottom:86px}
 /* Designer prompt: smaller type on phones and a box that grows to fit the whole prompt (16px+ avoids iOS zoom on focus) */
 @media (max-width:760px){.dz textarea{font-size:17px;line-height:1.45;padding:14px 16px;padding-right:64px;padding-bottom:18px;min-height:220px}}
 .dz textarea{field-sizing:content;max-height:70vh}
+/* Books: two more titles under Search Games */
+.sgb-more{max-width:1080px;margin:clamp(28px,4vw,44px) auto 0;padding-top:clamp(22px,3vw,34px);border-top:1px solid var(--rule,#DED9CC);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.sgb-bk{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:20px;align-items:start}
+.sgb .sgb-bk img{max-width:120px}
+.sgb-bk h3{font:600 clamp(22px,2.2vw,28px)/1.15 var(--serif);margin:0 0 8px;color:#15171b}
+.sgb .sgb-bk p{font:italic 400 18px/1.45 var(--serif);margin:0 0 12px}
+.sgb .sgb-bk .sgb-links{font:600 14px/1.4 var(--sans);font-style:normal;display:flex;flex-wrap:wrap;gap:6px 18px}
+.sgb-links a{color:var(--ink,#11151B)}
+@media (max-width:760px){.sgb-more{grid-template-columns:minmax(0,1fr)}.sgb-bk{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.sgb .sgb-bk img{max-width:96px}}
