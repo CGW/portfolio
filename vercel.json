@@ -2,6 +2,33 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cgw-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://www.searchgames.app/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "cgw-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://www.searchgames.app/:path",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
       "source": "/search-measurement/seven-actions/",
       "destination": "/search-games/",
       "permanent": false
