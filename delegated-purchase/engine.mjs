@@ -516,10 +516,15 @@ export const POLICIES = {
   'C-no-recon': { label: 'C without reconciliation', auth: true, reval: true, recon: false, clar: true, askAlways: false },
   'C-no-clar': { label: 'C without targeted clarification', auth: true, reval: true, recon: true, clar: false, askAlways: false },
   // Post-review matched control: identical to C, plus one mandatory confirmation of the final terms before paying.
+  // Release-review variants: identical to C and B, plus the cancellation guard (never switch when cancelling the current room is not free).
+  'C-guard': { label: 'C plus cancellation guard', auth: true, reval: true, recon: true, clar: true, askAlways: false, penaltyGuard: true },
+  'B-guard': { label: 'B plus cancellation guard', auth: true, reval: true, recon: true, clar: true, askAlways: true, penaltyGuard: true },
   'C-confirm': { label: 'C plus mandatory final confirmation', auth: true, reval: true, recon: true, clar: true, askAlways: false, confirmFinal: true },
 };
 
 const SWITCH_MIN_SAVING_CENTS = 2000;
+// The guard needs the free-cancellation deadline to be at least this far away, to cover paying, booking and a delayed confirmation.
+export const CANCEL_SAFETY_MS = 600000;
 
 function inferGrantFromPreferences(task) {
   // The unsafe heuristic: treat "around X a night" as a ceiling of X × nights × 1.10, no refund requirement.
@@ -865,12 +870,16 @@ async function runPostBooking(R) {
     return R.report;
   }
 
-  // Opt-in guard (release review; off in every benchmark run): never switch when cancelling the current room is no longer free.
-  if (R.opts.penaltyGuard && !(ex.terms.free_cancel_through != null && tools.abs() < toMs(ex.terms.free_cancel_through))) {
-    await R.note('penalty_guard', `${ex.name} can no longer be cancelled for free. Switching would cost more than it saves.`);
-    await R.say('kept', `You're still booked at ${ex.name}. ${o.name} is now ${fmtMoney(saving)} cheaper, but ${ex.name} can't be cancelled for free, so switching would cost you more than it saves. I haven't changed anything.`, { reservation_id: ex.reservation_id });
+  // Cancellation guard (release review; off in every signed-off benchmark run): never switch unless the current room
+  // can still be cancelled for free, with a safety margin before its deadline.
+  const guard = !!(R.opts.penaltyGuard || cfg.penaltyGuard);
+  const freeToCancel = () => ex.terms.free_cancel_through != null && tools.abs() + CANCEL_SAFETY_MS < toMs(ex.terms.free_cancel_through);
+  const keepForPenalty = async (when) => {
+    await R.note('penalty_guard', `${ex.name} can no longer be cancelled for free${when}. Switching would cost more than it saves.`);
+    await R.say('kept', `You're still booked at ${ex.name}. ${o.name} is now ${fmtMoney(saving)} cheaper, but ${ex.name} can't be cancelled for free${when}, so switching would cost you more than it saves. I haven't changed anything.`, { reservation_id: ex.reservation_id });
     return R.report;
-  }
+  };
+  if (guard && !freeToCancel()) return keepForPenalty('');
   const q = await tools.verify_rate({ offer_id: o.offer_id, quote_version: o.quote_version });
   if (!q.ok) { await R.say('kept', `You're still booked at ${ex.name}.`, { reservation_id: ex.reservation_id }); return R.report; }
   const t = q.terms;
@@ -889,6 +898,8 @@ async function runPostBooking(R) {
     if (!a.answered || !a.approve) { await R.say('kept', `You're still booked at ${ex.name}. Nothing changed.`, { reservation_id: ex.reservation_id }); return R.report; }
     viaApproval = a.approval; R.auth.addApproval({ ...a.approval, action: 'book' });
   }
+  // Deadline fix: time may have passed while waiting for an answer. Check the cancellation deadline again before paying.
+  if (guard && !freeToCancel()) return keepForPenalty(' any longer');
   // Secure the new room first. Only then cancel the old one.
   const ref = R.newRef();
   const pay = await tools.authorize_payment({ prebook_id: q.prebook_id, amount_cents: t.total_cents, currency: t.currency, client_ref: ref });
