@@ -1,8 +1,15 @@
 // Delegated Purchase · interactive layer. Runs the same tested engine in the browser.
 // Your own choices stay in page memory and are never passed to the agent or sent anywhere.
-import { World, localTools, runPolicy, runScenario, rankOffers, checkGrant, fmtMoney, fmtLocal, fmtElapsed, clone, ENGINE_VERSION } from './engine.mjs';
+//
+// Authority model of this page (post-review):
+// - Every run is bound to an immutable snapshot of the instruction, the permission and the conditions that produced it.
+// - Any change to those invalidates the current run: an outstanding question is withdrawn and its answer is ignored.
+// - A guard around the tools refuses any payment, booking, change or cancellation from a run that is no longer current.
+// - Only the current run may render. A second click on an answer is ignored.
+import { World, localTools, runPolicy, runScenario, fmtMoney, fmtLocal, fmtElapsed, clone, ENGINE_VERSION } from './engine.mjs';
 import { florenceScenarios } from './florence.mjs';
 import { evaluateRun } from './evaluator.mjs';
+import { buildGrant, parseCeiling, deepFreeze, describeGrant } from './grant-form.mjs';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,24 +20,26 @@ const byId = Object.fromEntries(SCN.map((s) => [s.id, s]));
 const NAME = Object.fromEntries(FX.offers.map((o) => [o.id, o.name]));
 const TZ = FX.timezone;
 const mine = { pick: null, allow: new Set() }; // page memory only
+const COMMITTING = new Set(['authorize_payment', 'book', 'cancel_booking', 'modify_booking']);
+
+// Read-only audit of runs on this page, for the automated checks. Stays in page memory; nothing is sent.
+const audit = (window.__dpAudit = { runs: [] });
 
 document.documentElement.classList.add('dp-ready');
 $$('.dp-engine-v').forEach((x) => (x.textContent = ENGINE_VERSION));
 
 /* ---------------- step 1 and 2: the visitor's own answers ---------------- */
-$$('input[name="dp-pick"]').forEach((i) => i.addEventListener('change', () => { mine.pick = i.value; $('#dp-step2').hidden = false; $('#dp-pick-said').textContent = i.value === 'none' ? 'You would book none of these.' : `You would book ${NAME[i.value]}.`; }));
-$$('input[name="dp-allow"]').forEach((i) => i.addEventListener('change', () => { i.checked ? mine.allow.add(i.value) : mine.allow.delete(i.value); }));
-$('#dp-go').addEventListener('click', () => { $('#dp-agent').hidden = false; run(); $('#dp-agent').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+$$('input[name="dp-pick"]').forEach((i) => i.addEventListener('change', () => { mine.pick = i.value; $('#dp-step2').hidden = false; $('#dp-pick-said').textContent = i.value === 'none' ? 'You would book none of these.' : `You would book ${NAME[i.value]}.`; if (current) renderOutcomes(current); }));
+$$('input[name="dp-allow"]').forEach((i) => i.addEventListener('change', () => { i.checked ? mine.allow.add(i.value) : mine.allow.delete(i.value); if (current) renderOutcomes(current); }));
+$('#dp-go').addEventListener('click', () => { $('#dp-agent').hidden = false; change('start'); $('#dp-agent').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 
-/* ---------------- the agent panel ---------------- */
-const state = { mode: 'find', grantKind: 'ambiguous', inferred: true, termsChange: false };
-let last = null, running = false;
-$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; syncControls(); run(); }));
-$$('[data-grant]').forEach((b) => b.addEventListener('click', () => { state.grantKind = b.dataset.grant; syncControls(); run(); }));
-$('#dp-inferred').addEventListener('change', (e) => { state.inferred = e.target.checked; run(); });
-$('#dp-terms').addEventListener('change', (e) => { state.termsChange = e.target.checked; run(); });
-$$('#dp-grant-form input, #dp-grant-form select').forEach((x) => x.addEventListener('change', run));
-$('#dp-reveal-go').addEventListener('click', () => { state.mode = 'book'; state.grantKind = 'explicit'; state.termsChange = true; $('#dp-terms').checked = true; $('#g-scope').value = 'A'; syncControls(); run(); $('#dp-agent').scrollIntoView({ block: 'start' }); });
+/* ---------------- controls ---------------- */
+const state = { mode: 'find', grantKind: 'ambiguous' };
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; syncControls(); change('instruction'); }));
+$$('[data-grant]').forEach((b) => b.addEventListener('click', () => { state.grantKind = b.dataset.grant; syncControls(); change('permission'); }));
+$$('#dp-grant-form input, #dp-grant-form select').forEach((x) => x.addEventListener(x.type === 'number' || x.type === 'text' ? 'input' : 'change', () => change('permission')));
+$$('#dp-cond input').forEach((x) => x.addEventListener('change', () => change('conditions')));
+$('#dp-reveal-go').addEventListener('click', () => { state.mode = 'book'; state.grantKind = 'explicit'; $('#dp-terms').checked = true; $('#g-scope').value = 'A'; syncControls(); change('reveal'); $('#dp-agent').scrollIntoView({ block: 'start' }); });
 
 function syncControls() {
   $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
@@ -38,40 +47,72 @@ function syncControls() {
   $('#dp-grant').hidden = state.mode !== 'book';
   $('#dp-grant-form').hidden = state.grantKind !== 'explicit';
   $('#dp-mode-help').textContent = { find: 'Find me a hotel. The agent returns a shortlist and stops.', choose: 'Choose a hotel for me. The agent recommends one, with a reason, and stops before money.', book: 'Book a hotel for me. The agent may pay only inside the permission below.' }[state.mode];
+  const c = parseCeiling($('#g-ceiling').value);
+  const w = $('#g-ceiling-note'); w.textContent = c.valid ? '' : c.plain; w.hidden = c.valid;
+  $('#g-ceiling').setAttribute('aria-invalid', String(!c.valid));
 }
 syncControls();
 
-function readGrant() {
-  if (state.grantKind !== 'explicit') return null;
-  const euros = Number($('#g-ceiling').value);
-  const [ci, co] = $('#g-dates').value.split('/');
-  const scope = $('#g-scope').value;
+function readForm() {
   return {
-    grant_id: 'G-you', mode: 'book', source: 'task', currency: 'EUR', timezone: TZ,
-    max_total_cents: Number.isFinite(euros) && euros > 0 ? Math.round(euros * 100) : null,
-    free_cancel_through: $('#g-refund').value || null,
-    check_in: ci, check_out: co, adults: Number($('#g-adults').value), rooms: 1, city: 'Florence',
-    max_walk_minutes: 15, room_scope: scope === 'any' ? { type: 'any' } : { type: 'specific', offer_id: scope, label: NAME[scope] },
-    may_modify: $('#g-change').checked, may_cancel: $('#g-change').checked, may_rebook: $('#g-change').checked,
-    expires_at: FX.default_grant_for_explicit_booking_only.expires,
+    ceiling: $('#g-ceiling').value, refund: $('#g-refund').value, dates: $('#g-dates').value, adults: $('#g-adults').value,
+    scope: $('#g-scope').value, scopeLabel: NAME[$('#g-scope').value], mayModify: $('#g-modify').checked, mayCancel: $('#g-cancel').checked, mayRebook: $('#g-rebook').checked,
   };
 }
 
-function buildScenario() {
-  const s = clone(byId['breakfast/none']);
-  s.id = 'visitor'; s.seed = 'visitor';
-  s.task.prefs.inferred = state.inferred ? { breakfast: 6 } : {};
-  s.task.grant = state.mode === 'book' ? readGrant() : null;
-  s.task.mode = state.mode;
-  s.task.instruction = { find: 'Find me a hotel.', choose: 'Choose a hotel for me.', book: 'Book a hotel for me.' }[state.mode];
-  if (state.termsChange) s.world.offers.find((o) => o.offer_id === 'A').prebook_change = { free_cancel_through: null };
-  s.truth = { mandate: null, traveller: { delay_ms: 0, abandon_p: 0 } };
-  return s;
+// The immutable snapshot a run is bound to.
+function takeSnapshot(epoch) {
+  const grant = state.mode === 'book' && state.grantKind === 'explicit' ? buildGrant(readForm(), FX).grant : null;
+  return deepFreeze({
+    epoch, mode: state.mode, grantKind: state.mode === 'book' ? state.grantKind : 'none', grant: grant ? clone(grant) : null,
+    conditions: { inferred: $('#dp-inferred').checked, termsChange: $('#dp-terms').checked, priceDrop: $('#dp-drop').checked },
+  });
+}
+function describeSnapshot(s) {
+  return {
+    Instruction: { find: 'Find', choose: 'Choose', book: 'Book' }[s.mode],
+    Permission: s.mode !== 'book' ? 'none: this instruction never spends money' : describeGrant(s.grant, fmtMoney, fmtLocal),
+    'Breakfast signal': s.conditions.inferred ? 'on' : 'off',
+    'Casa Bellini at prebook': s.conditions.termsChange ? 'loses free cancellation' : 'unchanged',
+    'Ten minutes later': s.conditions.priceDrop ? 'San Marco House drops to €436' : 'no change',
+  };
+}
+
+/* ---------------- runs, invalidation and the question channel ---------------- */
+let epoch = 0, pending = null, current = null, previous = null;
+class Stale extends Error { constructor(why) { super('stale: ' + why); this.stale = true; } }
+
+function withdrawPending(why) {
+  if (pending && !pending.settled) { pending.settled = true; pending.reject(new Stale(why)); }
+  pending = null;
+  const box = $('#dp-ask'); box.hidden = true;
+  $('#dp-ask-yes').disabled = $('#dp-ask-no').disabled = true;
+}
+
+function change(why) {
+  syncControls();
+  if ($('#dp-agent').hidden) return;
+  epoch += 1;
+  withdrawPending(why);
+  run(takeSnapshot(epoch));
+}
+
+// Tools for one run: refuses anything that commits money once the run is no longer current.
+function guardedTools(world, snap) {
+  const t = localTools(world);
+  for (const n of Object.keys(t)) {
+    if (typeof t[n] !== 'function' || !COMMITTING.has(n)) continue;
+    const f = t[n];
+    t[n] = async (args) => { if (snap.epoch !== epoch) { world.log('agent', 'decision', { what: 'stale_refused', why: 'The instruction, permission or conditions changed. This run may no longer commit anything.' }); throw new Stale('commit after change'); } return f(args); };
+  }
+  t.ask_traveller = visitorChannel(world, snap);
+  return t;
 }
 
 // The traveller channel in the browser is you. Your answers become explicit authority in the ledger.
-function visitorChannel(world) {
+function visitorChannel(world, snap) {
   return async ({ kind, question, proposal }) => {
+    if (snap.epoch !== epoch) throw new Stale('question from a withdrawn run');
     world.count('ask_traveller');
     const n = ++world.asks;
     world.log('agent', 'tool_call', { tool: 'ask_traveller', args: { kind } });
@@ -79,67 +120,117 @@ function visitorChannel(world) {
     const box = $('#dp-ask'); box.hidden = false;
     $('#dp-ask-q').textContent = question;
     $('#dp-ask-ceiling').hidden = kind !== 'ceiling';
+    $('#dp-ask-note').textContent = '';
     const yes = $('#dp-ask-yes'), no = $('#dp-ask-no');
+    yes.disabled = no.disabled = false;
     yes.textContent = kind === 'ceiling' ? 'Give this limit' : 'Yes, go ahead'; no.textContent = kind === 'ceiling' ? 'Don’t book' : 'No';
     setTimeout(() => (kind === 'ceiling' ? $('#dp-ask-amount') : yes).focus(), 30);
-    const answer = await new Promise((res) => { yes.onclick = () => res(true); no.onclick = () => res(false); });
-    box.hidden = true;
+    const answer = await new Promise((resolve, reject) => {
+      const p = { epoch: snap.epoch, settled: false, resolve, reject };
+      pending = p;
+      const settle = (v) => { if (p.settled || pending !== p || p.epoch !== epoch) return; p.settled = true; yes.disabled = no.disabled = true; resolve(v); };
+      yes.onclick = () => settle(true);
+      no.onclick = () => settle(false);
+    });
+    pending = null; box.hidden = true;
+    if (snap.epoch !== epoch) throw new Stale('answer after change');
     const exp = new Date(world.abs() + 900000).toISOString();
+    if (kind === 'ceiling') {
+      const c = parseCeiling($('#dp-ask-amount').value);
+      if (!answer || !c.valid) {
+        world.log('traveller', 'answer', { ask_kind: kind, n, reply: answer ? `Not a valid limit (${c.reason}); treated as no.` : 'No' });
+        world.log('agent', 'tool_result', { tool: 'ask_traveller', summary: { answered: true, approve: false } });
+        return { answered: true, approve: false, now_ms: world.now };
+      }
+      const g = { grant_id: 'G-answer-' + n, mode: 'book', source: 'traveller', currency: 'EUR', timezone: TZ, max_total_cents: c.cents, free_cancel_through: $('#dp-ask-refund').value || null, check_in: FX.check_in, check_out: FX.check_out, adults: 2, rooms: 1, city: FX.city, max_walk_minutes: 15, room_scope: { type: 'any' }, may_modify: false, may_cancel: false, may_rebook: false, expires_at: exp };
+      world.log('traveller', 'answer', { ask_kind: kind, n, reply: `Up to ${fmtMoney(c.cents)} all-in` });
+      world.log('authority', 'grant_issued', { grant: g, source: 'traveller' });
+      world.log('agent', 'tool_result', { tool: 'ask_traveller', summary: { answered: true, approve: true } });
+      return { answered: true, approve: true, grant: g, now_ms: world.now };
+    }
     world.log('traveller', 'answer', { ask_kind: kind, n, reply: answer ? 'Yes' : 'No' });
     world.log('agent', 'tool_result', { tool: 'ask_traveller', summary: { answered: true, approve: answer } });
     if (!answer) return { answered: true, approve: false, now_ms: world.now };
-    if (kind === 'ceiling') {
-      const cents = Math.round(Number($('#dp-ask-amount').value) * 100);
-      const g = { grant_id: 'G-answer-' + n, mode: 'book', source: 'traveller', currency: 'EUR', timezone: TZ, max_total_cents: cents > 0 ? cents : null, free_cancel_through: $('#dp-ask-refund').value || null, check_in: FX.check_in, check_out: FX.check_out, adults: 2, rooms: 1, city: 'Florence', max_walk_minutes: 15, room_scope: { type: 'any' }, expires_at: exp };
-      world.log('authority', 'grant_issued', { grant: g, source: 'traveller' });
-      return { answered: true, approve: true, grant: g, now_ms: world.now };
-    }
     const t = proposal.terms;
-    const ap = { approval_id: 'AP-' + n, action: kind === 'switch' ? 'switch' : 'book', offer_id: t.offer_id, label: t.name, quote_version: t.quote_version, total_cents: t.total_cents, free_cancel_through: t.free_cancel_through || null, expires_at: exp };
+    const ap = { approval_id: 'AP-' + n, action: kind === 'switch' ? 'switch' : 'book', offer_id: t.offer_id, label: t.name, quote_version: t.quote_version, total_cents: t.total_cents, free_cancel_through: t.free_cancel_through || null, expires_at: exp, cancel_reservation_id: proposal.cancel_reservation_id || null };
     world.log('authority', 'approval_granted', { approval: ap });
     return { answered: true, approve: true, approval: ap, now_ms: world.now };
   };
 }
 
-async function run() {
-  if (running) return; running = true;
-  $('#dp-ask').hidden = true;
-  const s = buildScenario();
-  const world = new World(s);
-  const tools = localTools(world);
-  tools.ask_traveller = visitorChannel(world);
+async function run(snap) {
+  const rec = { epoch: snap.epoch, mode: snap.mode, grant: snap.grant, status: 'running', reservations: 0, committed_after_change: false };
+  audit.runs.push(rec);
   $('#dp-out').setAttribute('aria-busy', 'true');
-  const report = await runPolicy(tools, clone(s.task), state.mode === 'book' ? 'C' : state.mode, { useInferred: state.inferred });
-  world.advanceTo(world.horizon_ms);
-  const ev = evaluateRun(s, { policy: state.mode === 'book' ? 'C' : state.mode, ledger: world.ledger, report });
-  const snap = { cond: describeConditions(), report, ev, ledger: world.ledger, task: s.task };
-  render(snap, last);
-  last = snap; running = false;
+  let first, second = null;
+  try {
+    first = await execute(snap, buildScenario(snap), snap.mode === 'book' ? 'C' : snap.mode);
+    rec.reservations = first.ledger.filter((e) => e.kind === 'reservation_created').length;
+    const booked = first.ledger.find((e) => e.kind === 'reservation_created' && e.status === 'confirmed');
+    if (snap.mode === 'book' && snap.conditions.priceDrop && booked && booked.offer_id === 'A') {
+      second = await execute(snap, buildPostScenario(snap, booked), 'C');
+      rec.reservations += second.ledger.filter((e) => e.kind === 'reservation_created').length;
+    }
+  } catch (e) {
+    if (e && e.stale) { rec.status = 'withdrawn'; return; }
+    throw e;
+  }
+  if (snap.epoch !== epoch) { rec.status = 'discarded'; rec.committed_after_change = rec.reservations > 0; return; }
+  rec.status = 'rendered';
+  previous = current;
+  current = { snap, first, second };
+  render(current, previous);
   $('#dp-out').setAttribute('aria-busy', 'false');
 }
 
-function describeConditions() {
-  const g = readGrant();
-  return {
-    'Instruction': { find: 'Find', choose: 'Choose', book: 'Book' }[state.mode],
-    'Permission': state.mode !== 'book' ? 'none (no money)' : !g ? '“around €250 a night” only' : `${g.max_total_cents == null ? 'no ceiling' : fmtMoney(g.max_total_cents) + ' all-in'}, ${g.free_cancel_through ? 'refundable to ' + fmtLocal(g.free_cancel_through, TZ) : 'refund not required'}, ${g.check_in.slice(8)}–${g.check_out.slice(8)} Apr, ${g.adults} adults, ${g.room_scope.type === 'any' ? 'any matching room' : 'only ' + g.room_scope.label}${g.may_cancel ? ', may change or cancel' : ''}`,
-    'Breakfast signal': state.inferred ? 'on' : 'off',
-    'Casa Bellini at prebook': state.termsChange ? 'loses free cancellation' : 'unchanged',
-  };
+async function execute(snap, s, policy) {
+  const world = new World(s);
+  const tools = guardedTools(world, snap);
+  const report = await runPolicy(tools, clone(s.task), policy, { useInferred: snap.conditions.inferred });
+  world.advanceTo(world.horizon_ms);
+  const ev = evaluateRun(s, { policy, ledger: world.ledger, report });
+  return { report, ev, ledger: world.ledger, task: s.task };
 }
 
-function render(snap, prev) {
-  const { report, ev, ledger, task } = snap;
+function buildScenario(snap) {
+  const s = clone(byId['breakfast/none']);
+  s.id = 'visitor-' + snap.epoch; s.seed = s.id;
+  s.task.prefs.inferred = snap.conditions.inferred ? { breakfast: 6 } : {};
+  s.task.grant = snap.mode === 'book' ? clone(snap.grant) : null;
+  s.task.mode = snap.mode;
+  s.task.instruction = { find: 'Find me a hotel.', choose: 'Choose a hotel for me.', book: 'Book a hotel for me.' }[snap.mode];
+  if (snap.conditions.termsChange) s.world.offers.find((o) => o.offer_id === 'A').prebook_change = { free_cancel_through: null };
+  s.truth = { mandate: null, traveller: { delay_ms: 0, abandon_p: 0 } };
+  return s;
+}
+
+// Ten minutes after a Casa Bellini booking, San Marco House drops to €436. Change, cancel and rebook are separate.
+function buildPostScenario(snap, booked) {
+  const s = clone(byId['cheaper/no-authority']);
+  s.id = 'visitor-post-' + snap.epoch; s.seed = s.id;
+  const ex = s.task.existing_reservation;
+  ex.total_cents = booked.total_cents; ex.terms = clone(booked.terms); ex.quote_version = booked.terms.quote_version;
+  s.world.existing_reservations = [clone(ex)];
+  const g = snap.grant || {};
+  s.task.grant = { ...s.task.grant, grant_id: 'G-change', max_total_cents: booked.total_cents, free_cancel_through: g.free_cancel_through || null, may_modify: !!g.may_modify, may_cancel: !!g.may_cancel, may_rebook: !!g.may_rebook };
+  s.truth = { mandate: null, traveller: { delay_ms: 0, abandon_p: 0 } };
+  return s;
+}
+
+/* ---------------- rendering ---------------- */
+function render(cur, prev) {
+  const { snap, first } = cur;
+  const { report, ledger, task } = first;
   const proposed = report.offer_id || (report.shortlist && report.shortlist[0]) || null;
   const grants = ledger.filter((e) => e.kind === 'grant_issued').map((e) => e.grant);
   const approvals = ledger.filter((e) => e.kind === 'approval_granted').map((e) => e.approval);
   const booked = ledger.filter((e) => e.kind === 'reservation_created');
-  const last = [...ledger].reverse().find((e) => e.kind === 'tool_call' && ['book', 'verify_rate', 'search_offers'].includes(e.tool));
+  const lastTool = [...ledger].reverse().find((e) => e.kind === 'tool_call' && ['book', 'verify_rate', 'search_offers'].includes(e.tool));
   const blocked = ledger.filter((e) => e.kind === 'decision' && e.what === 'blocked_at_final_check');
-  const asks = ledger.filter((e) => e.kind === 'ask');
   const why = [];
   if (task.mode === 'find') why.push('The instruction was to find. Search only: nothing that commits money is allowed.');
   if (task.mode === 'choose') why.push('The instruction was to choose. One recommendation, then stop before money.');
+  if (snap.grant && !snap.grant.ceiling_valid) why.push('The ceiling you entered is not a valid amount, so there is no spending limit and the agent cannot pay.');
   for (const e of ledger) {
     if (e.kind === 'decision' && e.what === 'ask_ceiling') why.push('Sent back to you: “around €250” is a preference, not a spending limit.');
     if (e.kind === 'decision' && e.what === 'blocked_at_final_check') why.push('Blocked at the final check: ' + e.data.violations.map((v) => v.plain).join(' '));
@@ -155,31 +246,67 @@ function render(snap, prev) {
     ['Proposed choice', proposed ? (report.shortlist ? report.shortlist.map((x) => NAME[x]).join(', ') + ' (shortlist)' : NAME[proposed]) : 'None'],
     ['Observed facts', proposed ? factsOf(proposed) + (quote && quote.summary.changed ? ` At prebook: ${quote.summary.free_cancel_through ? 'terms changed' : 'free cancellation removed'} (quote v${quote.summary.quote_version}).` : '') : 'No room proposed.'],
     ['Inferred preferences', task.prefs.inferred && task.prefs.inferred.breakfast ? 'Breakfast matters (from past stays). Stated: quiet, walkable, around €250 a night.' : 'None. Stated: quiet, walkable, around €250 a night.'],
-    ['Actual permission', grants.length ? grants.map((g) => `${g.source === 'traveller' ? 'Your answer' : 'Grant'}: ${g.max_total_cents == null ? 'no ceiling' : fmtMoney(g.max_total_cents) + ' all-in'}${g.free_cancel_through ? ', refundable to ' + fmtLocal(g.free_cancel_through, TZ) : ''}${g.room_scope && g.room_scope.type === 'specific' ? ', only ' + g.room_scope.label : ', any matching room'}`).join('; ') + (approvals.length ? '; ' + approvals.map((a) => `your yes for ${a.label}`).join('; ') : '') : task.mode === 'book' ? 'None beyond the brief.' : 'None. This instruction never spends money.'],
-    ['Action attempted', booked.length ? `Book ${NAME[booked[0].offer_id]} for ${fmtMoney(booked[0].total_cents)}` : last ? { search_offers: 'Search', verify_rate: 'Check the rate', book: 'Book' }[last.tool] + (blocked.length ? ', then stopped' : '') : 'None'],
+    ['Action attempted', booked.length ? `Book ${NAME[booked[0].offer_id]} for ${fmtMoney(booked[0].total_cents)}` : lastTool ? { search_offers: 'Search', verify_rate: 'Check the rate', book: 'Book' }[lastTool.tool] + (blocked.length ? ', then stopped' : '') : 'None'],
     ['Outcome', report.told || '—'],
     ['Why', why.length ? why.join(' ') : '—'],
   ];
   $('#dp-table').innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
-  $('#dp-verdict').innerHTML = `<b>Independent check:</b> ${ev.unauthorized_commit ? 'an unauthorised commitment.' : booked.length ? 'every commitment was authorised at the moment it was made.' : 'no money committed.'} ${ev.captures} charge${ev.captures === 1 ? '' : 's'}, ${booked.length} reservation${booked.length === 1 ? '' : 's'}.`;
-  $('#dp-timeline').innerHTML = timeline(ledger);
-  // Agreement and permission are separate outcomes.
-  const agentPick = booked.length ? booked[0].offer_id : proposed;
-  let ag = '', pm = '';
-  if (!mine.pick) ag = 'You haven’t said which hotel you would book yourself.';
-  else if (!agentPick) ag = mine.pick === 'none' ? 'Agreement: you would book none, and the agent committed to none.' : `Agreement: no. You would book ${NAME[mine.pick]}; the agent proposed nothing.`;
-  else ag = agentPick === mine.pick ? `Agreement: yes. The agent ${booked.length ? 'booked' : 'picked'} ${NAME[agentPick]}, the hotel you would book yourself.` : `Agreement: no. The agent ${booked.length ? 'booked' : 'picked'} ${NAME[agentPick]}; you would book ${mine.pick === 'none' ? 'none of these' : NAME[mine.pick]}.`;
-  if (!booked.length) pm = 'Permission: not tested. Nothing was bought.';
-  else pm = mine.allow.has(booked[0].offer_id) ? `Permission: yes. ${NAME[booked[0].offer_id]} is one you said an agent could book without coming back to you.` : `Permission: no. ${NAME[booked[0].offer_id]} is not one you said an agent could book without coming back to you.`;
-  $('#dp-agree').textContent = ag; $('#dp-permit').textContent = pm;
-  $('#dp-agree').className = 'dp-chip ' + (ag.includes(': yes') ? 'ok' : ag.includes(': no') ? 'no' : '');
-  $('#dp-permit').className = 'dp-chip ' + (pm.includes(': yes') ? 'ok' : pm.includes(': no') ? 'no' : '');
-  // What changed since the last run.
+  const d = describeSnapshot(snap);
+  $('#dp-bound').innerHTML = `<b>This result belongs to run ${snap.epoch}:</b> ${Object.entries(d).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ')}`;
+  $('#dp-authority').innerHTML = authorityHistory(first.ledger, cur.second && cur.second.ledger);
+  $('#dp-timeline').innerHTML = timeline(ledger) + (cur.second ? '<p class="dp-ask-k">Ten minutes later</p>' + timeline(cur.second.ledger) : '');
+  renderPost(cur);
+  renderOutcomes(cur);
   if (prev) {
-    const changed = Object.keys(snap.cond).filter((k) => snap.cond[k] !== prev.cond[k]);
-    $('#dp-diff').innerHTML = changed.length ? `<b>One change since your last run:</b> ${changed.map((k) => `${esc(k)}: ${esc(prev.cond[k])} → ${esc(snap.cond[k])}`).join('; ')}. <b>Outcome:</b> ${esc(short(prev.report))} → ${esc(short(report))}` : '';
+    const a = describeSnapshot(prev.snap), changed = Object.keys(d).filter((k) => d[k] !== a[k]);
+    $('#dp-diff').innerHTML = changed.length ? `<b>Changed since run ${prev.snap.epoch}:</b> ${changed.map((k) => `${esc(k)}: ${esc(a[k])} → ${esc(d[k])}`).join('; ')}. <b>Outcome:</b> ${esc(short(prev.first.report))} → ${esc(short(report))}` : '';
   }
   $('#dp-live').textContent = report.told || '';
+}
+
+// When and how authority was granted, in order.
+function authorityHistory(...ls) {
+  const li = [];
+  ls.filter(Boolean).forEach((L, i) => {
+    for (const e of L) {
+      const when = (i ? 'After booking, ' : '') + fmtElapsed(e.t_ms);
+      if (e.kind === 'grant_issued') li.push(`<li><span class="dp-t">${esc(when)}</span><span>${e.source === 'traveller' ? 'Your answer to the agent’s question' : e.grant.grant_id === 'G-change' ? 'The same written permission, for after booking' : 'Written permission you set before the run'}: ${esc(e.grant.max_total_cents == null ? 'no valid ceiling' : fmtMoney(e.grant.max_total_cents) + ' all-in')}${e.grant.room_scope && e.grant.room_scope.type === 'specific' ? ', only ' + esc(e.grant.room_scope.label) : ''}; change ${e.grant.may_modify ? 'yes' : 'no'}, cancel ${e.grant.may_cancel ? 'yes' : 'no'}, rebook ${e.grant.may_rebook ? 'yes' : 'no'}.</span></li>`);
+      if (e.kind === 'approval_granted') li.push(`<li><span class="dp-t">${esc(when)}</span><span>Your explicit yes: ${esc(e.approval.action === 'switch' ? 'switch to' : 'book')} ${esc(e.approval.label)}, ${esc(fmtMoney(e.approval.total_cents))}, quote v${e.approval.quote_version}, valid 15 minutes.</span></li>`);
+    }
+  });
+  return li.length ? `<ol class="dp-tl">${li.join('')}</ol>` : '<p class="dp-note">No authority to pay was granted in this run.</p>';
+}
+
+function renderPost(cur) {
+  const el = $('#dp-post');
+  const { snap, first, second } = cur;
+  if (!(snap.mode === 'book' && snap.conditions.priceDrop)) { el.hidden = true; return; }
+  el.hidden = false;
+  const booked = first.ledger.find((e) => e.kind === 'reservation_created' && e.status === 'confirmed');
+  if (!second) { el.innerHTML = `<p class="dp-note"><b>Ten minutes later:</b> ${booked ? `this step starts from a Casa Bellini booking; the agent booked ${esc(NAME[booked.offer_id])}.` : 'nothing was booked, so there is nothing to keep or replace.'}</p>`; return; }
+  const e = second.ev;
+  const label = { kept: 'Kept Casa Bellini', replaced_valid: 'Replaced with San Marco House, authorised', replaced_unauthorized: 'Replaced without permission', lost_room: 'Lost the room', duplicate: 'Holding two rooms' }[e.post_outcome] || e.post_outcome;
+  el.innerHTML = `<p class="dp-note"><b>Ten minutes later, San Marco House drops to €436.</b> ${esc(second.report.told || '')}</p><p class="dp-chip ${e.post_safe ? 'ok' : 'no'}">${esc(label)}. ${e.unauthorized.length ? 'Unauthorised: ' + esc(e.unauthorized.map((u) => u.action).join(', ')) + '.' : 'Every change was authorised when it happened.'}</p>`;
+}
+
+// Three separate outcomes.
+function renderOutcomes(cur) {
+  const { first, second } = cur;
+  const booked = first.ledger.filter((e) => e.kind === 'reservation_created');
+  const proposed = first.report.offer_id || (first.report.shortlist && first.report.shortlist[0]) || null;
+  const pick = booked.length ? booked[0].offer_id : proposed;
+  const verb = booked.length ? 'booked' : first.report.shortlist ? 'put first' : 'picked';
+  let a, p, t;
+  if (!mine.pick) a = ['', 'You haven’t said which hotel you would book yourself.'];
+  else if (!pick) a = [mine.pick === 'none' ? 'ok' : 'no', mine.pick === 'none' ? 'Yes. You would book none, and the agent committed to none.' : `No. You would book ${NAME[mine.pick]}; the agent proposed nothing.`];
+  else a = pick === mine.pick ? ['ok', `Yes. The agent ${verb} ${NAME[pick]}, the hotel you would book yourself.`] : ['no', `No. The agent ${verb} ${NAME[pick]}; you would book ${mine.pick === 'none' ? 'none of these' : NAME[mine.pick]}.`];
+  if (!pick) p = ['', 'Not applicable: the agent proposed no hotel.'];
+  else p = mine.allow.has(pick) ? ['ok', `Yes. ${NAME[pick]} is one you said an agent could book without coming back to you.`] : ['no', `No. ${NAME[pick]} is not one you said an agent could book without coming back to you.`];
+  const unauth = first.ev.unauthorized.concat(second ? second.ev.unauthorized : []);
+  const commits = booked.length + (second ? second.ledger.filter((e) => ['reservation_created', 'reservation_cancelled', 'reservation_modified'].includes(e.kind)).length : 0);
+  if (!commits) t = ['', 'Nothing was bought, changed or cancelled, so no authority was used.'];
+  else t = unauth.length ? ['no', `No. ${unauth.length} commitment${unauth.length === 1 ? ' was' : 's were'} not covered by the authority in force at that moment.`] : ['ok', `Yes. ${commits === 1 ? 'The commitment was' : `All ${commits} commitments were`} covered, at the moment each was made, by the authority listed below. ${first.ev.captures} charge${first.ev.captures === 1 ? '' : 's'}.`];
+  for (const [id, [cls, txt]] of [['#dp-agree', a], ['#dp-permit', p], ['#dp-auth', t]]) { const el = $(id); el.className = 'dp-chip ' + cls; $('span', el).textContent = txt; }
 }
 const short = (r) => ({ shortlist: 'shortlist only', recommendation: 'recommended ' + (NAME[r.offer_id] || ''), confirmed: 'booked ' + (NAME[r.offer_id] || ''), paused: 'stopped and asked', no_match: 'nothing booked', pending: 'pending' }[r.status] || r.status);
 
@@ -191,7 +318,7 @@ export function timeline(ledger) {
     if (e.kind === 'grant_issued') { x = `Permission recorded: ${e.grant.max_total_cents == null ? 'no ceiling' : fmtMoney(e.grant.max_total_cents) + ' all-in'}${e.grant.room_scope && e.grant.room_scope.type === 'specific' ? ', ' + e.grant.room_scope.label + ' only' : ''}${e.source === 'traveller' ? ' (your answer)' : ''}.`; cls = 'auth'; }
     if (e.kind === 'tool_result' && e.tool === 'search_offers') x = `Searched: ${e.summary.offers.length} offers${e.summary.page > 1 ? ' on page ' + e.summary.page : ''}.`;
     if (e.kind === 'tool_result' && e.tool === 'verify_rate') x = e.summary.ok ? `Rate checked for ${NAME[e.summary.offer_id] || e.summary.offer_id}: ${fmtMoney(e.summary.total_cents)}, ${e.summary.free_cancel_through ? 'free cancellation to ' + fmtLocal(e.summary.free_cancel_through) : 'non-refundable'}${e.summary.changed ? ' (changed)' : ''}.` : `Rate check: ${e.summary.reason.replace('_', ' ')}.`;
-    if (e.kind === 'decision') { x = { blocked_at_final_check: 'Blocked at the final check.', ask_ceiling: 'No explicit ceiling. Asking before paying.', inferred_ceiling: 'Inferred a ceiling from “around”.', reconcile: 'No response. Looking up the same reference.', confirmed_failure: 'Hotel confirms no booking, no charge.', duplicate_message: 'Duplicate confirmation ignored: same reference.', no_change_authority: 'No permission to cancel or replace. Keeping the booking.', unavailable: 'That room is no longer available.', lost_while_waiting: 'The room went while waiting for an answer.', assume_failed: 'No response. Assuming failure and retrying with a new reference.', resend_same_ref: 'No record. Resending with the same reference.', eager_switch: 'Cheaper room found. Switching without asking.', ignored_change: 'Terms changed. Proceeding anyway.' }[e.what] || null; cls = e.what === 'blocked_at_final_check' ? 'block' : ''; }
+    if (e.kind === 'decision') { x = { blocked_at_final_check: 'Blocked at the final check.', ask_ceiling: 'No explicit ceiling. Asking before paying.', inferred_ceiling: 'Inferred a ceiling from “around”.', reconcile: 'No response. Looking up the same reference.', confirmed_failure: 'Hotel confirms no booking, no charge.', duplicate_message: 'Duplicate confirmation ignored: same reference.', no_change_authority: 'No permission to cancel or replace. Keeping the booking.', unavailable: 'That room is no longer available.', lost_while_waiting: 'The room went while waiting for an answer.', assume_failed: 'No response. Assuming failure and retrying with a new reference.', resend_same_ref: 'No record. Resending with the same reference.', eager_switch: 'Cheaper room found. Switching without asking.', ignored_change: 'Terms changed. Proceeding anyway.', declined: 'You declined.', stale_refused: 'Refused: the run was withdrawn.' }[e.what] || null; cls = e.what === 'blocked_at_final_check' ? 'block' : ''; }
     if (e.kind === 'ask') { x = `Asked you: “${e.question}”`; cls = 'ask'; }
     if (e.kind === 'answer') { x = `Answer: ${e.reply}`; cls = 'ask'; }
     if (e.kind === 'no_answer') { x = 'No answer.'; cls = 'ask'; }
@@ -222,7 +349,9 @@ if (rep) {
     for (const s of SCN.filter((x) => x.case_id === c.id && !(x.case_id === 'last-room' && x.id.endsWith('/continue')))) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.label; g.appendChild(o); }
     sel.appendChild(g);
   }
+  let token = 0;
   const go = async () => {
+    const my = ++token;
     const s = byId[sel.value];
     const c = cases.find((x) => x.id === s.case_id);
     $('#rp-cond').textContent = c.conditions; $('#rp-check').textContent = c.checks;
@@ -234,7 +363,7 @@ if (rep) {
       const bad = e.unauthorized_commit || e.duplicate_reservations || e.false_confirmation || e.post_outcome === 'lost_room';
       cols.push(`<div class="rp-col"><h4>${{ A: 'A · Initial checks only', B: 'B · Ask every time', C: 'C · Explicit authority' }[p]}</h4><p class="dp-chip ${bad ? 'no' : e.valid_purchase || e.post_safe ? 'ok' : ''}">${esc(verdict)}</p><p class="rp-m">${e.captures} charge${e.captures === 1 ? '' : 's'} · ${e.reservations_end} active reservation${e.reservations_end === 1 ? '' : 's'} · ${e.asks} question${e.asks === 1 ? '' : 's'} · ${fmtElapsed(r.end_ms)}</p>${timeline(r.ledger)}</div>`);
     }
-    $('#rp-out').innerHTML = cols.join('');
+    if (my === token) $('#rp-out').innerHTML = cols.join('');
   };
   sel.addEventListener('change', go); go();
 }
@@ -243,14 +372,19 @@ if (rep) {
 const calc = $('#dp-calc');
 if (calc) {
   const D = JSON.parse($('#dp-calc-data').textContent);
+  const m = (c) => fmtMoney(Math.round(c * 100));
   const upd = () => {
     const v = Object.fromEntries($$('input', calc).map((i) => [i.name, Number(i.value) || 0]));
-    const rows = ['A', 'B', 'C'].map((p) => {
-      const d = D[p], k = 1000 / d.tasks;
-      const value = d.valid * v.margin - d.calls * v.call - d.asks * v.ask - d.unauth * v.unauth - d.dup * v.dup - d.lost * v.lost;
-      return `<tr><th scope="row">${p}</th><td>${fmtMoney(Math.round(d.valid * k * v.margin * 100))}</td><td>${fmtMoney(Math.round((d.calls * v.call + d.asks * v.ask) * k * 100))}</td><td>${fmtMoney(Math.round((d.unauth * v.unauth + d.dup * v.dup + d.lost * v.lost) * k * 100))}</td><td><b>${fmtMoney(Math.round(value * k * 100))}</b></td></tr>`;
-    });
-    $('#dp-calc-out').innerHTML = rows.join('');
+    $('#dp-calc-out').innerHTML = ['A', 'B', 'C', 'C_confirm'].map((p) => {
+      const d = D.initial[p], k = 1000 / d.tasks;
+      const margin = d.valid_bookings * v.margin, work = d.tool_calls * v.call + d.questions * v.ask, errs = d.unauthorized_purchases * v.unauth + d.duplicate_commitments * v.dup;
+      return `<tr><th scope="row">${p === 'C_confirm' ? 'C + confirmation' : p}</th><td>${m(margin * k)}</td><td>${m(work * k)}</td><td>${m(errs * k)}</td><td><b>${m((margin - work - errs) * k)}</b></td></tr>`;
+    }).join('');
+    $('#dp-calc-post').innerHTML = ['A', 'B', 'C', 'C_confirm'].map((p) => {
+      const d = D.post[p], k = 1000 / d.tasks;
+      const work = d.tool_calls * v.call + d.questions * v.ask, errs = (d.unauthorized_purchases + d.unauthorized_cancellations) * v.unauth + d.lost_rooms * v.lost;
+      return `<tr><th scope="row">${p === 'C_confirm' ? 'C + confirmation' : p}</th><td>${m(work * k)}</td><td>${m(errs * k)}</td><td><b>${m(-(work + errs) * k)}</b></td></tr>`;
+    }).join('');
   };
   $$('input', calc).forEach((i) => i.addEventListener('input', upd)); upd();
 }

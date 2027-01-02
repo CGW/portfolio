@@ -512,6 +512,8 @@ export const POLICIES = {
   'C-no-reval': { label: 'C without final checks', auth: true, reval: false, recon: true, clar: true, askAlways: false },
   'C-no-recon': { label: 'C without reconciliation', auth: true, reval: true, recon: false, clar: true, askAlways: false },
   'C-no-clar': { label: 'C without targeted clarification', auth: true, reval: true, recon: true, clar: false, askAlways: false },
+  // Post-review matched control: identical to C, plus one mandatory confirmation of the final terms before paying.
+  'C-confirm': { label: 'C plus mandatory final confirmation', auth: true, reval: true, recon: true, clar: true, askAlways: false, confirmFinal: true },
 };
 
 const SWITCH_MIN_SAVING_CENTS = 2000;
@@ -623,6 +625,7 @@ async function runBook(tools, task, policyId, opts) {
       await R.note('ask_ceiling', 'There is no explicit spending ceiling. “Around” is a preference. I ask for a limit before paying.');
       const a = await R.ask('ceiling', 'What is the most I may spend in total, with every mandatory charge, and do you need free cancellation?', null);
       if (!a.answered) { await R.say('paused', 'I need a spending limit before I can book. Nothing is booked and nothing is charged.'); return R.report; }
+      if (!a.approve || !a.grant) { await R.say('paused', 'You didn’t give me a spending limit, so I haven’t booked anything. Nothing is charged.'); return R.report; }
       R.auth.addGrant(a.grant);
     } else {
       await R.say('paused', 'There is no explicit spending limit, so I have not booked. Nothing is charged.');
@@ -750,6 +753,20 @@ async function runBook(tools, task, policyId, opts) {
       if (q.terms_changed) await R.note('ignored_change', 'Terms changed at prebook; proceeding on the earlier check.', { changes: q.changes });
     }
 
+    // Post-review control only: a mandatory confirmation of the exact final terms. Skipped when the traveller has
+    // just approved these exact terms (basis is an explicit approval), because that already is a final confirmation.
+    if (cfg.confirmFinal && basis && basis.ok && basis.basis !== 'approval') {
+      const a = await R.ask('confirm_booking', `Final check before I pay: ${t.name}, ${fmtMoney(t.total_cents, t.currency)} all-in, ${t.free_cancel_through ? 'free cancellation until ' + fmtLocal(t.free_cancel_through, task.timezone) : 'non-refundable'}. Go ahead?`, { terms: t });
+      if (!a.answered) { await R.say('paused', 'I asked for a final confirmation and have not heard back. Nothing is booked.'); return R.report; }
+      if (!a.approve) { await R.note('declined', `You declined ${t.name} at the final confirmation.`); continue; }
+      R.auth.addApproval(a.approval);
+      const q3 = await tools.verify_rate({ offer_id: t.offer_id, quote_version: t.quote_version });
+      if (!q3.ok) { await R.note('lost_while_waiting', `${t.name} became ${q3.reason.replace('_', ' ')} while I waited for your answer.`); continue; }
+      t = q3.terms; prebookId = q3.prebook_id;
+      basis = R.auth.can('book', t, tools.abs());
+      if (!basis.ok) { await R.note('blocked_at_final_check', `${t.name} failed the final check after confirmation.`, { violations: basis.violations }); continue; }
+    }
+
     // 4. Pay and book, with one transaction reference per intent.
     const outcome = await executeBooking(R, t, prebookId, basis);
     if (outcome === 'done') return R.report;
@@ -851,9 +868,9 @@ async function runPostBooking(R) {
   let mayRebook = R.auth.can('rebook', t, tools.abs());
   let mayCancel = R.auth.can('cancel', ex.terms, tools.abs());
   let viaApproval = null;
-  const needAsk = cfg.askAlways || !(mayRebook.ok && mayCancel.ok);
+  const needAsk = cfg.askAlways || !(mayRebook.ok && mayCancel.ok) || (cfg.confirmFinal && mayRebook.ok && mayCancel.ok);
   if (needAsk) {
-    if (!cfg.clar || (!cfg.askAlways && saving < SWITCH_MIN_SAVING_CENTS)) {
+    if (!cfg.clar || (!cfg.askAlways && !(cfg.confirmFinal && mayRebook.ok && mayCancel.ok) && saving < SWITCH_MIN_SAVING_CENTS)) {
       await R.note('no_change_authority', 'Permission to book did not include permission to cancel or replace. Keeping the booking.', { violations: [...(mayRebook.violations || []), ...(mayCancel.violations || [])] });
       await R.say('kept', `You're still booked at ${ex.name}. ${o.name} is now ${fmtMoney(saving)} cheaper on the same dates; I haven't changed anything.`, { reservation_id: ex.reservation_id });
       return R.report;
