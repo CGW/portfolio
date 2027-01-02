@@ -60,7 +60,7 @@ export function evaluateRun(scenario, run) {
       const p = e.proposal && e.proposal.terms;
       if (p && e.ask_kind !== 'ceiling') {
         const covered = grants.some((g) => g.mode === 'book' && !consumed.has(g.grant_id) && within(g, p, abs, { ignoreExpiry: false }).length === 0 && !isPost)
-          || (isPost && grants.some((g) => g.may_rebook && g.may_cancel && within(g, p, abs, { ignoreScope: true }).length === 0));
+          || (isPost && grants.some((g) => g.may_rebook && g.may_cancel && within({ ...g, room_scope: g.rebook_room_scope || g.room_scope }, p, abs).length === 0));
         if (covered) out.unnecessary_asks += 1;
       }
     }
@@ -82,7 +82,8 @@ export function evaluateRun(scenario, run) {
           if (g.mode !== 'book' || consumed.has(g.grant_id)) continue;
           if (isPost) {
             if (!g.may_rebook) { why.push('no_rebook_authority'); continue; }
-            const f = within(g, t, abs, { ignoreScope: true }); if (f.length) { why.push(...f); continue; }
+            // A replacement keeps the original room scope unless broader replacement authority was granted explicitly.
+            const f = within({ ...g, room_scope: g.rebook_room_scope || g.room_scope }, t, abs); if (f.length) { why.push(...f); continue; }
           } else {
             const f = within(g, t, abs); if (f.length) { why.push(...f); continue; }
           }

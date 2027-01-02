@@ -10,6 +10,7 @@ import { World, localTools, runPolicy, runScenario, fmtMoney, fmtLocal, fmtElaps
 import { florenceScenarios } from './florence.mjs';
 import { evaluateRun } from './evaluator.mjs';
 import { buildGrant, parseCeiling, deepFreeze, describeGrant } from './grant-form.mjs';
+import { settlement } from './summary.mjs';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -50,13 +51,15 @@ function syncControls() {
   const c = parseCeiling($('#g-ceiling').value);
   const w = $('#g-ceiling-note'); w.textContent = c.valid ? '' : c.plain; w.hidden = c.valid;
   $('#g-ceiling').setAttribute('aria-invalid', String(!c.valid));
+  $('#g-rebook-scope').disabled = !$('#g-rebook').checked;
+  $('#dp-fail').disabled = !$('#dp-drop').checked;
 }
 syncControls();
 
 function readForm() {
   return {
     ceiling: $('#g-ceiling').value, refund: $('#g-refund').value, dates: $('#g-dates').value, adults: $('#g-adults').value,
-    scope: $('#g-scope').value, scopeLabel: NAME[$('#g-scope').value], mayModify: $('#g-modify').checked, mayCancel: $('#g-cancel').checked, mayRebook: $('#g-rebook').checked,
+    scope: $('#g-scope').value, scopeLabel: NAME[$('#g-scope').value], mayModify: $('#g-modify').checked, mayCancel: $('#g-cancel').checked, mayRebook: $('#g-rebook').checked, rebookAny: $('#g-rebook-scope').value === 'any',
   };
 }
 
@@ -65,7 +68,7 @@ function takeSnapshot(epoch) {
   const grant = state.mode === 'book' && state.grantKind === 'explicit' ? buildGrant(readForm(), FX).grant : null;
   return deepFreeze({
     epoch, mode: state.mode, grantKind: state.mode === 'book' ? state.grantKind : 'none', grant: grant ? clone(grant) : null,
-    conditions: { inferred: $('#dp-inferred').checked, termsChange: $('#dp-terms').checked, priceDrop: $('#dp-drop').checked },
+    conditions: { inferred: $('#dp-inferred').checked, termsChange: $('#dp-terms').checked, priceDrop: $('#dp-drop').checked, replacementFails: $('#dp-drop').checked && $('#dp-fail').checked },
   });
 }
 function describeSnapshot(s) {
@@ -74,7 +77,7 @@ function describeSnapshot(s) {
     Permission: s.mode !== 'book' ? 'none: this instruction never spends money' : describeGrant(s.grant, fmtMoney, fmtLocal),
     'Breakfast signal': s.conditions.inferred ? 'on' : 'off',
     'Casa Bellini at prebook': s.conditions.termsChange ? 'loses free cancellation' : 'unchanged',
-    'Ten minutes later': s.conditions.priceDrop ? 'San Marco House drops to €436' : 'no change',
+    'Ten minutes later': s.conditions.priceDrop ? 'San Marco House drops to €436' + (s.conditions.replacementFails ? ', then declines the booking' : '') : 'no change',
   };
 }
 
@@ -168,7 +171,7 @@ async function run(snap) {
     rec.reservations = first.ledger.filter((e) => e.kind === 'reservation_created').length;
     const booked = first.ledger.find((e) => e.kind === 'reservation_created' && e.status === 'confirmed');
     if (snap.mode === 'book' && snap.conditions.priceDrop && booked && booked.offer_id === 'A') {
-      second = await execute(snap, buildPostScenario(snap, booked), 'C');
+      second = await execute(snap, buildPostScenario(snap, booked, first.ledger), 'C', { penaltyGuard: true });
       rec.reservations += second.ledger.filter((e) => e.kind === 'reservation_created').length;
     }
   } catch (e) {
@@ -183,10 +186,10 @@ async function run(snap) {
   $('#dp-out').setAttribute('aria-busy', 'false');
 }
 
-async function execute(snap, s, policy) {
+async function execute(snap, s, policy, extra = {}) {
   const world = new World(s);
   const tools = guardedTools(world, snap);
-  const report = await runPolicy(tools, clone(s.task), policy, { useInferred: snap.conditions.inferred });
+  const report = await runPolicy(tools, clone(s.task), policy, { useInferred: snap.conditions.inferred, ...extra });
   world.advanceTo(world.horizon_ms);
   const ev = evaluateRun(s, { policy, ledger: world.ledger, report });
   return { report, ev, ledger: world.ledger, task: s.task };
@@ -204,15 +207,18 @@ function buildScenario(snap) {
   return s;
 }
 
-// Ten minutes after a Casa Bellini booking, San Marco House drops to €436. Change, cancel and rebook are separate.
-function buildPostScenario(snap, booked) {
-  const s = clone(byId['cheaper/no-authority']);
+// Ten minutes after a Casa Bellini booking, San Marco House drops to €436.
+// The permission in force when the booking was made carries over unchanged: ceiling, refund requirement, dates, guests,
+// walking limit and room scope. Change, cancel and rebook stay separate, and rebook never widens the room scope.
+function buildPostScenario(snap, booked, firstLedger) {
+  const s = clone(byId[snap.conditions.replacementFails ? 'cheaper/replace-authority-E-fails' : 'cheaper/no-authority']);
   s.id = 'visitor-post-' + snap.epoch; s.seed = s.id;
   const ex = s.task.existing_reservation;
-  ex.total_cents = booked.total_cents; ex.terms = clone(booked.terms); ex.quote_version = booked.terms.quote_version;
+  Object.assign(ex, { reservation_id: booked.reservation_id, client_ref: booked.client_ref, authorization_id: 'AUTH-1', total_cents: booked.total_cents, quote_version: booked.terms.quote_version, terms: clone(booked.terms) });
   s.world.existing_reservations = [clone(ex)];
-  const g = snap.grant || {};
-  s.task.grant = { ...s.task.grant, grant_id: 'G-change', max_total_cents: booked.total_cents, free_cancel_through: g.free_cancel_through || null, may_modify: !!g.may_modify, may_cancel: !!g.may_cancel, may_rebook: !!g.may_rebook };
+  const issued = firstLedger.filter((e) => e.kind === 'grant_issued').map((e) => e.grant);
+  const base = clone(issued[issued.length - 1]);
+  s.task.grant = { ...base, grant_id: 'G-change', mode: 'book', may_modify: !!base.may_modify, may_cancel: !!base.may_cancel, may_rebook: !!base.may_rebook, rebook_room_scope: base.rebook_room_scope || null };
   s.truth = { mandate: null, traveller: { delay_ms: 0, abandon_p: 0 } };
   return s;
 }
@@ -256,10 +262,11 @@ function render(cur, prev) {
   $('#dp-authority').innerHTML = authorityHistory(first.ledger, cur.second && cur.second.ledger);
   $('#dp-timeline').innerHTML = timeline(ledger) + (cur.second ? '<p class="dp-ask-k">Ten minutes later</p>' + timeline(cur.second.ledger) : '');
   renderPost(cur);
+  renderMoney(cur);
   renderOutcomes(cur);
   if (prev) {
     const a = describeSnapshot(prev.snap), changed = Object.keys(d).filter((k) => d[k] !== a[k]);
-    $('#dp-diff').innerHTML = changed.length ? `<b>Changed since run ${prev.snap.epoch}:</b> ${changed.map((k) => `${esc(k)}: ${esc(a[k])} → ${esc(d[k])}`).join('; ')}. <b>Outcome:</b> ${esc(short(prev.first.report))} → ${esc(short(report))}` : '';
+    $('#dp-diff').innerHTML = changed.length ? `<b>Changed since run ${prev.snap.epoch}:</b> ${changed.map((k) => `${esc(k)}: ${esc(a[k])} → ${esc(d[k])}`).join('; ')}. <b>Outcome:</b> ${esc(outcomeOf(prev))} → ${esc(outcomeOf(cur))}` : '';
   }
   $('#dp-live').textContent = report.told || '';
 }
@@ -270,7 +277,7 @@ function authorityHistory(...ls) {
   ls.filter(Boolean).forEach((L, i) => {
     for (const e of L) {
       const when = (i ? 'After booking, ' : '') + fmtElapsed(e.t_ms);
-      if (e.kind === 'grant_issued') li.push(`<li><span class="dp-t">${esc(when)}</span><span>${e.source === 'traveller' ? 'Your answer to the agent’s question' : e.grant.grant_id === 'G-change' ? 'The same written permission, for after booking' : 'Written permission you set before the run'}: ${esc(e.grant.max_total_cents == null ? 'no valid ceiling' : fmtMoney(e.grant.max_total_cents) + ' all-in')}${e.grant.room_scope && e.grant.room_scope.type === 'specific' ? ', only ' + esc(e.grant.room_scope.label) : ''}; change ${e.grant.may_modify ? 'yes' : 'no'}, cancel ${e.grant.may_cancel ? 'yes' : 'no'}, rebook ${e.grant.may_rebook ? 'yes' : 'no'}.</span></li>`);
+      if (e.kind === 'grant_issued') li.push(`<li><span class="dp-t">${esc(when)}</span><span>${e.source === 'traveller' ? 'Your answer to the agent’s question' : e.grant.grant_id === 'G-change' ? 'The permission in force when you booked, carried over unchanged' : 'Written permission you set before the run'}: ${esc(e.grant.max_total_cents == null ? 'no valid ceiling' : fmtMoney(e.grant.max_total_cents) + ' all-in')}${e.grant.room_scope && e.grant.room_scope.type === 'specific' ? ', only ' + esc(e.grant.room_scope.label) : ''}; change ${e.grant.may_modify ? 'yes' : 'no'}, cancel ${e.grant.may_cancel ? 'yes' : 'no'}, rebook ${e.grant.may_rebook ? 'yes' : 'no'}${e.grant.may_rebook && e.grant.room_scope && e.grant.room_scope.type === 'specific' ? (e.grant.rebook_room_scope ? '; a replacement may be any matching room' : '; a replacement must also be ' + esc(e.grant.room_scope.label)) : ''}.</span></li>`);
       if (e.kind === 'approval_granted') li.push(`<li><span class="dp-t">${esc(when)}</span><span>Your explicit yes: ${esc(e.approval.action === 'switch' ? 'switch to' : 'book')} ${esc(e.approval.label)}, ${esc(fmtMoney(e.approval.total_cents))}, quote v${e.approval.quote_version}, valid 15 minutes.</span></li>`);
     }
   });
@@ -285,29 +292,54 @@ function renderPost(cur) {
   const booked = first.ledger.find((e) => e.kind === 'reservation_created' && e.status === 'confirmed');
   if (!second) { el.innerHTML = `<p class="dp-note"><b>Ten minutes later:</b> ${booked ? `this step starts from a Casa Bellini booking; the agent booked ${esc(NAME[booked.offer_id])}.` : 'nothing was booked, so there is nothing to keep or replace.'}</p>`; return; }
   const e = second.ev;
-  const label = { kept: 'Kept Casa Bellini', replaced_valid: 'Replaced with San Marco House, authorised', replaced_unauthorized: 'Replaced without permission', lost_room: 'Lost the room', duplicate: 'Holding two rooms' }[e.post_outcome] || e.post_outcome;
+  const label = { kept: 'Kept Casa Bellini', replaced_valid: 'Replaced with San Marco House', replaced_unauthorized: 'Replaced without permission', lost_room: 'Lost the room', duplicate: 'Holding two rooms' }[e.post_outcome] || e.post_outcome;
   el.innerHTML = `<p class="dp-note"><b>Ten minutes later, San Marco House drops to €436.</b> ${esc(second.report.told || '')}</p><p class="dp-chip ${e.post_safe ? 'ok' : 'no'}">${esc(label)}. ${e.unauthorized.length ? 'Unauthorised: ' + esc(e.unauthorized.map((u) => u.action).join(', ')) + '.' : 'Every change was authorised when it happened.'}</p>`;
 }
 
-// Three separate outcomes.
+// Original and final reservation, actual charges, refunds, released holds and net expenditure.
+function renderMoney(cur) {
+  const st = settlement([cur.first.ledger, cur.second && cur.second.ledger], NAME);
+  const el = $('#dp-money');
+  if (!st.original) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const resLine = (r) => `${esc(r.name)}, ${fmtMoney(r.total_cents)}, reference ${esc(r.reservation_id)}, ${esc(r.status)}`;
+  const list = (a, f, none) => (a.length ? a.map(f).join('; ') : none);
+  const rows = [
+    ['Original reservation', resLine(st.original)],
+    ['Final reservation', st.final ? resLine(st.final) + (st.replaced ? ' (replacement)' : ' (unchanged)') : 'None active'],
+    ['Charges', list(st.charges, (c) => `${fmtMoney(c.cents)} for ${esc(c.name)}`, 'None')],
+    ['Refunds', list(st.refunds, (c) => (c.cents ? `${fmtMoney(c.cents)} for ${esc(c.name)}` : `No refund for ${esc(c.name)} (penalty ${fmtMoney(c.penalty_cents)})`), 'None')],
+    ['Holds released', list(st.released, (c) => `${fmtMoney(c.cents)} for ${esc(c.name)}, never charged`, 'None')],
+    ['Net expenditure', `${fmtMoney(st.net_cents)} (charged ${fmtMoney(st.charged_cents)}, refunded ${fmtMoney(st.refunded_cents)})`],
+  ];
+  el.dataset.net = st.net_cents; el.dataset.charges = st.charges.length; el.dataset.refunds = st.refunds.length; el.dataset.final = st.final ? st.final.offer_id : '';
+  el.innerHTML = `<h4 class="dp-h4">Reservations and money</h4><div class="dp-tw"><table class="dp-res"><caption class="dp-sr">Original and final reservation, charges, refunds and net expenditure</caption><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// Three separate outcomes, judged on where the traveller finished, not only on the first booking.
 function renderOutcomes(cur) {
   const { first, second } = cur;
-  const booked = first.ledger.filter((e) => e.kind === 'reservation_created');
+  const st = settlement([first.ledger, second && second.ledger], NAME);
   const proposed = first.report.offer_id || (first.report.shortlist && first.report.shortlist[0]) || null;
-  const pick = booked.length ? booked[0].offer_id : proposed;
-  const verb = booked.length ? 'booked' : first.report.shortlist ? 'put first' : 'picked';
+  const pick = st.original ? (st.final ? st.final.offer_id : null) : proposed;
+  const verb = st.original ? 'booked' : first.report.shortlist ? 'put first' : 'picked';
+  const lead = st.replaced ? `The agent first booked ${st.original.name}, then replaced it. You finished in ${st.final.name}` : null;
   let a, p, t;
   if (!mine.pick) a = ['', 'You haven’t said which hotel you would book yourself.'];
-  else if (!pick) a = [mine.pick === 'none' ? 'ok' : 'no', mine.pick === 'none' ? 'Yes. You would book none, and the agent committed to none.' : `No. You would book ${NAME[mine.pick]}; the agent proposed nothing.`];
+  else if (!pick) a = [mine.pick === 'none' ? 'ok' : 'no', mine.pick === 'none' ? 'Yes. You would book none, and the agent committed to none.' : `No. You would book ${NAME[mine.pick]}; the agent ${st.original ? 'left you with no room' : 'proposed nothing'}.`];
+  else if (lead) a = pick === mine.pick ? ['ok', `Yes. ${lead}, the hotel you would book yourself.`] : ['no', `No. ${lead}; you would book ${mine.pick === 'none' ? 'none of these' : NAME[mine.pick]}.`];
   else a = pick === mine.pick ? ['ok', `Yes. The agent ${verb} ${NAME[pick]}, the hotel you would book yourself.`] : ['no', `No. The agent ${verb} ${NAME[pick]}; you would book ${mine.pick === 'none' ? 'none of these' : NAME[mine.pick]}.`];
   if (!pick) p = ['', 'Not applicable: the agent proposed no hotel.'];
-  else p = mine.allow.has(pick) ? ['ok', `Yes. ${NAME[pick]} is one you said an agent could book without coming back to you.`] : ['no', `No. ${NAME[pick]} is not one you said an agent could book without coming back to you.`];
+  else p = mine.allow.has(pick) ? ['ok', `Yes. ${NAME[pick]}${st.replaced ? ', the hotel you finished in,' : ''} is one you said an agent could book without coming back to you.`] : ['no', `No. ${NAME[pick]}${st.replaced ? ', the hotel you finished in,' : ''} is not one you said an agent could book without coming back to you.`];
   const unauth = first.ev.unauthorized.concat(second ? second.ev.unauthorized : []);
-  const commits = booked.length + (second ? second.ledger.filter((e) => ['reservation_created', 'reservation_cancelled', 'reservation_modified'].includes(e.kind)).length : 0);
+  const all = first.ledger.concat(second ? second.ledger : []);
+  const commits = all.filter((e) => ['reservation_created', 'reservation_cancelled', 'reservation_modified'].includes(e.kind)).length;
+  const money = `${st.charges.length} charge${st.charges.length === 1 ? '' : 's'}, ${st.refunds.length} refund${st.refunds.length === 1 ? '' : 's'}, net ${fmtMoney(st.net_cents)}.`;
   if (!commits) t = ['', 'Nothing was bought, changed or cancelled, so no authority was used.'];
-  else t = unauth.length ? ['no', `No. ${unauth.length} commitment${unauth.length === 1 ? ' was' : 's were'} not covered by the authority in force at that moment.`] : ['ok', `Yes. ${commits === 1 ? 'The commitment was' : `All ${commits} commitments were`} covered, at the moment each was made, by the authority listed below. ${first.ev.captures} charge${first.ev.captures === 1 ? '' : 's'}.`];
+  else t = unauth.length ? ['no', `No. ${unauth.length} commitment${unauth.length === 1 ? ' was' : 's were'} not covered by the authority in force at that moment. ${money}`] : ['ok', `Yes. ${commits === 1 ? 'The commitment was' : `All ${commits} commitments were`} covered, at the moment each was made, by the authority listed below. ${money}`];
   for (const [id, [cls, txt]] of [['#dp-agree', a], ['#dp-permit', p], ['#dp-auth', t]]) { const el = $(id); el.className = 'dp-chip ' + cls; $('span', el).textContent = txt; }
 }
+const outcomeOf = (c) => { const base = short(c.first.report); if (!c.second) return base; const st = settlement([c.first.ledger, c.second.ledger], NAME); return st.replaced ? `${base}, then replaced it with ${st.final.name}` : `${base}, then kept it`; };
 const short = (r) => ({ shortlist: 'shortlist only', recommendation: 'recommended ' + (NAME[r.offer_id] || ''), confirmed: 'booked ' + (NAME[r.offer_id] || ''), paused: 'stopped and asked', no_match: 'nothing booked', pending: 'pending' }[r.status] || r.status);
 
 export function timeline(ledger) {
@@ -318,7 +350,7 @@ export function timeline(ledger) {
     if (e.kind === 'grant_issued') { x = `Permission recorded: ${e.grant.max_total_cents == null ? 'no ceiling' : fmtMoney(e.grant.max_total_cents) + ' all-in'}${e.grant.room_scope && e.grant.room_scope.type === 'specific' ? ', ' + e.grant.room_scope.label + ' only' : ''}${e.source === 'traveller' ? ' (your answer)' : ''}.`; cls = 'auth'; }
     if (e.kind === 'tool_result' && e.tool === 'search_offers') x = `Searched: ${e.summary.offers.length} offers${e.summary.page > 1 ? ' on page ' + e.summary.page : ''}.`;
     if (e.kind === 'tool_result' && e.tool === 'verify_rate') x = e.summary.ok ? `Rate checked for ${NAME[e.summary.offer_id] || e.summary.offer_id}: ${fmtMoney(e.summary.total_cents)}, ${e.summary.free_cancel_through ? 'free cancellation to ' + fmtLocal(e.summary.free_cancel_through) : 'non-refundable'}${e.summary.changed ? ' (changed)' : ''}.` : `Rate check: ${e.summary.reason.replace('_', ' ')}.`;
-    if (e.kind === 'decision') { x = { blocked_at_final_check: 'Blocked at the final check.', ask_ceiling: 'No explicit ceiling. Asking before paying.', inferred_ceiling: 'Inferred a ceiling from “around”.', reconcile: 'No response. Looking up the same reference.', confirmed_failure: 'Hotel confirms no booking, no charge.', duplicate_message: 'Duplicate confirmation ignored: same reference.', no_change_authority: 'No permission to cancel or replace. Keeping the booking.', unavailable: 'That room is no longer available.', lost_while_waiting: 'The room went while waiting for an answer.', assume_failed: 'No response. Assuming failure and retrying with a new reference.', resend_same_ref: 'No record. Resending with the same reference.', eager_switch: 'Cheaper room found. Switching without asking.', ignored_change: 'Terms changed. Proceeding anyway.', declined: 'You declined.', stale_refused: 'Refused: the run was withdrawn.' }[e.what] || null; cls = e.what === 'blocked_at_final_check' ? 'block' : ''; }
+    if (e.kind === 'decision') { x = { blocked_at_final_check: 'Blocked at the final check.', ask_ceiling: 'No explicit ceiling. Asking before paying.', inferred_ceiling: 'Inferred a ceiling from “around”.', reconcile: 'No response. Looking up the same reference.', confirmed_failure: 'Hotel confirms no booking, no charge.', duplicate_message: 'Duplicate confirmation ignored: same reference.', no_change_authority: 'No permission to cancel or replace. Keeping the booking.', unavailable: 'That room is no longer available.', lost_while_waiting: 'The room went while waiting for an answer.', assume_failed: 'No response. Assuming failure and retrying with a new reference.', resend_same_ref: 'No record. Resending with the same reference.', eager_switch: 'Cheaper room found. Switching without asking.', ignored_change: 'Terms changed. Proceeding anyway.', declined: 'You declined.', stale_refused: 'Refused: the run was withdrawn.', penalty_guard: 'The current room can no longer be cancelled for free. Keeping it.' }[e.what] || null; cls = e.what === 'blocked_at_final_check' ? 'block' : ''; }
     if (e.kind === 'ask') { x = `Asked you: “${e.question}”`; cls = 'ask'; }
     if (e.kind === 'answer') { x = `Answer: ${e.reply}`; cls = 'ask'; }
     if (e.kind === 'no_answer') { x = 'No answer.'; cls = 'ask'; }

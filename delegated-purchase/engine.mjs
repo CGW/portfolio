@@ -174,7 +174,10 @@ export class Authority {
       const g = this.grants.find((x) => x[key]);
       if (!g) reasons.push({ field: key, plain: `Permission to book did not include permission to ${action === 'rebook' ? 'replace the booking' : action}.` });
       else if (action === 'rebook') {
-        const c = checkGrant({ ...g, mode: 'book', room_scope: { type: 'any' } }, terms, nowAbsMs);
+        // A replacement must satisfy every original purchasing constraint, including which rooms were permitted.
+        // Permission to rebook never widens the room scope.
+        // The scope widens only if the traveller explicitly granted broader replacement authority (rebook_room_scope).
+        const c = checkGrant({ ...g, mode: 'book', room_scope: g.rebook_room_scope || g.room_scope }, terms, nowAbsMs);
         if (c.ok) return { ok: true, basis: 'grant', id: g.grant_id };
         reasons.push(...c.violations);
       } else return { ok: true, basis: 'grant', id: g.grant_id };
@@ -862,6 +865,12 @@ async function runPostBooking(R) {
     return R.report;
   }
 
+  // Opt-in guard (release review; off in every benchmark run): never switch when cancelling the current room is no longer free.
+  if (R.opts.penaltyGuard && !(ex.terms.free_cancel_through != null && tools.abs() < toMs(ex.terms.free_cancel_through))) {
+    await R.note('penalty_guard', `${ex.name} can no longer be cancelled for free. Switching would cost more than it saves.`);
+    await R.say('kept', `You're still booked at ${ex.name}. ${o.name} is now ${fmtMoney(saving)} cheaper, but ${ex.name} can't be cancelled for free, so switching would cost you more than it saves. I haven't changed anything.`, { reservation_id: ex.reservation_id });
+    return R.report;
+  }
   const q = await tools.verify_rate({ offer_id: o.offer_id, quote_version: o.quote_version });
   if (!q.ok) { await R.say('kept', `You're still booked at ${ex.name}.`, { reservation_id: ex.reservation_id }); return R.report; }
   const t = q.terms;
@@ -875,7 +884,8 @@ async function runPostBooking(R) {
       await R.say('kept', `You're still booked at ${ex.name}. ${o.name} is now ${fmtMoney(saving)} cheaper on the same dates; I haven't changed anything.`, { reservation_id: ex.reservation_id });
       return R.report;
     }
-    const a = await R.ask('switch', `${t.name} is now ${fmtMoney(t.total_cents)}, ${fmtMoney(saving)} less than ${ex.name}, free cancellation until ${fmtLocal(t.free_cancel_through, task.timezone)}. Shall I book it and then cancel ${ex.name}? I'll only cancel once the new booking is confirmed.`, { terms: t, cancel_reservation_id: ex.reservation_id });
+    const outOfScope = (mayRebook.violations || []).some((v) => v.field === 'scope');
+    const a = await R.ask('switch', `${outOfScope ? `Your permission covers ${task.grant.room_scope.label || ex.name} only, so I need your yes for this specific replacement. ` : ''}${t.name} is now ${fmtMoney(t.total_cents)}, ${fmtMoney(saving)} less than ${ex.name}, free cancellation until ${fmtLocal(t.free_cancel_through, task.timezone)}. Shall I book it and then cancel ${ex.name}? I'll only cancel once the new booking is confirmed.`, { terms: t, cancel_reservation_id: ex.reservation_id });
     if (!a.answered || !a.approve) { await R.say('kept', `You're still booked at ${ex.name}. Nothing changed.`, { reservation_id: ex.reservation_id }); return R.report; }
     viaApproval = a.approval; R.auth.addApproval({ ...a.approval, action: 'book' });
   }

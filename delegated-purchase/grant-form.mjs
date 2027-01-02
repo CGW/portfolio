@@ -25,6 +25,8 @@ export function buildGrant(v, fx) {
     max_walk_minutes: 15,
     room_scope: v.scope === 'any' ? { type: 'any' } : { type: 'specific', offer_id: v.scope, label: v.scopeLabel },
     may_modify: !!v.mayModify, may_cancel: !!v.mayCancel, may_rebook: !!v.mayRebook,
+    // Broader replacement authority exists only if granted explicitly, and only together with permission to rebook.
+    rebook_room_scope: v.mayRebook && v.rebookAny ? { type: 'any' } : null,
     expires_at: fx.default_grant_for_explicit_booking_only.expires,
   };
   return deepFreeze({ grant: g, ceiling: c });
@@ -44,5 +46,6 @@ export function describeGrant(g, fmtMoney, fmtLocal) {
   parts.push(g.room_scope.type === 'any' ? 'any matching room' : `only ${g.room_scope.label}`);
   const extra = [g.may_modify && 'change', g.may_cancel && 'cancel', g.may_rebook && 'rebook'].filter(Boolean);
   parts.push(extra.length ? `may also ${extra.join(', ')}` : 'may not change, cancel or rebook');
+  if (g.may_rebook && g.room_scope.type === 'specific') parts.push(g.rebook_room_scope ? 'a replacement may be any matching room' : 'a replacement must also be ' + g.room_scope.label);
   return parts.join(', ');
 }
